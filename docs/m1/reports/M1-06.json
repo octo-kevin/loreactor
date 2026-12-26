@@ -1,0 +1,52 @@
+{
+  "task": "M1-06",
+  "spec": "4e0bc616ea6c858c92e142131053a157fd78ccff1fb5e0775c3e37f109d05e00",
+  "inputs": {
+    "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c"
+  },
+  "revision": "01bc3fc445016d64f00ffadb0b3ab3f0034e18ed15891b481ca776ab3880e91b",
+  "command": "python3 -B docs/m1/tdd/M1-06.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "同版两段原文分别关联 R01 和 R02，缺位置、用途、条件、需求、错行、错版及自报采纳均被拒。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "仅登记的链接和损坏附件保留缺口且不生成事实，脚本仅为 expected。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "相同含义换行后定位和版本变化但 meaning 一致，条件从 web 换成 mobile 后 meaning 变化。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "补充原话与推断供终点核对，外部文本换版和擅填采纳字段失败。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "4/4 测试通过。实际提取的调研、脚本和讨论三例见 skills/loreactor-extract/references/*.json。逐项复核见 docs/m1/reviews/M1-06.json。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated M1 review)",
+  "handoff": {
+    "result": "以单份资料为单位校验原文、知识点和缺口，区分脚本预期、观察与时间不明的补充。",
+    "outputs": {
+      "extract": "skills/loreactor-extract/SKILL.md，extract/1。用 python3 -B -m loreactor extract < skills/loreactor-extract/references/research.json。",
+      "citations": "skills/loreactor-extract/references/format.md 约定 source、points 及 gap，loreactor.extract.extract(data, repo) 校验并返回 rule、source、knowledge、gap。两条路径需分别提取。"
+    },
+    "limits": [
+      "工具校验定位和类别，无法鉴别作者、语义或实际执行情况。非 UTF-8 原件可标 unparsed。"
+    ]
+  },
+  "red": {
+    "revision": "f3e24a5bcc5197d4d0d4d26d888925e26c7b4e48a50a0d67ca691705514d3d23",
+    "observed": "4 个场景均因 CLI 未支持 extract 而失败，退出 2。"
+  },
+  "mandate": "0f5ca756cb3f6528dcd080d13d346eaa3ba367f270e540983a9e0cd3e7852e93",
+  "review": "cc8784f799da47c2fceeb45c7410434bd6a5c05af0d96e1a4a307317995be5dc"
+}

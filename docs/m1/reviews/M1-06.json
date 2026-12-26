@@ -1,0 +1,16 @@
+{
+  "task": "M1-06",
+  "spec": "4e0bc616ea6c858c92e142131053a157fd78ccff1fb5e0775c3e37f109d05e00",
+  "inputs": {
+    "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c"
+  },
+  "revision": "01bc3fc445016d64f00ffadb0b3ab3f0034e18ed15891b481ca776ab3880e91b",
+  "reviewer": "Codex (delegated M1 review)",
+  "reviewed_at": "2026-12-26T23:49:18+08:00",
+  "findings": {
+    "A01": "对照 8f6744c 的 docs/research/openspec.md 第 3、29–37、44 行，research.json 准确限定 v2.4.2 和单要求 A→B 的 30/14 天，不推断 Git 合并。对照同版 verify_replay.py 第 57–64 行，script.json 保留 R10 断言，输出 expected，未声称脚本已运行。discussion.json 的第 1 行对应本项目拆分讨论原话，只保留两种触发条件，输出 user_words / reconcile_only，未追认拆分。三次 extract 成功且样本可离线复核。"
+  },
+  "bounds": "抽查三个样例。提取正确性依赖材料分类及语义判断，仍由用户最终验收。",
+  "verdict": "accepted",
+  "final": "pending_user"
+}
