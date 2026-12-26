@@ -1,0 +1,50 @@
+{
+  "task": "M1-10",
+  "spec": "5eb2f650ad0d8193df5b5212bfcbb9fd0ce6f94c56e99ab48c2d1eb5975524fd",
+  "inputs": {
+    "M1-03": "226a4f1eebf38b18065e45e76368e87e93af9da70888b676f83b6b5ac5f5f062",
+    "M1-09": "7c0b1a8ff3b211a4df1b47d42bf36d5c223b8035926718797ac4aaaf0362ec40"
+  },
+  "revision": "b6094a8048e7e7b2a1296ec5a8410311efc52e514c99e1d78cf985758d7b94d3",
+  "command": "python3 -B docs/m1/tdd/M1-10.py && python3 -B docs/m1/acceptance/review_steps.py | cmp - docs/m1/evidence/M1-10.json",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "两个范围分别裁决和复查，关闭一项仍阻塞另一项。记录可从复查沿引用查到决定及冲突。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "原两项可共存，旧基线新主张产生另一组合，只阻塞 web。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "同一附件仅供参考时提示，作为唯一证据时阻塞，补充出处后仍需复查。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "拒绝推断、错范围或错版本。重复调用幂等。历史值、混合字段、失败复查和追加纠错均核对实际内容。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "8/8 通过。python3 -B docs/m1/acceptance/review_steps.py 与 docs/m1/evidence/M1-10.json 逐字节相等。两个范围的阻塞数依次 2、1、0、1。最后一份新主张仅阻塞 web，早先两组共存决定仍可追查。样例为模拟裁决。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "按精确版本、位置和范围追加冲突及其处理结果，保留依据和历史，导出已核准内容与未解项。",
+    "outputs": {
+      "review": "CLI reconcile --history H.json --baseline B.json 得到 review ID。review --id ID 读未决及已核准项。decide、recheck 从 stdin 追加 JSON。loreactor.review.begin、decide、recheck 操作 Journal，evaluate(rows, review_id) 或 select_review(rows) 纯记录计算。conflict 操作包含 history、baseline、scope、versions 等对应信息。"
+    },
+    "limits": [
+      "业务决定要求人类确认凭据，工具只校验字段与范围，不能认证发言者。范围未知时须先补齐来源和范围。"
+    ]
+  },
+  "red": {
+    "revision": "013283249e9d8f431c0eb8c2dc40401cbe7eb53b6b23c5b33d6ca667936b1bf8",
+    "observed": "5 项初始测试导入缺失的 review 失败。后续补测发现选择历史内容仍返回稳定态，修复后加测分字段混合裁决和失败复查。"
+  }
+}
