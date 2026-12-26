@@ -66,6 +66,32 @@ class Replay(RepoCase):
             self.assertEqual(issue["claims"], ["agent", "human"])
         self.assertEqual(result["questions"], 0)
 
+    def test_T02_an_unreadable_critical_attachment_stays_pending(self):
+        from loreactor.replay import replay
+        self.put("evidence.pdf", b"\xff\x00")
+        source = self.commit()
+        self.put("other.md", "### R09 Intake\n\nFinish.\n")
+        last = self.commit()
+        notes = {source: [dict(action="gap", path="evidence.pdf", target="R04.proof",
+                               scope="all", claim="unreadable", reason="only evidence", affects=["R04"])]}
+        report = replay(last, self.repo, notes=notes)
+        self.assertTrue(report["complete"])
+        self.assertEqual(report["issues"][0]["sources"][0]["version"],
+                         self.git("rev-parse", source + ":evidence.pdf"))
+        self.assertIn("Finish.", str(report["facts"]))
+
+    def test_T02_attachments_remain_whole(self):
+        from loreactor.replay import replay
+        self.put("docs/specs/S-01.md", "# S-01 Plan\n\nR04、R09\n\n### R90 Example only")
+        self.put("docs/reports/S-01.json", '{"task":"S-01","verdict":"accepted"}')
+        end = self.commit()
+        state = replay(end, self.repo)
+        assets = [f for f in state["facts"] if f["kind"] == "attachment"]
+        self.assertEqual([f["value"]["task"] for f in assets], ["S-01", "S-01"])
+        self.assertEqual(assets[1]["value"]["requirements"], ["R04", "R09"])
+        self.assertEqual(assets[0]["status"], "reported")
+        self.assertNotIn("R90", [f["id"] for f in state["facts"]])
+
     def test_T03_only_the_documented_scope_and_versions_close(self):
         from loreactor.replay import replay
         notes = self.claims()

@@ -13,6 +13,7 @@ from .timeline import timeline
 from .journal import Journal
 from .batches import export
 from .restore import inspect_ref, restore_ref
+from .replay import replay, RULE as REPLAY_RULE
 
 
 def main():
@@ -53,6 +54,13 @@ def main():
     recover = commands.add_parser("restore", help="import all records from a fixed commit")
     recover.add_argument("--ref", required=True)
     recover.set_defaults(run=lambda args: restore_ref(args.ref))
+
+    reconstruct = commands.add_parser("replay", help="replay visible changes into this worktree")
+    reconstruct.add_argument("--ref", required=True)
+    reconstruct.add_argument("--rule", default=REPLAY_RULE)
+    reconstruct.add_argument("--notes", action="store_true", help="read per-commit Agent notes from stdin")
+    reconstruct.set_defaults(run=lambda args: replay(
+        args.ref, rule=args.rule, notes=loads(sys.stdin.buffer.read()) if args.notes else None))
 
     args = cli.parse_args()
     try:
