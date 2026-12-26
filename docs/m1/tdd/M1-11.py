@@ -111,6 +111,25 @@ class CommitChecks(RepoCase):
         self.git("add", "--", "policy.md")
         self.assertIn("SOURCE_CHANGED", [p["code"] for p in self.failed()])
 
+    def test_T04_intent_to_add_is_not_part_of_the_proposed_tree(self):
+        for item in self.issues:
+            pass_review(self.book, item)
+        self.stage(export(self.book))
+        before = self.cli("check", "--staged")
+        self.put("draft", "untracked text")
+        self.git("add", "-N", "draft")
+        index = self.fingerprint()
+        after = self.cli("check", "--staged")
+        self.assertEqual(before, after)
+        self.assertEqual(index, self.fingerprint())
+
+    def test_T03_unattached_conflict_does_not_disappear(self):
+        for item in self.issues:
+            pass_review(self.book, item)
+        self.book.append([self.book.operation("stray", "conflict", {"target": "unreviewed"})])
+        self.stage(export(self.book))
+        self.assertIn("UNBOUND_RECORD", [p["code"] for p in self.failed()])
+
     def test_T04_unknown_review_is_not_success(self):
         self.cli("check", "--ref", "HEAD", error="CHECK_FAILED")
         self.git("restore", "--staged", "--", ".loreactor/records")

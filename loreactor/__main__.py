@@ -18,6 +18,7 @@ from .replay import replay, RULE as REPLAY_RULE
 from .baseline import baseline
 from .compare import compare
 from .review import begin, read_local, select_review, submit
+from .check import check as check_intake
 
 
 def main():
@@ -95,6 +96,13 @@ def main():
     review = commands.add_parser("review", help="show approved content and pending decisions")
     review.add_argument("--id")
     review.set_defaults(run=lambda args: select_review(read_local(), args.id))
+
+    gate = commands.add_parser("check", help="verify a proposed or committed intake without writing")
+    target = gate.add_mutually_exclusive_group(required=True)
+    target.add_argument("--staged", action="store_true")
+    target.add_argument("--ref")
+    gate.add_argument("--batch", action="append", help="select a sealed local batch for staging")
+    gate.set_defaults(run=lambda args: check_intake(ref=args.ref, staged=args.staged, batches=args.batch))
 
     args = cli.parse_args()
     try:
