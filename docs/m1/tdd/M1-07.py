@@ -92,6 +92,55 @@ class Replay(RepoCase):
         self.assertEqual(assets[0]["status"], "reported")
         self.assertNotIn("R90", [f["id"] for f in state["facts"]])
 
+    def test_T01_an_attachment_changes_even_when_its_label_and_verdict_do_not(self):
+        from loreactor.replay import replay
+        paths = {"specs/S-01.md": "# S-01\n\nR04\n\nBoundary {}",
+                 "tdd/S-01.py": "# Case {}\n",
+                 "reports/S-01.json": '{{"task":"S-01","verdict":"accepted","proof":"{}"}}',
+                 "reviews/S-01.json": '{{"task":"S-01","verdict":"accepted","why":"{}"}}'}
+        commits = []
+        for revision in ("one", "two"):
+            for path, body in paths.items():
+                self.put(path, body.format(revision))
+            commits.append(self.commit())
+        state = replay(commits[-1], self.repo)
+        active = [r["source"] for r in state["facts"] if r["kind"] == "attachment"]
+        self.assertEqual(len(active), len(paths))
+        for src in active:
+            self.assertEqual(src["commit"], commits[-1])
+            self.assertEqual(src["version"], self.git("rev-parse", commits[-1] + ":" + src["path"]))
+        changes = [f["source"] for row in Journal(self.repo).all() if row["kind"] == "history.document"
+                   for f in row["content"]["revisions"] if f["kind"] == "attachment"]
+        self.assertCountEqual([src["commit"] for src in changes], commits * len(paths))
+
+    def test_T01_ignore_fenced_examples_unrelated_tables_and_negated_approval(self):
+        from loreactor.replay import replay
+        self.put("notes.md", "下面不是已采纳 P01–P05 的规则。\n### P03 Proposed\n**约定** Subject to review\n"
+                 "~~~markdown\n### R77 Example\n~~~\n## Review\n"
+                 "| Author | Group | Topic |\n|---|---|---|\n| Project | Note | R04 |\n"
+                 "\n| 场景 | 预期结果 | 关联需求 |\n|---|---|---|\n| A | B | R04 |\n")
+        state = replay(self.commit(), self.repo)
+        sample = [f for f in state["facts"] if f["source"]["path"] == "notes.md"]
+        self.assertEqual([(x["kind"], x["status"]) for x in sample],
+                         [("principle", "proposed"), ("scenario", "expected")])
+        self.assertEqual(sample[1]["value"]["given"], "A")
+        self.assertEqual(sample[1]["source"]["start"], 14)
+
+    def test_T02_keep_both_competing_values_on_one_page_until_a_revision(self):
+        from loreactor.replay import replay
+        self.put("conflict.md", "### R07 Window\nSeven\n### R07 Window\nThirty\n")
+        conflict = self.commit()
+        self.put("conflict.md", "### R07 Window\nThirty\n")
+        last = self.commit()
+        frames = []
+        state = replay(last, self.repo, observe=frames.append)
+        active = [item for item in frames[-1]["knowledge"] if item["id"] == "R07"]
+        self.assertEqual([item["value"]["rules"] for item in active], [["Seven"], ["Thirty"]])
+        self.assertEqual({item["source"]["commit"] for item in active}, {conflict})
+        kept = [item for item in state["facts"] if item["id"] == "R07"]
+        self.assertEqual([item["value"]["rules"] for item in kept], [["Thirty"]])
+        self.assertEqual(kept[0]["source"]["commit"], last)
+
     def test_T03_only_the_documented_scope_and_versions_close(self):
         from loreactor.replay import replay
         notes = self.claims()

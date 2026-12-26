@@ -1,0 +1,146 @@
+{
+  "source": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+  "rule": "replay/1",
+  "command": "python3 -B -m loreactor check --staged",
+  "exit_code": 1,
+  "steps": 59,
+  "sources": 100,
+  "operations": 222,
+  "code": "CHECK_FAILED",
+  "tree": "08e66410ae45eaaf5ac5232032f9edec4f6009cdb3bb2c411fa80cb23fa1e589",
+  "problems": [
+    {
+      "target": "M1-01/tdd",
+      "reason": "awaiting_decision",
+      "field": "version",
+      "op_id": "conflict-03eea8bd045edb8cc8a42a9cb6c1354acd52832c6dea16f9e0dc433c1f75d31e",
+      "sources": [
+        {
+          "commit": "9afbaf28d32599228d9a2cebd90959bc9d8b41df3b63251c60c43a4fdfdd4855",
+          "end": 104,
+          "path": "docs/m1/tdd/M1-01.py",
+          "start": 1,
+          "version": "61958d4738d9a43e6cf438d79fabeacdfbd15c3ad3a36bda69f918c76a2802d2"
+        },
+        {
+          "commit": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+          "end": 126,
+          "path": "docs/m1/tdd/M1-01.py",
+          "start": 1,
+          "version": "f85fee99cfe4b90063eeee750e8e45f91d493ad518ff9c7622c1835b011cb5cf"
+        }
+      ]
+    },
+    {
+      "target": "M1-03/tdd",
+      "reason": "awaiting_decision",
+      "field": "version",
+      "op_id": "conflict-98f4c57ddea19d466c9e1b339e2fd886ca9d6d635d8f5847fbca0c4344010042",
+      "sources": [
+        {
+          "commit": "398e423bebd08384eae2f87bcf8b0d7c439046fa056f347c111a77af8f30004c",
+          "end": 97,
+          "path": "docs/m1/tdd/M1-03.py",
+          "start": 1,
+          "version": "7afe91d1823a3f03387fc8098249344d311f015ffc3a2ffa9fe1c38f198f8e7b"
+        },
+        {
+          "commit": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+          "end": 129,
+          "path": "docs/m1/tdd/M1-03.py",
+          "start": 1,
+          "version": "6e7cd9878dd7b687cb428c3296ec6e4a2f7b806290a26c08da6bfc92dc7359c9"
+        }
+      ]
+    },
+    {
+      "target": "M1-05/tdd",
+      "reason": "awaiting_decision",
+      "field": "version",
+      "op_id": "conflict-0c4cd4d83afd5673d727f2561727e3eb4d44812a81a44dcbce45a79461726999",
+      "sources": [
+        {
+          "commit": "cbd82b1224b746fd2f76436d7e672c191899e12366380f4fbf996cd0b2f7a828",
+          "end": 125,
+          "path": "docs/m1/tdd/M1-05.py",
+          "start": 1,
+          "version": "07bea312094dc943e00007c2b4d49d2a73d1a7336fdfaa79ac6b1f692c90e6d1"
+        },
+        {
+          "commit": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+          "end": 138,
+          "path": "docs/m1/tdd/M1-05.py",
+          "start": 1,
+          "version": "bd0633f6ca783c945964786adc7561b2b8a8cef4da6383dc9acba37d13fa99c2"
+        }
+      ]
+    },
+    {
+      "target": "M1-07/tdd",
+      "reason": "awaiting_decision",
+      "field": "version",
+      "op_id": "conflict-bc8c184b55bd3bacb1f5cac4487d4c5b36c530e77f8ef5d6f3656bddff89b66c",
+      "sources": [
+        {
+          "commit": "a1814f00ce770fe7b69a5cf8c97efcd93eecb31a983310de5e85df3bbfdc1fad",
+          "end": 123,
+          "path": "docs/m1/tdd/M1-07.py",
+          "start": 1,
+          "version": "edb585d96ce71a4b034e70ee5a1b228859bb5b1971a7ff808ade18975b9b18a2"
+        },
+        {
+          "commit": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+          "end": 149,
+          "path": "docs/m1/tdd/M1-07.py",
+          "start": 1,
+          "version": "4cacf1a9911114f11e28320e2215fa10691634caa28761621bfa5c4d23bbc7a9"
+        }
+      ]
+    },
+    {
+      "target": "M1-10/tdd",
+      "reason": "awaiting_decision",
+      "field": "version",
+      "op_id": "conflict-a406f04c076185344b8b80c844c9703bfcd29df23aed96af61941fa6d99f31ca",
+      "sources": [
+        {
+          "commit": "013283249e9d8f431c0eb8c2dc40401cbe7eb53b6b23c5b33d6ca667936b1bf8",
+          "end": 102,
+          "path": "docs/m1/tdd/M1-10.py",
+          "start": 1,
+          "version": "d3b654ba87344df9e0fff3323d9ad7ab00369ac0598f7613d126cd0b1b7c4ac6"
+        },
+        {
+          "commit": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+          "end": 143,
+          "path": "docs/m1/tdd/M1-10.py",
+          "start": 1,
+          "version": "bbc72076b702a3ce97174a94f765726b67b137da52b99bc9a7c68468438904e4"
+        }
+      ]
+    },
+    {
+      "target": "M1-11/tdd",
+      "reason": "awaiting_decision",
+      "field": "version",
+      "op_id": "conflict-9b558dbcd398d10f5eaaec911e9f2d62b21ddc390533c50b9659d8b93b4d35db",
+      "sources": [
+        {
+          "commit": "9bb4f59f7ab9da2a99000a5c4682115b5d9fa96180b33a3f89d4c52415685f08",
+          "end": 156,
+          "path": "docs/m1/tdd/M1-11.py",
+          "start": 1,
+          "version": "a76effc932c31be4e4bf44f943ca39568aea50c71da9da96003b883112a13559"
+        },
+        {
+          "commit": "9989f9e419a8b2d48c205861e87ed51b36abb60f0fdfea9f281f48631e96a634",
+          "end": 175,
+          "path": "docs/m1/tdd/M1-11.py",
+          "start": 1,
+          "version": "97c7b67166b26487fae22461af5e6962f7e16445fd671ee92268bdb9fc108802"
+        }
+      ]
+    }
+  ],
+  "disposition": "No decisions, rechecks or intake commits. Reproduce in a clean copy at the source revision. The attached files changed without changing their task IDs."
+}
