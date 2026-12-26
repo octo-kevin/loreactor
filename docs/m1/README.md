@@ -59,7 +59,9 @@ python3 -B tools/m1_gate.py prepare M1-01
 
 ## 一份报告同时承载测试、验收和下文
 
-`prepare` 只输出 JSON。取其中的 `report` 对象填写到 `docs/m1/reports/<任务编号>.json`。保留已有进度，随 Git 记录每次修订。禁止将空模板当作验收结果。最初的[扫描测试](tdd/M1-01.py)可用 `python3 -B docs/m1/tdd/M1-01.py` 单独运行。
+`prepare` 只输出 JSON。取其中的 `report` 对象填写到 `docs/m1/reports/<任务编号>.json`。保留已有进度，随 Git 记录每次修订。禁止将空模板当作验收结果。
+
+首个实例见 [M1-01 报告](reports/M1-01.json)。运行 `python3 -B docs/m1/tdd/M1-01.py` 可单独执行[扫描测试](tdd/M1-01.py)。版本 `9afbaf2` 还没有 CLI 入口，四项均为红灯。只有执行本任务测试并验收后才能补全交付结果。
 
 | 字段 | 填写依据 |
 | --- | --- |

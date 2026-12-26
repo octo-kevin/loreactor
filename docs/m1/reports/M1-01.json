@@ -1,0 +1,46 @@
+{
+  "task": "M1-01",
+  "spec": "2e747062b91ee53d8a2d8f16c5adbe34ec3c3c095bb6bd8b7a532904e0c677db",
+  "inputs": {},
+  "revision": "9afbaf28d32599228d9a2cebd90959bc9d8b41df3b63251c60c43a4fdfdd4855",
+  "command": "python3 -B docs/m1/tdd/M1-01.py",
+  "tdd": {
+    "T01": {
+      "status": "red",
+      "evidence": "test_T01_committed_files_only — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+    },
+    "T02": {
+      "status": "red",
+      "evidence": "test_T02_binary_and_special_paths — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+    },
+    "T03": {
+      "status": "red",
+      "evidence": "test_T03_pinned_repeatable_scan — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+    },
+    "T04": {
+      "status": "red",
+      "evidence": "test_T04_unknown_ref — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "A02": {
+      "status": "pending",
+      "evidence": ""
+    }
+  },
+  "verdict": "pending",
+  "reviewer_type": "",
+  "reviewer": "",
+  "handoff": {
+    "result": "",
+    "outputs": {
+      "inventory": "",
+      "reader": ""
+    },
+    "limits": []
+  }
+}
