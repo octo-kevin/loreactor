@@ -2,7 +2,21 @@
 
 Cultivate knowledge. Engineer consistency.
 
-Loreactor 正在设计一套以需求点为中心的轻量级项目知识管理规范与工具，帮助团队和 AI 追溯需求、界定任务，并用实际成果核对验收条件。
+Loreactor 是一套以需求点为中心的轻量级项目知识管理规范与工具，帮助团队和 AI 追溯需求、界定任务，并用实际成果核对验收条件。
+
+## 试用 M1
+
+M1 已完成两份隔离样本的接管演练，等待用户最终验收。正式入口保持不变。在仓库根目录使用 Python 标准库和 Git 即可运行。以下命令只读。
+
+```sh
+python3 -B -m loreactor --help
+python3 -B -m loreactor scan --ref HEAD
+python3 -B tools/m1_gate.py status
+```
+
+- [本地接管与恢复](docs/m1/cli.md)说明如何操作隔离副本、检查批次并重建视图。
+- [开发复核索引](docs/m1/review.md)列出每个任务的测试、修复提交、验收报告及待用户复核项。
+- [单任务 SDD 与 TDD 建议稿](docs/sdd-tdd.md)整理开发规则及需求附件的关联方式。
 
 ## 设计文档
 
