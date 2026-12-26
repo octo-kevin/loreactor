@@ -64,7 +64,7 @@ class CommitChecks(RepoCase):
         self.stage(export(self.book))
         report = self.cli("check", "--staged")
         self.assertEqual(report["review"], self.uid)
-        self.assertEqual(report["rule"], "check/1")
+        self.assertEqual(report["rule"], "check/2")
         failure = self.cli("check", "--ref", old, error="CHECK_FAILED")
         self.assertNotIn("approved", failure)
         self.assertEqual([p["code"] for p in failure["problems"]].count("UNRESOLVED"), 2)
