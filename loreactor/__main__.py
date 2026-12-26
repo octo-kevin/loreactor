@@ -8,6 +8,7 @@ from .codec import loads
 from .errors import LoreactorError
 from .extract import extract
 from .snapshot import Snapshot
+from .timeline import timeline
 
 
 def main():
@@ -19,6 +20,10 @@ def main():
 
     check = commands.add_parser("extract", help="validate one Agent extraction from stdin")
     check.set_defaults(run=lambda args: extract(loads(sys.stdin.buffer.read())))
+
+    history = commands.add_parser("timeline", help="list first-parent changes at a fixed tip")
+    history.add_argument("--ref", required=True)
+    history.set_defaults(run=lambda args: timeline(args.ref))
 
     args = cli.parse_args()
     try:
