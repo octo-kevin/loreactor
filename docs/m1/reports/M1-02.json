@@ -1,0 +1,49 @@
+{
+  "task": "M1-02",
+  "spec": "241508aa3a86629fbd52505f1e467e79057ba88e844b751dbc09d00f77f92ca4",
+  "inputs": {
+    "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c"
+  },
+  "revision": "b89b699634ff33e15f51c53e86ee0a508fc8995a6f963054e9822c5396a8acdd",
+  "command": "python3 -B docs/m1/tdd/M1-02.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "逐次核对新增、修改、移动、删除的路径、OID 及多行说明。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "两次侧分支提交只在合并点表现为一次修改，保存了双方父提交。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "浅克隆只见两步，起点标 initial 及 MISSING_PARENT。两组相同对象保留 4 项有歧义的增删。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "3/3 通过。临时 Git 仓库分别用首次、末次、合并、删除版本的直接 Git 对象和 --depth=2 克隆核对。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "8f6744c 从 0efd04f 起 14 步，每步应用差异后与 git ls-tree -r 一致。git log --first-parent --reverse --format=%H 8f6744c -- docs/requirements.md 与清单逐项相符，共 cac2356、de9a3b5、b6d6890、aaf05b2、11f04a9、2a8c271、0b0b763、8f6744c 八次。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "按固定第一父链列出每一步原文变更及可见性缺口。",
+    "outputs": {
+      "timeline": "python3 -B -m loreactor timeline --ref 8f6744c，或 loreactor.timeline.timeline(ref, repo)。返回 commit、start、gaps 和 steps。对 step.changes 的 after 用 Snapshot.scan(step.commit, repo).read(path, oid) 读当时版本，before 用 parents[0]。"
+    },
+    "limits": [
+      "只关联相同对象的唯一增删对，改名同时改内容保留为增删。仅观察提交，不推定采纳。"
+    ]
+  },
+  "red": {
+    "revision": "a0223b7ffabec1e0546d09bbd1f55832506f28b3ae5dbc64954c8d5f8d6b2012",
+    "observed": "3 项均因 timeline 子命令缺失退出 2。"
+  }
+}
