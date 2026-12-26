@@ -13,7 +13,7 @@ from .journal import local_path
 from .replay import history_state
 
 
-RULE = "review/1"
+RULE = "review/2"
 
 
 def require(ok, code="INVALID_REVIEW", **details):
@@ -77,17 +77,28 @@ def get(records, uid, kind):
     return row
 
 
+def fact_identity(item):
+    version = item["source"]["version"] if item["kind"] == "attachment" else None
+    return digest([item["value"], item["status"], version])
+
+
+def alternatives(problem):
+    """Stable order, one copy per variant, using the final citation when both sides agree."""
+    by_version = {}
+    for side in (problem["history"], problem["baseline"]):
+        for item in (side or {}).get("alternatives", []):
+            by_version[fact_identity(item)] = item
+    return list(by_version.values())
+
+
 def choices(problem):
     history, baseline = problem["history"], problem["baseline"]
     if history and history.get("claims"):
         return history["claims"]
-    values = []
-    for side in (history, baseline):
-        if side:
-            values.extend(item["value"] for item in side.get("alternatives", []))
-            if "value" in side:
-                values.append(side["value"])
-    return values
+    variants = alternatives(problem)
+    if variants:
+        return [item["value"] for item in variants]
+    return [side["value"] for side in (history, baseline) if side and "value" in side]
 
 
 def validate_decision(problem, data):
@@ -214,6 +225,38 @@ def evaluate(rows, review_id):
             "advisories": diff["advisories"]}
 
 
+def mix_fields(old, current, decisions, records, *, use_both):
+    # Rule offsets refer to the original history. Apply them from right to left.
+    require(old and current and old[0]["kind"] != "attachment", "INCOMPATIBLE_DECISIONS")
+    item = deepcopy(old[0])
+    replacements = []
+    for decision in decisions:
+        if decision["choice"] != "baseline" and not (use_both and decision["choice"] == "coexist"):
+            continue
+        problem = records[decision["conflict"]]["content"]
+        field, value = decision["field"], problem["baseline"]
+        span = re.fullmatch(r"rules\[(\d+):(\d+)\]", field)
+        if span:
+            replacements.append((*map(int, span.groups()), value["value"] if value else []))
+        elif field == "requirements":
+            refs = set(item["value"][field])
+            if value:
+                refs.add(value["value"])
+            else:
+                refs.discard(problem["history"]["value"])
+            item["value"][field] = sorted(refs)
+        elif field == "status":
+            item["status"] = value["value"]
+        elif value:
+            item["value"][field] = value["value"]
+        else:
+            item["value"].pop(field, None)
+    for start, end, values in sorted(replacements, reverse=True):
+        item["value"]["rules"][start:end] = values
+    item["bases"] = [old[0]["source"], current[0]["source"]]
+    return item
+
+
 def approved_content(history, baseline, resolved, blocked, records):
     """Materialize the actual approved side, including mixed, field-level choices."""
     if "*" in blocked:
@@ -232,6 +275,10 @@ def approved_content(history, baseline, resolved, blocked, records):
     approved = []
     by_target = defaultdict(list)
     for decision in resolved:
+        problem = records[decision["conflict"]]["content"]
+        # A note or evidence receipt has no fields to write into an original document.
+        if problem["kind"] == "evidence_gap" or (problem["history"] or {}).get("claims"):
+            continue
         by_target[decision["target"], decision["scope"]].append(decision)
     for topic in sorted(left.keys() | right.keys()):
         _, name, scope = topic
@@ -239,50 +286,25 @@ def approved_content(history, baseline, resolved, blocked, records):
             continue
         old, current = left[topic], right[topic]
         decisions = by_target[name, scope]
-        variants = [*old, *current]
         selected = {r["choice"] for r in decisions}
-        if "coexist" in selected:
-            chosen = variants
-        elif selected & {"first", "second"}:
-            values = [v for r in decisions for v in r["kept"]]
-            chosen = [item for item in variants if item["value"] in values]
-        elif "history" not in selected:
+        if selected & {"first", "second"}:
+            require(len(decisions) == 1, "INCOMPATIBLE_DECISIONS")
+            problem = records[decisions[0]["conflict"]]["content"]
+            option = alternatives(problem)[int(decisions[0]["choice"] == "second")]
+            chosen = [{**option, "scope": scope}]
+        elif selected == {"coexist"}:
+            chosen = [*current, *old]
+        elif selected <= {"baseline"}:
             chosen = current
-        elif "baseline" not in selected:
+        elif selected == {"history"}:
             chosen = old
         else:
-            # Rule offsets refer to the original history. Apply them from right to left.
-            require(old and current, "INCOMPATIBLE_DECISIONS")
-            item = deepcopy(old[0])
-            replacements = []
-            for decision in decisions:
-                if decision["choice"] != "baseline":
-                    continue
-                problem = records[decision["conflict"]]["content"]
-                field, value = decision["field"], problem["baseline"]
-                span = re.fullmatch(r"rules\[(\d+):(\d+)\]", field)
-                if span:
-                    replacements.append((*map(int, span.groups()), value["value"] if value else []))
-                elif field == "requirements":
-                    refs = set(item["value"][field])
-                    if value:
-                        refs.add(value["value"])
-                    else:
-                        refs.discard(problem["history"]["value"])
-                    item["value"][field] = sorted(refs)
-                elif field == "status":
-                    item["status"] = value["value"]
-                elif value:
-                    item["value"][field] = value["value"]
-                else:
-                    item["value"].pop(field, None)
-            for start, end, values in sorted(replacements, reverse=True):
-                item["value"]["rules"][start:end] = values
-            item["bases"] = [old[0]["source"], current[0]["source"]]
-            chosen = [item]
+            chosen = [mix_fields(old, current, decisions, records, use_both=False)]
+            if "coexist" in selected:
+                chosen.append(mix_fields(old, current, decisions, records, use_both=True))
         seen = set()
         for item in chosen:
-            stamp = digest([item["value"], item["status"]])
+            stamp = fact_identity(item)
             if stamp not in seen and not blocked.intersection(item["value"].get("requirements", [])):
                 approved.append(item)
                 seen.add(stamp)
