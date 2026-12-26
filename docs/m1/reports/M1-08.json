@@ -1,0 +1,46 @@
+{
+  "task": "M1-08",
+  "spec": "121cac7200c250c9d18dd92fd02fb6194e417c8f1a00f6f570b8a50150c6d014",
+  "inputs": {
+    "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c",
+    "M1-06": "48cbb1fb5638be5d1d5f70e026583f609f20f0afa2fd8daba8231066d6a8e46d"
+  },
+  "revision": "073af4ec69a28ae159939b33f0206b0340f118dc843331749e4bf329259c014e",
+  "command": "python3 -B docs/m1/tdd/M1-08.py && python3 -B docs/m1/acceptance/frozen_inventory.py | cmp - docs/m1/evidence/M1-08.json",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "工作区的伪历史、改写正文、工具记录、生成视图均未进入输入。未创建 SQLite，Git 状态前后一致。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "场景关联 R01 与 R02。去掉 R02 后正文与场景身份保持，单独的关联变化可见。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "已采纳范围仅含样本 P01 与 P02，P03 仍是提案。引用、脚本、时间不明的推断及证据缺口分列。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "3/3 通过。独立检出 8f6744c，逐行核对 13 份固定输入、10 条原则的采纳位置、10 项需求全文、23 个场景和 60 条关联。保留 46 个文档链接位置。所有场景均缺产品验收证据，研究资料只作参考。重新生成的清单与 docs/m1/evidence/M1-08.json 逐字节一致。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "只读取终点树和明确提供的补充材料，保留来源覆盖、规则、例外原文、预期、关联和缺口。",
+    "outputs": {
+      "baseline": "python3 -B -m loreactor baseline --ref 8f6744c 或 loreactor.baseline.baseline(ref, repo)，规则 baseline/1。返回独立 facts、approval、inputs、coverage、references、supplements、gaps。固定索引及各项定位见 docs/m1/evidence/M1-08.json。"
+    },
+    "limits": [
+      "编号文档与声明表外的材料需补充提取。未访问网络。任务的报告状态不直接证明产品已验收。"
+    ]
+  },
+  "red": {
+    "revision": "d0967f481338f8b1513480c24967c5d77c9b2db96bbfa3045b4cf7112b32744e",
+    "observed": "CLI 缺 baseline 命令，模块接口不存在，三项均失败。"
+  }
+}
