@@ -114,6 +114,36 @@ class Compare(RepoCase):
         with self.assertRaisesRegex(LoreactorError, "STALE_EXPLANATION"):
             self.compare(self.left, self.right, explanations=[note])
 
+    def test_T02_equal_results_cannot_hide_missing_scenario_owners(self):
+        for owners in (["R01", "R77"], []):
+            with self.subTest(owners=owners):
+                for side in (self.left, self.right):
+                    side["facts"][-1]["value"]["requirements"] = owners
+                issue, = self.compare(self.left, self.right)["differences"]
+                self.assertEqual(issue["kind"], "unlocated")
+                self.assertEqual(issue["field"], "requirements")
+                self.assertEqual(issue["baseline"]["source"]["path"], "one.md")
+                self.assertEqual(issue["history"]["source"]["start"], 12)
+                self.assertEqual(issue["affects"], ["R77"] if owners else ["*"])
+
+    def test_T03_orphan_test_file_is_locatable_but_cannot_be_accepted(self):
+        self.put("docs/tdd/S-03.py", "# No corresponding task declaration.")
+        commit = self.commit()
+        result = self.compare(replay(commit, self.repo), baseline(commit, self.repo))
+        issue, = result["differences"]
+        self.assertEqual((issue["target"], issue["field"]), ("S-03/tdd", "task"))
+        self.assertEqual(issue["baseline"]["source"]["path"], "docs/tdd/S-03.py")
+        self.assertEqual(issue["scope"], "?")
+
+    def test_T04_no_identified_requirements_is_an_unresolved_coverage_gap(self):
+        self.put("one.md", "The export excludes deleted items.")
+        commit = self.commit()
+        result = self.compare(replay(commit, self.repo), baseline(commit, self.repo))
+        issue, = result["differences"]
+        self.assertEqual(issue["field"], "NO_REQUIREMENTS")
+        self.assertEqual(issue["affects"], ["*"])
+        self.assertEqual(issue["baseline"]["sources"][0]["path"], "one.md")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
