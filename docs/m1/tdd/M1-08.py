@@ -76,6 +76,23 @@ class Independent(RepoCase):
         self.assertEqual(result["approval"]["P01"]["start"], 1)
         self.assertNotIn("P03", result["approval"])
 
+    def test_T01_preserve_line_numbers_without_treating_code_examples_as_policy(self):
+        self.put("proposal.md", "\x60\x60\x60markdown\n### R88 Fiction\n\x60\x60\x60\n\n"
+                 "### R03 Review\n\nOnly reviewed versions.\n~~~~\n### R77 Fiction\n~~~~\n")
+        result = self.cli("baseline", "--ref", self.commit())
+        rows = [f for f in result["facts"] if f["source"]["path"] == "proposal.md"]
+        self.assertEqual([row["id"] for row in rows], ["R03"])
+        self.assertEqual(rows[0]["value"]["rules"], ["Only reviewed versions."])
+        self.assertEqual((rows[0]["source"]["start"], rows[0]["source"]["end"]), (5, 7))
+
+    def test_T03_do_not_turn_denials_or_quoted_examples_into_approvals(self):
+        self.put("notes.md", "下面不是已采纳 P01–P05 的规则。\n"
+                 "~~~markdown\n已采纳 P01–P05\n~~~\n"
+                 "### P03 Candidate\n**约定** Requires review.\n")
+        result = self.cli("baseline", "--ref", self.commit())
+        self.assertNotIn("P03", result["approval"])
+        self.assertEqual([f["status"] for f in result["facts"] if f["id"] == "P03"], ["proposed"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
