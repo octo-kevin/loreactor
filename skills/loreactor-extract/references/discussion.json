@@ -1,0 +1,25 @@
+{
+  "source": {
+    "id": "discussion",
+    "kind": "quote",
+    "path": "discussion#split",
+    "version": "4e3fdd48742af4621df5ca691980aa179842493c044bf60adbe2498faf551266",
+    "state": "read",
+    "time": "unknown"
+  },
+  "points": [
+    {
+      "id": "split-threshold",
+      "requirement": "R04",
+      "purpose": "复核拆解的触发条件",
+      "claim": "用户要求谨慎拆解，等人明确要求拆分或指出不够明确。",
+      "conditions": "仅记录原话。没有给出当时的提交，也未说明拆分方案已经通过。",
+      "position": {
+        "start": 1,
+        "end": 1,
+        "quote": "谨慎拆解，人类明确说需要拆分或者不够明确之后，再拆解"
+      }
+    }
+  ],
+  "content": "谨慎拆解，人类明确说需要拆分或者不够明确之后，再拆解"
+}

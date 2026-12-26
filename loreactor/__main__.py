@@ -4,7 +4,9 @@ import argparse
 import json
 import sys
 
+from .codec import loads
 from .errors import LoreactorError
+from .extract import extract
 from .snapshot import Snapshot
 
 
@@ -14,6 +16,9 @@ def main():
     scan = commands.add_parser("scan", help="list files in a committed snapshot")
     scan.add_argument("--ref", required=True)
     scan.set_defaults(run=lambda args: Snapshot.scan(args.ref).as_dict())
+
+    check = commands.add_parser("extract", help="validate one Agent extraction from stdin")
+    check.set_defaults(run=lambda args: extract(loads(sys.stdin.buffer.read())))
 
     args = cli.parse_args()
     try:

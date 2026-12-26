@@ -1,0 +1,25 @@
+{
+  "source": {
+    "id": "script",
+    "kind": "script",
+    "path": "docs/research/verify_replay.py",
+    "version": "5d826507d275f4deb6629ed43426849b0a79b7ac98fb59426dbacdb595c28536",
+    "state": "read",
+    "time": "known",
+    "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03"
+  },
+  "points": [
+    {
+      "id": "missing-rule",
+      "requirement": "R09",
+      "purpose": "设计对照稳定态的反例",
+      "claim": "脚本预期跳过 2a8c271 后数量仍相等，差异只涉及 R10。",
+      "conditions": "仅指此脚本的固定结构样本和测试断言，未提供运行结果。",
+      "position": {
+        "start": 57,
+        "end": 64,
+        "quote": "    def test_equal_counts_can_hide_a_stale_rule(self):\n        incomplete = replay(c for c in self.changes if not c[0].startswith(\"2a8c271\"))\n        self.assertEqual(len(incomplete), len(self.baseline))\n        missing = self.baseline - incomplete\n        stale = incomplete - self.baseline\n        for difference in (missing, stale):\n            self.assertEqual([row[:2] for row in difference], [(\"requirement\", \"R10\")])\n        self.assertIn(\"父分支已提交的记录\", next(iter(missing))[2])"
+      }
+    }
+  ]
+}

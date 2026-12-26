@@ -1,0 +1,25 @@
+{
+  "source": {
+    "id": "research",
+    "kind": "reference",
+    "path": "docs/research/openspec.md",
+    "version": "34ccfc502c58a4ed774b0e663d84fc8aa5d0b674ab07e9e83df032df21194df2",
+    "state": "read",
+    "time": "known",
+    "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03"
+  },
+  "points": [
+    {
+      "id": "archive-order",
+      "requirement": "R10",
+      "purpose": "对照归档后两处修改能否共存",
+      "claim": "在同一要求内按 A 再 B 的顺序归档，网页端回到 30 天，移动端为 14 天。",
+      "conditions": "限所测 OpenSpec v2.4.2 CLI 的报表归档样本。未验证 Git 合并或模型同步。",
+      "position": {
+        "start": 34,
+        "end": 37,
+        "quote": "| 同一文件内的组织方式 | 顺序 | 最终网页端 | 最终移动端 | 观察 |\n| --- | --- | --- | --- | --- |\n| 一条要求，两个场景 | A → B | 30 天 | 14 天 | A 被旧值覆盖 |\n| 一条要求，两个场景 | B → A | 7 天 | 30 天 | B 被旧值覆盖 |"
+      }
+    }
+  ]
+}
