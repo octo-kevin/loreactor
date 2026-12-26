@@ -1,9 +1,10 @@
-"""R04 context experiments with synthetic operations, SQLite and isolated Git history."""
+"""Context experiments with pinned documents, synthetic operations and isolated Git."""
 
 import sqlite3
 import unittest
 from contextlib import closing
 from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -26,7 +27,7 @@ FROM ops;
 
 CREATE VIEW live AS
 SELECT e.* FROM entries e
-WHERE e.kind IN ('rule', 'edit', 'task')
+WHERE e.kind IN ('rule', 'edit', 'task', 'review')
   AND NOT EXISTS (
     SELECT 1 FROM entries d, json_each(d.body, '$.ends') ended
     WHERE d.kind = 'decision' AND d.target = e.target AND ended.value = e.id
@@ -77,6 +78,21 @@ def context(db, requirement):
     return active, overlaps
 
 
+def stale_dependencies(db, requirement):
+    """Find direct consumers of retired rules from either end of a live dependency."""
+    return set(db.execute("""
+        WITH relevant AS (SELECT id FROM related WHERE requirement = ?)
+        SELECT consumer.id, prior.id, current.id
+        FROM live consumer
+        JOIN json_each(consumer.body, '$.depends_on') link
+        JOIN entries prior ON prior.id = link.value AND prior.kind = 'rule'
+        LEFT JOIN live current ON current.target = prior.target AND current.kind = 'rule'
+        WHERE NOT EXISTS (SELECT 1 FROM live WHERE id = prior.id)
+          AND (consumer.id IN relevant OR current.id IN relevant
+               OR ? IN (SELECT value FROM json_each(prior.body, '$.requirements')))
+    """, (requirement, requirement)))
+
+
 def lineage(db, root):
     return {row[0] for row in db.execute("""
         WITH RECURSIVE history(id) AS (
@@ -95,6 +111,21 @@ RETIRE = "requirements#R04.retire"
 
 def op(key, kind, target, **data):
     return {"op_id": key, "kind": kind, "target": target, "requirements": ["R04"], **data}
+
+
+def legacy_reviews(before, after):
+    """These snapshots have requirement headings and scenario links but no rule IDs."""
+    old, _, old_links = read_sections(snapshot(before))
+    new, _, new_links = read_sections(snapshot(after))
+    for req in sorted(old.keys() | new.keys() | old_links.keys() | new_links.keys()):
+        locations = []
+        if old.get(req) != new.get(req):
+            locations.append("section")
+        if old_links.get(req) != new_links.get(req):
+            locations.append("scenarios")
+        if locations:
+            yield op(f"{before}-{after}-{req}", "review", f"requirements#{req}",
+                     requirements=[req], locations=locations, before=before, after=after)
 
 
 class ContextExperiment(unittest.TestCase):
@@ -116,6 +147,86 @@ class ContextExperiment(unittest.TestCase):
         ]
         import_rows(self.db, self.seed)
         self.db.executescript(VIEWS)
+
+    def test_legacy_changes_are_review_hints_only(self):
+        hints = list(legacy_reviews(*SNAPSHOTS[-2:]))
+        self.assertEqual({r["requirements"][0]: r["locations"] for r in hints}, {
+            "R02": ["scenarios"], "R03": ["scenarios"],
+            "R04": ["section", "scenarios"], "R05": ["scenarios"],
+        })
+        active, overlaps = context(self.db, "R04")
+        import_rows(self.db, hints + hints)
+        hint = next(row for row in hints if row["requirements"] == ["R04"])
+        expected = active | {("review", hint["op_id"])}
+        self.assertEqual(context(self.db, "R04"), (expected, overlaps))
+        import_rows(self.db, [op("checked", "decision", hint["target"], ends=[hint["op_id"]])])
+        import_rows(self.db, hints)
+        self.assertEqual(context(self.db, "R04"), (active, overlaps))
+        for req in ("R02", "R03", "R05"):
+            self.assertTrue(any(kind == "review" for kind, _ in context(self.db, req)[0]))
+        self.assertEqual(list(legacy_reviews(SNAPSHOTS[-1], SNAPSHOTS[-1])), [])
+
+    def test_unassigned_text_waits_for_mapping(self):
+        before = ["规划", "任务独立就拆分需求", "验收"]
+        after = ["规划", "确认后再拆分需求", "验收"]
+        changes = [span for span in SequenceMatcher(None, before, after).get_opcodes()
+                   if span[0] != "equal"]
+        self.assertEqual(changes, [("replace", 1, 2, 1, 2)])
+        active, overlaps = context(self.db, "R04")
+        pending = op("old", "review", "notes.md", requirements=[],
+                     before="v1", after="v2", spans=changes)
+        import_rows(self.db, [pending])
+        unassigned = """
+            SELECT id FROM live WHERE kind = 'review' AND json_array_length(body, '$.requirements') = 0
+        """
+        self.assertEqual(self.db.execute(unassigned).fetchall(), [("old",)])
+        self.assertEqual(context(self.db, "R04"), (active, overlaps))
+        # Explicit mapping adds a proposal only. The diff cannot supply this mapping.
+        import_rows(self.db, [
+            op("map", "decision", "notes.md", ends=["old"], parents=["old"]),
+            op("candidate", "edit", SPLIT, base="s0", parents=["map"]),
+        ])
+        self.assertEqual(self.db.execute(unassigned).fetchall(), [])
+        self.assertEqual(context(self.db, "R04"), (active | {("edit", "candidate")}, overlaps))
+        self.assertEqual(lineage(self.db, "candidate"), {"candidate", "map", "old"})
+
+    def test_scoped_decision_across_documents(self):
+        # Explicit finite scopes only. Select applicable rows before applying decisions.
+        both = ["web", "mobile"]
+        target = "reports.default_days"
+        rows = [
+            op("p", "rule", target, scopes=both),
+            op("a", "edit", target, base="p", scopes=both, path="spec.md"),
+            op("b", "edit", target, base="p", scopes=both, path="guide.md", requirements=["R03"]),
+            op("d", "decision", target, scopes=["web"], compatible=["a", "b"]),
+            op("c", "edit", target, base="p", scopes=["mobile"], path="mobile.md"),
+        ]
+        for scope, pairs in [("web", set()), ("mobile", {("a", "b"), ("a", "c"), ("b", "c")})]:
+            with self.subTest(scope=scope), closing(sqlite3.connect(":memory:")) as db:
+                import_rows(db, (r for r in rows if scope in r["scopes"]))
+                db.executescript(VIEWS)
+                active, overlaps = context(db, "R04")
+                self.assertEqual(overlaps, {(target, a, b) for a, b in pairs})
+                self.assertEqual(("edit", "c") in active, scope == "mobile")
+                self.assertIn(("edit", "b"), active)
+
+    def test_dependency_review_preserves_the_original_revision(self):
+        import_rows(self.db, [
+            op("t", "task", "plan", requirements=["R03"], depends_on=["s0"], parents=["s0"]),
+            op("h", "task", "archive", requirements=["R07"], parents=["s0"]),
+            op("d", "decision", SPLIT, ends=["s0"], parents=["s0"]),
+        ])
+        self.assertEqual(stale_dependencies(self.db, "R04"), {("t", "s0", None)})
+        import_rows(self.db, [op("s1", "rule", SPLIT, parents=["d"])])
+        for req in ("R03", "R04"):
+            self.assertEqual(stale_dependencies(self.db, req), {("t", "s0", "s1")})
+        self.assertEqual(stale_dependencies(self.db, "R07"), set())
+        import_rows(self.db, [
+            op("finish", "decision", "plan", ends=["t"], requirements=["R03"]),
+            op("t2", "task", "plan", requirements=["R03"], depends_on=["s1"], parents=["t"]),
+        ])
+        self.assertEqual(stale_dependencies(self.db, "R04"), set())
+        self.assertEqual(lineage(self.db, "t2"), {"t2", "t", "s0", "doc"})
 
     def test_partial_resolution_and_late_change(self):
         edits = [
