@@ -2,45 +2,51 @@
   "task": "M1-01",
   "spec": "2e747062b91ee53d8a2d8f16c5adbe34ec3c3c095bb6bd8b7a532904e0c677db",
   "inputs": {},
-  "revision": "9afbaf28d32599228d9a2cebd90959bc9d8b41df3b63251c60c43a4fdfdd4855",
+  "revision": "bf95f58b9deeea829db10a943fd595669539f8c35308437615a32af67420c30f",
   "command": "python3 -B docs/m1/tdd/M1-01.py",
   "tdd": {
     "T01": {
-      "status": "red",
-      "evidence": "test_T01_committed_files_only — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+      "status": "green",
+      "evidence": "在 README.md 有暂存覆盖、工作区删除及 draft.md 未跟踪时，返回已提交对象。扫描前后 HEAD、分支、索引、MD / ?? 状态及草稿字节相等。"
     },
     "T02": {
-      "status": "red",
-      "evidence": "test_T02_binary_and_special_paths — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+      "status": "green",
+      "evidence": "二进制、无后缀、中文、制表符、换行、链接与 gitlink 均保留自身路径、模式和 OID。链接和子模块拒绝读取，路径与 OID 不符也拒绝。"
     },
     "T03": {
-      "status": "red",
-      "evidence": "test_T03_pinned_repeatable_scan — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+      "status": "green",
+      "evidence": "追加 later.md 后重扫旧提交，输出逐字节一致，排除了 .loreactor/。"
     },
     "T04": {
-      "status": "red",
-      "evidence": "test_T04_unknown_ref — 命令退出码 1，No module named loreactor，未返回约定的 JSON。"
+      "status": "green",
+      "evidence": "无效引用返回 1，stdout 为空，stderr 为 REF_NOT_FOUND。"
     }
   },
   "acceptance": {
     "A01": {
-      "status": "pending",
-      "evidence": ""
+      "status": "passed",
+      "evidence": "临时 Git 仓库执行本报告 command，5/5 通过。T01 的 state() 比较分支、HEAD、git ls-files --stage 和 git status --porcelain 等全部相等。"
     },
     "A02": {
-      "status": "pending",
-      "evidence": ""
+      "status": "passed",
+      "evidence": "8f6744c 与 git ls-tree --name-only -rz 和逐路径 git rev-parse 对齐 13 项，8 份 Markdown、4 个 Python 文件和 LICENSE 均为 100644。docs/requirements.md 的 25991 字节与 git show 逐字节一致。"
     }
   },
-  "verdict": "pending",
-  "reviewer_type": "",
-  "reviewer": "",
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
   "handoff": {
-    "result": "",
+    "result": "固定提交后按路径清点资料，可读取清单内指定版本的普通文件。",
     "outputs": {
-      "inventory": "",
-      "reader": ""
+      "inventory": "python3 -B -m loreactor scan --ref 8f6744c 返回 commit 和 files。首项 LICENSE 的 mode=100644、oid=ed43975fbdc3084195eb94723b5f6df44eeeed1cdda7db0c7121edf5d84569ab。",
+      "reader": "loreactor.snapshot.Snapshot.scan(ref, repo) 取快照 s。s.read(s.files[0].path, s.files[0].oid) 返回 bytes。LoreactorError.code 为 REF_NOT_FOUND、ENTRY_MISMATCH、NOT_REGULAR 或 BLOB_UNAVAILABLE。"
     },
-    "limits": []
+    "limits": [
+      "仅登记链接与子模块，不解析资料语义，不含未提交路径。"
+    ]
+  },
+  "red": {
+    "revision": "522131a",
+    "observed": "4 个原始测试缺少 loreactor 入口。新增的 T02 读取测试也先因缺少 snapshot 模块失败。原始红灯报告见该版本同路径。"
   }
 }
