@@ -144,6 +144,19 @@ class Compare(RepoCase):
         self.assertEqual(issue["affects"], ["*"])
         self.assertEqual(issue["baseline"]["sources"][0]["path"], "one.md")
 
+    def test_T03_same_task_slot_different_documents_and_invalid_identity(self):
+        for folder in ("one", "two"):
+            self.put(folder + "/specs/S-10.md", "# S-10\n\nR01\n\n" + folder)
+        version = self.commit()
+        history, end = replay(version, self.repo), baseline(version, self.repo)
+        issue, = self.compare(history, end)["differences"]
+        self.assertEqual(issue["field"], "attachment")
+        self.assertEqual({v["source"]["path"] for v in issue["baseline"]["alternatives"]},
+                         {"one/specs/S-10.md", "two/specs/S-10.md"})
+        end["facts"][0]["value"]["task"] = []
+        with self.assertRaisesRegex(LoreactorError, "INVALID_FACT"):
+            self.compare(history, end)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

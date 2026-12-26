@@ -3,12 +3,12 @@
     "commit": "a6097cab68b43f8002a80c6b098eb751184930b8338159b418a353882de8afdc",
     "omitted": null,
     "inputs": {
-      "history": "618f3eee4905218b123cfb3efc7a484d8b87845957b81130916883678bdff04c",
-      "baseline": "df4c2770cb999826caf37713e3577497ea7afbd28872c3a09c163db07d4f43d7",
-      "run": "f73f2da7d5edc90edcb432ead1827ff6dc4804dc3d8132e2a58e582977289bb7",
+      "history": "88a9c449081ca1f9ee9d2e8e570375c2dd674ba59dacaf6d927d596226b6a5e7",
+      "baseline": "15d3ae84261c63a2cd45bbd1e4da8a58c91192ec34379bc62c185709a5184ceb",
+      "run": "7bbd81646e3d384679ae0543a902d8b2f6cf8982fe677a163848b16b0f9cd7aa",
       "rules": [
-        "replay/1",
-        "baseline/1"
+        "replay/2",
+        "baseline/2"
       ]
     },
     "counts": {
@@ -31,12 +31,12 @@
     "commit": "a6097cab68b43f8002a80c6b098eb751184930b8338159b418a353882de8afdc",
     "omitted": "2a8c27100124fb44057c16c7957df05bccbe4f1da7aee0c5a5f79a9a18633c6d",
     "inputs": {
-      "history": "a4989da92615ce539a8eb6d3c493597821f505361c3047eec03b70b7ed1433bd",
-      "baseline": "df4c2770cb999826caf37713e3577497ea7afbd28872c3a09c163db07d4f43d7",
-      "run": "f73f2da7d5edc90edcb432ead1827ff6dc4804dc3d8132e2a58e582977289bb7",
+      "history": "78d5fb25115e7bb5e4f8a4b9b6b02c4c43f492fa0ffbf4236825fb72b071b6f5",
+      "baseline": "15d3ae84261c63a2cd45bbd1e4da8a58c91192ec34379bc62c185709a5184ceb",
+      "run": "7bbd81646e3d384679ae0543a902d8b2f6cf8982fe677a163848b16b0f9cd7aa",
       "rules": [
-        "replay/1",
-        "baseline/1"
+        "replay/2",
+        "baseline/2"
       ]
     },
     "counts": {
@@ -53,12 +53,12 @@
     },
     "operations": [
       [
-        "history-5a6d5a6580c4f87ddce345141072df97f313d494b98e05f5fee23c1548eb89ee/0"
+        "history-c4b034d87599557c7a5471621a36d83b2740be9e7b3cfa0bddc30b1bbc7535bf/0"
       ]
     ],
     "differences": [
       {
-        "id": "cff89a3f845672a851c05f9088ce95b6cb4a8b7fa644b514f4cfaf73816184cf",
+        "id": "f24533af8ed25b2d620639d336bc88dfd1499e632a25c872fc73511c606c085b",
         "kind": "stale",
         "target": "R10",
         "scope": "project",
@@ -99,7 +99,7 @@
   },
   "synthetic": [
     {
-      "id": "8475ac8a37e3ad57c0268fd1e71b38dd341def3a0a6062f7e97ac482dc51e56b",
+      "id": "203a88235c907cc7303fb8161ac7ae403a71da9d33f263fc371fc6ac62fac94d",
       "kind": "stale",
       "target": "demo",
       "scope": "web",
@@ -135,14 +135,14 @@
       ],
       "blocking": true,
       "explanation": {
-        "id": "8475ac8a37e3ad57c0268fd1e71b38dd341def3a0a6062f7e97ac482dc51e56b",
+        "id": "203a88235c907cc7303fb8161ac7ae403a71da9d33f263fc371fc6ac62fac94d",
         "judgment": "equivalent",
         "reason": "两句均将通过复查列为必要条件，覆盖相同网页端范围。",
         "impact": "措辞变化未扩大许可。仍保留差异供复查。"
       }
     },
     {
-      "id": "18430dde764b191e94e7ce1ba80665fa74cea3485e82c7f375cb1d9dbf04b689",
+      "id": "12535ab846177835dc59861b248e1e97f080382e3e5e17b6e88f3cd946fcf2a6",
       "kind": "stale",
       "target": "demo",
       "scope": "web",
@@ -178,7 +178,7 @@
       ],
       "blocking": true,
       "explanation": {
-        "id": "18430dde764b191e94e7ce1ba80665fa74cea3485e82c7f375cb1d9dbf04b689",
+        "id": "12535ab846177835dc59861b248e1e97f080382e3e5e17b6e88f3cd946fcf2a6",
         "judgment": "opposite",
         "reason": "第二句允许在必要条件不满足时放行，原句禁止这种放行。",
         "impact": "网页端可能带着未决冲突继续执行，应交由人类裁决。"

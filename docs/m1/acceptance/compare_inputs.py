@@ -4,11 +4,11 @@ import json
 from unittest.mock import patch
 
 from isolated import isolated
-from loreactor.baseline import baseline
+from loreactor.baseline import RULE as BASELINE_RULE, baseline
 from loreactor.codec import digest
 from loreactor.compare import compare, locate
 from loreactor.journal import Journal
-from loreactor.replay import replay
+from loreactor.replay import RULE as REPLAY_RULE, replay
 from loreactor.timeline import timeline
 
 
@@ -50,7 +50,7 @@ def wording(value, judgment, reason, impact):
                 "source": {"path": f"{channel}.md", "version": digest(rule),
                            "commit": "synthetic", "start": 1, "end": 1}}
         return {"channel": channel, "commit": "synthetic", "complete": True,
-                "rule": "replay/1" if channel == "history" else "baseline/1",
+                "rule": REPLAY_RULE if channel == "history" else BASELINE_RULE,
                 "facts": [fact], "gaps": []}
 
     old = sample("history", "只有复查通过，才允许解除阻止。")

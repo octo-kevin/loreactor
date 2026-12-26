@@ -9,7 +9,7 @@ from .errors import LoreactorError
 from .replay import RULE as HISTORY_RULE
 
 
-RULE = "compare/1"
+RULE = "compare/2"
 
 
 def locate(rows, difference):
@@ -28,6 +28,9 @@ def index(items, side, emit):
     for item in items:
         if not (isinstance(item, dict) and text(item.get("kind")) and text(item.get("status"))
                 and isinstance(item.get("value"), dict) and isinstance(item.get("source"), dict)):
+            raise LoreactorError("INVALID_FACT", side=side)
+        if item["kind"] == "attachment" and not all(text(field) for field in
+                (item["value"].get("task"), item["value"].get("slot"), item["source"].get("version"))):
             raise LoreactorError("INVALID_FACT", side=side)
         name = item.get("id")
         scope = item.get("scope")
@@ -50,7 +53,11 @@ def portion(item, value):
 def changes(left, right, emit):
     for kind, name, scope in sorted(left.keys() | right.keys()):
         a, b = left[kind, name, scope], right[kind, name, scope]
-        if any(len({digest([v["value"], v["status"]]) for v in group}) > 1 for group in (a, b)):
+        def identity(item):
+            version = item["source"]["version"] if kind == "attachment" else None
+            return digest([item["value"], item["status"], version])
+
+        if any(len({identity(v) for v in group}) > 1 for group in (a, b)):
             emit("conflict", name, scope, kind, history={"alternatives": a} if a else None,
                  baseline={"alternatives": b} if b else None)
             continue
@@ -91,6 +98,41 @@ def changes(left, right, emit):
                      baseline=portion(current, y) if field in after else None)
 
 
+def ownership(left, right, baseline, emit):
+    """Matching inputs can still contain an empty project or a dangling relationship."""
+    owners = {name for kind, name, _ in right if kind == "requirement"}
+    if not owners:
+        coverage = baseline.get("coverage", [])
+        required = ("path", "commit", "version")
+        if not isinstance(coverage, list) or not all(isinstance(row, dict) and
+                all(text(row.get(k)) for k in required) for row in coverage):
+            raise LoreactorError("INVALID_INPUT", side="baseline")
+        sources = [{key: row[key] for key in required}
+                   for row in coverage if row.get("state") != "excluded"]
+        emit("evidence_gap", "project", "?", "NO_REQUIREMENTS",
+             baseline={"sources": sources}, affects=["*"])
+    tasks = {row["value"].get("task") for (kind, _, _), group in right.items()
+             if kind == "attachment" for row in group if row["value"].get("slot") == "specs"}
+    for topic, group in right.items():
+        kind, name, _ = topic
+        if kind not in ("scenario", "attachment"):
+            continue
+        for item in group:
+            data = item["value"]
+            if kind == "attachment" and data.get("slot") != "specs":
+                if data.get("task") not in tasks:
+                    emit("unlocated", name, "?", "task", history=next(iter(left.get(topic, [])), None),
+                         baseline=item, affects=["*"])
+                continue
+            links = data.get("requirements", [])
+            if not isinstance(links, list) or not all(map(text, links)):
+                raise LoreactorError("INVALID_FACT", target=name)
+            missing = sorted(set(links) - owners)
+            if not links or missing:
+                emit("unlocated", name, "?", "requirements", history=next(iter(left.get(topic, [])), None),
+                     baseline=item, affects=missing or ["*"])
+
+
 def compare(history, baseline, *, explanations=(), rules=(HISTORY_RULE, BASELINE_RULE)):
     for data, channel in ((history, "history"), (baseline, "baseline")):
         if not (isinstance(data, dict) and data.get("channel") == channel and text(data.get("commit"))
@@ -117,6 +159,7 @@ def compare(history, baseline, *, explanations=(), rules=(HISTORY_RULE, BASELINE
     left = index(history["facts"], "history", emit)
     right = index(baseline["facts"], "baseline", emit)
     changes(left, right, emit)
+    ownership(left, right, baseline, emit)
     for side, data in (("history", history), ("baseline", baseline)):
         for gap in data["gaps"]:
             if not (isinstance(gap, dict) and text(gap.get("code"))
