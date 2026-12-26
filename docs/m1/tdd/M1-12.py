@@ -29,7 +29,8 @@ class Views(RepoCase):
         self.put("docs/specs/F-01.md", "# F-01 Deliver\n\nR04\n")
         self.put("docs/reports/F-01.json",
                  '{"task":"F-01","verdict":"accepted","revision":"test-v1","acceptance":'
-                 '{"A01":{"status":"passed","evidence":"basic only"}}}')
+                 '{"A01":{"status":"passed","evidence":"basic only"}},'
+                 '"tdd":{"T01":{"status":"red"}}}')
         self.put("docs/tdd/F-01.py", "raise AssertionError('untrusted test body')\n")
         self.put("docs/reviews/F-01.json", '{"task":"F-01","verdict":"accepted","final":"pending_user"}')
         self.source = self.commit()
@@ -88,6 +89,16 @@ class Views(RepoCase):
         self.render()
         self.assertNotIn("Earlier index", (self.output / "index.md").read_text())
         self.assertEqual((self.output / "earlier/R04.md").read_text(), "previous generated file")
+
+    def test_T02_a_reported_verdict_is_not_a_validated_task_result(self):
+        view = self.render()
+        body = (self.output / view["pages"]["R04"]).read_text()
+        index = (self.output / "index.md").read_text()
+        self.assertIn("任务验收需单独核对", index)
+        self.assertIn("原报告标注 accepted", body)
+        self.assertNotIn("任务报告合格", body)
+        self.assertIn("未核验报告内的测试与验收证据", body)
+        self.assertIn("待用户最终验收", body)
 
     def test_T03_identical_bytes_and_no_feedback(self):
         state = check(self.repo, ref=self.head)

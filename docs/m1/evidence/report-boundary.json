@@ -1,0 +1,13 @@
+{
+  "changed_field": "M1-13.tdd.T01.status",
+  "conclusion": "The receipt and the task report need separate checks.",
+  "from": "green",
+  "only_in_disposable_clone": true,
+  "real_task_gate": "M1-13  DONE       受托复核通过，待用户最终验收",
+  "simulated_intake_exit": 0,
+  "simulated_task_gate": "M1-13  RED        本任务存在失败用例",
+  "simulated_view": "<summary>M1-13 · 4 份附件 · 任务报告合格 · 待用户最终验收</summary>",
+  "source": "447c06947b24976197a0132651a67a9060219054a62937bff9cd400b6fcd9f34",
+  "to": "red",
+  "unchanged_verdict": "accepted"
+}
