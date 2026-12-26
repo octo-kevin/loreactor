@@ -48,9 +48,17 @@ def competing(edits):
     return {key for key, choices in values.items() if len(choices) > 1}
 
 
-def can_start(results, revision, scope):
-    # A simulated check result for one input version and one affected scope.
-    return results.get((revision, scope)) == "passed"
+def parent_results(tree, branch, revision):
+    """Read results for one input revision without switching the caller's checkout."""
+    parent = git(tree, "rev-parse", "--verify", f"refs/heads/{branch}")
+    path = f"checks/{revision}.json"
+    if not git(tree, "ls-tree", "--name-only", parent, "--", path):
+        return {}
+    return json.loads(git(tree, "show", f"{parent}:{path}"))
+
+
+def can_start(results, scope):
+    return results.get(scope) == "passed"
 
 
 def split_obligations(required, proposed, trigger, approved):
@@ -172,30 +180,39 @@ class ModelExperiments(unittest.TestCase):
             self.assertEqual(len(git(repo, "show", "-s", "--format=%P").split()), 2)
             merged = git(repo, "rev-parse", "HEAD")
             git(repo, "worktree", "add", "-q", "--detach", str(early), merged)
-            checks = {}
-            self.assertFalse(can_start(checks, merged, key))
+            scope = ".".join(key)
+            self.assertFalse(can_start(parent_results(early, branch, merged), scope))
             edits = [json.loads(p.read_text(encoding="utf-8")) for p in early.glob("*.json")]
             self.assertEqual(competing(edits), {key})
-            checks[merged, key] = "conflict"
-            checks[merged, "unrelated"] = "passed"
-            marker = "conflict.json"
-            (repo / marker).write_text(json.dumps([merged, key]), encoding="utf-8")
+
+            marker = f"checks/{merged}.json"
+            (repo / "checks").mkdir()
+            results = {scope: "conflict", "unrelated": "passed"}
+            (repo / marker).write_text(json.dumps(results), encoding="utf-8")
+            # An uncommitted result in the parent's worktree is not in its Git ref.
+            self.assertEqual(parent_results(early, branch, merged), {})
             git(repo, "add", "--", marker)
             git(repo, "commit", "-qm", "docs-record the conflict after checkout")
             self.assertTrue((repo / marker).is_file())
             self.assertFalse((early / marker).exists())
-            self.assertEqual(git(early, "status", "--porcelain"), "")
-            self.assertTrue(can_start(checks, merged, "unrelated"))
-            self.assertFalse(can_start(checks, merged, key))
+            observed = parent_results(early, branch, merged)
+            self.assertEqual(observed, results)
+            self.assertTrue(can_start(observed, "unrelated"))
+            self.assertFalse(can_start(observed, scope))
 
-            # A later corrective decision is visible in the parent only.
+            # A passing result for the correction does not clear the earlier conflict.
             (repo / "resolution").write_text("ask-human", encoding="utf-8")
             git(repo, "add", "--", "resolution")
             git(repo, "commit", "-qm", "docs-append the resolution")
             corrected = git(repo, "rev-parse", "HEAD")
-            checks[corrected, key] = "passed"
-            self.assertTrue(can_start(checks, corrected, key))
-            self.assertFalse(can_start(checks, git(early, "rev-parse", "HEAD"), key))
+            passed = f"checks/{corrected}.json"
+            (repo / passed).write_text(json.dumps({scope: "passed"}), encoding="utf-8")
+            git(repo, "add", "--", passed)
+            git(repo, "commit", "-qm", "docs-record the verified correction")
+            self.assertTrue(can_start(parent_results(early, branch, corrected), scope))
+            self.assertEqual(parent_results(early, branch, merged)[scope], "conflict")
+            self.assertEqual(git(early, "rev-parse", "HEAD"), merged)
+            self.assertEqual(git(early, "status", "--porcelain"), "")
 
 
 if __name__ == "__main__":
