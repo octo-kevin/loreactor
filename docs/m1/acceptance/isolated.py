@@ -27,10 +27,10 @@ def git(repo, *args):
 
 
 @contextmanager
-def isolated(ref):
+def isolated(ref, source=ROOT):
     with TemporaryDirectory() as tmp:
         repo = Path(tmp) / "copy"
-        commit = git(ROOT, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
-        git(tmp, "clone", "-q", "--no-local", "--no-checkout", str(ROOT), str(repo))
+        commit = git(source, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
+        git(tmp, "clone", "-q", "--no-local", "--no-checkout", str(source), str(repo))
         git(repo, "switch", "--detach", "-q", commit)
         yield repo, commit
