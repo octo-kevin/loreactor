@@ -1,0 +1,56 @@
+{
+  "task": "M1-13",
+  "spec": "048863b38d30d6b189a59ff690476104627d957a8e1a5759ac41370378ccbf53",
+  "inputs": {
+    "M1-05": "cff1c46db9208e5d1d3646225c9f5f7c32f61857a8972fa764ca4c1a06d9b01d",
+    "M1-07": "2f4d885dbac6c43cd4deef580d6df258f9bdf9a697598f568841597c7369ee0b",
+    "M1-08": "817c7c7248e1901b043051077fcaf365e8952f9c4c6ceb86eb0ad96270d4cdf1",
+    "M1-11": "f6324ceff7aa95f36b38cb92adaeb8ea06752d1e20f4ef7191726245f58c42f5",
+    "M1-12": "771eba0d38cc96f986cf985c2b46f78360632cd01b711ca52d4f98463d12f5b1"
+  },
+  "revision": "de582bad43f609ba7359f9616ef544d79478cfc15c000c7974e8d2559ee169a1",
+  "command": "python3 -B docs/m1/tdd/M1-13.py && python3 -B docs/m1/acceptance/handoff.py --mainline 522131a --output \"$(mktemp -d)\"",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "空记录接管并在新工作树恢复，核对操作、现行内容、来源、未决、缺口、复核、检查绑定和 12 份 Markdown。两个样本逐字节相同的范围分别限于各自恢复前后。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "两个模拟冲突未妨碍后续资料入库，首轮拒绝检查。只在测试副本追加两条模拟裁决及重检才成功移交。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "固定起点后推进分支，增量保留 new.md，up_to_date=false，生成目录内 R99 未被收录。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "3/3 测试通过。docs/m1/evidence/M1-13.json 按源行和页名列出两份样本各 10 需求、23 场景、60 关联与 P01–P10 采纳依据。逐页检查 230 项。R04 三处修订和 R10 生效条件已逐项复核。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "8f6744c 的 14 步 48 条操作、启动 develop 522131a 的 19 步 81 条操作均从零完成并通过空库移交。各 0 未决、23 项待验证。恢复对照、受检版本及产物摘要见同一证据文件。主观核对见 docs/m1/reviews/M1-13.json。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated M1 review)",
+  "handoff": {
+    "result": "已在隔离副本中完成两个快照的首次复刻、核对、检查、渲染和离线移交。",
+    "outputs": {
+      "intake": "docs/m1/evidence/M1-13.json 两份独立对照。python3 -B docs/m1/acceptance/handoff.py --mainline 522131a --output \"$(mktemp -d)\" 生成 fixed/ 与 develop/，各含 report.json、records.bundle、view/index.md。新导出使用新的封存批次与交付提交。",
+      "recovery": "在开发树根目录设置 PYTHONPATH 为当前目录并导出。在外部空目录 git init --object-format=sha256，通过 git fetch <绝对路径>/records.bundle HEAD 和 git switch --detach FETCH_HEAD 取回；执行 python3 -B -m loreactor restore --ref HEAD 和 python3 -B -m loreactor render --ref HEAD --output .loreactor/view，与样本 view/ 逐文件对照。"
+    },
+    "limits": [
+      "输入仅为各自固定的 Git 版本。未跑 M2，未启用正式入口，未将产品场景视为已验收。受托放行只覆盖本次技术交付，仍待用户验收。"
+    ]
+  },
+  "red": {
+    "revision": "0110c49f0f17c838a89f7c6dfc701a6493b4ed36c8493cde7d79e3008f7085e8",
+    "observed": "3 个移交测试均因缺少 handoff 编排入口而失败。"
+  },
+  "mandate": "0f5ca756cb3f6528dcd080d13d346eaa3ba367f270e540983a9e0cd3e7852e93",
+  "review": "160ab3cdc29e2e28fcbad77a5de93a4dbcf1340dde5464b2829b87c3a5a8bac6"
+}

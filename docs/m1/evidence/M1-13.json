@@ -1,0 +1,596 @@
+{
+  "task": "M1-13",
+  "execution": "de582bad43f609ba7359f9616ef544d79478cfc15c000c7974e8d2559ee169a1",
+  "calibration": "aaf05b2eee218309320ff8872f5acfb833a1cd32edea47c2fe7e52c3f4ee2c2d",
+  "comparison": "The address of each case is source:docs/requirements.md at its line. Each owner resolves to the page of that requirement. No product verdict was inferred.",
+  "samples": {
+    "fixed": {
+      "source": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "current": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "up_to_date": true,
+      "increment": [],
+      "steps": 14,
+      "operations": 48,
+      "run": "c8e9325e8664629b664fe7d93e95c96a191ef36e965bfd64bde0c1bd25a8fc95",
+      "rule": "replay/1",
+      "baseline_rule": "baseline/1",
+      "render_rule": "render/1",
+      "review": "review-0b28b28f8cdb6accc8756043aad94180e598479fe4bde9026c39b58c891727b1",
+      "inputs": {
+        "history": "ec943408e0a563b2fadcc621cf0a0393746ceaf2ee4a3b43edc2ea75e84bc07d",
+        "baseline": "771ca645c02ec9edcd20787ae71e1b4665161b3d7b8e66ef45030cd4b290a68f",
+        "run": "c8e9325e8664629b664fe7d93e95c96a191ef36e965bfd64bde0c1bd25a8fc95",
+        "rules": [
+          "replay/1",
+          "baseline/1"
+        ]
+      },
+      "batches": [
+        ".loreactor/records/89/8954ed254e5542ea98909196c97d1f79.json"
+      ],
+      "binding": "44c0dbaeca7a6b32c0247540e6eecdc230faf4b038d4870f648c83c9782cf259",
+      "delivery": "423fc45ef9bfcd3e0efcaefcad7f96e7a105359268392dae61e00d5b3a1b4f26",
+      "tree": "6028f1c0737330f0b90770f628116f96e9dc3511bbbd2371686b7d05fbbd5772",
+      "bundle_sha256": "6005a71a3087a6b2038bd142398a0c353c480f1bf97fbedccc79978a0ea3fbda",
+      "recovery": {
+        "started_empty": true,
+        "imported": 48,
+        "equal": {
+          "operations": true,
+          "facts": true,
+          "sources": true,
+          "unresolved": true,
+          "gaps": true,
+          "review": true,
+          "pages": true,
+          "binding": true
+        },
+        "files": 12,
+        "pages_digest": "cfa07f5592629be8faa1cd0de3759096bc7686482d6c553da1247685a1fdc311"
+      },
+      "differences": [],
+      "remaining": [],
+      "resolved": [],
+      "questions": 0,
+      "checks": [
+        "passed"
+      ],
+      "handed_off": true,
+      "evidence_gaps": 23,
+      "r04_revisions": [
+        {
+          "commit": "cac235607837ed0b9c658076df104a366ea438b41cd7eb25da9178cd64f8596f",
+          "end": 71,
+          "path": "docs/requirements.md",
+          "start": 61,
+          "version": "98f85bf42123bb23610c8e26fd6a96c009bc54702c139df96544efe594228310"
+        },
+        {
+          "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+          "end": 111,
+          "path": "docs/requirements.md",
+          "start": 95,
+          "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+        },
+        {
+          "commit": "aaf05b2eee218309320ff8872f5acfb833a1cd32edea47c2fe7e52c3f4ee2c2d",
+          "end": 113,
+          "path": "docs/requirements.md",
+          "start": 95,
+          "version": "d4a0733066b827ed55fb2f2d9ac67709cd558619d7d76d8e0f594bc44ec15fe3"
+        }
+      ],
+      "files": 13,
+      "attachments": 0,
+      "principles": {
+        "ids": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10"
+        ],
+        "adoption": {
+          "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+          "path": "docs/design-principles.md",
+          "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+          "start": 3,
+          "end": 3
+        }
+      },
+      "r10": {
+        "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+        "path": "docs/requirements.md",
+        "version": "b1b2a84fda313faf64c5a0619f453eefaae2540f454363146b937020f7e13dc4",
+        "start": 166,
+        "end": 180
+      },
+      "requirements": {
+        "R01": {
+          "line": 55,
+          "page": "view-767c9e12383316455915e5ac/R01.md"
+        },
+        "R02": {
+          "line": 71,
+          "page": "view-767c9e12383316455915e5ac/R02.md"
+        },
+        "R03": {
+          "line": 87,
+          "page": "view-767c9e12383316455915e5ac/R03.md"
+        },
+        "R04": {
+          "line": 95,
+          "page": "view-767c9e12383316455915e5ac/R04.md"
+        },
+        "R05": {
+          "line": 115,
+          "page": "view-767c9e12383316455915e5ac/R05.md"
+        },
+        "R06": {
+          "line": 123,
+          "page": "view-767c9e12383316455915e5ac/R06.md"
+        },
+        "R07": {
+          "line": 134,
+          "page": "view-767c9e12383316455915e5ac/R07.md"
+        },
+        "R08": {
+          "line": 144,
+          "page": "view-767c9e12383316455915e5ac/R08.md"
+        },
+        "R09": {
+          "line": 150,
+          "page": "view-767c9e12383316455915e5ac/R09.md"
+        },
+        "R10": {
+          "line": 166,
+          "page": "view-767c9e12383316455915e5ac/R10.md"
+        }
+      },
+      "statuses": [
+        "expected"
+      ],
+      "links": 60,
+      "membership_checks": 230,
+      "scenarios": [
+        {
+          "line": 198,
+          "id": "scenario-394eb816549b5602599fae03",
+          "given": "已有项目从空白记录复刻到主线稳定态，随后合入接管前的旧分支",
+          "owners": ["R04", "R07", "R09"]
+        },
+        {
+          "line": 199,
+          "id": "scenario-00b5c55d013e9bfc14ba1a5b",
+          "given": "空项目接管后，在两个分支分别整理同一项需求",
+          "owners": ["R02", "R07", "R09"]
+        },
+        {
+          "line": 200,
+          "id": "scenario-1498292f60e34bf781d0db79",
+          "given": "网页端默认值由 30 天改为 7 天，已确认并保存但未提交。在同一工作树和仍停留在原版本的另一工作树分别开启新会话",
+          "owners": ["R02", "R06", "R07"]
+        },
+        {
+          "line": 201,
+          "id": "scenario-eefebdde1033f1b42219c399",
+          "given": "用户在聊天中只发一份参考文件和一个链接，稍后讨论可能的改进",
+          "owners": ["R01", "R02", "R08"]
+        },
+        {
+          "line": 202,
+          "id": "scenario-3fec732844db6163ea81bb58",
+          "given": "分别从仓库和聊天提供一份明确要求把网页端默认值从 30 天改为 7 天的文档，请 Agent 解析",
+          "owners": ["R01", "R02", "R04"]
+        },
+        {
+          "line": 203,
+          "id": "scenario-fa4875a8796e586f84eb2c8b",
+          "given": "分支预览意图附带一篇论文和一个交互参考链接",
+          "owners": ["R01", "R02"]
+        },
+        {
+          "line": 204,
+          "id": "scenario-503d766e8b36eee3584ce001",
+          "given": "同一论文先变更排版，随后修正一条被引用结论的适用条件",
+          "owners": ["R01", "R04", "R08"]
+        },
+        {
+          "line": 210,
+          "id": "scenario-6055a24029729ddc80d9337d",
+          "given": "需求已确认，Agent 提交计划，审阅者要求保留共享配置不变",
+          "owners": ["R02", "R03"]
+        },
+        {
+          "line": 211,
+          "id": "scenario-927cb97ad7e195b19b0612c2",
+          "given": "Agent 正按 7 天的需求实施时，用户确认改为 14 天",
+          "owners": ["R03", "R04", "R05"]
+        },
+        {
+          "line": 212,
+          "id": "scenario-c6a0c79235907d293d6e8f57",
+          "given": "报表须默认显示最近七天，且日期提示要易懂。日期范围测试通过，尚无人评价提示",
+          "owners": ["R05"]
+        },
+        {
+          "line": 213,
+          "id": "scenario-f8d28d1338ad728bf86493a3",
+          "given": "把贯穿示例交给新会话，并增加大量过期的网页端说明",
+          "owners": ["R02", "R03", "R06"]
+        },
+        {
+          "line": 214,
+          "id": "scenario-627a7c6bd7d475427ce1290d",
+          "given": "分支预览同时要求展示当前分支内容、保护主分支。Agent 为两项条件分别规划任务",
+          "owners": ["R03", "R04"]
+        },
+        {
+          "line": 215,
+          "id": "scenario-bab7ac262cc737b429631c3b",
+          "given": "用户指出分支预览的隔离范围不清，澄清后在原需求中补充说明",
+          "owners": ["R02", "R04"]
+        },
+        {
+          "line": 216,
+          "id": "scenario-f69f4aa2374cc3da9fd61965",
+          "given": "用户明确要求并确认将分支预览拆成展示与隔离两项，只验证展示",
+          "owners": ["R03", "R04", "R05"]
+        },
+        {
+          "line": 217,
+          "id": "scenario-c22a7bb36457502abc5c2ecb",
+          "given": "更新原始文档，将一条需求的网页端默认值从 30 天修订为 7 天，保留基于旧版的任务分析",
+          "owners": ["R04", "R07", "R08"]
+        },
+        {
+          "line": 218,
+          "id": "scenario-a09b001426df170d1e231a4d",
+          "given": "固定局部任务，先增加无关资料，再增加一项依赖旧规则的测试",
+          "owners": ["R04", "R06"]
+        },
+        {
+          "line": 224,
+          "id": "scenario-b9d3b5ef757839fd4bf914bd",
+          "given": "合并后出现一份未关联的文档，两项活跃修改指向同一事实",
+          "owners": ["R02", "R07", "R09"]
+        },
+        {
+          "line": 225,
+          "id": "scenario-731e9d19888d5bd075ee1316",
+          "given": "从两端均为 30 天的共同版本出发，两个分支分别确认独立修改，交换合入父分支的顺序",
+          "owners": ["R04", "R07", "R10"]
+        },
+        {
+          "line": 226,
+          "id": "scenario-61b7bed268e4ac10f16b9b3c",
+          "given": "工作树在合并后、CI 报告冲突前检出，随后尝试执行依赖争议事实的任务",
+          "owners": ["R07", "R10"]
+        },
+        {
+          "line": 227,
+          "id": "scenario-e6abe8a70a90f14bb19f8f7a",
+          "given": "强制绕过检查写入冲突记录，换一个工作树发起验收",
+          "owners": ["R05", "R07", "R10"]
+        },
+        {
+          "line": 228,
+          "id": "scenario-4eb5350296bf4545eda0ccfa",
+          "given": "将 30 天误改为 7 天，随后纠正为 30 天，再废弃需求",
+          "owners": ["R04", "R05", "R08"]
+        },
+        {
+          "line": 229,
+          "id": "scenario-b78f1871a4fee0ea03cdbdf6",
+          "given": "清理两份分析草稿，其中一份通过中间结论被历史权威版本引用",
+          "owners": ["R04", "R08"]
+        },
+        {
+          "line": 230,
+          "id": "scenario-8619cae510a60a22d00c91f5",
+          "given": "切换分支、重新渲染，再用新 Skill 处理旧材料",
+          "owners": ["R05", "R07", "R08"]
+        }
+      ]
+    },
+    "develop": {
+      "source": "522131a81fcdd3b4b2b01bbce87e439af4ddf0432208c5c713d0b35dae89ae98",
+      "current": "522131a81fcdd3b4b2b01bbce87e439af4ddf0432208c5c713d0b35dae89ae98",
+      "up_to_date": true,
+      "increment": [],
+      "steps": 19,
+      "operations": 81,
+      "run": "1fa9bf0f21e51e527c46fe43865488f015934ec027d7920f929884574fca41c1",
+      "rule": "replay/1",
+      "baseline_rule": "baseline/1",
+      "render_rule": "render/1",
+      "review": "review-f819d022fcc41e26665af666202898c12c4b8f09d109870033cab5e41eada2c9",
+      "inputs": {
+        "history": "cbfc1dc2aa2aec57999350a0cee7d11a4efbe30957431705b3fcc2aa622ac9c7",
+        "baseline": "4601c829cd382ead6790223af00c68f01a0aa2067644256aa2da6714207fa40e",
+        "run": "1fa9bf0f21e51e527c46fe43865488f015934ec027d7920f929884574fca41c1",
+        "rules": [
+          "replay/1",
+          "baseline/1"
+        ]
+      },
+      "batches": [
+        ".loreactor/records/de/def38a1eeb804df5856c6ee8e914e726.json"
+      ],
+      "binding": "da66748f42683e3ecf9888321c0a8f7a8711fd35965cbe5b865a9490ae99d261",
+      "delivery": "410451d53dbc0dd2a3c33a27f3d31f629f78c5e1dfcb4b5ea8e030faaa1e4cc8",
+      "tree": "0a260113007484087b88eedc999f65cb5a975b7b083561eb705593adaea3eec8",
+      "bundle_sha256": "aa40475bf2d8af7064459f025e8cf5e2c1a6c4855118e788b74fa48916085370",
+      "recovery": {
+        "started_empty": true,
+        "imported": 81,
+        "equal": {
+          "operations": true,
+          "facts": true,
+          "sources": true,
+          "unresolved": true,
+          "gaps": true,
+          "review": true,
+          "pages": true,
+          "binding": true
+        },
+        "files": 12,
+        "pages_digest": "c9f15cbfed7c58dd48ead3d154efb3093d265b8861aa8d282610ffd2704b483e"
+      },
+      "differences": [],
+      "remaining": [],
+      "resolved": [],
+      "questions": 0,
+      "checks": [
+        "passed"
+      ],
+      "handed_off": true,
+      "evidence_gaps": 23,
+      "r04_revisions": [
+        {
+          "commit": "cac235607837ed0b9c658076df104a366ea438b41cd7eb25da9178cd64f8596f",
+          "end": 71,
+          "path": "docs/requirements.md",
+          "start": 61,
+          "version": "98f85bf42123bb23610c8e26fd6a96c009bc54702c139df96544efe594228310"
+        },
+        {
+          "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+          "end": 111,
+          "path": "docs/requirements.md",
+          "start": 95,
+          "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+        },
+        {
+          "commit": "aaf05b2eee218309320ff8872f5acfb833a1cd32edea47c2fe7e52c3f4ee2c2d",
+          "end": 113,
+          "path": "docs/requirements.md",
+          "start": 95,
+          "version": "d4a0733066b827ed55fb2f2d9ac67709cd558619d7d76d8e0f594bc44ec15fe3"
+        }
+      ],
+      "files": 31,
+      "attachments": 15,
+      "principles": {
+        "ids": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10"
+        ],
+        "adoption": {
+          "commit": "522131a81fcdd3b4b2b01bbce87e439af4ddf0432208c5c713d0b35dae89ae98",
+          "path": "docs/design-principles.md",
+          "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+          "start": 3,
+          "end": 3
+        }
+      },
+      "r10": {
+        "commit": "522131a81fcdd3b4b2b01bbce87e439af4ddf0432208c5c713d0b35dae89ae98",
+        "path": "docs/requirements.md",
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+        "start": 171,
+        "end": 185
+      },
+      "requirements": {
+        "R01": {
+          "line": 55,
+          "page": "view-5f451f56a9cc8dba0661dee1/R01.md"
+        },
+        "R02": {
+          "line": 74,
+          "page": "view-5f451f56a9cc8dba0661dee1/R02.md"
+        },
+        "R03": {
+          "line": 90,
+          "page": "view-5f451f56a9cc8dba0661dee1/R03.md"
+        },
+        "R04": {
+          "line": 98,
+          "page": "view-5f451f56a9cc8dba0661dee1/R04.md"
+        },
+        "R05": {
+          "line": 118,
+          "page": "view-5f451f56a9cc8dba0661dee1/R05.md"
+        },
+        "R06": {
+          "line": 126,
+          "page": "view-5f451f56a9cc8dba0661dee1/R06.md"
+        },
+        "R07": {
+          "line": 137,
+          "page": "view-5f451f56a9cc8dba0661dee1/R07.md"
+        },
+        "R08": {
+          "line": 147,
+          "page": "view-5f451f56a9cc8dba0661dee1/R08.md"
+        },
+        "R09": {
+          "line": 153,
+          "page": "view-5f451f56a9cc8dba0661dee1/R09.md"
+        },
+        "R10": {
+          "line": 171,
+          "page": "view-5f451f56a9cc8dba0661dee1/R10.md"
+        }
+      },
+      "statuses": [
+        "expected"
+      ],
+      "links": 60,
+      "membership_checks": 230,
+      "scenarios": [
+        {
+          "line": 203,
+          "id": "scenario-1d1cf00e8bcec585e900bcb2",
+          "given": "已有项目复刻时遇到分歧，随后合入接管前的旧分支",
+          "owners": ["R04", "R07", "R09"]
+        },
+        {
+          "line": 204,
+          "id": "scenario-00b5c55d013e9bfc14ba1a5b",
+          "given": "空项目接管后，在两个分支分别整理同一项需求",
+          "owners": ["R02", "R07", "R09"]
+        },
+        {
+          "line": 205,
+          "id": "scenario-1498292f60e34bf781d0db79",
+          "given": "网页端默认值由 30 天改为 7 天，已确认并保存但未提交。在同一工作树和仍停留在原版本的另一工作树分别开启新会话",
+          "owners": ["R02", "R06", "R07"]
+        },
+        {
+          "line": 206,
+          "id": "scenario-6e974c196426aaf0065dae54",
+          "given": "用户在聊天中只发一份暂时无法解析的参考文件和一个链接，稍后讨论可能的改进",
+          "owners": ["R01", "R02", "R08"]
+        },
+        {
+          "line": 207,
+          "id": "scenario-3fec732844db6163ea81bb58",
+          "given": "分别从仓库和聊天提供一份明确要求把网页端默认值从 30 天改为 7 天的文档，请 Agent 解析",
+          "owners": ["R01", "R02", "R04"]
+        },
+        {
+          "line": 208,
+          "id": "scenario-fa4875a8796e586f84eb2c8b",
+          "given": "分支预览意图附带一篇论文和一个交互参考链接",
+          "owners": ["R01", "R02"]
+        },
+        {
+          "line": 209,
+          "id": "scenario-503d766e8b36eee3584ce001",
+          "given": "同一论文先变更排版，随后修正一条被引用结论的适用条件",
+          "owners": ["R01", "R04", "R08"]
+        },
+        {
+          "line": 215,
+          "id": "scenario-6055a24029729ddc80d9337d",
+          "given": "需求已确认，Agent 提交计划，审阅者要求保留共享配置不变",
+          "owners": ["R02", "R03"]
+        },
+        {
+          "line": 216,
+          "id": "scenario-927cb97ad7e195b19b0612c2",
+          "given": "Agent 正按 7 天的需求实施时，用户确认改为 14 天",
+          "owners": ["R03", "R04", "R05"]
+        },
+        {
+          "line": 217,
+          "id": "scenario-c6a0c79235907d293d6e8f57",
+          "given": "报表须默认显示最近七天，且日期提示要易懂。日期范围测试通过，尚无人评价提示",
+          "owners": ["R05"]
+        },
+        {
+          "line": 218,
+          "id": "scenario-f8d28d1338ad728bf86493a3",
+          "given": "把贯穿示例交给新会话，并增加大量过期的网页端说明",
+          "owners": ["R02", "R03", "R06"]
+        },
+        {
+          "line": 219,
+          "id": "scenario-627a7c6bd7d475427ce1290d",
+          "given": "分支预览同时要求展示当前分支内容、保护主分支。Agent 为两项条件分别规划任务",
+          "owners": ["R03", "R04"]
+        },
+        {
+          "line": 220,
+          "id": "scenario-bab7ac262cc737b429631c3b",
+          "given": "用户指出分支预览的隔离范围不清，澄清后在原需求中补充说明",
+          "owners": ["R02", "R04"]
+        },
+        {
+          "line": 221,
+          "id": "scenario-f69f4aa2374cc3da9fd61965",
+          "given": "用户明确要求并确认将分支预览拆成展示与隔离两项，只验证展示",
+          "owners": ["R03", "R04", "R05"]
+        },
+        {
+          "line": 222,
+          "id": "scenario-c22a7bb36457502abc5c2ecb",
+          "given": "更新原始文档，将一条需求的网页端默认值从 30 天修订为 7 天，保留基于旧版的任务分析",
+          "owners": ["R04", "R07", "R08"]
+        },
+        {
+          "line": 223,
+          "id": "scenario-a09b001426df170d1e231a4d",
+          "given": "固定局部任务，先增加无关资料，再增加一项依赖旧规则的测试",
+          "owners": ["R04", "R06"]
+        },
+        {
+          "line": 229,
+          "id": "scenario-b9d3b5ef757839fd4bf914bd",
+          "given": "合并后出现一份未关联的文档，两项活跃修改指向同一事实",
+          "owners": ["R02", "R07", "R09"]
+        },
+        {
+          "line": 230,
+          "id": "scenario-731e9d19888d5bd075ee1316",
+          "given": "从两端均为 30 天的共同版本出发，两个分支分别确认独立修改，交换合入父分支的顺序",
+          "owners": ["R04", "R07", "R10"]
+        },
+        {
+          "line": 231,
+          "id": "scenario-61b7bed268e4ac10f16b9b3c",
+          "given": "工作树在合并后、CI 报告冲突前检出，随后尝试执行依赖争议事实的任务",
+          "owners": ["R07", "R10"]
+        },
+        {
+          "line": 232,
+          "id": "scenario-e6abe8a70a90f14bb19f8f7a",
+          "given": "强制绕过检查写入冲突记录，换一个工作树发起验收",
+          "owners": ["R05", "R07", "R10"]
+        },
+        {
+          "line": 233,
+          "id": "scenario-4eb5350296bf4545eda0ccfa",
+          "given": "将 30 天误改为 7 天，随后纠正为 30 天，再废弃需求",
+          "owners": ["R04", "R05", "R08"]
+        },
+        {
+          "line": 234,
+          "id": "scenario-b78f1871a4fee0ea03cdbdf6",
+          "given": "清理两份分析草稿，其中一份通过中间结论被历史权威版本引用",
+          "owners": ["R04", "R08"]
+        },
+        {
+          "line": 235,
+          "id": "scenario-8619cae510a60a22d00c91f5",
+          "given": "切换分支、重新渲染，再用新 Skill 处理旧材料",
+          "owners": ["R05", "R07", "R08"]
+        }
+      ]
+    }
+  }
+}

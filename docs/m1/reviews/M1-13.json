@@ -1,0 +1,21 @@
+{
+  "task": "M1-13",
+  "spec": "048863b38d30d6b189a59ff690476104627d957a8e1a5759ac41370378ccbf53",
+  "inputs": {
+    "M1-05": "cff1c46db9208e5d1d3646225c9f5f7c32f61857a8972fa764ca4c1a06d9b01d",
+    "M1-07": "2f4d885dbac6c43cd4deef580d6df258f9bdf9a697598f568841597c7369ee0b",
+    "M1-08": "817c7c7248e1901b043051077fcaf365e8952f9c4c6ceb86eb0ad96270d4cdf1",
+    "M1-11": "f6324ceff7aa95f36b38cb92adaeb8ea06752d1e20f4ef7191726245f58c42f5",
+    "M1-12": "771eba0d38cc96f986cf985c2b46f78360632cd01b711ca52d4f98463d12f5b1"
+  },
+  "revision": "de582bad43f609ba7359f9616ef544d79478cfc15c000c7974e8d2559ee169a1",
+  "reviewer": "Codex (delegated M1 review)",
+  "reviewed_at": "2026-12-27T00:31:10+08:00",
+  "findings": {
+    "A01": "直接比对 8f6744c 的需求标题和原始表格，核实 10 个页面及 23 个场景，230 次逐页核对中 60 处应出现、170 处应缺席，均符合。docs/design-principles.md 第 3 行只采纳 P01–P10。R04 从 cac2356 的保留对应关系，经 b6d6890 的人类确认到 aaf05b2 的谨慎拆分，分任务不会自动拆需求。R10 要求按版本读父分支记录，启用 CI 时另查，状态未知严格阻止。详见 docs/m1/evidence/M1-13.json。",
+    "A02": "独立核对 522131a 的 23 个场景，含已有项目复刻不需中途确认的新表述。两条主线一共 33 步，均无提问、无遗留阻塞、无真实裁决、各 23 项产品证据缺口。8f6744c 与 522131a 的记录各自从空库恢复，八项对照一致。额外以两个 git init --object-format=sha256 空仓库取回对应 bundle 的 HEAD，按受检树渲染，diff -qr 均为空。"
+  },
+  "bounds": "仅凭授权复核开发任务的交付与对照质量。样例中的模拟裁决未用于项目记录，未切换正式入口。用户最终验收待办。",
+  "verdict": "accepted",
+  "final": "pending_user"
+}
