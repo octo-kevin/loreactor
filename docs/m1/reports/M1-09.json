@@ -1,0 +1,56 @@
+{
+  "task": "M1-09",
+  "spec": "9246b9a94ca5b4ca8273687f67124e29103eaccf1222bc0c6c0566b3228a1124",
+  "inputs": {
+    "M1-07": "2f4d885dbac6c43cd4deef580d6df258f9bdf9a697598f568841597c7369ee0b",
+    "M1-08": "817c7c7248e1901b043051077fcaf365e8952f9c4c6ceb86eb0ad96270d4cdf1"
+  },
+  "revision": "9611121f6eb4df56f514fddf705ad4a89204317f07f2810e84c4d570f85a8cfd",
+  "command": "python3 -B docs/m1/tdd/M1-09.py && python3 -B docs/m1/acceptance/compare_inputs.py | cmp - docs/m1/evidence/M1-09.json",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "故意遗漏 2a8c271，10/23/60 计数相同，R10 旧值可查到一条原操作。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "一处验收关联、一项例外和一条多出的规则分开定位。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "不同文件与范围取交集，明确冲突和未知位置单独列出。解释绑定差异 ID，换内容拒用旧解释。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "目标提交、加工版本、完整度不符均拒绝。关键证据缺口和产品待验证项分列，不伪造缺失一侧。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "5/5 通过。docs/m1/evidence/M1-09.json 的 clean、omission 分别为 0 和 1 项阻塞，均有 23 项证据提示。完整输入摘要、固定提交、原操作和 R10 两版文字可复查。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "同文件 synthetic 两组语义及范围复核通过，受托复核细节见 docs/m1/reviews/M1-09.json。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated M1 review)",
+  "handoff": {
+    "result": "按目标、范围、字段和关联定位两端差异，保留不确定性和证据位置。",
+    "outputs": {
+      "differences": "python3 -B -m loreactor compare --history H.json --baseline B.json [--explanations E.json] 或 loreactor.compare.compare(history, baseline)。返回 commit、inputs、differences 和 advisories。每项有 id、target、scope、field、两侧出处与影响。locate(rows, item) 查历史修订操作。"
+    },
+    "limits": [
+      "工具按结构定位。仅列举的范围可机械取交集。解释无法取代业务决定。"
+    ]
+  },
+  "red": {
+    "revision": "8322cc4b0a0076776b7b2f0999fe41195ce9e54ec1be520b728497c3ba58b5ad",
+    "observed": "5 个测试均因缺少 compare 模块失败。"
+  },
+  "mandate": "0f5ca756cb3f6528dcd080d13d346eaa3ba367f270e540983a9e0cd3e7852e93",
+  "review": "7331fcf815540f2eef188d7f5e14f8fbb6e7cbc8d882f92178c0bd0735c6d427"
+}

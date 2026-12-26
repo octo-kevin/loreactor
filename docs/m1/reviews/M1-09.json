@@ -1,0 +1,18 @@
+{
+  "task": "M1-09",
+  "spec": "9246b9a94ca5b4ca8273687f67124e29103eaccf1222bc0c6c0566b3228a1124",
+  "inputs": {
+    "M1-07": "2f4d885dbac6c43cd4deef580d6df258f9bdf9a697598f568841597c7369ee0b",
+    "M1-08": "817c7c7248e1901b043051077fcaf365e8952f9c4c6ceb86eb0ad96270d4cdf1"
+  },
+  "revision": "9611121f6eb4df56f514fddf705ad4a89204317f07f2810e84c4d570f85a8cfd",
+  "reviewer": "Codex (delegated M1 review)",
+  "reviewed_at": "2026-12-27T00:10:53+08:00",
+  "findings": {
+    "A01": "8f6744c 之前的固定 a6097ca 在两次独立隔离运行中使用同一终点。完整历史为 0 项阻塞，刻意漏掉 2a8c271 后只有 R10 rules[1:2] 旧值。对照 Git 原文和实验脚本的预期，缺失的确是同仓父分支已提交记录可直接读取这一条。",
+    "A02": "见 docs/m1/evidence/M1-09.json 的 synthetic。等价组都要求先通过复查，均未承诺通过就一定放行。相反组允许未通过时也放行，与原条件直接冲突。受影响范围只取 web。两组均保留阻塞，解释不代表业务裁决。"
+  },
+  "bounds": "合成短句只检验一处必要条件，复杂例外和跨段同义仍依赖人工判断。复核按本次授权进行。",
+  "verdict": "accepted",
+  "final": "pending_user"
+}
