@@ -11,5 +11,5 @@ Loreactor 正在设计一套以需求点为中心的轻量级项目知识管理�
 - [领域模型](docs/domain-model.md)说明需求点、知识、变更、决策和交付之间的关系。
 - [模型验证](docs/research/domain-model-validation.md)用 Loreactor 的需求历史和 Git 工作树实验检查模型的适用边界。
 - [工程设计](docs/engineering-design.md)说明如何分批保存修改记录、按需求查询活跃内容、定位重叠修改和追溯文档来源。
-- [首版规划](docs/mvp.md)以 Loreactor 接管自身为目标，列出四个里程碑、验收方法和首个开发任务提案。
+- [首版规划](docs/mvp.md)以 Loreactor 接管自身为目标，列出四个里程碑和 M1 的任务边界与验收标准。
 - [OpenSpec 调研](docs/research/openspec.md)对照主规格与交付行为，复盘五组并行变更实验。
