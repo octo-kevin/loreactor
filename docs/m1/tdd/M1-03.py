@@ -1,6 +1,8 @@
 """M1-03. Exercise append-only operations and atomic recovery points."""
 
 import sqlite3
+import subprocess
+import sys
 import unittest
 
 from support import RepoCase
@@ -66,6 +68,36 @@ class Storage(RepoCase):
         self.assertEqual(Journal(self.repo).progress(self.head, "v1"), 1)
         self.assertIn(".loreactor/local", str(alt.path))
         self.assertNotEqual(alt.path.resolve(), self.journal.path.resolve())
+
+    def test_T02_A01_abrupt_exit_in_each_worktree(self):
+        from loreactor.journal import Journal
+        other = self.base / "linked"
+        self.git("worktree", "add", "-q", "--detach", str(other))
+        for index, repo in enumerate((self.repo, other)):
+            book = Journal(repo)
+            first = book.operation("first", "note", {"tree": index})
+            book.append([first], checkpoint=(self.head, "rule", 1))
+            crash = subprocess.run([sys.executable, "-B", "-c", """
+import os
+from loreactor.journal import Journal, insert
+book = Journal()
+with book.transaction() as db:
+    insert(db, book.operation("next", "note", {}, refs=["first"]))
+    os._exit(23)
+"""], cwd=repo, env=self.env, timeout=10)
+            self.assertEqual(crash.returncode, 23)
+            reopened = Journal(repo)
+            self.assertEqual(reopened.pending(), [first])
+            self.assertEqual(reopened.referrers("first"), [])
+            self.assertEqual(reopened.progress(self.head, "rule"), 1)
+            row = reopened.operation("next", "note", {}, refs=["first"])
+            for _ in range(2):
+                reopened.append([row], checkpoint=(self.head, "rule", 2))
+            self.assertEqual(Journal(repo).pending(), [first, row])
+            self.assertEqual(Journal(repo).progress(self.head, "rule"), 2)
+            self.assertEqual(self.git("status", "--porcelain", repo=repo), "")
+        for index, repo in enumerate((self.repo, other)):
+            self.assertEqual(Journal(repo).all()[0]["content"], {"tree": index})
 
     def test_T04_business_baselines_are_distinct_from_git(self):
         source = {"path": "spec", "version": self.git("rev-parse", "HEAD:spec")}
