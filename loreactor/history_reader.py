@@ -6,6 +6,7 @@ import re
 from .codec import loads
 from .errors import LoreactorError
 from .facts import citation, fact, scenario_id
+from .markdown import prose
 
 
 def attachment(path, lines):
@@ -32,13 +33,15 @@ def attachment(path, lines):
 
 def numbered(lines, add):
     """Consume headings in source order. Keep all paragraphs of a requirement together."""
+    lines = list(prose(lines))
     section = None
-    approval = None
+    approvals = []
+    in_table = False
     for number, line in enumerate([*lines, "# end"], 1):
-        if number <= 8 and "已采纳" in line:
-            span = re.search(r"P(\d+)[–—-]P(\d+)", line)
+        if number <= 8:
+            span = re.match(r"^(?:\*\*v[\d.]+\s*·\s*)?已采纳(?:\*\*)?\s+P(\d{1,8})[–—-]P(\d{1,8})(?=\s|$|[，。])", line)
             if span:
-                approval = tuple(map(int, span.groups()))
+                approvals.append(tuple(map(int, span.groups())))
         if re.match(r"^#{1,3}\s", line):
             if section:
                 start, name, title = section
@@ -50,19 +53,23 @@ def numbered(lines, add):
                     add("requirement", name, {"title": title, "rules": body},
                         "recorded", start, end)
                 else:
-                    adopted = approval and approval[0] <= int(name[1:]) <= approval[1]
+                    adopted = len(name) <= 9 and any(lo <= int(name[1:]) <= hi for lo, hi in approvals)
                     agreement = [row for row in body if row.startswith("**约定**")]
                     add("principle", name, {"title": title, "rules": agreement or body},
                         "adopted" if adopted else "proposed", start, end)
             header = re.fullmatch(r"#{1,3}\s+([RP]\d+)\s+(.+)", line.strip())
             section = (number, *header.groups()) if header else None
-        if line.startswith("|"):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) == 3 and re.fullmatch(r"R\d+(?:[、, ]+R\d+)*", cells[-1]):
-                given, expected, refs = cells
-                value = {"given": given, "expected": expected,
-                         "requirements": sorted(set(re.findall(r"R\d+", refs)))}
-                add("scenario", scenario_id(given), value, "expected", number, number)
+        if not line.lstrip().startswith("|"):
+            in_table = False
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells in (["场景", "预期结果", "关联需求"], ["Scenario", "Expected", "Requirements"]):
+            in_table = True
+        elif in_table and len(cells) == 3 and cells[0] and not cells[0].startswith("-"):
+            given, expected, refs = cells
+            value = {"given": given, "expected": expected,
+                     "requirements": sorted(set(re.findall(r"\bR\d+\b", refs)))}
+            add("scenario", scenario_id(given), value, "expected", number, number)
 
 
 def read_page(snapshot, entry):

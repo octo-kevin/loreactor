@@ -12,22 +12,34 @@ from .snapshot import Entry, Snapshot
 from .timeline import timeline
 
 
-RULE = "replay/1"
+RULE = "replay/2"
+
+
+def grouped(items):
+    result = {}
+    for item in items:
+        result.setdefault(key(item), []).append(item)
+    return result
+
+
+def revision_values(group):
+    # Attachments are whole documents, so a stable summary cannot prove identity.
+    return [(f["value"], f["status"], f["source"]["version"] if f["kind"] == "attachment" else None)
+            for f in group]
 
 
 def project(source, old, new, snapshot, parent):
     """Take the actual parent delta, so a later unrelated edit cannot mask an omission."""
     before = read_page(parent, old)[1] if old and new and old.path == new.path else []
     coverage, current = read_page(snapshot, new) if new else (None, [])
-    previous = {key(f): f for f in before}
-    active = {key(f) for f in current}
+    previous = grouped(before)
+    active = grouped(current)
     revisions = []
-    for item in current:
-        prior = previous.get(key(item))
-        if prior is None or any(prior[k] != item[k] for k in ("value", "status")):
-            revisions.append(item)
+    for topic, items in active.items():
+        if revision_values(previous.get(topic, ())) != revision_values(items):
+            revisions.extend(items)
     return {"change": source, "coverage": coverage, "revisions": revisions,
-            "retired": [list(k) for k in sorted(previous.keys() - active)],
+            "retired": [list(k) for k in sorted(previous.keys() - active.keys())],
             "summary": {"changed": [f["id"] for f in revisions],
                         "reason": coverage["reason"] if coverage else "source removed"}}
 
@@ -121,14 +133,14 @@ class History:
                 active = self.documents.setdefault(path, {})
                 for retired in record["retired"]:
                     active.pop(tuple(retired), None)
-                for revision in record["revisions"]:
-                    active[key(revision)] = revision
+                active.update(grouped(record["revisions"]))
         for note in detail["notes"]:
             self.apply_note(note)
         self.steps.append({"op_id": step["op_id"], **detail})
 
     def facts(self):
-        return sorted((v for d in self.documents.values() for v in d.values()), key=key)
+        return sorted((f for doc in self.documents.values() for group in doc.values() for f in group),
+                      key=key)
 
     def result(self):
         if not self.steps:
