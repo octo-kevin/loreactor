@@ -1,2 +1,11 @@
 # loreactor
+
 Cultivate knowledge. Engineer consistency.
+
+Loreactor 正在设计一套以需求点为中心的轻量级项目知识管理规范与工具，帮助团队和 AI 追溯需求、界定任务，并用实际成果核对验收条件。
+
+## 设计文档
+
+- [需求分析](docs/requirements.md)整理产品目标、首版验证场景和待决问题。
+- [设计原则](docs/design-principles.md)记录已采纳的十条原则、理由和验证方法。
+- [OpenSpec 调研](docs/research/openspec.md)对照主规格与交付行为，复盘五组并行变更实验。
