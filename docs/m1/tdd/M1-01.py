@@ -80,6 +80,28 @@ class ScanContract(unittest.TestCase):
             self.assertEqual(row["mode"], "120000" if row["path"] == "link" else "100644")
             self.assertEqual(row["oid"], self.git("rev-parse", "HEAD:" + row["path"]))
 
+    def test_T02_reader_rejects_mismatches_and_links(self):
+        sys.path.insert(0, str(ROOT))
+        self.addCleanup(sys.path.pop, 0)
+        from loreactor.snapshot import Snapshot, LoreactorError
+
+        path = self.repo / "资料\n备份"
+        path.write_bytes(b"\xff\x00")
+        (self.repo / "link").symlink_to("README.md")
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{self.initial},sub")
+        self.git("add", "--", path.name, "link")
+        self.git("commit", "-qm", "test-record special entries")
+        pinned = Snapshot.scan("HEAD", self.repo)
+        entries = {entry.path: entry for entry in pinned.files}
+        path.write_bytes(b"uncommitted")
+        self.assertEqual(pinned.read(path.name, entries[path.name].oid), b"\xff\x00")
+        self.assertEqual(entries["sub"].mode, "160000")
+        for name in ("sub", "link"):
+            with self.assertRaisesRegex(LoreactorError, "NOT_REGULAR"):
+                pinned.read(name, entries[name].oid)
+        with self.assertRaisesRegex(LoreactorError, "ENTRY_MISMATCH"):
+            pinned.read(path.name, entries["README.md"].oid)
+
     def test_T03_pinned_repeatable_scan(self):
         internal = self.repo / ".loreactor" / "records"
         internal.mkdir(parents=True)
