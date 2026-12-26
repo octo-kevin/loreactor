@@ -198,3 +198,12 @@ class Journal:
             rows = db.execute("""SELECT raw FROM operations JOIN exports USING(batch)
                                  WHERE state='sealed' ORDER BY operations.rowid""")
             return [loads(raw) for raw, in rows]
+
+    def import_records(self, rows, *, committed=()):
+        """Apply one previously inspected set. Never remove local-only operations."""
+        with self.transaction() as db:
+            count = sum(insert(db, row, batch="imported") for row in rows)
+            db.executemany("""UPDATE exports SET state='committed'
+                              WHERE state='sealed' AND batch=? AND manifest=?""",
+                           ((plan["batch"], canonical(plan)) for plan in committed))
+        return count

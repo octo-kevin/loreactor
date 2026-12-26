@@ -1,6 +1,5 @@
 """M1-05. Recover a closed set of immutable records, independent of file order."""
 
-from pathlib import Path
 import unittest
 
 from support import RepoCase
@@ -80,6 +79,20 @@ class Recovery(RepoCase):
         good = self.book.operation("ok", "note", {"later": True})
         self.assertEqual(self.api.restore_files(self.book, bundle([good])), 1)
         self.assertEqual(self.book.pending(), [local])
+
+    def test_T03_confirm_only_batches_read_back_from_head(self):
+        self.book.append(self.rows)
+        batch = export(self.book, max_lines=1)
+        pending = self.book.operation("local", "note", {"later": True})
+        self.book.append([pending])
+        self.git("add", "--", ".loreactor/records")
+        self.cli("restore", "--ref", "HEAD", error="NO_RECORDS")
+        self.assertEqual(self.book.uncommitted(), self.rows)
+        self.git("commit", "-qm", "test-commit records")
+        (self.repo / batch["parts"][0]["file"]).write_bytes(b"dirty\n")
+        self.cli("restore", "--ref", "HEAD")
+        self.assertEqual(self.book.uncommitted(), [])
+        self.assertEqual(self.book.pending(), [pending])
 
     def test_T04_read_only_without_a_local_database(self):
         fresh = self.base / "fresh"

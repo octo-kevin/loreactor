@@ -12,6 +12,7 @@ from .snapshot import Snapshot
 from .timeline import timeline
 from .journal import Journal
 from .batches import export
+from .restore import inspect_ref, restore_ref
 
 
 def main():
@@ -44,6 +45,14 @@ def main():
     seal.add_argument("--max-bytes", type=int, default=1024 * 1024)
     seal.set_defaults(run=lambda args: export(Journal(), args.op_id, batch_id=args.batch,
                                               max_lines=args.max_lines, max_bytes=args.max_bytes))
+
+    show = commands.add_parser("inspect", help="validate records in Git without opening SQLite")
+    show.add_argument("--ref", required=True)
+    show.set_defaults(run=lambda args: inspect_ref(args.ref))
+
+    recover = commands.add_parser("restore", help="import all records from a fixed commit")
+    recover.add_argument("--ref", required=True)
+    recover.set_defaults(run=lambda args: restore_ref(args.ref))
 
     args = cli.parse_args()
     try:
