@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from pathlib import Path
 import sqlite3
 import sys
 
@@ -15,6 +16,7 @@ from .batches import export
 from .restore import inspect_ref, restore_ref
 from .replay import replay, RULE as REPLAY_RULE
 from .baseline import baseline
+from .compare import compare
 
 
 def main():
@@ -68,6 +70,14 @@ def main():
     frozen.add_argument("--supplements", action="store_true", help="read supplemental sources from stdin")
     frozen.set_defaults(run=lambda args: baseline(
         args.ref, supplements=loads(sys.stdin.buffer.read()) if args.supplements else ()))
+
+    diff = commands.add_parser("compare", help="locate differences without resolving them")
+    diff.add_argument("--history", type=Path, required=True)
+    diff.add_argument("--baseline", type=Path, required=True)
+    diff.add_argument("--explanations", type=Path)
+    diff.set_defaults(run=lambda args: compare(
+        loads(args.history.read_bytes()), loads(args.baseline.read_bytes()),
+        explanations=loads(args.explanations.read_bytes()) if args.explanations else ()))
 
     args = cli.parse_args()
     try:

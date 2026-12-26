@@ -1,0 +1,188 @@
+{
+  "clean": {
+    "commit": "a6097cab68b43f8002a80c6b098eb751184930b8338159b418a353882de8afdc",
+    "omitted": null,
+    "inputs": {
+      "history": "618f3eee4905218b123cfb3efc7a484d8b87845957b81130916883678bdff04c",
+      "baseline": "df4c2770cb999826caf37713e3577497ea7afbd28872c3a09c163db07d4f43d7",
+      "run": "f73f2da7d5edc90edcb432ead1827ff6dc4804dc3d8132e2a58e582977289bb7",
+      "rules": [
+        "replay/1",
+        "baseline/1"
+      ]
+    },
+    "counts": {
+      "history": [
+        10,
+        23,
+        60
+      ],
+      "baseline": [
+        10,
+        23,
+        60
+      ]
+    },
+    "operations": [],
+    "differences": [],
+    "advisories": 23
+  },
+  "omission": {
+    "commit": "a6097cab68b43f8002a80c6b098eb751184930b8338159b418a353882de8afdc",
+    "omitted": "2a8c27100124fb44057c16c7957df05bccbe4f1da7aee0c5a5f79a9a18633c6d",
+    "inputs": {
+      "history": "a4989da92615ce539a8eb6d3c493597821f505361c3047eec03b70b7ed1433bd",
+      "baseline": "df4c2770cb999826caf37713e3577497ea7afbd28872c3a09c163db07d4f43d7",
+      "run": "f73f2da7d5edc90edcb432ead1827ff6dc4804dc3d8132e2a58e582977289bb7",
+      "rules": [
+        "replay/1",
+        "baseline/1"
+      ]
+    },
+    "counts": {
+      "history": [
+        10,
+        23,
+        60
+      ],
+      "baseline": [
+        10,
+        23,
+        60
+      ]
+    },
+    "operations": [
+      [
+        "history-5a6d5a6580c4f87ddce345141072df97f313d494b98e05f5fee23c1548eb89ee/0"
+      ]
+    ],
+    "differences": [
+      {
+        "id": "cff89a3f845672a851c05f9088ce95b6cb4a8b7fa644b514f4cfaf73816184cf",
+        "kind": "stale",
+        "target": "R10",
+        "scope": "project",
+        "field": "rules[1:2]",
+        "history": {
+          "source": {
+            "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+            "path": "docs/requirements.md",
+            "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af",
+            "start": 162,
+            "end": 176
+          },
+          "value": [
+            "**跨工作树检查。** 从受影响版本检出的工作树，包括在冲突标记产生前已检出的工作树，都要在后续操作前核对该版本的检查结果。仅凭本地没有标记，不能判定检查通过。必要检查仍在进行、结果不可得或存在未解决的冲突时，执行严格模式。"
+          ],
+          "status": "recorded"
+        },
+        "baseline": {
+          "source": {
+            "commit": "a6097cab68b43f8002a80c6b098eb751184930b8338159b418a353882de8afdc",
+            "path": "docs/requirements.md",
+            "version": "be667bf219fb2c81dfca60a56c75ba9b678610c6c504eaa3b5a97f5565833cfb",
+            "start": 164,
+            "end": 178
+          },
+          "value": [
+            "**跨工作树检查。** 从受影响版本检出的工作树，包括在冲突标记产生前已检出的工作树，都要在后续操作前核对该版本的检查结果。同一仓库内可以直接读取父分支已提交的记录，按所用版本和作用范围查询，无需切换分支。必要检查仍在进行、结果不可得或存在未解决的冲突时，执行严格模式。"
+          ],
+          "status": "recorded"
+        },
+        "affects": [
+          "R10"
+        ],
+        "blocking": true
+      }
+    ],
+    "advisories": 23
+  },
+  "synthetic": [
+    {
+      "id": "8475ac8a37e3ad57c0268fd1e71b38dd341def3a0a6062f7e97ac482dc51e56b",
+      "kind": "stale",
+      "target": "demo",
+      "scope": "web",
+      "field": "rules[0:1]",
+      "history": {
+        "source": {
+          "path": "history.md",
+          "version": "e2f18050264921ab0cc7228f938c177db4182bb0c3ef57049d9dd20bb9cd6937",
+          "commit": "synthetic",
+          "start": 1,
+          "end": 1
+        },
+        "value": [
+          "只有复查通过，才允许解除阻止。"
+        ],
+        "status": "recorded"
+      },
+      "baseline": {
+        "source": {
+          "path": "baseline.md",
+          "version": "1bcd2c89694afeff16bd8449718afb95a673eff374ee7d6d6f693f896f5fae7e",
+          "commit": "synthetic",
+          "start": 1,
+          "end": 1
+        },
+        "value": [
+          "解除阻止前，复查必须通过。"
+        ],
+        "status": "recorded"
+      },
+      "affects": [
+        "demo"
+      ],
+      "blocking": true,
+      "explanation": {
+        "id": "8475ac8a37e3ad57c0268fd1e71b38dd341def3a0a6062f7e97ac482dc51e56b",
+        "judgment": "equivalent",
+        "reason": "两句均将通过复查列为必要条件，覆盖相同网页端范围。",
+        "impact": "措辞变化未扩大许可。仍保留差异供复查。"
+      }
+    },
+    {
+      "id": "18430dde764b191e94e7ce1ba80665fa74cea3485e82c7f375cb1d9dbf04b689",
+      "kind": "stale",
+      "target": "demo",
+      "scope": "web",
+      "field": "rules[0:1]",
+      "history": {
+        "source": {
+          "path": "history.md",
+          "version": "e2f18050264921ab0cc7228f938c177db4182bb0c3ef57049d9dd20bb9cd6937",
+          "commit": "synthetic",
+          "start": 1,
+          "end": 1
+        },
+        "value": [
+          "只有复查通过，才允许解除阻止。"
+        ],
+        "status": "recorded"
+      },
+      "baseline": {
+        "source": {
+          "path": "baseline.md",
+          "version": "fcd8859a38f10c80c272ce22bca35b73fe4c69729ab77d37a0110999112edfaa",
+          "commit": "synthetic",
+          "start": 1,
+          "end": 1
+        },
+        "value": [
+          "复查未通过时也允许解除阻止。"
+        ],
+        "status": "recorded"
+      },
+      "affects": [
+        "demo"
+      ],
+      "blocking": true,
+      "explanation": {
+        "id": "18430dde764b191e94e7ce1ba80665fa74cea3485e82c7f375cb1d9dbf04b689",
+        "judgment": "opposite",
+        "reason": "第二句允许在必要条件不满足时放行，原句禁止这种放行。",
+        "impact": "网页端可能带着未决冲突继续执行，应交由人类裁决。"
+      }
+    }
+  ]
+}
