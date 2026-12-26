@@ -1,6 +1,6 @@
 {
   "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
-  "rule": "baseline/1",
+  "rule": "baseline/2",
   "coverage": [
     {
       "path": "LICENSE",
@@ -710,5 +710,5 @@
   ],
   "unverified_scenarios": 23,
   "references": 46,
-  "snapshot_digest": "771ca645c02ec9edcd20787ae71e1b4665161b3d7b8e66ef45030cd4b290a68f"
+  "snapshot_digest": "908951b7dde6d7b2c8e7cb29429967d58852e401f79d91bf43034c46e004d213"
 }

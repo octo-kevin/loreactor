@@ -7,20 +7,24 @@ from .codec import loads
 from .errors import LoreactorError
 from .extract import extract
 from .facts import citation, fact, key, scenario_id
+from .markdown import prose
 from .snapshot import Snapshot
 
 
-RULE = "baseline/1"
+RULE = "baseline/2"
 
 
 def statements(lines, locate, approval):
     """Read frozen sections by heading spans and rows from declared scenario tables."""
+    originals = lines
+    lines = list(prose(lines))
     headers = [(n, line) for n, line in enumerate(lines, 1) if re.match(r"^#{1,3}\s+", line)]
     spans = []
     for n, line in enumerate(lines[:8], 1):
-        if "已采纳" in line:
-            for start, end in re.findall(r"P(\d+)[–—-]P(\d+)", line):
-                spans.append((int(start), int(end), n))
+        declaration = re.sub(r"^\*\*v[\d.]+\s*·\s*已采纳\*\*", "已采纳", line)
+        match = re.match(r"^已采纳\s+P(\d{1,8})[–—-]P(\d{1,8})(?=\s|$|[，。])", declaration)
+        if match:
+            spans.append((*map(int, match.groups()), n))
     for (first, heading), (limit, _) in zip(headers, headers[1:] + [(len(lines)+1, "")]):
         match = re.fullmatch(r"#{1,3}\s+([RP]\d+)\s+(.+)", heading.strip())
         if not match:
@@ -35,10 +39,10 @@ def statements(lines, locate, approval):
             kind, status = "principle", "proposed"
             rules = [s for s in rules if s.startswith("**约定**")] or rules
             for start, end, n in spans:
-                if start <= int(name[1:]) <= end:
+                if len(name) <= 9 and start <= int(name[1:]) <= end:
                     approval[name] = locate(n, n)
                     status = "adopted"
-        yield fact(kind, name, {"title": title, "rules": rules}, status, locate(first, last), lines)
+        yield fact(kind, name, {"title": title, "rules": rules}, status, locate(first, last), originals)
 
     in_table = False
     for number, line in enumerate(lines, 1):
@@ -54,7 +58,7 @@ def statements(lines, locate, approval):
         given, expected, owners = cells
         value = {"given": given, "expected": expected,
                  "requirements": sorted(set(re.findall(r"\bR\d+\b", owners)))}
-        yield fact("scenario", scenario_id(given), value, "expected", locate(number, number), lines)
+        yield fact("scenario", scenario_id(given), value, "expected", locate(number, number), originals)
 
 
 def task_asset(path, lines):
