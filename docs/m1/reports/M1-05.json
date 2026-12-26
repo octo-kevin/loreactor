@@ -1,0 +1,51 @@
+{
+  "task": "M1-05",
+  "spec": "b96bd46e8853fbbd65696d68ff96a7ce9789e463668d6885a5ce8cfa2d676097",
+  "inputs": {
+    "M1-03": "226a4f1eebf38b18065e45e76368e87e93af9da70888b676f83b6b5ac5f5f062",
+    "M1-04": "6630b50c0bcb5d38825bd63f7d21b245ad78bbb167450d36951363df96653d51"
+  },
+  "revision": "6fa969294fd5900b56a30b3e98ba0d4cc4d7ae30eb02ceb65cc97ec09b63b4f0",
+  "command": "python3 -B docs/m1/tdd/M1-05.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "反序、跨批前向引用、重复文件内容去重，第二次导入新增 0 条，反向索引相同。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "9 个反例均定位到文件、行、操作或缺失目标，失败后库内 0 条。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "本地同 ID 异文触发整笔回滚，待导出、已有进度、反向索引原样。只在 HEAD 读回相同批次后才清除对应待提交状态。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "inspect 在新工作树读取提交，未生成 .loreactor/local，工作树干净。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "6/6 通过。test_T01_A01 在两个临时分支分别输出一半成组操作并由临时主线合入。全新 worktree 导入 2 条，再导入 0 条，按 ID 和规范内容双向相等。损坏、缺片和本地冲突见 T02、T03。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "只读校验批次，检查完整操作集的引用闭合和共同生效组，再原子导入。",
+    "outputs": {
+      "restore": "在新工作树执行 python3 -B -m loreactor restore --ref HEAD，或 loreactor.restore.restore_ref(ref, repo)，返回 commit、imported 和 total。只恢复 Git 已封存记录，保留本地记录。",
+      "inspect": "loreactor.restore.inspect({仓库相对路径: bytes}) 返回按 op_id 索引的字典。files_at(commit, repo) 或 CLI inspect --ref HEAD 取提交快照。refs 必须齐全，content.together 列出同 change_id 共同生效的全部 ID。异常 LoreactorError.details 含文件、行或目标。"
+    },
+    "limits": [
+      "恢复以追加方式合并当前工作树。需要与某个旧提交完全一致时使用空工作树。检查覆盖结构和引用，不判断语义或采纳。"
+    ]
+  },
+  "red": {
+    "revision": "cbd82b1224b746fd2f76436d7e672c191899e12366380f4fbf996cd0b2f7a828",
+    "observed": "5 个测试均缺少 loreactor.restore 接口。"
+  }
+}
