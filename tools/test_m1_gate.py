@@ -9,9 +9,9 @@ import unittest
 from unittest.mock import patch
 
 if __package__:
-    from .m1_gate import Plan, ROOT
+    from .m1_gate import Plan, ROOT, digest
 else:
-    from m1_gate import Plan, ROOT
+    from m1_gate import Plan, ROOT, digest
 
 
 class GateTest(unittest.TestCase):
@@ -126,6 +126,42 @@ class GateTest(unittest.TestCase):
         report["reviewer_type"] = "tool"
         self.put(report)
         self.assertNotEqual(self.plan.status("M1-06")[0], "DONE")
+
+    def test_delegation_binds_the_specific_review_without_claiming_human_acceptance(self):
+        self.put(self.passed("M1-01"))
+        report = self.passed("M1-06")
+        report["reviewer_type"] = "delegated_agent"
+        self.put(report)
+        self.assertNotEqual(self.plan.status("M1-06")[0], "DONE")
+        reviews = self.root / "reviews"
+        reviews.mkdir()
+        mandate = dict(tasks={"M1-06": report["spec"]}, author="user", instruction="One run",
+                       starts="2026-12-26T15:46:00+00:00", ends="2026-12-26T21:00:00+00:00")
+        review = {key: report[key] for key in ("task", "reviewer", "revision", "inputs", "spec")}
+        review.update(reviewed_at="2026-12-26T16:00:00+00:00", final="pending_user",
+                      findings={"A01": "compared against original"}, verdict="accepted")
+
+        def save():
+            for name, data, field in (("mandate", mandate, "mandate"), ("M1-06", review, "review")):
+                raw = json.dumps(data).encode()
+                (reviews / (name + ".json")).write_bytes(raw)
+                report[field] = digest(raw)
+            self.put(report)
+
+        save()
+        self.assertEqual(self.plan.status("M1-06")[0], "DONE")
+        for field, value in (("revision", "another"), ("findings", {}), ("final", "approved"),
+                             ("reviewed_at", "2026-12-27T01:00:00+00:00"), ("reviewed_at", "bad")):
+            old = review[field]
+            review[field] = value
+            save()
+            self.assertEqual(self.plan.status("M1-06")[0], "INVALID")
+            review[field] = old
+        mandate["tasks"] = {}
+        save()
+        self.assertEqual(self.plan.status("M1-06")[0], "INVALID")
+        (reviews / "mandate.json").unlink()
+        self.assertEqual(self.plan.status("M1-06")[0], "INVALID")
 
     def test_replacing_an_accepted_input_invalidates_descendants(self):
         for name in self.plan.order:

@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import dataclass
+from datetime import datetime
 from graphlib import TopologicalSorter
 import hashlib
 import json
@@ -88,7 +89,41 @@ def check_rows(rows, ids, allowed):
     return statuses
 
 
-def evaluate(spec, task, inputs, report):
+def check_delegation(root, spec, report):
+    """Read dated evidence only. An Agent must never be recorded as a human reviewer."""
+    def evidence(name, field):
+        try:
+            raw = (root / "reviews" / f"{name}.json").read_bytes()
+        except OSError as exc:
+            raise ValueError("缺少委托或复核记录") from exc
+        require(digest(raw) == report.get(field), "委托或复核记录已变化")
+        obj = json.loads(raw, object_pairs_hook=unique_object)
+        require(isinstance(obj, dict), "复核记录无效")
+        return obj
+
+    def timestamp(value):
+        require(text(value), "缺少委托时间")
+        date = datetime.fromisoformat(value)
+        require(date.tzinfo is not None, "缺少时区")
+        return date
+
+    task = report["task"]
+    grant = evidence("mandate", "mandate")
+    review = evidence(task, "review")
+    require(spec.human and grant.get("author") == "user" and text(grant.get("instruction"))
+            and isinstance(grant.get("tasks"), dict)
+            and grant["tasks"].get(task) == spec.version, "未获本版 SDD 复核授权")
+    require(timestamp(grant.get("starts")) <= timestamp(review.get("reviewed_at"))
+            <= timestamp(grant.get("ends")), "复核不在授权时段内")
+    require(all(review.get(key) == report[key] for key in
+                ("task", "reviewer", "revision", "inputs", "spec", "verdict"))
+            and review.get("final") == "pending_user", "复核对象或结论与委托不符")
+    findings = review.get("findings")
+    require(isinstance(findings, dict) and set(findings) == set(spec.criteria)
+            and all(map(text, findings.values())), "缺少逐项复核依据")
+
+
+def evaluate(spec, task, inputs, report, root=ROOT):
     require(isinstance(report, dict) and report.get("task") == task, "报告任务不匹配")
     require(report.get("spec") == spec.version, "SDD 已变化")
     require(report.get("inputs") == inputs, "前驱报告缺失或已变化")
@@ -106,16 +141,20 @@ def evaluate(spec, task, inputs, report):
         return "REJECTED", "验收未通过"
     if checks != {"passed"} or verdict != "accepted":
         return "GREEN", "测试全绿，待验收"
-    require(text(report.get("reviewer")) and report.get("reviewer_type") in ("tool", "human"),
-            "缺少验收人或验收工具")
-    require(not spec.human or report["reviewer_type"] == "human", "此任务需要人工验收")
+    require(text(report.get("reviewer")), "缺少验收主体")
+    delegated = report.get("reviewer_type") == "delegated_agent"
+    if delegated:
+        check_delegation(root, spec, report)
+    else:
+        require(report.get("reviewer_type") in ("tool", "human"), "缺少验收人或验收工具")
+        require(not spec.human or report["reviewer_type"] == "human", "此任务需要人工验收")
     handoff = report.get("handoff")
     require(isinstance(handoff, dict) and text(handoff.get("result")), "缺少实际结果")
     outputs = handoff.get("outputs")
     require(isinstance(outputs, dict) and set(outputs) == set(spec.outputs)
             and all(map(text, outputs.values())), "下文资源缺失或不符")
     names(handoff.get("limits"), "限制", allow_empty=True)
-    return "DONE", "验收合格，交付齐全"
+    return "DONE", "受托复核通过，待用户最终验收" if delegated else "验收合格，交付齐全"
 
 
 class Plan:
@@ -151,7 +190,7 @@ class Plan:
             try:
                 raw = (self.root / "reports" / f"{task}.json").read_bytes()
                 report = json.loads(raw, object_pairs_hook=unique_object)
-                status, detail = evaluate(self.specs[task], task, inputs, report)
+                status, detail = evaluate(self.specs[task], task, inputs, report, self.root)
                 fingerprint = digest(raw)
             except FileNotFoundError:
                 status, detail = "READY", "可进入准备，没有当前报告"
