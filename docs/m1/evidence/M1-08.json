@@ -1,0 +1,714 @@
+{
+  "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+  "rule": "baseline/1",
+  "coverage": [
+    {
+      "path": "LICENSE",
+      "version": "ed43975fbdc3084195eb94723b5f6df44eeeed1cdda7db0c7121edf5d84569ab",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "no numbered statements, retained for review"
+    },
+    {
+      "path": "README.md",
+      "version": "2040b5998a1b8c6d3cc8d8ec85f1697fdd15695d663fcb8204b3108cf2bf9536",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "no numbered statements, retained for review"
+    },
+    {
+      "path": "docs/design-principles.md",
+      "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "document",
+      "state": "located",
+      "reason": "located statements and declared scenario tables"
+    },
+    {
+      "path": "docs/domain-model.md",
+      "version": "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "no numbered statements, retained for review"
+    },
+    {
+      "path": "docs/engineering-design.md",
+      "version": "5d789fbfdfbdbac332db09a1ca57a401f117fe6fe048f8b42e946d4ed8cbc3f0",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "no numbered statements, retained for review"
+    },
+    {
+      "path": "docs/mvp.md",
+      "version": "27df2ca0060131b83a51c4acdf3d3daebc3c041985d65a35e59489ca3649c5e1",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "no numbered statements, retained for review"
+    },
+    {
+      "path": "docs/requirements.md",
+      "version": "b1b2a84fda313faf64c5a0619f453eefaae2540f454363146b937020f7e13dc4",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "document",
+      "state": "located",
+      "reason": "located statements and declared scenario tables"
+    },
+    {
+      "path": "docs/research/domain-model-validation.md",
+      "version": "88d189c71bc24f52102ff3664a7c79f5d854e94b5c252602aca803b724e28b60",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "research only, no product verdict"
+    },
+    {
+      "path": "docs/research/openspec.md",
+      "version": "34ccfc502c58a4ed774b0e663d84fc8aa5d0b674ab07e9e83df032df21194df2",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "reference",
+      "state": "registered",
+      "reason": "research only, no product verdict"
+    },
+    {
+      "path": "docs/research/verify_context.py",
+      "version": "f90eaf64e2f4fafe4605758ec936ebad9137d9d65d48deddf38be314fcbf5217",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "script",
+      "state": "registered",
+      "reason": "not run, no observation"
+    },
+    {
+      "path": "docs/research/verify_journal.py",
+      "version": "ff2b924ce63a990de703c6e7ebd6dbf1fce9d65c4391931aad7d11a5795232dd",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "script",
+      "state": "registered",
+      "reason": "not run, no observation"
+    },
+    {
+      "path": "docs/research/verify_model.py",
+      "version": "3b38616109bb1d93513b780325afe0cb6aca1c79630caf56a27817183c632c76",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "script",
+      "state": "registered",
+      "reason": "not run, no observation"
+    },
+    {
+      "path": "docs/research/verify_replay.py",
+      "version": "5d826507d275f4deb6629ed43426849b0a79b7ac98fb59426dbacdb595c28536",
+      "commit": "8f6744ce55e024d9f5dbc5153a21151fb90f096bfbbe2878c587cda7562b8d03",
+      "role": "script",
+      "state": "registered",
+      "reason": "not run, no observation"
+    }
+  ],
+  "records": [
+    {
+      "id": "P01",
+      "status": "adopted",
+      "title": "需求中心原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        21,
+        27
+      ],
+      "requirements": [],
+      "value_digest": "8ef2e5baa54275bb5f72b830bdf11ea314f554d5c6f2f21115d37c58fb169217"
+    },
+    {
+      "id": "P02",
+      "status": "adopted",
+      "title": "尺度一致原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        29,
+        35
+      ],
+      "requirements": [],
+      "value_digest": "8c4fa52d775419868e031ee4fceceded740eca3de99d88e1287aa0ce3bef7c2a"
+    },
+    {
+      "id": "P03",
+      "status": "adopted",
+      "title": "关系明确原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        37,
+        43
+      ],
+      "requirements": [],
+      "value_digest": "dd14bd54461bb3fa535ca38ac82c054628e392704fe20798c1f98d0b153875da"
+    },
+    {
+      "id": "P04",
+      "status": "adopted",
+      "title": "信息可追溯原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        47,
+        53
+      ],
+      "requirements": [],
+      "value_digest": "5ff5d21d210d04b6171bcd4ce6c190bf8130382e0188e3ff4131bf5459e68384"
+    },
+    {
+      "id": "P05",
+      "status": "adopted",
+      "title": "按尺度消费原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        55,
+        61
+      ],
+      "requirements": [],
+      "value_digest": "bd64b72bc89c989a7105969bfcbba2f00c27ca34fc022f396b88911dbffcaf87"
+    },
+    {
+      "id": "P06",
+      "status": "adopted",
+      "title": "局部变化原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        63,
+        69
+      ],
+      "requirements": [],
+      "value_digest": "483f1c44532e90c648e71a95b9e8f129b643534e513d4b113aee493ba30d0e9c"
+    },
+    {
+      "id": "P07",
+      "status": "adopted",
+      "title": "组合完整性原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        71,
+        77
+      ],
+      "requirements": [],
+      "value_digest": "010b4b02a8e1f70275c588e499e711b78a71923d8bfcbd60d9d5cb254ab66480"
+    },
+    {
+      "id": "P08",
+      "status": "adopted",
+      "title": "成果对照原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        81,
+        87
+      ],
+      "requirements": [],
+      "value_digest": "f56b4e923488c45bbdc2ef98b9704c9f225e31234b250f1df8aedc4c75debfb1"
+    },
+    {
+      "id": "P09",
+      "status": "adopted",
+      "title": "独立演进原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        89,
+        95
+      ],
+      "requirements": [],
+      "value_digest": "419e611839ff2bb8eeaccd844451bd2bcbbff7846fb94e0468c710c2fa5615c6"
+    },
+    {
+      "id": "P10",
+      "status": "adopted",
+      "title": "最小充分模型原则",
+      "path": "docs/design-principles.md",
+      "lines": [
+        97,
+        103
+      ],
+      "requirements": [],
+      "value_digest": "2e132b619c5f1a44673b153f7d452650736529248e3ddcb1297d4d53cd0ffab3"
+    },
+    {
+      "id": "R01",
+      "status": "recorded",
+      "title": "收集资料并提取参考知识",
+      "path": "docs/requirements.md",
+      "lines": [
+        55,
+        69
+      ],
+      "requirements": [],
+      "value_digest": "13075ae4ae524448f266ac0b2e2f22db5355aca0ab484a2d95776eecabb642c3"
+    },
+    {
+      "id": "R02",
+      "status": "recorded",
+      "title": "从意图形成可复核的需求点",
+      "path": "docs/requirements.md",
+      "lines": [
+        71,
+        85
+      ],
+      "requirements": [],
+      "value_digest": "a769ce9d014a19c7068ab8f64a4818efc18eb2199dcc61195708e03226a46e28"
+    },
+    {
+      "id": "R03",
+      "status": "recorded",
+      "title": "将需求落实为有边界的任务",
+      "path": "docs/requirements.md",
+      "lines": [
+        87,
+        93
+      ],
+      "requirements": [],
+      "value_digest": "eeb22e05bb304bd456c81a69a41008e9afb82442ec48eede5de1999aca051957"
+    },
+    {
+      "id": "R04",
+      "status": "recorded",
+      "title": "管理修订、变更与影响范围",
+      "path": "docs/requirements.md",
+      "lines": [
+        95,
+        113
+      ],
+      "requirements": [],
+      "value_digest": "b5eaff117f4feff74441863c141a7346e0bf545798c4ae304d611ba2aded6b41"
+    },
+    {
+      "id": "R05",
+      "status": "recorded",
+      "title": "对照目标、成果与验收证据",
+      "path": "docs/requirements.md",
+      "lines": [
+        115,
+        121
+      ],
+      "requirements": [],
+      "value_digest": "b89279f1a439757f7360940209dd76dbbe8ffdd49041948ff0444da260b8dba0"
+    },
+    {
+      "id": "R06",
+      "status": "recorded",
+      "title": "为不同工作提供相应的上下文",
+      "path": "docs/requirements.md",
+      "lines": [
+        123,
+        132
+      ],
+      "requirements": [],
+      "value_digest": "21e569dd5624e1d5f353cb4dd2b11c56c700497421766ea91d20011abc61c20e"
+    },
+    {
+      "id": "R07",
+      "status": "recorded",
+      "title": "支持分支预览和合并后的权威视图",
+      "path": "docs/requirements.md",
+      "lines": [
+        134,
+        142
+      ],
+      "requirements": [],
+      "value_digest": "a331693da5b3165eed0cac7ea3849167bc1be046d125f8191d55dd07e5fbca2e"
+    },
+    {
+      "id": "R08",
+      "status": "recorded",
+      "title": "支持追溯、重建和重新加工",
+      "path": "docs/requirements.md",
+      "lines": [
+        144,
+        148
+      ],
+      "requirements": [],
+      "value_digest": "a3734c881282e9225d8282fe9bc2961feba7e6ec6f4b277a351ac822d684a17e"
+    },
+    {
+      "id": "R09",
+      "status": "recorded",
+      "title": "接管项目并持续整理",
+      "path": "docs/requirements.md",
+      "lines": [
+        150,
+        164
+      ],
+      "requirements": [],
+      "value_digest": "1d9ee8945a315e8ecd1f1760eb523bf8e474b11fc26e833c876ed0a7cadb00d3"
+    },
+    {
+      "id": "R10",
+      "status": "recorded",
+      "title": "记录冲突、阻止后续操作并恢复",
+      "path": "docs/requirements.md",
+      "lines": [
+        166,
+        180
+      ],
+      "requirements": [],
+      "value_digest": "dc9f9e82c7cb650bee22434c7d9830e835997d7b0852a8753450660dd12d7b8b"
+    },
+    {
+      "id": "scenario-00b5c55d013e9bfc14ba1a5b",
+      "status": "expected",
+      "title": "空项目接管后，在两个分支分别整理同一项需求",
+      "path": "docs/requirements.md",
+      "lines": [
+        199,
+        199
+      ],
+      "requirements": [
+        "R02",
+        "R07",
+        "R09"
+      ],
+      "value_digest": "e59f31dee3be9cfd54881a1dc2610c26a30a3410e5725ecfe6ed9119b41191b3"
+    },
+    {
+      "id": "scenario-1498292f60e34bf781d0db79",
+      "status": "expected",
+      "title": "网页端默认值由 30 天改为 7 天，已确认并保存但未提交。在同一工作树和仍停留在原版本的另一工作树分别开启新会话",
+      "path": "docs/requirements.md",
+      "lines": [
+        200,
+        200
+      ],
+      "requirements": [
+        "R02",
+        "R06",
+        "R07"
+      ],
+      "value_digest": "e0895d0905b0da65ad83ea4e6c417fccbefdd4b941d7d2a1c4fd8bd1759da811"
+    },
+    {
+      "id": "scenario-394eb816549b5602599fae03",
+      "status": "expected",
+      "title": "已有项目从空白记录复刻到主线稳定态，随后合入接管前的旧分支",
+      "path": "docs/requirements.md",
+      "lines": [
+        198,
+        198
+      ],
+      "requirements": [
+        "R04",
+        "R07",
+        "R09"
+      ],
+      "value_digest": "e32a4607562416070e68264de9c4bc03e05fad864a1145872fd430f5954b0926"
+    },
+    {
+      "id": "scenario-3fec732844db6163ea81bb58",
+      "status": "expected",
+      "title": "分别从仓库和聊天提供一份明确要求把网页端默认值从 30 天改为 7 天的文档，请 Agent 解析",
+      "path": "docs/requirements.md",
+      "lines": [
+        202,
+        202
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R04"
+      ],
+      "value_digest": "8fa0b90ef550a2d4c434d67a6cdff4d08eb81b03c526535cd2704a8f51743229"
+    },
+    {
+      "id": "scenario-4eb5350296bf4545eda0ccfa",
+      "status": "expected",
+      "title": "将 30 天误改为 7 天，随后纠正为 30 天，再废弃需求",
+      "path": "docs/requirements.md",
+      "lines": [
+        228,
+        228
+      ],
+      "requirements": [
+        "R04",
+        "R05",
+        "R08"
+      ],
+      "value_digest": "bef02090f3ff90671f997e19354c7e7629a9288dea76d65d18af438778047e94"
+    },
+    {
+      "id": "scenario-503d766e8b36eee3584ce001",
+      "status": "expected",
+      "title": "同一论文先变更排版，随后修正一条被引用结论的适用条件",
+      "path": "docs/requirements.md",
+      "lines": [
+        204,
+        204
+      ],
+      "requirements": [
+        "R01",
+        "R04",
+        "R08"
+      ],
+      "value_digest": "938c0b5d036ba36a16648364465e86dba896b425c84b67001edd68d9f34a5557"
+    },
+    {
+      "id": "scenario-6055a24029729ddc80d9337d",
+      "status": "expected",
+      "title": "需求已确认，Agent 提交计划，审阅者要求保留共享配置不变",
+      "path": "docs/requirements.md",
+      "lines": [
+        210,
+        210
+      ],
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "value_digest": "6b76b7f1fe00e9520c2aa28ce263eed65b4f353fa3fb8e62847f2606ee4c7ecf"
+    },
+    {
+      "id": "scenario-61b7bed268e4ac10f16b9b3c",
+      "status": "expected",
+      "title": "工作树在合并后、CI 报告冲突前检出，随后尝试执行依赖争议事实的任务",
+      "path": "docs/requirements.md",
+      "lines": [
+        226,
+        226
+      ],
+      "requirements": [
+        "R07",
+        "R10"
+      ],
+      "value_digest": "da895ec9789d273c6394e2985225186e7b3e7177c76e254a42ebd1ec4e62f4a7"
+    },
+    {
+      "id": "scenario-627a7c6bd7d475427ce1290d",
+      "status": "expected",
+      "title": "分支预览同时要求展示当前分支内容、保护主分支。Agent 为两项条件分别规划任务",
+      "path": "docs/requirements.md",
+      "lines": [
+        214,
+        214
+      ],
+      "requirements": [
+        "R03",
+        "R04"
+      ],
+      "value_digest": "042bae5830695a092f3c4a0abfcb1df465bb673bb7451ad3d0eedb10d3fd1852"
+    },
+    {
+      "id": "scenario-731e9d19888d5bd075ee1316",
+      "status": "expected",
+      "title": "从两端均为 30 天的共同版本出发，两个分支分别确认独立修改，交换合入父分支的顺序",
+      "path": "docs/requirements.md",
+      "lines": [
+        225,
+        225
+      ],
+      "requirements": [
+        "R04",
+        "R07",
+        "R10"
+      ],
+      "value_digest": "40fa33e080850a0eccea85ac9832c7dba47797a2a3a47fadd45996eeb00f46a7"
+    },
+    {
+      "id": "scenario-8619cae510a60a22d00c91f5",
+      "status": "expected",
+      "title": "切换分支、重新渲染，再用新 Skill 处理旧材料",
+      "path": "docs/requirements.md",
+      "lines": [
+        230,
+        230
+      ],
+      "requirements": [
+        "R05",
+        "R07",
+        "R08"
+      ],
+      "value_digest": "9de3a0f6e63221f567e846de47206d1daa5ced2c96e2f6e6eb7ccc9a4a41139e"
+    },
+    {
+      "id": "scenario-927cb97ad7e195b19b0612c2",
+      "status": "expected",
+      "title": "Agent 正按 7 天的需求实施时，用户确认改为 14 天",
+      "path": "docs/requirements.md",
+      "lines": [
+        211,
+        211
+      ],
+      "requirements": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "value_digest": "b86f868f2409c1549fe73960dfa32c439ece7d5bec11cc56862c71dd31f60ee8"
+    },
+    {
+      "id": "scenario-a09b001426df170d1e231a4d",
+      "status": "expected",
+      "title": "固定局部任务，先增加无关资料，再增加一项依赖旧规则的测试",
+      "path": "docs/requirements.md",
+      "lines": [
+        218,
+        218
+      ],
+      "requirements": [
+        "R04",
+        "R06"
+      ],
+      "value_digest": "0ddd05417ca5353fd0f1f9eed34ec011802f80a6bbf7816dd5571625a2ee623e"
+    },
+    {
+      "id": "scenario-b78f1871a4fee0ea03cdbdf6",
+      "status": "expected",
+      "title": "清理两份分析草稿，其中一份通过中间结论被历史权威版本引用",
+      "path": "docs/requirements.md",
+      "lines": [
+        229,
+        229
+      ],
+      "requirements": [
+        "R04",
+        "R08"
+      ],
+      "value_digest": "24eb266e41c6c4e7610cbed358299243881f5ed1995a67739f0932cb7837107b"
+    },
+    {
+      "id": "scenario-b9d3b5ef757839fd4bf914bd",
+      "status": "expected",
+      "title": "合并后出现一份未关联的文档，两项活跃修改指向同一事实",
+      "path": "docs/requirements.md",
+      "lines": [
+        224,
+        224
+      ],
+      "requirements": [
+        "R02",
+        "R07",
+        "R09"
+      ],
+      "value_digest": "cdb21fac9d283fcc0db520c4915e5200b1eacce504e3b1afae5de79367fa52b0"
+    },
+    {
+      "id": "scenario-bab7ac262cc737b429631c3b",
+      "status": "expected",
+      "title": "用户指出分支预览的隔离范围不清，澄清后在原需求中补充说明",
+      "path": "docs/requirements.md",
+      "lines": [
+        215,
+        215
+      ],
+      "requirements": [
+        "R02",
+        "R04"
+      ],
+      "value_digest": "704368caf95bc8590467afaa3b58b919a013b28b6a53c36c2bd1f2e9e952c20c"
+    },
+    {
+      "id": "scenario-c22a7bb36457502abc5c2ecb",
+      "status": "expected",
+      "title": "更新原始文档，将一条需求的网页端默认值从 30 天修订为 7 天，保留基于旧版的任务分析",
+      "path": "docs/requirements.md",
+      "lines": [
+        217,
+        217
+      ],
+      "requirements": [
+        "R04",
+        "R07",
+        "R08"
+      ],
+      "value_digest": "0d22e50d53f1d233a8597f53a036118a54f11c613c41f4f2f224d8ce10b35f1e"
+    },
+    {
+      "id": "scenario-c6a0c79235907d293d6e8f57",
+      "status": "expected",
+      "title": "报表须默认显示最近七天，且日期提示要易懂。日期范围测试通过，尚无人评价提示",
+      "path": "docs/requirements.md",
+      "lines": [
+        212,
+        212
+      ],
+      "requirements": [
+        "R05"
+      ],
+      "value_digest": "4b76e4605fe9759c69d7711610d601a7c42b963f47b8cabbb4398dbef06f5d86"
+    },
+    {
+      "id": "scenario-e6abe8a70a90f14bb19f8f7a",
+      "status": "expected",
+      "title": "强制绕过检查写入冲突记录，换一个工作树发起验收",
+      "path": "docs/requirements.md",
+      "lines": [
+        227,
+        227
+      ],
+      "requirements": [
+        "R05",
+        "R07",
+        "R10"
+      ],
+      "value_digest": "805616fc5c056e2dde60efb9c75e2708b7baccb3c21c13e474d799985d593fb9"
+    },
+    {
+      "id": "scenario-eefebdde1033f1b42219c399",
+      "status": "expected",
+      "title": "用户在聊天中只发一份参考文件和一个链接，稍后讨论可能的改进",
+      "path": "docs/requirements.md",
+      "lines": [
+        201,
+        201
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R08"
+      ],
+      "value_digest": "0aab5c1c9a347c2959e03eaaa8712f6ecfbb380077b6b34e4de0d00e0501356f"
+    },
+    {
+      "id": "scenario-f69f4aa2374cc3da9fd61965",
+      "status": "expected",
+      "title": "用户明确要求并确认将分支预览拆成展示与隔离两项，只验证展示",
+      "path": "docs/requirements.md",
+      "lines": [
+        216,
+        216
+      ],
+      "requirements": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "value_digest": "3b9bdcead9ba4348f804a73c4d89cb87fae88370729bcb0d61acd968908e8340"
+    },
+    {
+      "id": "scenario-f8d28d1338ad728bf86493a3",
+      "status": "expected",
+      "title": "把贯穿示例交给新会话，并增加大量过期的网页端说明",
+      "path": "docs/requirements.md",
+      "lines": [
+        213,
+        213
+      ],
+      "requirements": [
+        "R02",
+        "R03",
+        "R06"
+      ],
+      "value_digest": "68546a83414e3367f7d897e32c3cd47777e055dcac220d5f5c87183c52e593cd"
+    },
+    {
+      "id": "scenario-fa4875a8796e586f84eb2c8b",
+      "status": "expected",
+      "title": "分支预览意图附带一篇论文和一个交互参考链接",
+      "path": "docs/requirements.md",
+      "lines": [
+        203,
+        203
+      ],
+      "requirements": [
+        "R01",
+        "R02"
+      ],
+      "value_digest": "0257e72391bbd1f1388c5433272f88861cb993e994cb6b348fd20489afaf3ba1"
+    }
+  ],
+  "unverified_scenarios": 23,
+  "references": 46,
+  "snapshot_digest": "771ca645c02ec9edcd20787ae71e1b4665161b3d7b8e66ef45030cd4b290a68f"
+}

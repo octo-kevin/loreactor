@@ -14,6 +14,7 @@ from .journal import Journal
 from .batches import export
 from .restore import inspect_ref, restore_ref
 from .replay import replay, RULE as REPLAY_RULE
+from .baseline import baseline
 
 
 def main():
@@ -61,6 +62,12 @@ def main():
     reconstruct.add_argument("--notes", action="store_true", help="read per-commit Agent notes from stdin")
     reconstruct.set_defaults(run=lambda args: replay(
         args.ref, rule=args.rule, notes=loads(sys.stdin.buffer.read()) if args.notes else None))
+
+    frozen = commands.add_parser("baseline", help="read a single stable-state tree independently")
+    frozen.add_argument("--ref", required=True)
+    frozen.add_argument("--supplements", action="store_true", help="read supplemental sources from stdin")
+    frozen.set_defaults(run=lambda args: baseline(
+        args.ref, supplements=loads(sys.stdin.buffer.read()) if args.supplements else ()))
 
     args = cli.parse_args()
     try:
