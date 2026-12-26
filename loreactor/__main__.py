@@ -19,6 +19,7 @@ from .baseline import baseline
 from .compare import compare
 from .review import begin, read_local, select_review, submit
 from .check import check as check_intake
+from .render import render
 
 
 def main():
@@ -103,6 +104,16 @@ def main():
     target.add_argument("--ref")
     gate.add_argument("--batch", action="append", help="select a sealed local batch for staging")
     gate.set_defaults(run=lambda args: check_intake(ref=args.ref, staged=args.staged, batches=args.batch))
+
+    view = commands.add_parser("render", help="write checked Markdown to a dedicated output directory")
+    source = view.add_mutually_exclusive_group(required=True)
+    source.add_argument("--ref")
+    source.add_argument("--staged", action="store_true")
+    view.add_argument("--output", type=Path, required=True)
+    view.add_argument("--checked", type=Path, help="require the supplied check result to match")
+    view.set_defaults(run=lambda args: render(
+        args.output, ref=args.ref, staged=args.staged,
+        checked=loads(args.checked.read_bytes()) if args.checked else None))
 
     args = cli.parse_args()
     try:
