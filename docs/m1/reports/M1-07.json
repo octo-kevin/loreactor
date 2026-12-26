@@ -6,16 +6,16 @@
     "M1-03": "226a4f1eebf38b18065e45e76368e87e93af9da70888b676f83b6b5ac5f5f062",
     "M1-06": "48cbb1fb5638be5d1d5f70e026583f609f20f0afa2fd8daba8231066d6a8e46d"
   },
-  "revision": "abdb5b98fa30867f9d981e61fc9e9eaa341c8f9996fe1800672c1aebf92e25ef",
+  "revision": "6f49bfe8980dedbb009cfa0bfecb61d8e5369dd4b522eb810a0e2c5a72f63612",
   "command": "python3 -B docs/m1/tdd/M1-07.py && python3 -B docs/m1/acceptance/replay_history.py",
   "tdd": {
     "T01": {
       "status": "green",
-      "evidence": "拒绝引用未来原文。逐步输入中先出现旧规则，新规则只在相应变更出现。"
+      "evidence": "拒绝引用未来原文。逐步输入中先出现旧规则，新规则只在相应变更出现。 附件按 Git 对象换版，排除围栏示例、无关表格和否定句中的采纳措辞。"
     },
     "T02": {
       "status": "green",
-      "evidence": "两方引用和 R03、R04 影响均保留。互斥项、证据缺口与不可读附件不阻断 R09。任务资料保持整份关联。"
+      "evidence": "两方引用和 R03、R04 影响均保留。互斥项、证据缺口与不可读附件不阻断 R09。任务资料保持整份关联。 同一页两项竞争记录均传给下一步，后续更新按组替换。"
     },
     "T03": {
       "status": "green",
@@ -29,7 +29,7 @@
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "7/7 通过。python3 -B docs/m1/acceptance/replay_history.py 在隔离副本处理 8f6744c 的 14 步、13 份终点资料。可核实 R04 从 cac2356 第 61–71 行的一般拆分，到 b6d6890 第 95–111 行由 Agent 提议，到 aaf05b2 第 95–113 行要求先澄清且拆分须确认。R03 允许独立分任务。两者分别管理目标和工作是复盘解释，Git 缺原始逐次审批对话，未据此追认。"
+      "evidence": "10/10 通过。python3 -B docs/m1/acceptance/replay_history.py 在隔离副本处理 8f6744c 的 14 步、13 份终点资料。可核实 R04 从 cac2356 第 61–71 行的一般拆分，到 b6d6890 第 95–111 行由 Agent 提议，到 aaf05b2 第 95–113 行要求先澄清且拆分须确认。R03 允许独立分任务。两者分别管理目标和工作是复盘解释，Git 缺原始逐次审批对话，未据此追认。 另在 9989f9e 空副本逐一核对 42 个任务附件对象，新旧六组均能追溯。"
     },
     "A02": {
       "status": "passed",
@@ -42,7 +42,7 @@
   "handoff": {
     "result": "按主线资料的实际增量保存修订与出处，历史争议单独追踪，不发布权威结论。",
     "outputs": {
-      "replay": "python3 -B -m loreactor replay --ref 8f6744c [--rule replay/1]。可加 --notes 从 stdin 读按完整提交分组的 Agent 判断。相同输入、提取规则和注记重跑可接续。",
+      "replay": "python3 -B -m loreactor replay --ref 8f6744c [--rule replay/2]。可加 --notes 从 stdin 读按完整提交分组的 Agent 判断。相同输入、提取规则和注记重跑可接续。",
       "history_state": "loreactor.replay.replay(ref, repo, notes=...) 返回 channel=history、run、steps、facts、coverage、issues、gaps 等。history_state(Journal(repo).all(), run) 只读还原。history.step 引用 history.document 的实际修订及出处。"
     },
     "limits": [
@@ -50,7 +50,7 @@
     ]
   },
   "red": {
-    "revision": "a1814f00ce770fe7b69a5cf8c97efcd93eecb31a983310de5e85df3bbfdc1fad",
-    "observed": "最初 5 项均缺少 loreactor.replay 模块。T02 追加的附件断言发现错误关联正文示例以及未读关键附件中断，均已修复。"
+    "revision": "11d19f6e497159a0b3b2fb9222ddd94c8a51494bbc8c10789823fff2fc7afdc0",
+    "observed": "9989f9e 实际接管找到 6 处 TDD 文件版本落后。docs/m1/evidence/intake-blocked.json 保存双方位置。补测 3 项均失败，分别为附件版本、正文与示例混淆、同页竞争规则丢失。首轮红灯和报告保留在 6c8af4b。"
   }
 }
