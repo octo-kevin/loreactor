@@ -1,0 +1,50 @@
+{
+  "task": "M1-03",
+  "spec": "9cf21c56e92bc47f10c9b40a8fe09b9973da6b6f0e746c8761830cd3e9147b8c",
+  "inputs": {
+    "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c"
+  },
+  "revision": "7af6dcbbe34d8f5138590f6654edea68acc74965ec71da9fce4831e5430a8448",
+  "command": "python3 -B docs/m1/tdd/M1-03.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "同 ID 同内容重试仅 1 条，异文使整组回滚且进度不变。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "SQLite 触发器中断和两个工作树的子进程强制退出均回滚记录、反向引用索引和进度。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "切换输入、规则和工作树均独立。另一路径指向已有工具目录时拒绝写入。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "同 HEAD 的两条操作保留 start 和 r1 两个业务基线及来源。分离 HEAD 时分支为空。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "6/6 通过。test_T02_A01 在两个 worktree 分别写入不同内容，进程中断后各自恢复到进度 1，重复追加后均为进度 2 和两条待导出操作，git status --porcelain 为空。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "用工作树内 SQLite 原子追加带出处的操作和恢复点。",
+    "outputs": {
+      "journal": "loreactor.journal.Journal(repo) 得到 j。row=j.operation('a','note',{'value':1}, baseline=None, refs=[], sources=[]) 记录 op_id、kind、content、change_id、前版及 branch/head。j.append([row]) 按规范 JSON 幂等。j.all()、j.pending() 和 j.referrers('a') 查记录及引用。CLI append 读单条 JSON，journal --pending 查未导出。",
+      "checkpoint": "j.append(rows, checkpoint=(fixed_input, rule, count)) 同事务推进，j.progress(fixed_input, rule) 默认 0，重开后从成功计数继续。"
+    },
+    "limits": [
+      "本地库和进度不随 Git 共享。只在 SQLite 内的记录须先导出才能由 Git 恢复。"
+    ]
+  },
+  "red": {
+    "revision": "398e423bebd08384eae2f87bcf8b0d7c439046fa056f347c111a77af8f30004c",
+    "observed": "5 个初始测试均在导入尚未实现的 loreactor.journal 时失败。另加进程中断验收。"
+  }
+}
