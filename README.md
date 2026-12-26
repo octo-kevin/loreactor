@@ -8,4 +8,6 @@ Loreactor 正在设计一套以需求点为中心的轻量级项目知识管理�
 
 - [需求分析](docs/requirements.md)整理产品目标、首版验证场景和待决问题。
 - [设计原则](docs/design-principles.md)记录已采纳的十条原则、理由和验证方法。
+- [领域模型](docs/domain-model.md)说明需求点、知识、变更、决策和交付之间的关系。
+- [模型验证](docs/research/domain-model-validation.md)用 Loreactor 的需求历史和 Git 工作树实验检查模型的适用边界。
 - [OpenSpec 调研](docs/research/openspec.md)对照主规格与交付行为，复盘五组并行变更实验。
