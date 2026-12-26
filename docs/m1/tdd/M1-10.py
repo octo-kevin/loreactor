@@ -138,6 +138,58 @@ class ReviewCases(RepoCase):
         self.assertEqual(self.status()["resolved"][0]["kept"], ["second"])
         self.assertIn(old, [r["op_id"] for r in self.book.all()])
 
+    def test_T01_choose_correct_attachment_even_if_task_metadata_are_identical(self):
+        for folder in ("one", "two"):
+            self.put(folder + "/specs/S-10.md", "# S-10\n\nR04\n\n" + folder)
+        head = self.commit()
+        review = begin(self.repo, {})
+        issue, = self.status(review)["unresolved"]
+        self.assertEqual(issue["field"], "attachment")
+        decision = self.api.decide(self.book, **approval(issue, "second"))
+        self.api.recheck(self.book, decision, verdict="passed", reviewer="fixture", evidence="check file two")
+        status = self.status(review)
+        approved, = [i for i in status["approved"] if i["kind"] == "attachment"]
+        self.assertEqual(approved["source"]["path"], "two/specs/S-10.md")
+        self.assertEqual(approved["source"]["version"], self.git("rev-parse", head + ":two/specs/S-10.md"))
+
+    def test_T02_coexisting_attachments_retain_independent_sources(self):
+        for folder in ("one", "two"):
+            self.put(folder + "/specs/S-10.md", "# S-10\n\nR04\n\n" + folder)
+        self.commit()
+        review = begin(self.repo, {})
+        issue, = self.status(review)["unresolved"]
+        pass_review(self.book, issue)
+        status = self.status(review)
+        self.assertEqual(len(status["resolved"][0]["kept"]), 2)
+        paths = [i["source"]["path"] for i in status["approved"] if i["kind"] == "attachment"]
+        self.assertCountEqual(paths, ["one/specs/S-10.md", "two/specs/S-10.md"])
+
+    def test_T04_coexist_one_field_does_not_restore_a_rejected_title(self):
+        history = replay("HEAD", self.repo, notes=self.notes)
+        end = baseline("HEAD", self.repo)
+        end["facts"][0]["value"].update(title="rejected title", rules=["other rule"])
+        key = self.api.begin(self.book, history, end)
+        for item in self.status(key)["unresolved"]:
+            choice = "history" if item["field"] == "title" else "coexist"
+            decision = self.api.decide(self.book, **approval(item, choice))
+            self.api.recheck(self.book, decision, verdict="passed", reviewer="fixture", evidence="read both")
+        values = [item["value"] for item in self.status(key)["approved"]]
+        self.assertCountEqual(values, [{"title": "Rule", "rules": [v]} for v in ("second", "other rule")])
+
+    def test_T04_claim_resolution_must_not_drop_the_documented_requirement(self):
+        for notes in self.notes.values():
+            for note in notes:
+                note["target"] = "R04"
+                note["scope"] = "project"
+        self.notes = {k: v[:1] for k, v in self.notes.items()}
+        self.put("further", "unrelated")
+        self.commit()
+        review = begin(self.repo, self.notes)
+        for issue in self.status(review)["unresolved"]:
+            decision = self.api.decide(self.book, **approval(issue, "second"))
+            self.api.recheck(self.book, decision, verdict="passed", reviewer="fixture", evidence="check facts")
+        self.assertEqual([f["id"] for f in self.status(review)["approved"]], ["R04"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
