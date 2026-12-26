@@ -17,6 +17,7 @@ from .restore import inspect_ref, restore_ref
 from .replay import replay, RULE as REPLAY_RULE
 from .baseline import baseline
 from .compare import compare
+from .review import begin, read_local, select_review, submit
 
 
 def main():
@@ -78,6 +79,22 @@ def main():
     diff.set_defaults(run=lambda args: compare(
         loads(args.history.read_bytes()), loads(args.baseline.read_bytes()),
         explanations=loads(args.explanations.read_bytes()) if args.explanations else ()))
+
+    reconcile = commands.add_parser("reconcile", help="record the comparison and its unresolved conflicts")
+    reconcile.add_argument("--history", type=Path, required=True)
+    reconcile.add_argument("--baseline", type=Path, required=True)
+    reconcile.add_argument("--explanations", type=Path)
+    reconcile.set_defaults(run=lambda args: {"review": begin(
+        Journal(), loads(args.history.read_bytes()), loads(args.baseline.read_bytes()),
+        explanations=loads(args.explanations.read_bytes()) if args.explanations else ())})
+
+    for name in ("decide", "recheck"):
+        action = commands.add_parser(name, help="append a documented review action from stdin")
+        action.set_defaults(action=name, run=lambda args: submit(Journal(), args.action,
+                                                                  loads(sys.stdin.buffer.read())))
+    review = commands.add_parser("review", help="show approved content and pending decisions")
+    review.add_argument("--id")
+    review.set_defaults(run=lambda args: select_review(read_local(), args.id))
 
     args = cli.parse_args()
     try:

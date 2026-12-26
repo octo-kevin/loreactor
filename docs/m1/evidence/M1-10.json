@@ -1,0 +1,94 @@
+{
+  "synthetic": [
+    {
+      "step": "initial",
+      "blocked": [
+        "app",
+        "web"
+      ],
+      "available": [],
+      "approved": [],
+      "retained": {},
+      "evidence": [
+        [
+          "first",
+          "second"
+        ],
+        [
+          "first",
+          "second"
+        ]
+      ]
+    },
+    {
+      "step": "partial",
+      "blocked": [
+        "web"
+      ],
+      "available": [
+        "app"
+      ],
+      "approved": [],
+      "retained": {
+        "app": [
+          "first",
+          "second"
+        ]
+      },
+      "evidence": [
+        [
+          "first",
+          "second"
+        ]
+      ]
+    },
+    {
+      "step": "checked",
+      "blocked": [],
+      "available": [
+        "app",
+        "web"
+      ],
+      "approved": [
+        "R04"
+      ],
+      "retained": {
+        "app": [
+          "first",
+          "second"
+        ],
+        "web": [
+          "first",
+          "second"
+        ]
+      },
+      "evidence": []
+    },
+    {
+      "step": "new_from_old_base",
+      "blocked": [
+        "web"
+      ],
+      "available": [
+        "app"
+      ],
+      "approved": [],
+      "retained": {
+        "app": [
+          "first",
+          "second"
+        ],
+        "web": [
+          "first",
+          "second"
+        ]
+      },
+      "evidence": [
+        [
+          "first",
+          "third"
+        ]
+      ]
+    }
+  ]
+}

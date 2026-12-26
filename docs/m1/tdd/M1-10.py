@@ -3,6 +3,8 @@
 import unittest
 
 from support import RepoCase
+from loreactor.baseline import baseline
+from loreactor.replay import replay
 from review_fixture import approval, begin, competing, pass_review
 from loreactor.errors import LoreactorError
 from loreactor.journal import Journal
@@ -86,6 +88,45 @@ class ReviewCases(RepoCase):
         self.assertEqual(len(self.book.all()), count)
         self.assertEqual(pass_review(self.book, problem), pass_review(self.book, problem))
         self.assertEqual(len(self.book.all()), count + 1)
+
+    def test_T04_explicit_history_choice_does_not_publish_the_other_value(self):
+        history = replay("HEAD", self.repo, notes=self.notes)
+        end = baseline("HEAD", self.repo)
+        end["facts"][0]["value"]["rules"] = ["different"]
+        review = self.api.begin(self.book, history, end)
+        for item in self.status(review)["unresolved"]:
+            if item["kind"] == "conflict":
+                pass_review(self.book, item)
+                continue
+            decision = self.api.decide(self.book, **approval(item, "history"))
+            self.api.recheck(self.book, decision, verdict="passed", reviewer="fixture", evidence="read original")
+        approved, = self.status(review)["approved"]
+        self.assertEqual(approved["value"]["rules"], ["second"])
+        self.assertEqual(self.cli("review", "--id", review), self.status(review))
+
+    def test_T04_different_decisions_for_separate_fields(self):
+        history = replay("HEAD", self.repo, notes=self.notes)
+        end = baseline("HEAD", self.repo)
+        end["facts"][0]["value"].update(title="changed title", rules=["different"])
+        review = self.api.begin(self.book, history, end)
+        for issue in self.status(review)["unresolved"]:
+            if issue["kind"] == "conflict":
+                pass_review(self.book, issue)
+                continue
+            choice = "history" if issue["field"] == "title" else "baseline"
+            decision = self.cli("decide", data=approval(issue, choice))["op_id"]
+            self.cli("recheck", data=dict(decision=decision, verdict="passed", reviewer="fixture",
+                                          evidence="checked the declared field"))
+        approved, = self.status(review)["approved"]
+        self.assertEqual(approved["value"], {"title": "Rule", "rules": ["different"]})
+        self.assertEqual(len(approved["bases"]), 2)
+
+    def test_T04_failed_recheck_cannot_be_erased_with_a_later_pass(self):
+        item = self.status()["unresolved"][0]
+        decision = self.api.decide(self.book, **approval(item))
+        self.api.recheck(self.book, decision, verdict="failed", reviewer="fixture", evidence="incomplete")
+        pass_review(self.book, item)
+        self.assertEqual(self.status()["unresolved"][0]["reason"], "failed_recheck")
 
     def test_T04_explicit_correction_preserves_prior_decision_and_requires_new_check(self):
         item = self.status()["unresolved"][0]
