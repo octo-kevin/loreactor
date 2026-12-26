@@ -11,6 +11,7 @@ from .extract import extract
 from .snapshot import Snapshot
 from .timeline import timeline
 from .journal import Journal
+from .batches import export
 
 
 def main():
@@ -31,9 +32,18 @@ def main():
     add.set_defaults(run=lambda args: Journal().record(loads(sys.stdin.buffer.read())))
 
     query = commands.add_parser("journal", help="list local operations")
-    query.add_argument("--pending", action="store_true", help="only unexported operations")
-    query.set_defaults(run=lambda args: {"operations": Journal().pending() if args.pending
-                                          else Journal().all()})
+    subset = query.add_mutually_exclusive_group()
+    subset.add_argument("--pending", dest="read", action="store_const", const=Journal.pending)
+    subset.add_argument("--uncommitted", dest="read", action="store_const", const=Journal.uncommitted)
+    query.set_defaults(read=Journal.all, run=lambda args: {"operations": args.read(Journal())})
+
+    seal = commands.add_parser("export", help="seal selected operations as immutable JSONL")
+    seal.add_argument("--op-id", action="append", help="repeat to select individual operations")
+    seal.add_argument("--batch", help="resume or verify an existing export")
+    seal.add_argument("--max-lines", type=int, default=1000)
+    seal.add_argument("--max-bytes", type=int, default=1024 * 1024)
+    seal.set_defaults(run=lambda args: export(Journal(), args.op_id, batch_id=args.batch,
+                                              max_lines=args.max_lines, max_bytes=args.max_bytes))
 
     args = cli.parse_args()
     try:

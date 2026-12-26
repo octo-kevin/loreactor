@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS links(
     op_id TEXT NOT NULL REFERENCES operations(op_id), target TEXT NOT NULL,
     PRIMARY KEY(target, op_id)
 );
+CREATE TABLE IF NOT EXISTS exports(
+    batch TEXT PRIMARY KEY NOT NULL, manifest BLOB NOT NULL, state TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS checkpoints(
     input TEXT NOT NULL, rule TEXT NOT NULL, progress INTEGER NOT NULL,
     PRIMARY KEY(input, rule)
@@ -156,3 +159,42 @@ class Journal:
         with self.transaction(write=False) as db:
             rows = db.execute("SELECT op_id FROM links WHERE target=? ORDER BY op_id", (target,))
             return [key for key, in rows]
+
+    def export_plan(self, batch_id=None):
+        with self.transaction(write=False) as db:
+            if batch_id is None:
+                row = db.execute("SELECT manifest FROM exports WHERE state='reserved'").fetchone()
+            else:
+                row = db.execute("SELECT manifest FROM exports WHERE batch=?", (batch_id,)).fetchone()
+            return loads(row[0]) if row else None
+
+    def reserve_export(self, manifest):
+        """Claim a single recoverable export before any files appear."""
+        batch = manifest["batch"]
+        with self.transaction() as db:
+            if db.execute("SELECT 1 FROM exports WHERE state='reserved'").fetchone():
+                raise LoreactorError("EXPORT_IN_PROGRESS")
+            available = {r[0] for r in db.execute("SELECT op_id FROM operations WHERE batch IS NULL")}
+            if any(key not in available for part in manifest["parts"] for key in part["ops"]):
+                raise LoreactorError("BATCH_MISMATCH", batch=batch)
+            db.execute("INSERT INTO exports VALUES(?,?,'reserved')", (batch, canonical(manifest)))
+
+    def seal_export(self, manifest):
+        batch = manifest["batch"]
+        with self.transaction() as db:
+            plan = db.execute("SELECT manifest, state FROM exports WHERE batch=?", (batch,)).fetchone()
+            if not plan or plan[0] != canonical(manifest):
+                raise LoreactorError("BATCH_MISMATCH", batch=batch)
+            if plan[1] == "reserved":
+                keys = [(batch, key) for part in manifest["parts"] for key in part["ops"]]
+                updated = db.executemany("UPDATE operations SET batch=? WHERE op_id=? AND batch IS NULL",
+                                         keys)
+                if updated.rowcount != len(keys):
+                    raise LoreactorError("BATCH_MISMATCH", batch=batch)
+                db.execute("UPDATE exports SET state='sealed' WHERE batch=?", (batch,))
+
+    def uncommitted(self):
+        with self.transaction(write=False) as db:
+            rows = db.execute("""SELECT raw FROM operations JOIN exports USING(batch)
+                                 WHERE state='sealed' ORDER BY operations.rowid""")
+            return [loads(raw) for raw, in rows]
