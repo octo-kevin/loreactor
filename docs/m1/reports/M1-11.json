@@ -1,0 +1,52 @@
+{
+  "task": "M1-11",
+  "spec": "b24d9f343f60940d285d0a9eedac1b912477ce78737d05c7f139c30a261b5c72",
+  "inputs": {
+    "M1-04": "6630b50c0bcb5d38825bd63f7d21b245ad78bbb167450d36951363df96653d51",
+    "M1-05": "cff1c46db9208e5d1d3646225c9f5f7c32f61857a8972fa764ca4c1a06d9b01d",
+    "M1-10": "9552bab6257959f8ce7cbdf2725a213ebf37e24792a54b2a8ca1fd41aafe6291"
+  },
+  "revision": "995df8dcdfb3422ef1660a9889e848b310fe47ca3c04864acfce243004afeda8",
+  "command": "python3 -B docs/m1/tdd/M1-11.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "工作区已有修复但未暂存仍报两项。只暂存一个批次后剩一项。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "旧 HEAD 尚有两项时，已暂存的全部复查能按当前索引通过，旧提交自身仍失败。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "缺片、漏暂存、额外内容、同 ID 异文、未关联冲突均失败。逐字节比较索引和工作区未变。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "无本地库的新工作树按提交复原相同 tree、binding 和 approved。未确认的快照失败无核准结果。意向暂存不计入树。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "8/8 通过。test_T01_A01 在临时仓库安装 pre-commit，四次提交实际退出码为 1、1、1、0，前三轮冲突分别为 2、2、1 项。最终按提交重查，树 ID 与 Git 相同。未在开发仓库安装钩子。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "按真实索引和提交树只读检查记录、选择、来源变化及未解冲突。",
+    "outputs": {
+      "check": "python3 -B -m loreactor check --staged [--batch ID] 或 check --ref HEAD。临时钩子样例在 docs/m1/tdd/M1-11.py 的 test_T01_A01。成功退出 0 并输出 JSON，失败退出 1，stderr 中 CHECK_FAILED.problems 标明操作或路径。补齐所选批次或裁决和复查，重新暂存后再检。",
+      "checked_state": "loreactor.check.check(repo, ref=ref) 或 check(repo, staged=True) 返回 channel=checked、snapshot、binding、rule=check/1、commit、review、run、approved、advisories、resolved。未解、缺失、来源已变或无法核实均不放行。"
+    },
+    "limits": [
+      "提交检查只见提交内记录，无法发现别的机器上没导出的操作。默认暂存选择为本地已封存待提交的批次。单次接管要求一份明确的复核入口，未做远端 CI 集成。"
+    ]
+  },
+  "red": {
+    "revision": "9bb4f59f7ab9da2a99000a5c4682115b5d9fa96180b33a3f89d4c52415685f08",
+    "observed": "初始 6 项缺少 check 子命令，钩子也未收到检查 JSON。追加反例发现意向暂存被误算和游离冲突未拦截，均已修复。"
+  }
+}
