@@ -2,10 +2,10 @@
   "task": "M1-09",
   "spec": "9246b9a94ca5b4ca8273687f67124e29103eaccf1222bc0c6c0566b3228a1124",
   "inputs": {
-    "M1-07": "2f4d885dbac6c43cd4deef580d6df258f9bdf9a697598f568841597c7369ee0b",
-    "M1-08": "817c7c7248e1901b043051077fcaf365e8952f9c4c6ceb86eb0ad96270d4cdf1"
+    "M1-07": "fc93727a73685e900a577e8a3712a895aadfb608f45d10dfa162ccee3efbb5a0",
+    "M1-08": "f16e33ff55c101e54ac8fc7458b7ebe243b72d81714d71cd1af14042372afcec"
   },
-  "revision": "9611121f6eb4df56f514fddf705ad4a89204317f07f2810e84c4d570f85a8cfd",
+  "revision": "7b7706f85dd5a0f66a81dd8e68288aebc8d331d6544920ccf4a6895dfc98379b",
   "command": "python3 -B docs/m1/tdd/M1-09.py && python3 -B docs/m1/acceptance/compare_inputs.py | cmp - docs/m1/evidence/M1-09.json",
   "tdd": {
     "T01": {
@@ -14,21 +14,21 @@
     },
     "T02": {
       "status": "green",
-      "evidence": "一处验收关联、一项例外和一条多出的规则分开定位。"
+      "evidence": "一处验收关联、一项例外和一条多出的规则分开定位。 双方均出现空归属或未知需求时仍指明原始行和缺少的编号。"
     },
     "T03": {
       "status": "green",
-      "evidence": "不同文件与范围取交集，明确冲突和未知位置单独列出。解释绑定差异 ID，换内容拒用旧解释。"
+      "evidence": "不同文件与范围取交集，明确冲突和未知位置单独列出。解释绑定差异 ID，换内容拒用旧解释。 游离测试文件、相同任务同槽位不同版本分别定位，错误任务标识返回输入错误。"
     },
     "T04": {
       "status": "green",
-      "evidence": "目标提交、加工版本、完整度不符均拒绝。关键证据缺口和产品待验证项分列，不伪造缺失一侧。"
+      "evidence": "目标提交、加工版本、完整度不符均拒绝。关键证据缺口和产品待验证项分列，不伪造缺失一侧。 未提取出任何需求时保留资料范围并阻塞空白接管。"
     }
   },
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "5/5 通过。docs/m1/evidence/M1-09.json 的 clean、omission 分别为 0 和 1 项阻塞，均有 23 项证据提示。完整输入摘要、固定提交、原操作和 R10 两版文字可复查。"
+      "evidence": "9/9 通过。docs/m1/evidence/M1-09.json 的 clean、omission 分别为 0 和 1 项阻塞，均有 23 项证据提示。完整输入摘要、固定提交、原操作和 R10 两版文字可复查。"
     },
     "A02": {
       "status": "passed",
@@ -41,16 +41,16 @@
   "handoff": {
     "result": "按目标、范围、字段和关联定位两端差异，保留不确定性和证据位置。",
     "outputs": {
-      "differences": "python3 -B -m loreactor compare --history H.json --baseline B.json [--explanations E.json] 或 loreactor.compare.compare(history, baseline)。返回 commit、inputs、differences 和 advisories。每项有 id、target、scope、field、两侧出处与影响。locate(rows, item) 查历史修订操作。"
+      "differences": "python3 -B -m loreactor compare --history H.json --baseline B.json [--explanations E.json] 或 loreactor.compare.compare(history, baseline)。返回 commit、inputs、differences 和 advisories。每项有 id、target、scope、field、两侧出处与影响。locate(rows, item) 查历史修订操作。 compare/2 也核对结构完整性。范围未知时需先补齐原件和关联。"
     },
     "limits": [
       "工具按结构定位。仅列举的范围可机械取交集。解释无法取代业务决定。"
     ]
   },
   "red": {
-    "revision": "8322cc4b0a0076776b7b2f0999fe41195ce9e54ec1be520b728497c3ba58b5ad",
-    "observed": "5 个测试均因缺少 compare 模块失败。"
+    "revision": "7646d4795e904cc5c2d38ccc25ef58cea002f8c704068ce22d7535756707107e",
+    "observed": "补测发现两端同缺归属时没有差异，空项目知识和游离任务也能通过。另一例在相同任务槽位有两份正文但元数据一致时未报冲突。首轮报告见 b0e63e6。"
   },
   "mandate": "0f5ca756cb3f6528dcd080d13d346eaa3ba367f270e540983a9e0cd3e7852e93",
-  "review": "7331fcf815540f2eef188d7f5e14f8fbb6e7cbc8d882f92178c0bd0735c6d427"
+  "review": "81357a0a0ce7955cb7b833f6dd6477fd90aa2fe7efc1027559820fa74eaecb60"
 }
