@@ -1,0 +1,49 @@
+{
+  "task": "M1-04",
+  "spec": "2a6c72bf7abc0906a7fe688fd042e85be6ac59b3d3525f9f5348458cb1d10d61",
+  "inputs": {
+    "M1-03": "226a4f1eebf38b18065e45e76368e87e93af9da70888b676f83b6b5ac5f5f062"
+  },
+  "revision": "da4d69d31879444693d26c5619ec37df44c325737c575ca7e01ca81e6a669ad0",
+  "command": "python3 -B docs/m1/tdd/M1-04.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "按两行与小于两条实际字节之和一字节分别切片，所有 UTF-8 行与原操作逐条相等。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "中断在第二片。重开复用保留清单，已写片 inode 未变，改选择或改片内容报 BATCH_MISMATCH。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "两棵 Git 工作树并发导出，路径不相交。仅导出选择，git ls-files --stage 不变。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "空选择返回 null。8 字节上限报 OP_TOO_LARGE 并定位 op0，后续仍可完整导出。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "5/5 通过。默认 1000 行或 1048576 字节，10000 条得 10 片，最大 220000 字节。两条 600198 字节记录分别占一片。核对清单 ID、行数、字节及内容。第二片失败时尚无已发布清单，重试完整恢复三片并保留待提交状态。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + Git CLI",
+  "handoff": {
+    "result": "原子发布分片并最后发布清单，失败用相同选择和批次 ID 重试。",
+    "outputs": {
+      "batches": "loreactor.batches.export(journal, op_ids=None, batch_id=None, max_lines=1000, max_bytes=1048576) 或 CLI export [--op-id ID] [--batch ID]。清单 batch/1，manifest 指向 .loreactor/records/前缀/批次.json，parts[i] 有 file、ops、index、bytes 和 sha256，JSONL 每行一条完整操作。用测试 T02 的三条样本 max_lines=1 导出，省去 parts[1].file 即为缺片输入。journal.uncommitted() 查待提交操作，验证提交时须读回实际清单及全部分片。"
+    },
+    "limits": [
+      "仅封存已有记录，不暂存或提交附件。当前工作树一次恢复一个未完成批次，文件系统须支持同卷硬链接。"
+    ]
+  },
+  "red": {
+    "revision": "409518285a42430a55957d06e33249b81d0e6c1f82aed3ad7d851342fe5927ae",
+    "observed": "5 个测试均缺少 loreactor.batches。"
+  }
+}
