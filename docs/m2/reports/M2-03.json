@@ -4,7 +4,7 @@
   "inputs": {
     "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
   },
-  "revision": "dcaa426bc0bb3465a00cabc10a48da71900b8aaf01b5292dba6080278bb04f91",
+  "revision": "1b5426481612e63a98f6ab4072e503473bfd305551f10a704f7ff5c7f250cdbb",
   "command": "python3 -B -S docs/m2/tdd/M2-03.py",
   "tdd": {
     "T01": {
@@ -17,17 +17,17 @@
     },
     "T03": {
       "status": "green",
-      "evidence": "test_T03_retire_or_compete — 竞争只展示双方和最后共同依据，已废弃范围无效。"
+      "evidence": "test_T03_partial_retirement, test_T03_retire_or_compete, test_T03_uncovered_area — 竞争只展示双方和最后共同依据，已废弃范围无效。合查逐端检查缺口，通用例外不掩盖缺失的范围。"
     },
     "T04": {
       "status": "green",
-      "evidence": "test_T04_no_pass_by_assertion — 声明、同版已核凭证与缺项分开。"
+      "evidence": "test_T04_no_pass_by_assertion, test_T04_web_proof_does_not_cover_project — 声明、同版已核凭证与缺项分开。项目条件需要全局证据，网页证据仍只可用于网页。"
     }
   },
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "分别固定竞争前后版本，检查网页、移动、跨端六格。网页从 7 天和条件 two 缺证变为竞争，最后可信为 v2，移动仍 30 天，手选保留两端。"
+      "evidence": "分别固定竞争前后版本，检查网页、移动、跨端六格。网页从 7 天和条件 two 缺证变为竞争，最后可信为 v2，移动仍 30 天，手选保留两端。 本次复验：复核六格竞争对照和双端退出、网页单端及项目凭证对照。保留通用例外时也能检出移动端缺口。"
     }
   },
   "verdict": "accepted",
@@ -45,44 +45,80 @@
   "red": {
     "task": "M2-03",
     "phase": "red",
-    "revision": "1f1967105b404039c6d5e02f5dc6ce55b6a86d2ace774830840ef49fd118e2ee",
-    "at": "2026-12-27T13:36:25+08:00",
+    "revision": "8fa4a5dd13932a0197fa5a2be3b36f71d887ae794bb1bc3789e5cb7697af87a5",
+    "at": "2026-12-27T13:51:01+08:00",
     "command": "python3 -B -S docs/m2/tdd/M2-03.py",
-    "test_file": "5893c920d88e3e76e3bc8b51baa6cc5d132ac09c1b369c2296b3ea76d9c67394",
+    "test_file": "66e750151c3bb1f26fcd280f308b4287a287c2096b5776b290a87207ca25592b",
     "exit": 1,
     "results": {
       "T01": [
         [
           "test_T01_partial_override",
-          "FAIL"
+          "ok"
         ]
       ],
       "T02": [
         [
           "test_T02_proposal",
-          "FAIL"
+          "ok"
         ]
       ],
       "T03": [
         [
+          "test_T03_partial_retirement",
+          "FAIL"
+        ],
+        [
+          "test_T03_partial_retirement",
+          "FAIL"
+        ],
+        [
+          "test_T03_partial_retirement",
+          "FAIL"
+        ],
+        [
+          "test_T03_partial_retirement",
+          "FAIL"
+        ],
+        [
           "test_T03_retire_or_compete",
+          "FAIL"
+        ],
+        [
+          "test_T03_uncovered_area",
+          "FAIL"
+        ],
+        [
+          "test_T03_uncovered_area",
           "FAIL"
         ]
       ],
       "T04": [
         [
           "test_T04_no_pass_by_assertion",
+          "ok"
+        ],
+        [
+          "test_T04_web_proof_does_not_cover_project",
+          "FAIL"
+        ],
+        [
+          "test_T04_web_proof_does_not_cover_project",
           "FAIL"
         ]
       ]
     },
-    "observed": "四项找不到现行解析器，无法比较适用范围。"
+    "observed": "8fa4a5d 双端合查没有返回已退出或未覆盖的移动端缺口；全局条件错误使用网页单端凭证。"
   },
-  "prepared_at": "2026-12-27T13:35:52+08:00",
-  "tested_at": "2026-12-27T13:37:12+08:00",
-  "test_file": "5893c920d88e3e76e3bc8b51baa6cc5d132ac09c1b369c2296b3ea76d9c67394",
+  "prepared_at": "2026-12-27T13:50:40+08:00",
+  "tested_at": "2026-12-27T13:54:02+08:00",
+  "test_file": "66e750151c3bb1f26fcd280f308b4287a287c2096b5776b290a87207ca25592b",
   "final": "pending_user",
+  "issues": [
+    "M2-I02"
+  ],
   "evidence_files": [
-    "docs/m2/evidence/M2-03.json"
+    "docs/m2/evidence/M2-03.json",
+    "docs/m2/evidence/M2-03-review.json"
   ]
 }

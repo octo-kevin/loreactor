@@ -1,0 +1,95 @@
+{
+  "previous": {
+    "reportDigest": "066b814f0dc4b0c7e1f62eb32ef69ff3f1d89d417fba891addabaa446ed8251c",
+    "tested": "dcaa426bc0bb3465a00cabc10a48da71900b8aaf01b5292dba6080278bb04f91",
+    "inputs": {
+      "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
+    }
+  },
+  "issue": "M2-I02",
+  "observation": "8fa4a5d 双端合查没有返回已退出或未覆盖的移动端缺口；全局条件错误使用网页单端凭证。",
+  "impact": "复核六格竞争对照和双端退出、网页单端及项目凭证对照。保留通用例外时也能检出移动端缺口。",
+  "trial": {
+    "coverage": {
+      "web": [],
+      "mobile": [
+        "all"
+      ],
+      "*": [
+        "all"
+      ]
+    },
+    "gaps": [
+      {
+        "code": "INCOMPLETE_SCOPE",
+        "target": "R04",
+        "scope": "mobile",
+        "ref": "retire"
+      }
+    ],
+    "competition": [
+      {
+        "reason": "competing",
+        "heads": [
+          "one",
+          "two"
+        ],
+        "last": {
+          "criteria": [
+            "web-test"
+          ],
+          "id": "R04",
+          "rules": [
+            "7"
+          ],
+          "scope": "web",
+          "status": "confirmed",
+          "supersedes": [
+            "first"
+          ],
+          "target": "R04",
+          "ref": "web",
+          "sources": [],
+          "baseline": false,
+          "history": false
+        },
+        "area": "web",
+        "target": "R04",
+        "candidates": [
+          {
+            "id": "R04",
+            "rules": [
+              "one"
+            ],
+            "scope": "web",
+            "status": "confirmed",
+            "supersedes": [
+              "web"
+            ],
+            "target": "R04",
+            "ref": "one",
+            "sources": [],
+            "baseline": false,
+            "history": false
+          },
+          {
+            "id": "R04",
+            "rules": [
+              "two"
+            ],
+            "scope": "web",
+            "status": "confirmed",
+            "supersedes": [
+              "web"
+            ],
+            "target": "R04",
+            "ref": "two",
+            "sources": [],
+            "baseline": false,
+            "history": false
+          }
+        ]
+      }
+    ]
+  }
+}
