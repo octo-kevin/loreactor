@@ -87,7 +87,7 @@ def _reading(data, budget):
     if data["uncertain"]:
         lines.append("范围待核 " + _show([x["op"] for x in data["uncertain"]]))
     if data["pending"]:
-        lines.append("存在待核资料或提议，不能作为现行依据。")
+        lines.append(f"待核资料或提议 {data['pending_total']} 项，不能作为现行依据。")
     if mode == "plan":
         lines.append("关联对象 " + str(len(data["dependencies"])))
     extra = ["关联 " + x["kind"] + " " + x["ref"] for x in data["dependencies"]]
@@ -111,7 +111,7 @@ def context(frame, identifier, *, scope="*", purpose="develop", budget=3200, pol
     deps, pages = _related(frame, state, nodes)
     gate = eligibility(frame, identifier, scope, policy=policy, state=state, impacts=pages)
     facts = [{k: r[k] for k in FIELDS if k in r} for r in state["effective"]]
-    pending = [dict(ref=r["ref"], status=r.get("status")) for r in state["pending"]]
+    pending = [dict(ref=r["ref"], status=r.get("status")) for r in state["pending"][:4]]
     review = [x for page in pages for x in page["review"]]
     refs = {x["ref"] for x in facts + review + deps + pending}
     refs.update(x["op"] for x in busy["active"])
@@ -119,10 +119,11 @@ def context(frame, identifier, *, scope="*", purpose="develop", budget=3200, pol
     refs.update(e["ref"] for f in facts for group in f["evidence"].values() for e in group)
     refs.update(k for d in state["disputes"] for k in d["heads"])
     brief = dict(id=identifier, scope=scope, purpose=purpose, version=frame["version"],
-                 commit=frame["commit"], facts=facts, pending=pending, active=busy["active"],
+                 commit=frame["commit"], facts=facts, pending=pending, pending_total=len(state["pending"]),
+                 active=busy["active"],
                  uncertain=busy["uncertain"], disputes=state["disputes"], gaps=state["gaps"],
                  allowed=gate["allowed"], reasons=gate["reasons"], dependencies=deps, review=review,
                  expand=dict(version=frame["version"], refs=sorted(refs), history=identifier,
-                             git_ref=None if frame["current"] else frame["commit"]))
+                             pending_via="effective", git_ref=None if frame["current"] else frame["commit"]))
     reading = _reading(brief, budget)
     return dict(brief, reading=reading, chars=len(reading), budget=budget, over_budget=len(reading)>budget)
