@@ -1,0 +1,52 @@
+{
+  "task": "M1-14",
+  "spec": "7fb924d18719b3aeab5ec23aa1bbb01143c6e211991c4d1298684b5371a77dc4",
+  "inputs": {
+    "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c",
+    "M1-13": "b92cb025ef1f869de21eed5244cdf83010c6e9d405881cf89b4cb44d85643aef"
+  },
+  "revision": "e29dbb2680e5f4a1a1ce401b44959aaef356490966a40bf46aecc73141eac1ec",
+  "command": "python3 -B docs/m1/tdd/M1-14.py",
+  "tdd": {
+    "T01": {
+      "status": "red",
+      "evidence": "test_T01_unnumbered_rules_and_paragraph_continuations — CLI 返回 2，未识别 fragments，尚无法核对未编号段落、续行和标题归属。"
+    },
+    "T02": {
+      "status": "red",
+      "evidence": "test_T02_inherit_list_and_table_context_and_keep_examples_intact — CLI 返回 2，未识别 fragments，尚无法核对列表、表格与示例上下文。"
+    },
+    "T03": {
+      "status": "red",
+      "evidence": "test_T03_keep_task_files_whole_and_record_unreadable_material — CLI 返回 2，未识别 fragments，尚无法核对整件附件、不可读件与指针。"
+    },
+    "T04": {
+      "status": "red",
+      "evidence": "test_T04_repeatable_pinned_output_without_local_changes — CLI 返回 2，未识别 fragments，尚无法比较两次输出和项目状态。"
+    },
+    "T05": {
+      "status": "red",
+      "evidence": "test_T05_locate_the_real_samples_after_inventory — CLI 返回 2，未识别 fragments，尚无法核对固定原件覆盖范围和 24 处定位。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "A02": {
+      "status": "pending",
+      "evidence": ""
+    }
+  },
+  "verdict": "pending",
+  "reviewer_type": "",
+  "reviewer": "",
+  "handoff": {
+    "result": "",
+    "outputs": {
+      "fragments": ""
+    },
+    "limits": []
+  }
+}
