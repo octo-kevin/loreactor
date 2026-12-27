@@ -75,6 +75,24 @@ class Contract(RepoCase):
         self.assertEqual([x["ref"] for x in data["redraw"]],["view"])
         self.assertEqual(data["visited"],4)
 
+    def test_T04_named_sections_must_not_resurrect_stopped_paths(self):
+        save(self.book,"base",target="policy",scope="web")
+        for rel in ("display","historical"):
+            save(self.book,rel,kind="task",target="policy",scope="web",
+                 status="open",**{rel:["base"]})
+        save(self.book,"actual",kind="task",target="task",scope="web",
+             status="open",depends=["base"],display=["base"])
+        save(self.book,"indirect",kind="test",target="test",scope="web",refs=["actual"])
+        page=self.cli("query","impact","base","--scope","web")
+        self.assertEqual([r["ref"] for r in page["review"]],["actual","indirect"])
+        self.assertEqual([r["ref"] for r in page["redraw"]],["display"])
+        self.assertEqual(page["possible"],[])
+        save(self.book,"maybe",kind="task",target="policy",scope=["mobile","pad","desktop","web"])
+        save(self.book,"global",scope="project",target="policy")
+        page=self.cli("query","impact","global")
+        self.assertEqual([r["scope"] for r in page["possible"] if r["ref"]=="maybe"],
+                         ["desktop","mobile","pad","web"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
