@@ -1,0 +1,99 @@
+{
+  "task": "M3-06",
+  "spec": "f6394189d5864972f2759fd5a1522292fd9e492aa2d11523877d68f5559dc5ff",
+  "inputs": {
+    "M3-04": "21335a63c61819bc6b4aaaccb80fba312f0f9198a454113615e5603046b4f44a",
+    "M3-05": "45b9d4f38284f8dbf4180100585507e005c1ebfb9f0d73f29cd6340542c55ff1"
+  },
+  "revision": "9b9db707bae0afd2c292effb471b889e7d166d96e79d809ed46be88531cc4b29",
+  "command": "python3 -B -S docs/m3/tdd/M3-06.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_review_is_versioned — 未审和退改不能用于起草实施规格，原答复不得挪到新版。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_one_requirement — 四任务均使用同一需求版本，缺失条件和范围可查。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_paths_and_resources — 缺输入、引用不明、环和跳过跨阶段出口分别报错。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_inherit_only_unchanged — 局部换版只影响相应分支和汇合处，旧版与需求换版后的计划不放行。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "四任务分叉计划先退改 b，再审 b、d，再改 c，仅 c、d 需要复审。e92ce30 的纯 Git 副本恢复三次意见，原计划不可执行。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "独立 Agent 读取 0ae46bd 的 R07 并保存 eab7c490 版演练草案，复核 R07-VIEW 展示与 R07-ISOLATION 双树隔离，引用同一版，后者使用前者预览及用例。合入、裁决、团队视图与 CI 明确留给 M4。该草案未冒充正式 M3-13。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "已交付版本化计划、资源依赖、逐项审阅与受影响部分重审。",
+    "outputs": {
+      "plan": "skills/loreactor-plan/SKILL.md 和 work plan / plan-review / plan-status。planning.plan_status(frame, op) 返回 batch、order、external、plan_version 及各 tasks[key] 的 task_version、criteria、inputs、ready、review 和 gaps。ready 仅表示计划依据已审。"
+    },
+    "limits": [
+      "历史 R07 没有单列 criteria。uncovered 仅从明列的条件计算，空表不能证明文字条款完整，需逐条对照。计划 review 不授予复核权限。"
+    ]
+  },
+  "red": {
+    "task": "M3-06",
+    "phase": "red",
+    "revision": "5984736bd138b42a31198f67561c945c413f653f61d364cb4aaa075481df297f",
+    "at": "2026-12-27T14:38:37+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-06.py",
+    "test_file": "67d8167b89c6a851179ae9158ff2b36dfe47dab9695dd815daa3264ad2981bb4",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_review_is_versioned",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_one_requirement",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_paths_and_resources",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_inherit_only_unchanged",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "5984736 四项均缺规划入口。联调中给同批次非法条件样例补上 prior，确保触发的是条件校验；未放宽断言。"
+  },
+  "prepared_at": "2026-12-27T14:37:41+08:00",
+  "tested_at": "2026-12-27T14:40:21+08:00",
+  "test_file": "81ce284b279871cf803d52d3827016b8c16e37d297ae99c9db988c75d4146614",
+  "final": "pending_user",
+  "issues": [
+    "M3-I04"
+  ],
+  "evidence_files": [
+    "skills/loreactor-plan/SKILL.md",
+    "docs/m3/evidence/M3-06.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "5cc2ffea1777fa64aeb9da7a587ab93c04461bfca36fbe521e171a5e7bd80e47"
+}

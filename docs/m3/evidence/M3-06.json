@@ -1,0 +1,1106 @@
+{
+  "fixed": {
+    "before": {
+      "a": {
+        "allow": [
+          "a.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成展示",
+        "human": false,
+        "id": "a",
+        "inputs": {},
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-a"
+        ],
+        "stage": "M3",
+        "task_version": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+        "review": null,
+        "status": "draft",
+        "blocked_by": [],
+        "gaps": [],
+        "ready": false
+      },
+      "b": {
+        "allow": [
+          "b.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成展示",
+        "human": false,
+        "id": "b",
+        "inputs": {
+          "a": [
+            "out-a"
+          ]
+        },
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-b"
+        ],
+        "stage": "M3",
+        "task_version": "9c4db054b34fb4f3b96cb99dd0dba766c239390e719aa0680c43a3440a077017",
+        "review": null,
+        "status": "draft",
+        "blocked_by": [
+          "a"
+        ],
+        "gaps": [],
+        "ready": false
+      },
+      "c": {
+        "allow": [
+          "c.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "隔离",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成隔离",
+        "human": false,
+        "id": "c",
+        "inputs": {
+          "a": [
+            "out-a"
+          ]
+        },
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-c"
+        ],
+        "stage": "M3",
+        "task_version": "24f44e06a965a6ff5a5e264f7df2f6af2fd8e4dd6ef7f6f4d15760b338c8320f",
+        "review": null,
+        "status": "draft",
+        "blocked_by": [
+          "a"
+        ],
+        "gaps": [],
+        "ready": false
+      },
+      "d": {
+        "allow": [
+          "d.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成展示",
+        "human": false,
+        "id": "d",
+        "inputs": {
+          "b": [
+            "out-b"
+          ],
+          "c": [
+            "out-c"
+          ]
+        },
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-d"
+        ],
+        "stage": "M3",
+        "task_version": "bc3f7a66f12675d7ff723f095edb8fbece52d2281abac2bfe62abce5d3b1ba04",
+        "review": null,
+        "status": "draft",
+        "blocked_by": [
+          "b",
+          "c"
+        ],
+        "gaps": [],
+        "ready": false
+      }
+    },
+    "versions": [
+      {
+        "version": "de950e3b1f9747a3df83f20d91fcd91b13533ec7693928e18821f582a19ae76a",
+        "by": {
+          "a": null,
+          "b": null,
+          "c": null,
+          "d": null
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "9c4db054b34fb4f3b96cb99dd0dba766c239390e719aa0680c43a3440a077017",
+          "c": "24f44e06a965a6ff5a5e264f7df2f6af2fd8e4dd6ef7f6f4d15760b338c8320f",
+          "d": "bc3f7a66f12675d7ff723f095edb8fbece52d2281abac2bfe62abce5d3b1ba04"
+        },
+        "available": [],
+        "gaps": []
+      },
+      {
+        "version": "de950e3b1f9747a3df83f20d91fcd91b13533ec7693928e18821f582a19ae76a",
+        "by": {
+          "a": "first-review",
+          "b": "first-review",
+          "c": "first-review",
+          "d": "first-review"
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "9c4db054b34fb4f3b96cb99dd0dba766c239390e719aa0680c43a3440a077017",
+          "c": "24f44e06a965a6ff5a5e264f7df2f6af2fd8e4dd6ef7f6f4d15760b338c8320f",
+          "d": "bc3f7a66f12675d7ff723f095edb8fbece52d2281abac2bfe62abce5d3b1ba04"
+        },
+        "available": [
+          "a",
+          "c"
+        ],
+        "gaps": []
+      },
+      {
+        "version": "c7238708497b5fcb2ebf90d5ffbad60cb39aaae52a0ed423be58dd59f7c81100",
+        "by": {
+          "a": "first-review",
+          "b": null,
+          "c": "first-review",
+          "d": null
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "8f750db16d6b418b758d5101c965a065e303f0ceac58f56761344600613affcf",
+          "c": "24f44e06a965a6ff5a5e264f7df2f6af2fd8e4dd6ef7f6f4d15760b338c8320f",
+          "d": "b0bbe2dad293fa94fc175e5a5b8ed0ae102be770383017f5b1d520e1b07c2129"
+        },
+        "available": [
+          "a",
+          "c"
+        ],
+        "gaps": []
+      },
+      {
+        "version": "c7238708497b5fcb2ebf90d5ffbad60cb39aaae52a0ed423be58dd59f7c81100",
+        "by": {
+          "a": "first-review",
+          "b": "second-review",
+          "c": "first-review",
+          "d": "second-review"
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "8f750db16d6b418b758d5101c965a065e303f0ceac58f56761344600613affcf",
+          "c": "24f44e06a965a6ff5a5e264f7df2f6af2fd8e4dd6ef7f6f4d15760b338c8320f",
+          "d": "b0bbe2dad293fa94fc175e5a5b8ed0ae102be770383017f5b1d520e1b07c2129"
+        },
+        "available": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "gaps": []
+      },
+      {
+        "version": "b6de5648583e703b59de5e6dfaf6331fe41373e7f12c33235578e76134e9bace",
+        "by": {
+          "a": "first-review",
+          "b": "second-review",
+          "c": null,
+          "d": null
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "8f750db16d6b418b758d5101c965a065e303f0ceac58f56761344600613affcf",
+          "c": "88bcd12d9c4e923e5c360932514d9641e5b8973e053233be5c22add50e399523",
+          "d": "5c0c8c2edd71bae9870409577e91a5da3e25a57126945fda3920c6cd8cf492ec"
+        },
+        "available": [
+          "a",
+          "b"
+        ],
+        "gaps": []
+      },
+      {
+        "version": "b6de5648583e703b59de5e6dfaf6331fe41373e7f12c33235578e76134e9bace",
+        "by": {
+          "a": "first-review",
+          "b": "second-review",
+          "c": "third-review",
+          "d": "third-review"
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "8f750db16d6b418b758d5101c965a065e303f0ceac58f56761344600613affcf",
+          "c": "88bcd12d9c4e923e5c360932514d9641e5b8973e053233be5c22add50e399523",
+          "d": "5c0c8c2edd71bae9870409577e91a5da3e25a57126945fda3920c6cd8cf492ec"
+        },
+        "available": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "gaps": []
+      },
+      {
+        "version": "b6de5648583e703b59de5e6dfaf6331fe41373e7f12c33235578e76134e9bace",
+        "by": {
+          "a": "first-review",
+          "b": "second-review",
+          "c": "third-review",
+          "d": "third-review"
+        },
+        "versions": {
+          "a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+          "b": "8f750db16d6b418b758d5101c965a065e303f0ceac58f56761344600613affcf",
+          "c": "88bcd12d9c4e923e5c360932514d9641e5b8973e053233be5c22add50e399523",
+          "d": "5c0c8c2edd71bae9870409577e91a5da3e25a57126945fda3920c6cd8cf492ec"
+        },
+        "available": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "gaps": []
+      }
+    ],
+    "after": {
+      "a": {
+        "allow": [
+          "a.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成展示",
+        "human": false,
+        "id": "a",
+        "inputs": {},
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-a"
+        ],
+        "stage": "M3",
+        "task_version": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03",
+        "review": "first-review",
+        "status": "approved",
+        "blocked_by": [],
+        "gaps": [],
+        "ready": true
+      },
+      "b": {
+        "allow": [
+          "b.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成展示",
+        "human": false,
+        "id": "b",
+        "inputs": {
+          "a": [
+            "out-a"
+          ]
+        },
+        "keep": [
+          "不改主分支",
+          "禁止修改共享配置"
+        ],
+        "outputs": [
+          "out-b"
+        ],
+        "stage": "M3",
+        "task_version": "8f750db16d6b418b758d5101c965a065e303f0ceac58f56761344600613affcf",
+        "review": "second-review",
+        "status": "approved",
+        "blocked_by": [],
+        "gaps": [],
+        "ready": true
+      },
+      "c": {
+        "allow": [
+          "c.py",
+          "worktree.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "隔离",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成隔离",
+        "human": false,
+        "id": "c",
+        "inputs": {
+          "a": [
+            "out-a"
+          ]
+        },
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-c"
+        ],
+        "stage": "M3",
+        "task_version": "88bcd12d9c4e923e5c360932514d9641e5b8973e053233be5c22add50e399523",
+        "review": "third-review",
+        "status": "approved",
+        "blocked_by": [],
+        "gaps": [],
+        "ready": true
+      },
+      "d": {
+        "allow": [
+          "d.py"
+        ],
+        "criteria": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "revision": "r",
+            "scope": "web"
+          }
+        ],
+        "goal": "完成展示",
+        "human": false,
+        "id": "d",
+        "inputs": {
+          "b": [
+            "out-b"
+          ],
+          "c": [
+            "out-c"
+          ]
+        },
+        "keep": [
+          "不改主分支"
+        ],
+        "outputs": [
+          "out-d"
+        ],
+        "stage": "M3",
+        "task_version": "5c0c8c2edd71bae9870409577e91a5da3e25a57126945fda3920c6cd8cf492ec",
+        "review": "third-review",
+        "status": "approved",
+        "blocked_by": [],
+        "gaps": [],
+        "ready": true
+      }
+    },
+    "commit": "e92ce30b09f581387b06b6ac9c9d52ae78c0c59b"
+  },
+  "trial": {
+    "batch": "r07-m3-preview",
+    "carried": {},
+    "external": {},
+    "milestones": {
+      "M3": {
+        "entry": [
+          "R07-VIEW"
+        ],
+        "excludes": [
+          "M4 留待处理父分支合入、三方比较、冲突裁决与合并后团队视图。",
+          "M4 留待处理暂存检查、CI 检查、R10 跨工作树限制及恢复。",
+          "不代为确认、提交或发布，不拆分 R07。"
+        ],
+        "exit": [
+          "R07-ISOLATION"
+        ],
+        "goal": "交付当前工作树的只读分支预览及可复核的会话接续、工作树隔离证据。",
+        "id": "M3",
+        "outputs": [
+          "verified-preview",
+          "isolation-report"
+        ]
+      }
+    },
+    "op": "r07-m3-preview-v1",
+    "order": [
+      "R07-VIEW",
+      "R07-ISOLATION"
+    ],
+    "plan_version": "eab7c490502d26d776de494ac12792df18edbd425764a9df33235d4865cfe1ce",
+    "prior": null,
+    "tasks": {
+      "R07-VIEW": {
+        "allow": [
+          "当前工作树只读预览查询及 CLI 输出",
+          "预览字段和状态分类的离线用例"
+        ],
+        "criteria": [
+          {
+            "criterion": "同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。",
+            "id": "R07",
+            "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+            "scope": "project"
+          },
+          {
+            "criterion": "仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。",
+            "id": "R07",
+            "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+            "scope": "project"
+          }
+        ],
+        "goal": "在一棵工作树内分别展示当前有效决定、未提交状态和待确认提议，供新会话按版本读取。",
+        "human": false,
+        "id": "R07-VIEW",
+        "inputs": {},
+        "keep": [
+          "沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。",
+          "不改 Git 引用、暂存区、父分支及其他工作树。"
+        ],
+        "outputs": [
+          "readonly-preview",
+          "preview-cases"
+        ],
+        "stage": "M3",
+        "task_version": "ce4789dafc90ce3f64dc691e672ba8a3216e48419a3c424d3ad5bedd701dbc8f",
+        "review": null,
+        "status": "draft",
+        "blocked_by": [],
+        "gaps": [],
+        "ready": false
+      },
+      "R07-ISOLATION": {
+        "allow": [
+          "临时工作树的离线集成场景、独立会话调用及结果比对",
+          "可复查的版本、状态和前后快照报告"
+        ],
+        "criteria": [
+          {
+            "criterion": "两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。",
+            "id": "R07",
+            "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+            "scope": "project"
+          },
+          {
+            "criterion": "按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。",
+            "id": "R07",
+            "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+            "scope": "project"
+          }
+        ],
+        "goal": "在两个隔离工作树各自开启全新会话并读取同一预览入口，验证本地生效和互不污染。",
+        "human": false,
+        "id": "R07-ISOLATION",
+        "inputs": {
+          "R07-VIEW": [
+            "readonly-preview",
+            "preview-cases"
+          ]
+        },
+        "keep": [
+          "沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。",
+          "不使用真实业务工作树写入，不改父分支，不确认待定提议。"
+        ],
+        "outputs": [
+          "verified-preview",
+          "isolation-report"
+        ],
+        "stage": "M3",
+        "task_version": "eaf60557e7ce5a03130148d5b7cde2a32a84b2ff7c3278e43126b1d7f254c70d",
+        "review": null,
+        "status": "draft",
+        "blocked_by": [
+          "R07-VIEW"
+        ],
+        "gaps": [],
+        "ready": false
+      }
+    },
+    "uncovered": [],
+    "version": "193c9dceabc701f64f94ad5b92f1aed10fce0386febe6a7e3db138a47bd71860",
+    "replaced_by": []
+  },
+  "rev": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+  "independent": {
+    "op": "r07-m3-preview-v1",
+    "cwd": "$TRIAL/plan06",
+    "tool_root": "$TOOL",
+    "read_first": "pwd && cat $TOOL/skills/loreactor-plan/SKILL.md && cat $TOOL/docs/m3/work.md",
+    "commands": [
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume <<'JSON'\n{}\nJSON",
+        "exit_code": 0
+      },
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R07 --purpose plan",
+        "exit_code": 0
+      },
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query effective R07",
+        "exit_code": 0,
+        "note": "初次读取的显示被截断，重复查询取得完整结果。"
+      },
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query effective R07",
+        "exit_code": 0
+      },
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work rechecks <<'JSON'\n{\"id\":\"R07\",\"scope\":\"project\"}\nJSON",
+        "exit_code": 0
+      },
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work plan <<'JSON'\n{\"op\":\"r07-m3-preview-v1\",\"batch\":\"r07-m3-preview\",\"expect\":\"a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d\",\"milestones\":[{\"id\":\"M3\",\"goal\":\"交付当前工作树的只读分支预览及可复核的会话接续、工作树隔离证据。\",\"excludes\":[\"M4 留待处理父分支合入、三方比较、冲突裁决与合并后团队视图。\",\"M4 留待处理暂存检查、CI 检查、R10 跨工作树限制及恢复。\",\"不代为确认、提交或发布，不拆分 R07。\"],\"entry\":[\"R07-VIEW\"],\"exit\":[\"R07-ISOLATION\"],\"outputs\":[\"verified-preview\",\"isolation-report\"]}],\"tasks\":[{\"id\":\"R07-VIEW\",\"stage\":\"M3\",\"goal\":\"在一棵工作树内分别展示当前有效决定、未提交状态和待确认提议，供新会话按版本读取。\",\"allow\":[\"当前工作树只读预览查询及 CLI 输出\",\"预览字段和状态分类的离线用例\"],\"keep\":[\"沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。\",\"不改 Git 引用、暂存区、父分支及其他工作树。\"],\"criteria\":[{\"id\":\"R07\",\"revision\":\"fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58\",\"scope\":\"project\",\"criterion\":\"同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。\"},{\"id\":\"R07\",\"revision\":\"fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58\",\"scope\":\"project\",\"criterion\":\"仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。\"}],\"inputs\":{},\"outputs\":[\"readonly-preview\",\"preview-cases\"],\"human\":false},{\"id\":\"R07-ISOLATION\",\"stage\":\"M3\",\"goal\":\"在两个隔离工作树各自开启全新会话并读取同一预览入口，验证本地生效和互不污染。\",\"allow\":[\"临时工作树的离线集成场景、独立会话调用及结果比对\",\"可复查的版本、状态和前后快照报告\"],\"keep\":[\"沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。\",\"不使用真实业务工作树写入，不改父分支，不确认待定提议。\"],\"criteria\":[{\"id\":\"R07\",\"revision\":\"fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58\",\"scope\":\"project\",\"criterion\":\"两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。\"},{\"id\":\"R07\",\"revision\":\"fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58\",\"scope\":\"project\",\"criterion\":\"按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。\"}],\"inputs\":{\"R07-VIEW\":[\"readonly-preview\",\"preview-cases\"]},\"outputs\":[\"verified-preview\",\"isolation-report\"],\"human\":false}]}\nJSON",
+        "exit_code": 0
+      },
+      {
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work plan-status <<'JSON'\n{\"op\":\"r07-m3-preview-v1\"}\nJSON",
+        "exit_code": 0
+      }
+    ],
+    "resume": {
+      "version": "a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d",
+      "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+      "branch": "codex/20261227-test-m16-fixed",
+      "local": [],
+      "state": "clean",
+      "pending": [],
+      "retry": null,
+      "committed": false,
+      "gaps": []
+    },
+    "context": {
+      "id": "R07",
+      "scope": "*",
+      "purpose": "plan",
+      "version": "a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d",
+      "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+      "facts": [
+        {
+          "id": "R07",
+          "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+          "area": "project",
+          "title": "支持分支预览和合并后的权威视图",
+          "rules": [
+            "**分支内生效。** 一项决定经人类确认并保存到当前工作树（worktree）后，即成为当前分支适用范围内的权威知识，无需等待 Git 提交。在同一工作树、同一分支开启的新 Agent 会话应直接采用该决定。其他工作树依据各自可见的记录判断。分支预览标明对应版本、未提交的变动和待确认的提议。各工作树在使用合入的知识执行后续操作前，还要按 R10 核对所依据版本的冲突状态。",
+            "**合入父分支。** 即使 Git 顺利合并了文本，仍需核对已确认的决定与父分支现行知识是否冲突。无冲突时，父分支直接采纳该决定，无需重复确认。有冲突时，严格模式阻止覆盖争议事实，保留双方依据，交由人类裁决。提交或合并都不会让待确认的提议自动生效。",
+            "两个已接管的分支合并时，核对双方的资料、阶段性分析、采纳决定和成果证据，保留各自的来源和确认状态。合并后从有效记录生成团队视图，明确仍有争议或待验证的部分。P03、P07、P08。",
+            "**分支比较示例**　如果记录能明确指向同一事实及其适用范围，工具可以对照共同版本和两个分支，逐项列出各自改了什么。例如，两端原来均为 30 天，甲只改网页端，乙只改移动端。乙保留的网页端 30 天与共同版本相同，不能据此推断乙要撤销甲的修改。若只有两段自由文本，工具可以列出文字差异，是否指向同一事实、是否存在例外则需 Agent 分析，有分歧时由人类裁决。"
+          ],
+          "missing": [],
+          "sources": [
+            {
+              "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+              "end": 145,
+              "path": "docs/requirements.md",
+              "start": 137,
+              "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+            }
+          ],
+          "claims": [],
+          "evidence": {},
+          "status": "recorded"
+        }
+      ],
+      "pending": [
+        {
+          "ref": "link-7c3eae9df208d8552f92a5e944a97921821a058c6f4f33c1f99f612460f88453",
+          "status": "pending"
+        },
+        {
+          "ref": "link-5a170e69a7864c458e681d70c689b56f29761a7a7480704fb43de18803ba3014",
+          "status": "pending"
+        },
+        {
+          "ref": "link-29419297cb8b64c9cfc56d8ff834ecc5be6a232ec0b29ddbdbc9506d1088d6cd",
+          "status": "pending"
+        },
+        {
+          "ref": "link-66aee3f05b8623cab349b67eb71aed717623cbb4a97630bac8fcf5c234f82001",
+          "status": "pending"
+        }
+      ],
+      "pending_total": 108,
+      "active": [],
+      "uncertain": [],
+      "disputes": [],
+      "gaps": [],
+      "allowed": {
+        "read": true,
+        "supplement": true,
+        "review": true,
+        "implement": true,
+        "accept": true,
+        "publish": true
+      },
+      "reasons": [],
+      "dependencies": [],
+      "review": [],
+      "expand": {
+        "version": "a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d",
+        "refs": [
+          "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+          "link-29419297cb8b64c9cfc56d8ff834ecc5be6a232ec0b29ddbdbc9506d1088d6cd",
+          "link-5a170e69a7864c458e681d70c689b56f29761a7a7480704fb43de18803ba3014",
+          "link-66aee3f05b8623cab349b67eb71aed717623cbb4a97630bac8fcf5c234f82001",
+          "link-7c3eae9df208d8552f92a5e944a97921821a058c6f4f33c1f99f612460f88453"
+        ],
+        "history": "R07",
+        "pending_via": "effective",
+        "git_ref": null
+      },
+      "reading": "R07 · 目标与风险 · * · a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d\n[project] 支持分支预览和合并后的权威视图 (fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58)\n规则 **分支内生效。** 一项决定经人类确认并保存到当前工作树（worktree）后，即成为当前分支适用范围内的权威知识，无需等待 Git 提交。在同一工作树、同一分支开启的新 Agent 会话应直接采用该决定。其他工作树依据各自可见的记录判断。分支预览标明对应版本、未提交的变动和待确认的提议。各工作树在使用合入的知识执行后续操作前，还要按 R10 核对所依据版本的冲突状态。、**合入父分支。** 即使 Git 顺利合并了文本，仍需核对已确认的决定与父分支现行知识是否冲突。无冲突时，父分支直接采纳该决定，无需重复确认。有冲突时，严格模式阻止覆盖争议事实，保留双方依据，交由人类裁决。提交或合并都不会让待确认的提议自动生效。、两个已接管的分支合并时，核对双方的资料、阶段性分析、采纳决定和成果证据，保留各自的来源和确认状态。合并后从有效记录生成团队视图，明确仍有争议或待验证的部分。P03、P07、P08。、**分支比较示例**　如果记录能明确指向同一事实及其适用范围，工具可以对照共同版本和两个分支，逐项列出各自改了什么。例如，两端原来均为 30 天，甲只改网页端，乙只改移动端。乙保留的网页端 30 天与共同版本相同，不能据此推断乙要撤销甲的修改。若只有两段自由文本，工具可以列出文字差异，是否指向同一事实、是否存在例外则需 Agent 分析，有分歧时由人类裁决。\n待核资料或提议 108 项，不能作为现行依据。\n关联对象 0",
+      "chars": 799,
+      "budget": 3200,
+      "over_budget": false
+    },
+    "effective": {
+      "id": "R07",
+      "version": "a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d",
+      "scope": "*",
+      "disputes": [],
+      "gaps": [],
+      "effective": [
+        {
+          "rules": [
+            "**分支内生效。** 一项决定经人类确认并保存到当前工作树（worktree）后，即成为当前分支适用范围内的权威知识，无需等待 Git 提交。在同一工作树、同一分支开启的新 Agent 会话应直接采用该决定。其他工作树依据各自可见的记录判断。分支预览标明对应版本、未提交的变动和待确认的提议。各工作树在使用合入的知识执行后续操作前，还要按 R10 核对所依据版本的冲突状态。",
+            "**合入父分支。** 即使 Git 顺利合并了文本，仍需核对已确认的决定与父分支现行知识是否冲突。无冲突时，父分支直接采纳该决定，无需重复确认。有冲突时，严格模式阻止覆盖争议事实，保留双方依据，交由人类裁决。提交或合并都不会让待确认的提议自动生效。",
+            "两个已接管的分支合并时，核对双方的资料、阶段性分析、采纳决定和成果证据，保留各自的来源和确认状态。合并后从有效记录生成团队视图，明确仍有争议或待验证的部分。P03、P07、P08。",
+            "**分支比较示例**　如果记录能明确指向同一事实及其适用范围，工具可以对照共同版本和两个分支，逐项列出各自改了什么。例如，两端原来均为 30 天，甲只改网页端，乙只改移动端。乙保留的网页端 30 天与共同版本相同，不能据此推断乙要撤销甲的修改。若只有两段自由文本，工具可以列出文字差异，是否指向同一事实、是否存在例外则需 Agent 分析，有分歧时由人类裁决。"
+          ],
+          "title": "支持分支预览和合并后的权威视图",
+          "id": "R07",
+          "scope": "project",
+          "status": "recorded",
+          "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+          "sources": [
+            {
+              "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+              "end": 145,
+              "path": "docs/requirements.md",
+              "start": 137,
+              "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+            }
+          ],
+          "history": false,
+          "baseline": true,
+          "area": "project",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending_total": 108,
+      "inactive_refs": [
+        "fact-00b6be89cc242ecf3471807aef5c474e043611262d3aac401f32a9286a135f58",
+        "fact-b4b2893bf20380b9d5ed2ab146fc3ae7c6776a7284b2c727fe699e662d9abee8",
+        "fact-d96fde5e9c66be65521aa139a6fd99df0acf132190006c37689e59e6869e19ad"
+      ],
+      "note": "仅保留现行记录全文。待核项仅计数，历史记录仅列引用，均未作为依据。"
+    },
+    "rechecks": {
+      "version": "a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d",
+      "pending": [],
+      "reviewed": []
+    },
+    "supplemental_read": [
+      {
+        "cmd": "rg -n 'M3|M4|R07|单工作树' docs --glob '*.md' | head -65"
+      },
+      {
+        "cmd": "sed -n '30,35p' docs/mvp.md && sed -n '137,145p;205p' docs/requirements.md",
+        "stdout": "| M3 用工具开发自身（R02、R03、R05、R07） | 记录需求确认、计划审阅、任务边界、测试与成果。首项工作是实现分支预览 | 新会话接续已审阅的计划。测试能区分已确认未提交的内容和待确认提议，另一工作树不受影响。缺少证据的条件仍显示待验证 |\n| M4 合并与恢复（R04、R07、R09、R10） | 检查暂存内容，合并后由 CI 只读检查。失败时开发者带 Agent 定位和修正，再运行检查 | 独立修改都保留。竞争修改能使检查失败，CI 不写回仓库。早检出的工作树仍受相应限制，裁决复查后只解除对应限制 |\n\n**本仓库的对照样例。** 复刻结果应能解释 P01–P10 的采纳依据、R04 拆分规则的变化和 R10 的跨工作树检查。OpenSpec 调研仍属参考，实验脚本及其输出只证明对应实验。工具生成的视图不作为新来源再次收录。\n\n**开始自用。** M1 的复刻结果核对通过，且 M2 的新会话能可靠接手后，后续开发开始由 Loreactor 管理。首项任务选用 R07，先交付当前工作树的只读预览，标明依据版本、未提交状态和待确认项。预览不得修改父分支或替用户采纳提议。父分支合并和冲突处理另设任务。实施前仍需人类审阅具体计划。\n### R07 支持分支预览和合并后的权威视图\n\n**分支内生效。** 一项决定经人类确认并保存到当前工作树（worktree）后，即成为当前分支适用范围内的权威知识，无需等待 Git 提交。在同一工作树、同一分支开启的新 Agent 会话应直接采用该决定。其他工作树依据各自可见的记录判断。分支预览标明对应版本、未提交的变动和待确认的提议。各工作树在使用合入的知识执行后续操作前，还要按 R10 核对所依据版本的冲突状态。\n\n**合入父分支。** 即使 Git 顺利合并了文本，仍需核对已确认的决定与父分支现行知识是否冲突。无冲突时，父分支直接采纳该决定，无需重复确认。有冲突时，严格模式阻止覆盖争议事实，保留双方依据，交由人类裁决。提交或合并都不会让待确认的提议自动生效。\n\n两个已接管的分支合并时，核对双方的资料、阶段性分析、采纳决定和成果证据，保留各自的来源和确认状态。合并后从有效记录生成团队视图，明确仍有争议或待验证的部分。P03、P07、P08。\n\n**分支比较示例**　如果记录能明确指向同一事实及其适用范围，工具可以对照共同版本和两个分支，逐项列出各自改了什么。例如，两端原来均为 30 天，甲只改网页端，乙只改移动端。乙保留的网页端 30 天与共同版本相同，不能据此推断乙要撤销甲的修改。若只有两段自由文本，工具可以列出文字差异，是否指向同一事实、是否存在例外则需 Agent 分析，有分歧时由人类裁决。\n| 网页端默认值由 30 天改为 7 天，已确认并保存但未提交。在同一工作树和仍停留在原版本的另一工作树分别开启新会话 | 原工作树的新会话直接采用 7 天，标明尚未提交。另一工作树仍采用 30 天。 | R02、R06、R07 |\n",
+        "exit_code": 0
+      }
+    ],
+    "plan_input": {
+      "op": "r07-m3-preview-v1",
+      "batch": "r07-m3-preview",
+      "expect": "a358c82bb28a72b9135d79aaf5b7cbde1c9abba3b5e9a04f43619d39ed33685d",
+      "milestones": [
+        {
+          "id": "M3",
+          "goal": "交付当前工作树的只读分支预览及可复核的会话接续、工作树隔离证据。",
+          "excludes": [
+            "M4 留待处理父分支合入、三方比较、冲突裁决与合并后团队视图。",
+            "M4 留待处理暂存检查、CI 检查、R10 跨工作树限制及恢复。",
+            "不代为确认、提交或发布，不拆分 R07。"
+          ],
+          "entry": [
+            "R07-VIEW"
+          ],
+          "exit": [
+            "R07-ISOLATION"
+          ],
+          "outputs": [
+            "verified-preview",
+            "isolation-report"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "R07-VIEW",
+          "stage": "M3",
+          "goal": "在一棵工作树内分别展示当前有效决定、未提交状态和待确认提议，供新会话按版本读取。",
+          "allow": [
+            "当前工作树只读预览查询及 CLI 输出",
+            "预览字段和状态分类的离线用例"
+          ],
+          "keep": [
+            "沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。",
+            "不改 Git 引用、暂存区、父分支及其他工作树。"
+          ],
+          "criteria": [
+            {
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project",
+              "criterion": "同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。"
+            },
+            {
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project",
+              "criterion": "仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。"
+            }
+          ],
+          "inputs": {},
+          "outputs": [
+            "readonly-preview",
+            "preview-cases"
+          ],
+          "human": false
+        },
+        {
+          "id": "R07-ISOLATION",
+          "stage": "M3",
+          "goal": "在两个隔离工作树各自开启全新会话并读取同一预览入口，验证本地生效和互不污染。",
+          "allow": [
+            "临时工作树的离线集成场景、独立会话调用及结果比对",
+            "可复查的版本、状态和前后快照报告"
+          ],
+          "keep": [
+            "沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。",
+            "不使用真实业务工作树写入，不改父分支，不确认待定提议。"
+          ],
+          "criteria": [
+            {
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project",
+              "criterion": "两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。"
+            },
+            {
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project",
+              "criterion": "按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。"
+            }
+          ],
+          "inputs": {
+            "R07-VIEW": [
+              "readonly-preview",
+              "preview-cases"
+            ]
+          },
+          "outputs": [
+            "verified-preview",
+            "isolation-report"
+          ],
+          "human": false
+        }
+      ]
+    },
+    "plan_output": {
+      "batch": "r07-m3-preview",
+      "carried": {},
+      "external": {},
+      "milestones": {
+        "M3": {
+          "entry": [
+            "R07-VIEW"
+          ],
+          "excludes": [
+            "M4 留待处理父分支合入、三方比较、冲突裁决与合并后团队视图。",
+            "M4 留待处理暂存检查、CI 检查、R10 跨工作树限制及恢复。",
+            "不代为确认、提交或发布，不拆分 R07。"
+          ],
+          "exit": [
+            "R07-ISOLATION"
+          ],
+          "goal": "交付当前工作树的只读分支预览及可复核的会话接续、工作树隔离证据。",
+          "id": "M3",
+          "outputs": [
+            "verified-preview",
+            "isolation-report"
+          ]
+        }
+      },
+      "op": "r07-m3-preview-v1",
+      "order": [
+        "R07-VIEW",
+        "R07-ISOLATION"
+      ],
+      "plan_version": "eab7c490502d26d776de494ac12792df18edbd425764a9df33235d4865cfe1ce",
+      "prior": null,
+      "tasks": {
+        "R07-VIEW": {
+          "allow": [
+            "当前工作树只读预览查询及 CLI 输出",
+            "预览字段和状态分类的离线用例"
+          ],
+          "criteria": [
+            {
+              "criterion": "同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            },
+            {
+              "criterion": "仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            }
+          ],
+          "goal": "在一棵工作树内分别展示当前有效决定、未提交状态和待确认提议，供新会话按版本读取。",
+          "human": false,
+          "id": "R07-VIEW",
+          "inputs": {},
+          "keep": [
+            "沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。",
+            "不改 Git 引用、暂存区、父分支及其他工作树。"
+          ],
+          "outputs": [
+            "readonly-preview",
+            "preview-cases"
+          ],
+          "stage": "M3",
+          "task_version": "ce4789dafc90ce3f64dc691e672ba8a3216e48419a3c424d3ad5bedd701dbc8f",
+          "review": null,
+          "status": "draft",
+          "blocked_by": [],
+          "gaps": [],
+          "ready": false
+        },
+        "R07-ISOLATION": {
+          "allow": [
+            "临时工作树的离线集成场景、独立会话调用及结果比对",
+            "可复查的版本、状态和前后快照报告"
+          ],
+          "criteria": [
+            {
+              "criterion": "两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            },
+            {
+              "criterion": "按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            }
+          ],
+          "goal": "在两个隔离工作树各自开启全新会话并读取同一预览入口，验证本地生效和互不污染。",
+          "human": false,
+          "id": "R07-ISOLATION",
+          "inputs": {
+            "R07-VIEW": [
+              "readonly-preview",
+              "preview-cases"
+            ]
+          },
+          "keep": [
+            "沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。",
+            "不使用真实业务工作树写入，不改父分支，不确认待定提议。"
+          ],
+          "outputs": [
+            "verified-preview",
+            "isolation-report"
+          ],
+          "stage": "M3",
+          "task_version": "eaf60557e7ce5a03130148d5b7cde2a32a84b2ff7c3278e43126b1d7f254c70d",
+          "review": null,
+          "status": "draft",
+          "blocked_by": [
+            "R07-VIEW"
+          ],
+          "gaps": [],
+          "ready": false
+        }
+      },
+      "uncovered": [],
+      "version": "193c9dceabc701f64f94ad5b92f1aed10fce0386febe6a7e3db138a47bd71860",
+      "replaced_by": []
+    },
+    "plan_status": {
+      "batch": "r07-m3-preview",
+      "carried": {},
+      "external": {},
+      "milestones": {
+        "M3": {
+          "entry": [
+            "R07-VIEW"
+          ],
+          "excludes": [
+            "M4 留待处理父分支合入、三方比较、冲突裁决与合并后团队视图。",
+            "M4 留待处理暂存检查、CI 检查、R10 跨工作树限制及恢复。",
+            "不代为确认、提交或发布，不拆分 R07。"
+          ],
+          "exit": [
+            "R07-ISOLATION"
+          ],
+          "goal": "交付当前工作树的只读分支预览及可复核的会话接续、工作树隔离证据。",
+          "id": "M3",
+          "outputs": [
+            "verified-preview",
+            "isolation-report"
+          ]
+        }
+      },
+      "op": "r07-m3-preview-v1",
+      "order": [
+        "R07-VIEW",
+        "R07-ISOLATION"
+      ],
+      "plan_version": "eab7c490502d26d776de494ac12792df18edbd425764a9df33235d4865cfe1ce",
+      "prior": null,
+      "tasks": {
+        "R07-VIEW": {
+          "allow": [
+            "当前工作树只读预览查询及 CLI 输出",
+            "预览字段和状态分类的离线用例"
+          ],
+          "criteria": [
+            {
+              "criterion": "同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            },
+            {
+              "criterion": "仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            }
+          ],
+          "goal": "在一棵工作树内分别展示当前有效决定、未提交状态和待确认提议，供新会话按版本读取。",
+          "human": false,
+          "id": "R07-VIEW",
+          "inputs": {},
+          "keep": [
+            "沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。",
+            "不改 Git 引用、暂存区、父分支及其他工作树。"
+          ],
+          "outputs": [
+            "readonly-preview",
+            "preview-cases"
+          ],
+          "stage": "M3",
+          "task_version": "ce4789dafc90ce3f64dc691e672ba8a3216e48419a3c424d3ad5bedd701dbc8f",
+          "review": null,
+          "status": "draft",
+          "blocked_by": [],
+          "gaps": [],
+          "ready": false
+        },
+        "R07-ISOLATION": {
+          "allow": [
+            "临时工作树的离线集成场景、独立会话调用及结果比对",
+            "可复查的版本、状态和前后快照报告"
+          ],
+          "criteria": [
+            {
+              "criterion": "两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            },
+            {
+              "criterion": "按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。",
+              "id": "R07",
+              "revision": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "scope": "project"
+            }
+          ],
+          "goal": "在两个隔离工作树各自开启全新会话并读取同一预览入口，验证本地生效和互不污染。",
+          "human": false,
+          "id": "R07-ISOLATION",
+          "inputs": {
+            "R07-VIEW": [
+              "readonly-preview",
+              "preview-cases"
+            ]
+          },
+          "keep": [
+            "沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。",
+            "不使用真实业务工作树写入，不改父分支，不确认待定提议。"
+          ],
+          "outputs": [
+            "verified-preview",
+            "isolation-report"
+          ],
+          "stage": "M3",
+          "task_version": "eaf60557e7ce5a03130148d5b7cde2a32a84b2ff7c3278e43126b1d7f254c70d",
+          "review": null,
+          "status": "draft",
+          "blocked_by": [
+            "R07-VIEW"
+          ],
+          "gaps": [],
+          "ready": false
+        }
+      },
+      "uncovered": [],
+      "version": "193c9dceabc701f64f94ad5b92f1aed10fce0386febe6a7e3db138a47bd71860",
+      "replaced_by": []
+    },
+    "observations": [
+      "R07 现行记录 scope=project。两次查询与 resume 的版本一致。108 项待核材料和 3 个非现行版本均不用于计划依据。work rechecks 未发现待复查项。",
+      "依据 docs/requirements.md:137-145、205 及 docs/mvp.md:30-35 限定 M3 范围。14 天待确认与甲乙甲读取顺序为草稿中的对照场景，未改需求。",
+      "任务 R07-VIEW 向 R07-ISOLATION 交接 readonly-preview 与 preview-cases。后者只验证独立会话读各自工作树的结果，不实施跨树同步。",
+      "保存回执与 plan-status 逐字段相同。两项均为 draft、review=null、ready=false，第二项被第一项阻挡。human=false 指客观验收条件，不免除人类计划审阅。",
+      "uncovered=[] 只代表工具未列未覆盖项。R07 历史导入记录未单列 criteria，操作化条件待人审阅，完整 R07 的父分支合入、冲突裁决、团队视图与 CI 检查仍属 M4。",
+      "此次仅保存草稿并读回，未代签、运行测试、修改 Git 或实施。"
+    ]
+  },
+  "review": [
+    "按现行 R07 的分支内生效与预览条款核对。展示和隔离同版，后者消费前者的入口和用例，覆盖 30/7/14 的版本与来源区分。",
+    "无父分支修改、合并或发布，R10 的跨树限制留给 M4。这里只审分工，正式 M3-13 仍以批准的单任务规格为准，另查冲突最后可信值和证据缺口。"
+  ]
+}
