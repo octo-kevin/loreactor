@@ -1,0 +1,102 @@
+{
+  "task": "M3-08",
+  "spec": "ce1fb1604d52720c38101589b6a38308efd9cf1eeb407669fccfe99a24914e37",
+  "inputs": {
+    "M3-06": "9241f04d859bac9d25549f603f03cea9aaa0cb9603125912e6e2d3d6249ce995"
+  },
+  "revision": "6c78b3c9dfed40ee4be6de0665be82e5d04a280b4bbe0f6bd8cfc2bb7fd3ecd6",
+  "command": "python3 -B -S docs/m3/tdd/M3-08.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_shape, test_T01_unresolved_upstream_path — 同文两任务、错误输出、前驱资源串用和 Git 目标缺失均拒绝。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_red_and_green — 缺红绿任一列、空表或编号重复均拒绝。产物只带 pending。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_same_path_revisions — 同一路径两次提交的附件均能回查，不执行脚本，旧版本绑定新版被拒。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_shared_material — 一个文件可附两条条件，按需求独立查询，不创建新需求。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "分叉、汇合、跨阶段共五份生成规格及同路径两版测试，在 0c3b15d 纯 Git 副本核对 7 个原件，无报告。现有 58 份 SDD 结构可读。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "在已恢复 R07 的隔离副本审阅演练计划后生成两份实际规格。逐条核对展示仅做只读查询，30/7/14 天案例能识别未确认提议混入。隔离任务拿到入口和用例，能检查甲乙甲与父分支不变。未改正式任务。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "五节 SDD 带完整红绿判据、可追查资源和逐条件整件引用。",
+    "outputs": {
+      "specs": "skills/loreactor-sdd/SKILL.md，work spec / lint-spec / attach / artifacts。specification.parse_spec(raw, key, task=None) 返回 version、needs、outputs、human、tests、criteria。附件由 commit、path、version_id 和原始 SHA-256 定位。"
+    },
+    "limits": [
+      "语义边界需要逐项复核。结构检查本身不证明已获准实施或实际通过。历史原件依赖 Git 对象留存。"
+    ]
+  },
+  "red": {
+    "task": "M3-08",
+    "phase": "red",
+    "revision": "07fc0bf7cd4c9d8c2af37c120e41b363578d8fede0e15fb7149bbff2bda82c08",
+    "at": "2026-12-27T14:46:52+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-08.py",
+    "test_file": "76c7c19c0be01378311f67b94bed184dc0afd2b85ade8321467191165888649d",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_shape",
+          "FAIL"
+        ],
+        [
+          "test_T01_unresolved_upstream_path",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_red_and_green",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_same_path_revisions",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_shared_material",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "adf799c 首先缺少规格与整件附件模块。07fc0bf 追加两例发现交换前驱资源名、跨目录指向空路径均能通过。"
+  },
+  "prepared_at": "2026-12-27T14:42:10+08:00",
+  "tested_at": "2026-12-27T14:47:40+08:00",
+  "test_file": "76c7c19c0be01378311f67b94bed184dc0afd2b85ade8321467191165888649d",
+  "final": "pending_user",
+  "issues": [
+    "M3-I05"
+  ],
+  "evidence_files": [
+    "skills/loreactor-sdd/SKILL.md",
+    "docs/m3/evidence/M3-08.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "9146b2abbe02b0d5f33afd45c571624381e62194a00a4abe646d21a7083e40fe"
+}

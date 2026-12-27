@@ -1,0 +1,797 @@
+{
+  "sample": {
+    "specs": {
+      "a": {
+        "path": "M3/a.md",
+        "task": "a",
+        "version": "4fc1d6d27b6b7d7a475e16884c3b3d3361a1b2065f698d792919c28d586bf78e",
+        "needs": [],
+        "outputs": [
+          "out-a"
+        ],
+        "human": false,
+        "links": {},
+        "tests": [
+          "T01"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "boundary": "- 可改 a.py\n- 保持 不改主分支\n- R07 [web] `r` 展示",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "只读预览混入未确认的 14 天",
+            "green": "确认值 7 天与提议分列"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "比较两个工作树的隔离结果"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# a 完成展示\n\n```json\n{\"needs\": [], \"outputs\": [\"out-a\"], \"human\": false}\n```\n\n## 上文\n\n起点无前驱，依据已审计划和下列需求版本。\n\n## 任务边界\n\n- 可改 a.py\n- 保持 不改主分支\n- R07 [web] `r` 展示\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 只读预览混入未确认的 14 天 | 确认值 7 天与提议分列 |\n\n## 验收\n\n- A01 比较两个工作树的隔离结果\n\n## 下文\n\n- `out-a` 真实移交 out-a\n"
+      },
+      "b": {
+        "path": "M3/b.md",
+        "task": "b",
+        "version": "61d1229e33f8fb7d6bf0567ee2fb2b7c323369ff91d0b0c30504233f6ca61330",
+        "needs": [
+          "a"
+        ],
+        "outputs": [
+          "out-b"
+        ],
+        "human": false,
+        "links": {
+          "a": "a.md"
+        },
+        "tests": [
+          "T01"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "boundary": "- 可改 b.py\n- 保持 不改主分支\n- R07 [web] `r` 展示",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "只读预览混入未确认的 14 天",
+            "green": "确认值 7 天与提议分列"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "比较两个工作树的隔离结果"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# b 完成展示\n\n```json\n{\"needs\": [\"a\"], \"outputs\": [\"out-b\"], \"human\": false}\n```\n\n## 上文\n\n- [a](a.md) 提供 `out-a`\n\n## 任务边界\n\n- 可改 b.py\n- 保持 不改主分支\n- R07 [web] `r` 展示\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 只读预览混入未确认的 14 天 | 确认值 7 天与提议分列 |\n\n## 验收\n\n- A01 比较两个工作树的隔离结果\n\n## 下文\n\n- `out-b` 真实移交 out-b\n"
+      },
+      "c": {
+        "path": "M3/c.md",
+        "task": "c",
+        "version": "0e67a6bea71d2e7e10f30b36eee434b16a3e952b99179fa906b7f9bdc371d2cf",
+        "needs": [
+          "a"
+        ],
+        "outputs": [
+          "out-c"
+        ],
+        "human": false,
+        "links": {
+          "a": "a.md"
+        },
+        "tests": [
+          "T01"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "boundary": "- 可改 c.py\n- 保持 不改主分支\n- R07 [web] `r` 隔离",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "只读预览混入未确认的 14 天",
+            "green": "确认值 7 天与提议分列"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "比较两个工作树的隔离结果"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# c 完成隔离\n\n```json\n{\"needs\": [\"a\"], \"outputs\": [\"out-c\"], \"human\": false}\n```\n\n## 上文\n\n- [a](a.md) 提供 `out-a`\n\n## 任务边界\n\n- 可改 c.py\n- 保持 不改主分支\n- R07 [web] `r` 隔离\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 只读预览混入未确认的 14 天 | 确认值 7 天与提议分列 |\n\n## 验收\n\n- A01 比较两个工作树的隔离结果\n\n## 下文\n\n- `out-c` 真实移交 out-c\n"
+      },
+      "d": {
+        "path": "M3/d.md",
+        "task": "d",
+        "version": "defad1050d54c9e12d6af39d131d781025636e41a9b6482c86bf890bd53290c0",
+        "needs": [
+          "b",
+          "c"
+        ],
+        "outputs": [
+          "out-d"
+        ],
+        "human": false,
+        "links": {
+          "b": "b.md",
+          "c": "c.md"
+        },
+        "tests": [
+          "T01"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "boundary": "- 可改 d.py\n- 保持 不改主分支\n- R07 [web] `r` 展示",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "只读预览混入未确认的 14 天",
+            "green": "确认值 7 天与提议分列"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "比较两个工作树的隔离结果"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# d 完成展示\n\n```json\n{\"needs\": [\"b\", \"c\"], \"outputs\": [\"out-d\"], \"human\": false}\n```\n\n## 上文\n\n- [b](b.md) 提供 `out-b`\n- [c](c.md) 提供 `out-c`\n\n## 任务边界\n\n- 可改 d.py\n- 保持 不改主分支\n- R07 [web] `r` 展示\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 只读预览混入未确认的 14 天 | 确认值 7 天与提议分列 |\n\n## 验收\n\n- A01 比较两个工作树的隔离结果\n\n## 下文\n\n- `out-d` 真实移交 out-d\n"
+      },
+      "e": {
+        "path": "M4/e.md",
+        "task": "e",
+        "version": "cf559393b7f42ba81b789e32006059c0aedca5a1fbb99bdef5ada0aaf4466e47",
+        "needs": [
+          "d"
+        ],
+        "outputs": [
+          "out-e"
+        ],
+        "human": false,
+        "links": {
+          "d": "../M3/d.md"
+        },
+        "tests": [
+          "T01"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "boundary": "- 可改 e.py\n- 保持 不改主分支\n- R07 [web] `r` 展示",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "只读预览混入未确认的 14 天",
+            "green": "确认值 7 天与提议分列"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "比较两个工作树的隔离结果"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# e 完成展示\n\n```json\n{\"needs\": [\"d\"], \"outputs\": [\"out-e\"], \"human\": false}\n```\n\n## 上文\n\n- [d](../M3/d.md) 提供 `out-d`\n\n## 任务边界\n\n- 可改 e.py\n- 保持 不改主分支\n- R07 [web] `r` 展示\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 只读预览混入未确认的 14 天 | 确认值 7 天与提议分列 |\n\n## 验收\n\n- A01 比较两个工作树的隔离结果\n\n## 下文\n\n- `out-e` 真实移交 out-e\n"
+      }
+    },
+    "files": [
+      {
+        "artifact": "artifact-4fc1d6d27b6b7d7a475e16884c3b3d3361a1b2065f698d792919c28d586bf78e",
+        "bindings": {
+          "p#a": "22ab3609dcca02944fad67903c767be4a3f1c2b1134ce0b295cc7c222a524f03"
+        },
+        "commit": "11d4ff3ec58272c78944765cdaa283874f4ae634",
+        "depends": [
+          "r"
+        ],
+        "path": "M3/a.md",
+        "purpose": "sdd",
+        "scope": [
+          "web"
+        ],
+        "sha256": "4fc1d6d27b6b7d7a475e16884c3b3d3361a1b2065f698d792919c28d586bf78e",
+        "uses": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "a"
+          }
+        ],
+        "version_id": "cd2813339c0a6b312c73c42cc534ca77a48f1b37",
+        "op": "bind-a"
+      },
+      {
+        "artifact": "artifact-61d1229e33f8fb7d6bf0567ee2fb2b7c323369ff91d0b0c30504233f6ca61330",
+        "bindings": {
+          "p#b": "9c4db054b34fb4f3b96cb99dd0dba766c239390e719aa0680c43a3440a077017"
+        },
+        "commit": "11d4ff3ec58272c78944765cdaa283874f4ae634",
+        "depends": [
+          "r"
+        ],
+        "path": "M3/b.md",
+        "purpose": "sdd",
+        "scope": [
+          "web"
+        ],
+        "sha256": "61d1229e33f8fb7d6bf0567ee2fb2b7c323369ff91d0b0c30504233f6ca61330",
+        "uses": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "b"
+          }
+        ],
+        "version_id": "3f9a131d40518ec52de55ac598e6d879e758fe62",
+        "op": "bind-b"
+      },
+      {
+        "artifact": "artifact-0e67a6bea71d2e7e10f30b36eee434b16a3e952b99179fa906b7f9bdc371d2cf",
+        "bindings": {
+          "p#c": "24f44e06a965a6ff5a5e264f7df2f6af2fd8e4dd6ef7f6f4d15760b338c8320f"
+        },
+        "commit": "11d4ff3ec58272c78944765cdaa283874f4ae634",
+        "depends": [
+          "r"
+        ],
+        "path": "M3/c.md",
+        "purpose": "sdd",
+        "scope": [
+          "web"
+        ],
+        "sha256": "0e67a6bea71d2e7e10f30b36eee434b16a3e952b99179fa906b7f9bdc371d2cf",
+        "uses": [
+          {
+            "criterion": "隔离",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "c"
+          }
+        ],
+        "version_id": "4bcd295ab1723f3f082c2b4c08372c100d174e4a",
+        "op": "bind-c"
+      },
+      {
+        "artifact": "artifact-defad1050d54c9e12d6af39d131d781025636e41a9b6482c86bf890bd53290c0",
+        "bindings": {
+          "p#d": "bc3f7a66f12675d7ff723f095edb8fbece52d2281abac2bfe62abce5d3b1ba04"
+        },
+        "commit": "11d4ff3ec58272c78944765cdaa283874f4ae634",
+        "depends": [
+          "r"
+        ],
+        "path": "M3/d.md",
+        "purpose": "sdd",
+        "scope": [
+          "web"
+        ],
+        "sha256": "defad1050d54c9e12d6af39d131d781025636e41a9b6482c86bf890bd53290c0",
+        "uses": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "d"
+          }
+        ],
+        "version_id": "60561781ae0d8c53e1546c7e550dd37c1f7fbf8e",
+        "op": "bind-d"
+      },
+      {
+        "artifact": "artifact-cf559393b7f42ba81b789e32006059c0aedca5a1fbb99bdef5ada0aaf4466e47",
+        "bindings": {
+          "p#e": "359299785be2390827b221dbf7a5ffe2f90014a94fd94e7c7257c25b0fc8e6a5"
+        },
+        "commit": "11d4ff3ec58272c78944765cdaa283874f4ae634",
+        "depends": [
+          "r"
+        ],
+        "path": "M4/e.md",
+        "purpose": "sdd",
+        "scope": [
+          "web"
+        ],
+        "sha256": "cf559393b7f42ba81b789e32006059c0aedca5a1fbb99bdef5ada0aaf4466e47",
+        "uses": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "e"
+          }
+        ],
+        "version_id": "66d6f6fe4d328832d21e628575294fb2cd3f656e",
+        "op": "bind-e"
+      },
+      {
+        "artifact": "artifact-55d473e42ac88af2e3af15c18be92234b37de15041757f3e9a3cbaa8977e7a3d",
+        "bindings": {
+          "p#d": "bc3f7a66f12675d7ff723f095edb8fbece52d2281abac2bfe62abce5d3b1ba04"
+        },
+        "commit": "8e87798d2e3739047763e9a74318be5948568a56",
+        "depends": [
+          "r"
+        ],
+        "path": "script.py",
+        "purpose": "test",
+        "scope": [
+          "web"
+        ],
+        "sha256": "55d473e42ac88af2e3af15c18be92234b37de15041757f3e9a3cbaa8977e7a3d",
+        "uses": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "d"
+          }
+        ],
+        "version_id": "87cca7b1d7f39c2199c03dc5ce4153e645dac144",
+        "op": "ver-0"
+      },
+      {
+        "artifact": "artifact-32ca05430885da832aeda2f001f816e86e7f1a94aeeb4d1eb4a044966d1d3ec6",
+        "bindings": {
+          "p#d": "bc3f7a66f12675d7ff723f095edb8fbece52d2281abac2bfe62abce5d3b1ba04"
+        },
+        "commit": "a041ee8534f7b46add2ad69d664be9e366273ee0",
+        "depends": [
+          "r"
+        ],
+        "path": "script.py",
+        "purpose": "test",
+        "scope": [
+          "web"
+        ],
+        "sha256": "32ca05430885da832aeda2f001f816e86e7f1a94aeeb4d1eb4a044966d1d3ec6",
+        "uses": [
+          {
+            "criterion": "展示",
+            "id": "R07",
+            "plan": "p",
+            "revision": "r",
+            "scope": "web",
+            "task": "d"
+          }
+        ],
+        "version_id": "81e4d087a6f0f08a1c541413d21dd5e5623a1296",
+        "op": "ver-1"
+      }
+    ],
+    "snapshot": "0c3b15d91f68514ca70e2b017473932bba3473a4"
+  },
+  "legacy": {
+    "M1-01": [
+      4,
+      2
+    ],
+    "M1-02": [
+      3,
+      2
+    ],
+    "M1-03": [
+      4,
+      1
+    ],
+    "M1-04": [
+      4,
+      1
+    ],
+    "M1-05": [
+      4,
+      1
+    ],
+    "M1-06": [
+      4,
+      1
+    ],
+    "M1-07": [
+      4,
+      2
+    ],
+    "M1-08": [
+      3,
+      1
+    ],
+    "M1-09": [
+      4,
+      2
+    ],
+    "M1-10": [
+      4,
+      1
+    ],
+    "M1-11": [
+      4,
+      1
+    ],
+    "M1-12": [
+      4,
+      1
+    ],
+    "M1-13": [
+      3,
+      2
+    ],
+    "M1-14": [
+      5,
+      2
+    ],
+    "M1-15": [
+      4,
+      1
+    ],
+    "M1-16": [
+      4,
+      1
+    ],
+    "M1-17": [
+      4,
+      1
+    ],
+    "M1-18": [
+      4,
+      2
+    ],
+    "M1-19": [
+      4,
+      1
+    ],
+    "M1-20": [
+      5,
+      2
+    ],
+    "M1-21": [
+      4,
+      2
+    ],
+    "M2-01": [
+      4,
+      1
+    ],
+    "M2-02": [
+      4,
+      1
+    ],
+    "M2-03": [
+      4,
+      1
+    ],
+    "M2-04": [
+      4,
+      1
+    ],
+    "M2-05": [
+      4,
+      1
+    ],
+    "M2-06": [
+      4,
+      1
+    ],
+    "M2-07": [
+      4,
+      1
+    ],
+    "M2-08": [
+      4,
+      1
+    ],
+    "M2-09": [
+      4,
+      2
+    ],
+    "M2-10": [
+      4,
+      2
+    ],
+    "M3-01": [
+      4,
+      1
+    ],
+    "M3-02": [
+      4,
+      1
+    ],
+    "M3-03": [
+      4,
+      2
+    ],
+    "M3-04": [
+      4,
+      1
+    ],
+    "M3-05": [
+      4,
+      1
+    ],
+    "M3-06": [
+      4,
+      2
+    ],
+    "M3-07": [
+      4,
+      1
+    ],
+    "M3-08": [
+      4,
+      2
+    ],
+    "M3-09": [
+      5,
+      2
+    ],
+    "M3-10": [
+      4,
+      1
+    ],
+    "M3-11": [
+      4,
+      1
+    ],
+    "M3-12": [
+      4,
+      1
+    ],
+    "M3-13": [
+      4,
+      2
+    ],
+    "M3-14": [
+      4,
+      2
+    ],
+    "M4-01": [
+      4,
+      2
+    ],
+    "M4-02": [
+      4,
+      1
+    ],
+    "M4-03": [
+      4,
+      1
+    ],
+    "M4-04": [
+      4,
+      1
+    ],
+    "M4-05": [
+      4,
+      2
+    ],
+    "M4-06": [
+      4,
+      1
+    ],
+    "M4-07": [
+      4,
+      1
+    ],
+    "M4-08": [
+      4,
+      1
+    ],
+    "M4-09": [
+      4,
+      1
+    ],
+    "M4-10": [
+      4,
+      2
+    ],
+    "M4-11": [
+      4,
+      2
+    ],
+    "M4-12": [
+      4,
+      1
+    ],
+    "M4-13": [
+      4,
+      2
+    ]
+  },
+  "actual": {
+    "reviewed_at": "2026-12-27T14:45:54+08:00",
+    "purpose": "限定于隔离副本的技术演练",
+    "plan": "eab7c490502d26d776de494ac12792df18edbd425764a9df33235d4865cfe1ce",
+    "docs": {
+      "R07-VIEW": {
+        "task": "R07-VIEW",
+        "version": "3e8f5b92dae0b6ddee8a4331881263971dfa6205ce77f45f2de7a1f8c75d62d6",
+        "needs": [],
+        "outputs": [
+          "readonly-preview",
+          "preview-cases"
+        ],
+        "human": false,
+        "links": {},
+        "tests": [
+          "T01",
+          "T02"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "boundary": "- 可改 当前工作树只读预览查询及 CLI 输出\n- 可改 预览字段和状态分类的离线用例\n- 保持 沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。\n- 保持 不改 Git 引用、暂存区、父分支及其他工作树。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "网页已确认未提交的 7 天与待确认 14 天混在一起",
+            "green": "7 天标识未提交并列明版本，14 天单列候选"
+          },
+          {
+            "id": "T02",
+            "red": "仅提议 14 天，却覆盖基准",
+            "green": "仍以 30 天为准，提议带出处"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。"
+          },
+          {
+            "id": "A02",
+            "condition": "仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# R07-VIEW 在一棵工作树内分别展示当前有效决定、未提交状态和待确认提议，供新会话按版本读取。\n\n```json\n{\"needs\": [], \"outputs\": [\"readonly-preview\", \"preview-cases\"], \"human\": false}\n```\n\n## 上文\n\n起点无前驱，依据已审计划和下列需求版本。\n\n## 任务边界\n\n- 可改 当前工作树只读预览查询及 CLI 输出\n- 可改 预览字段和状态分类的离线用例\n- 保持 沿用现行决定的版本和适用范围，不改采纳逻辑或写入记录。\n- 保持 不改 Git 引用、暂存区、父分支及其他工作树。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 网页已确认未提交的 7 天与待确认 14 天混在一起 | 7 天标识未提交并列明版本，14 天单列候选 |\n| T02 | 仅提议 14 天，却覆盖基准 | 仍以 30 天为准，提议带出处 |\n\n## 验收\n\n- A01 同一分支网页默认值基线 30 天，已确认保存 7 天且未提交，另有 14 天待确认。预览标明分支、依据版本及适用范围，7 天是有效且未提交的变动，14 天仅列为待确认。\n- A02 仅有 14 天待确认时仍显示原值 30 天有效。重复预览不创建决定，不改变记录、版本或 Git 状态。\n\n## 下文\n\n- `readonly-preview` 只读命令、未提交标记及版本定位\n- `preview-cases` 30/7/14 天的三种输入与期望\n"
+      },
+      "R07-ISOLATION": {
+        "task": "R07-ISOLATION",
+        "version": "f3622e7666773ae9b82b0fd2e1914c1bda3d95179ada496dc0425199a296955e",
+        "needs": [
+          "R07-VIEW"
+        ],
+        "outputs": [
+          "verified-preview",
+          "isolation-report"
+        ],
+        "human": false,
+        "links": {
+          "R07-VIEW": "R07-VIEW.md"
+        },
+        "tests": [
+          "T01",
+          "T02"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "boundary": "- 可改 临时工作树的离线集成场景、独立会话调用及结果比对\n- 可改 可复查的版本、状态和前后快照报告\n- 保持 沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。\n- 保持 不使用真实业务工作树写入，不改父分支，不确认待定提议。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。",
+        "red_green": [
+          {
+            "id": "T01",
+            "red": "甲的新会话读取了乙的已提交 30 天",
+            "green": "甲两次均读到本人确认未提交的 7 天"
+          },
+          {
+            "id": "T02",
+            "red": "甲的临时决定被乙采纳",
+            "green": "乙只看到 30 天，未出现甲的 7 或 14 天"
+          }
+        ],
+        "acceptance": [
+          {
+            "id": "A01",
+            "condition": "两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。"
+          },
+          {
+            "id": "A02",
+            "condition": "按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。"
+          }
+        ],
+        "state": "pending",
+        "markdown": "# R07-ISOLATION 在两个隔离工作树各自开启全新会话并读取同一预览入口，验证本地生效和互不污染。\n\n```json\n{\"needs\": [\"R07-VIEW\"], \"outputs\": [\"verified-preview\", \"isolation-report\"], \"human\": false}\n```\n\n## 上文\n\n- [R07-VIEW](R07-VIEW.md) 提供 `readonly-preview`、`preview-cases`\n\n## 任务边界\n\n- 可改 临时工作树的离线集成场景、独立会话调用及结果比对\n- 可改 可复查的版本、状态和前后快照报告\n- 保持 沿用上游预览契约，不改生产逻辑或通过同步、合并消除差异。\n- 保持 不使用真实业务工作树写入，不改父分支，不确认待定提议。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。\n- R07 [project] `fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58` 按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。\n\n## TDD\n\n| 用例 | 输入与红灯判据 | 绿灯断言 |\n| --- | --- | --- |\n| T01 | 甲的新会话读取了乙的已提交 30 天 | 甲两次均读到本人确认未提交的 7 天 |\n| T02 | 甲的临时决定被乙采纳 | 乙只看到 30 天，未出现甲的 7 或 14 天 |\n\n## 验收\n\n- A01 两棵工作树均从网页 30 天出发。仅甲有已确认未提交的 7 天和待确认的 14 天。新会话在甲直接采用 7 天并标明未提交，14 天仍待确认。乙仍采用 30 天，未读入甲的两项变动。\n- A02 按甲、乙、甲顺序用独立进程读取，逐次记录工作树、分支、依据版本及状态。甲两次一致，乙和父分支的记录、Git 引用及暂存内容在读取前后均不变。\n\n## 下文\n\n- `verified-preview` 经过甲乙甲复核的分支内预览入口\n- `isolation-report` 甲乙两树版本、命令和原始观察对照\n"
+      }
+    },
+    "observations": [
+      "两树预期能区分 7 天未提交、14 天未确认和 30 天基线。格式化后逐条列明不变项。",
+      "后继隔离任务用展示任务的两个输出，验收明确以独立进程、父分支与暂存区不变为准。仅演练文档，不宣称 R07 实现已通过。"
+    ]
+  },
+  "first": {
+    "red": {
+      "task": "M3-08",
+      "phase": "red",
+      "revision": "adf799cff9c422a7009c3da89028806ab5a2eab528b92ad3764f60ce9635f9c1",
+      "at": "2026-12-27T14:43:14+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-08.py",
+      "test_file": "77a6b8d84e869d699723f72f69b935d81922bb125012926b78496af9cdb88fcc",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_shape",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_red_and_green",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_same_path_revisions",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_shared_material",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M3-08",
+      "phase": "green",
+      "revision": "8b4858a5148dac5bd49f8e40450d10e956e9bbcb249bd1ac1123285006a6cc35",
+      "at": "2026-12-27T14:45:27+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-08.py",
+      "test_file": "77a6b8d84e869d699723f72f69b935d81922bb125012926b78496af9cdb88fcc",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_shape",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_red_and_green",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_same_path_revisions",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_shared_material",
+            "ok"
+          ]
+        ]
+      }
+    }
+  }
+}
