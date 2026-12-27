@@ -2,6 +2,7 @@
 from .lookup import lookup
 from .effective import effective
 from .trace import trace, diff
+from .activity import activity
 from .query_snapshot import snapshot, describe
 
 
@@ -43,3 +44,7 @@ def install(commands):
                      lambda data, a: diff(data, a.before, a.after))
     compare.add_argument("before")
     compare.add_argument("after")
+    busy = option(actions, "activity", "inspect active changes and their owners",
+                  lambda data, a: activity(data, a.id, a.scope))
+    busy.add_argument("id")
+    busy.add_argument("--scope", default="*")

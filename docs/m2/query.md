@@ -26,3 +26,9 @@
 `trace <ref> --depth 1` 从 lookup 或 effective 的 ref 展开一层。nodes 保留加工记录和 originals，edges 给出引用或同一复刻序列里的前版关系。compared_history 仅说明复刻对照，不说明采纳。more 可继续查询，revisited 表示已访问。breaks 包含断点。只读取该提交祖先中的原提交、对象和区间，current_paths 仅列同一对象现在出现的路径。外链未转存时不能还原原文。
 
 `diff <旧ref> <新ref>` 输出 files 原件与行级变化、fields 结构字段和 basis 加工规则、基线及仍用旧版的直接引用。多份附件按记录顺序对照，换序须核对路径。location 表示所取文字相同但定位已变，content 的含义仍需复查。二进制件只比对象。
+
+## 谁还在改
+
+`activity R04 --scope web` 聚合 proposal、analysis、task、boundary、recheck、outcome 和 issue 记录。变更用 change_id 关联，每个提议只改一个 target。shared 列共享目标。基线、当时分支和提交、操作身份、前后引用及未提交标志随结果返回。direct、shared、linked 分别代表直接、重叠和引用，重叠仅是线索。
+
+decision 在同一变更中引用提议并指定目标和范围，或在处理记录的 closes 数组中列出要结束的操作。归档 change 只结束相应提议。active、closed、uncertain 分列活跃、已决与缺定位项。rules 与 evidence_gaps 另列规则和缺证。
