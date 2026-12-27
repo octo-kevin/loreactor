@@ -63,6 +63,21 @@ def _issues(items):
     return True
 
 
+def _skill(raw, name):
+    header, closing, body = raw.partition("\n---\n")
+    return (header.startswith(f"---\nname: loreactor-{name}\ndescription: ")
+            and text(header.split("description: ",1)[1]) and bool(closing) and _body(body))
+
+
+def _body(raw):
+    return any(line.strip() and not line.lstrip().startswith(("#","<!--","```"))
+               for line in raw.splitlines())
+
+
+def _guide(raw):
+    return raw.startswith("# ") and _body(raw)
+
+
 def inventory(manifest, root):
     """Return missing or invalid sections. A clean inventory grants no authority."""
     if not isinstance(manifest, dict):
@@ -70,10 +85,10 @@ def inventory(manifest, root):
     checks = {
         "commands": lambda value: value == _COMMANDS,
         "skills": lambda value: value == _SKILLS and all(
-            _read(root, path).startswith(f"---\nname: loreactor-{name}\ndescription: ")
+            _skill(_read(root, path),name)
             for name, path in _SKILLS.items()),
         "guides": lambda value: value == _GUIDES and all(
-            _read(root, path).startswith("# ") for path in _GUIDES.values()),
+            _guide(_read(root, path)) for path in _GUIDES.values()),
         "limits": lambda value: value == _LIMITS,
         "issues": _issues,
         "recovery": lambda value: value == _RECOVERY,

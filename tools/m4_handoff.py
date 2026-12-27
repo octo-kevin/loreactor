@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -12,7 +13,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from loreactor import ci
-from loreactor.codec import canonical, loads
+from loreactor.codec import canonical, loads, text
 from loreactor.errors import LoreactorError
 from tools import m4_batch
 from tools.m4_trial import differences, trial
@@ -68,20 +69,38 @@ def _task(records, key, plan, grant):
         return link
 
     _need(attachment(key+"-sdd-file", "sdd")["sha256"] == spec, key+"-sdd-file")
-    _need(attachment(key+"-report-file", "report")["sha256"] == report["digest"], key+"-report")
+    original = attachment(key+"-report-file", "report")
+    _need(original["sha256"] == report["digest"] and original["path"] == report["path"]
+          and re.fullmatch(r"[0-9a-f]{64}",original["version_id"]), key+"-report")
+    outputs = body["handoff"]["outputs"]
+    _need(set(outputs) == set(task["outputs"]) and all(map(text, outputs.values()))
+          and text(body["handoff"]["result"]), key+"-outputs")
+    # The reader and the archived file independently attest the report body.
+    try:
+        raw = m4_batch._git(ROOT,"cat-file","blob",original["version_id"])
+        _need(sha256(raw).hexdigest()==report["digest"] and loads(raw)==body, key+"-report-body")
+    except (subprocess.CalledProcessError, LoreactorError) as exc:
+        raise ValueError(key+"-report-original") from exc
     evidence = attachment(key+"-result-file", "result")
     _need(evidence["path"] in body["evidence_files"], key+"-result-file")
     op = report["observation"]
     green = records[op]
+    expected = "python3 -B -S docs/m4/tdd/"+key+".py"
+    _need(body["command"] == body["red"]["command"] == expected, key+"-command")
     _need(green["status"] == "GREEN" and green["revision"] == body["revision"]
           and green["at"] == body["tested_at"] and records[green["red"]]["revision"] == body["red"]["revision"],
           op)
     chain = []
     while op:
         row = records[op]
+        link = attachment(row["attachment"], row["phase"])
         _need(op not in chain and row["preparation"] == prep["op"] and row["op"] == op
-              and attachment(row["attachment"], row["phase"])["commit"] == row["revision"]
-              and set(row["tests"]) == set(body["tdd"]) and row["observed"], op)
+              and link["commit"] == row["revision"] and link["path"] == "docs/m4/tdd/"+key+".py"
+              and set(row["tests"]) == set(body["tdd"]) and text(row["observed"]), op)
+        _need(row["command"] == expected, op+"-command")
+        if op in (report["observation"],green["red"]):
+            recorded = body if op == report["observation"] else body["red"]
+            _need(link["version_id"] == recorded["test_file"], op+"-test-file")
         if row["phase"] == "red":
             _need(row["exit"] and "fail" in row["tests"].values() and row["status"] == "RED", op)
         else:
@@ -94,6 +113,8 @@ def _task(records, key, plan, grant):
     if task["human"]:
         review = records[key+"-technical"]
         stamps.append(review["at"])
+        opinions = {k:v["evidence"] for k,v in {**body["tdd"], **body["acceptance"]}.items()}
+        _need(review["opinions"] == opinions and all(map(text, opinions.values())),key+"-opinions")
         _need(attachment(key+"-review-file", "review")["sha256"] == body["review"]
               and review["actor"] == grant["delegate"] == body["reviewer"] and review["role"] == "delegated_agent"
               and review["mandate"] == grant["op"] and review["action"] == "technical_review"
@@ -125,8 +146,9 @@ def _issues(records, tasks, gaps, later):
             item = first
             if first["blocking"]:
                 item = records[issue+"-closed"]
-                _need(item["prior"] == op and item["status"] == "resolved" and item["fix"]
-                      and set(item["reviews"]) >= set(first["affected"]), issue+"-closed")
+                _need(item["prior"] == op and item["status"] == "resolved" and text(item["fix"])
+                      and set(item["reviews"]) >= set(first["affected"]) | set(item["affected"])
+                      and all(map(text, item["reviews"].values())), issue+"-closed")
             _need(item["issue"] == first["issue"] == issue and not item["blocking"]
                   and item["evidence"] and item["affected"] and item["next"], issue)
             absent = [k for k in item["affected"] if k in tasks and issue not in tasks[k]["issues"]]

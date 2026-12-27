@@ -1,4 +1,6 @@
 """Verify the M2 release inputs. Only sample() rebuilds a disposable local journal."""
+import argparse
+import shlex
 from hashlib import sha256
 from pathlib import Path
 
@@ -12,6 +14,31 @@ from .trace import trace
 
 INPUTS = ("M2-01", "M2-08", "M2-09")
 SKILL = "skills/loreactor-query/SKILL.md"
+
+
+def _commands(commands):
+    """Parse the manifest without dispatching any command or consulting the target."""
+    from .query_cli import install
+    class Reader(argparse.ArgumentParser):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, add_help=False, allow_abbrev=False, **kwargs)
+
+        def error(self, message):
+            raise ValueError(message)
+
+    parser = Reader()
+    install(parser.add_subparsers(required=True))
+    for line in commands:
+        if line == "restore --ref HEAD":
+            continue
+        try:
+            args = shlex.split(line)
+            if not args or any(v in ("--help","-h") for v in args):
+                return False
+            parser.parse_args(args)
+        except (SystemExit, ValueError):
+            return False
+    return True
 
 
 def verify(packet, root):
@@ -30,7 +57,7 @@ def verify(packet, root):
     require(fields(examples, ("allowed", "blocked"))
             and examples["allowed"] == dict(required={}, results=[])
             and examples["blocked"] == dict(required={"ci": "gate/1"}, results=[])
-            and names(commands) and "restore --ref HEAD" in commands
+            and names(commands) and "restore --ref HEAD" in commands and _commands(commands)
             and all(any(c.split()[:2] == ["query", key] for c in commands)
                     for key in ("snapshot", "context", "lookup", "activity", "trace", "diff",
                                 "impact", "eligibility")), "INVALID_HANDOFF")

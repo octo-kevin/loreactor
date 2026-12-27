@@ -1,0 +1,156 @@
+"""Review static task evidence without running any predecessor or submitted command."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from tools import m1_gate as gate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def need(ok, field):
+    if not ok:
+        raise ValueError("verification: "+field)
+
+
+def read(raw):
+    return json.loads(raw, object_pairs_hook=gate.unique_object)
+
+
+def fingerprint(item):
+    raw = json.dumps(item, sort_keys=True, ensure_ascii=False, separators=(",",":")).encode()
+    return sha256(raw).hexdigest()
+
+
+def controls(task, values):
+    """Old, heterogeneous samples have a separate reviewed index. New samples name the signal."""
+    need(isinstance(values,list) and values, "missing control")
+    index = read((ROOT/"docs/m5/checks/legacy_controls.json").read_bytes())
+    if task in index:
+        need(fingerprint(values)==index[task]["controls_sha256"]
+             and gate.text(index[task]["review"]), task+" reviewed controls differ")
+        return
+    cases = set()
+    for item in values:
+        need(isinstance(item,dict) and item.get("protocol")=="behavior/1", "control format")
+        for name in ("case","rule","command","violation","expected","observed","evidence"):
+            need(gate.text(item.get(name)), "control "+name)
+        name = item["case"]
+        need(name not in cases and item["baseline"]=="passed", name+" original")
+        cases.add(name)
+        signal = item["observed"]
+        need(signal==item["expected"] and item["result"]=="detected", name+" survived or wrong failure")
+        need((item["signal"]=="assertion" and re.fullmatch(r"test_[A-Za-z0-9_]+",signal))
+             or (item["signal"]=="refusal" and re.fullmatch(r"[A-Z][A-Z0-9_]+",signal)
+                 and signal not in {"OK","PASS","PASSED","ERROR","EXCEPTION","FAIL","FAILED"}),
+             name+" unrelated signal")
+
+
+def _run(row, report, ids, phase):
+    red = phase=="red"
+    anchor = report["red"] if red else report
+    for field in ("task","revision","command","test_file"):
+        need(row[field]==anchor[field], phase+" "+field)
+    need(row["phase"]==phase and row["task"]==report["task"]
+         and row["command"]==report["command"] and row["test_file"]==report["test_file"]
+         and row["at"]==(anchor["at"] if red else report["tested_at"]), phase+" input")
+    need(re.fullmatch("[0-9a-f]{64}",row["log_sha256"]) and type(row["exit"]) is int
+         and row["exit"]==(1 if red else 0), phase+" execution")
+    if red:
+        need(all(row[k]==v for k,v in anchor.items() if k!="observed")
+             and gate.text(anchor["observed"]), "reported failure")
+    need(set(row["results"])==set(ids),phase+" groups")
+    methods, failed, count = set(), {}, 0
+    for group, entries in row["results"].items():
+        need(isinstance(entries,list) and entries, phase+" "+group)
+        failures = set()
+        for method, status in entries:
+            need(method.startswith("test_"+group+"_") and re.fullmatch(r"test_\w+",method)
+                 and status in (("FAIL","ok") if red else ("ok",)), phase+" "+group+" method")
+            # unittest can report several failed subcases of a single method.
+            need(method not in methods or method in failures and status=="FAIL", phase+" duplicate")
+            methods.add(method)
+            if status=="FAIL":
+                failures.add(method)
+                count += 1
+        failed[group] = sorted(failures)
+    need(failed==row["failed_methods"] and row["methods"]==len(methods)
+         and count==row["failures"] and bool(count)==red, phase+" totals")
+    return methods
+
+
+def verify(report, root):
+    """Bind the behavior review to the same red, green, test file, report and final authority."""
+    try:
+        task = report["task"]
+        filename = task+".json"
+        name = "docs/"+root.name+"/evidence/"+filename
+        ref = report["verification"]
+        need(ref["path"]==name and name in report["evidence_files"], "evidence path")
+        path = root/"evidence"/filename
+        need(path.resolve()==path.absolute() and path.is_file(), name)
+        raw = path.read_bytes()
+        need(gate.digest(raw)==ref["sha256"], "evidence digest")
+        body = read(raw)
+        need(body["protocol"]=="verification/1" and body["task"]==task
+             and body["final"]==report["final"]=="pending_user", "target")
+        need(report["command"]=="python3 -B -S docs/"+root.name+"/tdd/"+task+".py", "command")
+        before, after = body["red"], body["green"]
+        red = _run(before, report, report["tdd"], "red")
+        green = _run(after, report, report["tdd"], "green")
+        need(red==green and before["revision"]!=after["revision"]
+             and before["log_sha256"]!=after["log_sha256"], "test correspondence")
+        controls(task, body["controls"])
+        need(body["limits"]==report["handoff"]["limits"] and isinstance(body["findings"],list)
+             and body["findings"] and all(map(gate.text,body["findings"])), "review")
+        return body
+    except (KeyError,TypeError,ValueError,AttributeError,OSError) as error:
+        raise ValueError("verification: "+str(error)) from error
+
+
+def check_task(key, root=ROOT):
+    """Read exact direct input digests and the Git objects cited by one technical report."""
+    from loreactor.specification import parse_spec
+    root = Path(root)
+    docs = root/"docs"/key.split("-")[0].lower()
+    spec_path = docs/"specs"/(key+".md")
+    data = parse_spec(spec_path.read_bytes(),key)
+    spec = gate.Spec(data["needs"],data["outputs"],data["human"],data["tests"],
+                     [row["id"] for row in data["acceptance"]],data["version"])
+    upstream = {k:gate.digest((root/"docs"/k.split("-")[0].lower()/"reports"/(k+".json")).read_bytes())
+                for k in spec.needs}
+    report = read((docs/"reports"/(key+".json")).read_bytes())
+    status, _ = gate.evaluate(spec,key,upstream,report,docs)
+    need(status=="DONE",key+" report")
+    result = verify(report,docs)
+    def git(*args):
+        return subprocess.check_output(["git","--no-replace-objects",*args],cwd=root).decode().strip()
+    for phase in ("red","green"):
+        run = result[phase]
+        commit = run["revision"]
+        need(re.fullmatch("[a-f0-9]{40}(?:[a-f0-9]{24})?",commit),key+" commit")
+        need(git("rev-parse","--verify",commit+":docs/m5/tdd/"+key+".py")==run["test_file"],
+             key+" "+phase+" test")
+        need(git("rev-parse",commit+":docs/m5/specs/"+key+".md")==git("hash-object",str(spec_path)),
+             key+" "+phase+" spec")
+    git("merge-base","--is-ancestor",result["red"]["revision"],result["green"]["revision"])
+    git("merge-base","--is-ancestor",result["green"]["revision"],"HEAD")
+    return dict(task=key,red=result["red"]["failures"],green=result["green"]["methods"],
+                controls=len(result["controls"]),technical=status,final=report["final"])
+
+
+def main():
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--task", action="append", choices=[p.stem for p in (ROOT/"docs/m5/specs").glob("M5-*.md")])
+    args = cli.parse_args()
+    keys = args.task or sorted(p.stem for p in (ROOT/"docs/m5/specs").glob("M5-*.md"))
+    need(keys,"empty plan")
+    for k in keys:
+        print(json.dumps(check_task(k)))
+
+
+if __name__ == "__main__":
+    main()

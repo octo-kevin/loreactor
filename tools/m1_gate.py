@@ -162,6 +162,9 @@ def evaluate(spec, task, inputs, report, root=ROOT):
     require(isinstance(outputs, dict) and set(outputs) == set(spec.outputs)
             and all(map(text, outputs.values())), "下文资源缺失或不符")
     names(handoff.get("limits"), "限制", allow_empty=True)
+    if task.startswith("M5-") or "verification" in report:
+        from tools.verification import verify
+        verify(report, root)
     return "DONE", "受托复核通过，待用户最终验收" if delegated else "验收合格，交付齐全"
 
 
