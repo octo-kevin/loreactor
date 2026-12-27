@@ -1,5 +1,6 @@
 """Build a disposable integration example. All votes belong to this example alone."""
 from datetime import date, datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 import os
 import subprocess
@@ -57,7 +58,7 @@ def _intake(repo, work, base, old):
     def observe():
         result = legacy.scan(repo, base)
         item, = result["items"]
-        receipt.append(dict(commit=result["after"], path=item["new"]["path"],
+        receipt.append(dict(commit=result["after"], path=item["new"]["path"], blob=item["new"]["version"],
                             **{k:item[k] for k in ("key", "status", "blocking", "points", "reviews")}))
         return item
     first = observe()
@@ -114,15 +115,25 @@ def _managed(repo, work, branch, right):
         cases = resolution.status(work.frame())["cases"]
         view = team_view.rebuild(repo, publish=True)
         results.append(dict(commit=head, published=view["published"], digest=view["digest"],
+                            publication=_publication(view),
                             blocking=sorted(c["scope"] for c in cases.values() if c["missing"]),
                             web=_card(view, "R", "web"), mobile=_card(view, "R", "mobile"),
                             other=_card(view, "Other", "web")))
     return results, view
 
 
+def _publication(result):
+    """Observe the actual output before another publication can overwrite it."""
+    expected = canonical({k:result[k] for k in ("view", "digest", "reading")}) + b"\n"
+    path = Path(result["path"])
+    saved = path.read_bytes() if path.is_file() and not path.is_symlink() else None
+    return dict(matches=saved == expected and digest(result["view"]) == result["digest"],
+                sha256=sha256(saved).hexdigest() if saved is not None else None)
+
+
 def _receipt(result, prior):
     return dict(commit=result["view"]["commit"], digest=result["digest"], index_before=prior,
-                payload=digest([result["view"], result["reading"]]), published=result["published"])
+                publication=_publication(result), published=result["published"])
 
 
 def trial():
@@ -154,7 +165,7 @@ def trial():
         _configure(fresh, branch)
         indexed = (fresh/".loreactor/local/journal.sqlite3").exists()
         restored = team_view.rebuild(fresh, publish=True)
-        return dict(legacy=intake, ci=reports, managed=stages,
+        return dict(legacy=intake, base=base, ci=reports, managed=stages,
                     recovery=[_receipt(published, (repo/".loreactor/local/journal.sqlite3").is_file()),
                               _receipt(restored, indexed)])
 
@@ -165,6 +176,8 @@ def differences(data):
     try:
         first, captured, reviewed = data["legacy"]
         if (not first["key"] or first["key"] != captured["key"] or captured["key"] != reviewed["key"]
+                or any(p["path"] != "docs/footnote.md" or p["blob"] != first["blob"] for p in data["legacy"])
+                or captured["commit"] != first["commit"] or reviewed["commit"] == first["commit"]
                 or [p["status"] for p in data["legacy"]] != ["untracked", "collected", "reviewed"]
                 or [p["blocking"] for p in data["legacy"]] != [True, True, False]
                 or not reviewed["points"] or not reviewed["reviews"]):
@@ -174,7 +187,10 @@ def differences(data):
                 or passed["status"] != "passed" or failed["commit"] != first["commit"]
                 or passed["commit"] != reviewed["commit"] or failed["rule"] != passed["rule"]
                 or failed["project"] != passed["project"]
-                or not any(p["code"] == "UNREVIEWED_MATERIAL" and p["path"] == first["path"]
+                or any(r["repository"] != "example/handbook" or r["name"] != "knowledge"
+                       or r["policy"] != ci.policy(base=data["base"], watch=["docs"]) for r in data["ci"])
+                or not any(p["code"] == "UNREVIEWED_MATERIAL" and p["key"] == first["key"]
+                           and p["path"] == first["path"]
                            for p in failed["problems"])):
             gaps.append("legacy.check")
         stages = data["managed"]
@@ -184,6 +200,8 @@ def differences(data):
                                        (("30", "30"), ("7", "30"), ("7", "14")), strict=True):
             if step["blocking"] != blocked or not step["published"]:
                 gaps.append("merge." + step["commit"])
+            if not step["publication"]["matches"] or not step["publication"]["sha256"]:
+                gaps.append("publication." + step["commit"])
             for area, value in zip(("web", "mobile", "other"), (*days, "40")):
                 card = step[area]
                 limited = area in blocked
@@ -195,7 +213,8 @@ def differences(data):
         original, restored = data["recovery"]
         if (original["commit"] != stages[-1]["commit"] or not original["digest"]
                 or original["digest"] != stages[-1]["digest"] or not original["published"]
-                or not original["payload"] or not original["index_before"]
+                or not original["index_before"] or not original["publication"]["matches"]
+                or original["publication"] != stages[-1]["publication"]
                 or dict(original, index_before=False) != restored):
             gaps.append("recovery")
     except (KeyError, IndexError, TypeError, ValueError) as error:

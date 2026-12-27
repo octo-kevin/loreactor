@@ -196,6 +196,10 @@ def platform(data):
             runs.append(dict(commit=commit, run=number, job=job["id"], status=status,
                              digest=report["digest"], workflow=setup["workflow_digest"]))
         _need(len({r["commit"] for r in runs}) == 3, "missing versions")
+        # Bind the remaining metadata, including the adapter, old tree observations
+        # and API calls, to the same evidence bytes even for an in-memory review.
+        raw = (json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+        _need(sha256(raw).hexdigest() == RECEIPT, "different M4-11 archive")
     except (TypeError, KeyError, ValueError, AttributeError) as error:
         gaps.append("platform "+str(error))
     return dict(runs=runs, gaps=gaps, scope="archive_only")
