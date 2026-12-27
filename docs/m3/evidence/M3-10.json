@@ -1,0 +1,817 @@
+{
+  "initial": {
+    "version": "8d423316ec3d449f7c2f172daf212ddb9482fd5ae3c443631ded42971a25ce5e",
+    "requirements": {
+      "R04": {
+        "conditions": [
+          {
+            "criterion": "周期",
+            "revision": "old",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "check"
+            ],
+            "evidence": [
+              {
+                "ref": "check#evidence",
+                "proof": "run/check"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 7,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "周期",
+                "depends": [
+                  "old"
+                ],
+                "environment": "sandbox",
+                "expect": "7966b09092f619355b04fdb3cee1b383277e48ffebab048413e040199f5aa6d6",
+                "historical": [],
+                "id": "R04",
+                "observed": "实测 7",
+                "op": "check",
+                "product": "build-01",
+                "proof": "run/check",
+                "revision": "old",
+                "role": "tool",
+                "rule": "day",
+                "scope": "web",
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "criterion": "易读",
+            "revision": "old",
+            "scope": "web",
+            "status": "pending",
+            "current": [],
+            "evidence": [],
+            "observations": []
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "old"
+        ],
+        "children": [
+          "R05"
+        ],
+        "status": "failed"
+      },
+      "R05": {
+        "conditions": [
+          {
+            "criterion": "例外",
+            "revision": "mobile",
+            "scope": "web",
+            "status": "failed",
+            "current": [
+              "bad"
+            ],
+            "evidence": [],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 14,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8807fe727dab1189efc5543f53f57739a57cac753b398fe50e19103bf3f8b1df",
+                "historical": [],
+                "id": "R05",
+                "observed": "实测 14",
+                "op": "bad",
+                "product": "v1",
+                "proof": "run/bad",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              }
+            ]
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "mobile"
+        ],
+        "children": [],
+        "status": "failed"
+      }
+    },
+    "status": "failed"
+  },
+  "second": {
+    "version": "f24bfc23e7ef506d3a4900390995380bfbc08097e1c76a473fffd30f77777d04",
+    "requirements": {
+      "R04": {
+        "conditions": [
+          {
+            "criterion": "周期",
+            "revision": "old",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "check"
+            ],
+            "evidence": [
+              {
+                "ref": "check#evidence",
+                "proof": "run/check"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 7,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "周期",
+                "depends": [
+                  "old"
+                ],
+                "environment": "sandbox",
+                "expect": "7966b09092f619355b04fdb3cee1b383277e48ffebab048413e040199f5aa6d6",
+                "historical": [],
+                "id": "R04",
+                "observed": "实测 7",
+                "op": "check",
+                "product": "build-01",
+                "proof": "run/check",
+                "revision": "old",
+                "role": "tool",
+                "rule": "day",
+                "scope": "web",
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "criterion": "易读",
+            "revision": "old",
+            "scope": "web",
+            "status": "pending",
+            "current": [],
+            "evidence": [],
+            "observations": []
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "old"
+        ],
+        "children": [
+          "R05"
+        ],
+        "status": "failed"
+      },
+      "R05": {
+        "conditions": [
+          {
+            "criterion": "例外",
+            "revision": "mobile",
+            "scope": "web",
+            "status": "failed",
+            "current": [
+              "retry"
+            ],
+            "evidence": [],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 14,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8807fe727dab1189efc5543f53f57739a57cac753b398fe50e19103bf3f8b1df",
+                "historical": [],
+                "id": "R05",
+                "observed": "实测 14",
+                "op": "bad",
+                "product": "v1",
+                "proof": "run/bad",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              },
+              {
+                "actor": "fixture",
+                "actual": 8,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8d423316ec3d449f7c2f172daf212ddb9482fd5ae3c443631ded42971a25ce5e",
+                "historical": [
+                  "bad"
+                ],
+                "id": "R05",
+                "observed": "实测 8",
+                "op": "retry",
+                "prior": "bad",
+                "product": "v2",
+                "proof": "run/retry",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              }
+            ]
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "mobile"
+        ],
+        "children": [],
+        "status": "failed"
+      }
+    },
+    "status": "failed"
+  },
+  "third": {
+    "version": "130dd5192b32d01053ab525281497782cab8fd7d8e961b7fca23bb45f86dd86e",
+    "requirements": {
+      "R04": {
+        "conditions": [
+          {
+            "criterion": "周期",
+            "revision": "old",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "check"
+            ],
+            "evidence": [
+              {
+                "ref": "check#evidence",
+                "proof": "run/check"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 7,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "周期",
+                "depends": [
+                  "old"
+                ],
+                "environment": "sandbox",
+                "expect": "7966b09092f619355b04fdb3cee1b383277e48ffebab048413e040199f5aa6d6",
+                "historical": [],
+                "id": "R04",
+                "observed": "实测 7",
+                "op": "check",
+                "product": "build-01",
+                "proof": "run/check",
+                "revision": "old",
+                "role": "tool",
+                "rule": "day",
+                "scope": "web",
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "criterion": "易读",
+            "revision": "old",
+            "scope": "web",
+            "status": "pending",
+            "current": [],
+            "evidence": [],
+            "observations": []
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "old"
+        ],
+        "children": [
+          "R05"
+        ],
+        "status": "pending"
+      },
+      "R05": {
+        "conditions": [
+          {
+            "criterion": "例外",
+            "revision": "mobile",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "fixed"
+            ],
+            "evidence": [
+              {
+                "ref": "fixed#evidence",
+                "proof": "run/fixed"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 14,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8807fe727dab1189efc5543f53f57739a57cac753b398fe50e19103bf3f8b1df",
+                "historical": [],
+                "id": "R05",
+                "observed": "实测 14",
+                "op": "bad",
+                "product": "v1",
+                "proof": "run/bad",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              },
+              {
+                "actor": "fixture",
+                "actual": 7,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "f24bfc23e7ef506d3a4900390995380bfbc08097e1c76a473fffd30f77777d04",
+                "historical": [
+                  "retry"
+                ],
+                "id": "R05",
+                "observed": "实测 7",
+                "op": "fixed",
+                "prior": "retry",
+                "product": "v3",
+                "proof": "run/fixed",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "passed"
+              },
+              {
+                "actor": "fixture",
+                "actual": 8,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8d423316ec3d449f7c2f172daf212ddb9482fd5ae3c443631ded42971a25ce5e",
+                "historical": [
+                  "bad"
+                ],
+                "id": "R05",
+                "observed": "实测 8",
+                "op": "retry",
+                "prior": "bad",
+                "product": "v2",
+                "proof": "run/retry",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              }
+            ]
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "mobile"
+        ],
+        "children": [],
+        "status": "passed"
+      }
+    },
+    "status": "pending"
+  },
+  "restored": {
+    "version": "8e2dbfc2e86d799165025c151348a25dcfc5111f901f46896fdbead7735e2885",
+    "requirements": {
+      "R04": {
+        "conditions": [
+          {
+            "criterion": "周期",
+            "revision": "old",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "check"
+            ],
+            "evidence": [
+              {
+                "ref": "check#evidence",
+                "proof": "run/check"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 7,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "周期",
+                "depends": [
+                  "old"
+                ],
+                "environment": "sandbox",
+                "expect": "7966b09092f619355b04fdb3cee1b383277e48ffebab048413e040199f5aa6d6",
+                "historical": [],
+                "id": "R04",
+                "observed": "实测 7",
+                "op": "check",
+                "product": "build-01",
+                "proof": "run/check",
+                "revision": "old",
+                "role": "tool",
+                "rule": "day",
+                "scope": "web",
+                "status": "passed"
+              }
+            ]
+          },
+          {
+            "criterion": "易读",
+            "revision": "old",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "approved"
+            ],
+            "evidence": [
+              {
+                "ref": "approved#evidence",
+                "proof": "terms#range"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "reviewer",
+                "at": "2026-12-27T16:12:00+08:00",
+                "criterion": "易读",
+                "depends": [
+                  "old"
+                ],
+                "environment": "web",
+                "expect": "130dd5192b32d01053ab525281497782cab8fd7d8e961b7fca23bb45f86dd86e",
+                "historical": [],
+                "id": "R04",
+                "observed": "术语和示例条款一致",
+                "op": "approved",
+                "product": "glossary-v3",
+                "proof": "terms#range",
+                "revision": "old",
+                "role": "human",
+                "rule": "understand",
+                "scope": "web",
+                "status": "passed",
+                "verdict": "passed"
+              }
+            ]
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "old"
+        ],
+        "children": [
+          "R05"
+        ],
+        "status": "passed"
+      },
+      "R05": {
+        "conditions": [
+          {
+            "criterion": "例外",
+            "revision": "mobile",
+            "scope": "web",
+            "status": "passed",
+            "current": [
+              "fixed"
+            ],
+            "evidence": [
+              {
+                "ref": "fixed#evidence",
+                "proof": "run/fixed"
+              }
+            ],
+            "observations": [
+              {
+                "actor": "fixture",
+                "actual": 14,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8807fe727dab1189efc5543f53f57739a57cac753b398fe50e19103bf3f8b1df",
+                "historical": [],
+                "id": "R05",
+                "observed": "实测 14",
+                "op": "bad",
+                "product": "v1",
+                "proof": "run/bad",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              },
+              {
+                "actor": "fixture",
+                "actual": 7,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "f24bfc23e7ef506d3a4900390995380bfbc08097e1c76a473fffd30f77777d04",
+                "historical": [
+                  "retry"
+                ],
+                "id": "R05",
+                "observed": "实测 7",
+                "op": "fixed",
+                "prior": "retry",
+                "product": "v3",
+                "proof": "run/fixed",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "passed"
+              },
+              {
+                "actor": "fixture",
+                "actual": 8,
+                "at": "2026-12-27T16:10:00+08:00",
+                "criterion": "例外",
+                "depends": [
+                  "mobile"
+                ],
+                "environment": "sandbox",
+                "expect": "8d423316ec3d449f7c2f172daf212ddb9482fd5ae3c443631ded42971a25ce5e",
+                "historical": [
+                  "bad"
+                ],
+                "id": "R05",
+                "observed": "实测 8",
+                "op": "retry",
+                "prior": "bad",
+                "product": "v2",
+                "proof": "run/retry",
+                "revision": "mobile",
+                "role": "tool",
+                "rule": "exception",
+                "scope": "web",
+                "status": "failed"
+              }
+            ]
+          }
+        ],
+        "conflicts": [],
+        "gaps": [],
+        "revisions": [
+          "mobile"
+        ],
+        "children": [],
+        "status": "passed"
+      }
+    },
+    "status": "passed"
+  },
+  "commit": "26c0d2b80c4b198531301a875b719a410a72956f",
+  "task": {
+    "verified": {
+      "version": "69e0397e3cd596b27b80515abb90fc878f691154cf86738302b753742a0d33cf",
+      "requirements": {
+        "R07": {
+          "conditions": [
+            {
+              "criterion": "展示",
+              "revision": "r",
+              "scope": "web",
+              "status": "passed",
+              "current": [
+                "rendered"
+              ],
+              "evidence": [
+                {
+                  "ref": "rendered#evidence",
+                  "proof": "run/rendered"
+                }
+              ],
+              "observations": [
+                {
+                  "actor": "fixture",
+                  "actual": 7,
+                  "at": "2026-12-27T16:10:00+08:00",
+                  "criterion": "展示",
+                  "depends": [
+                    "r"
+                  ],
+                  "environment": "sandbox",
+                  "expect": "4985796187974f7f4d20273ce7435de54f5c6ab50c2e52b968c245ba221c7139",
+                  "historical": [],
+                  "id": "R07",
+                  "observed": "实测 7",
+                  "op": "rendered",
+                  "product": "c786d8e55d77d30af5c54e6ef15a3f854e33033b",
+                  "proof": "run/rendered",
+                  "report": "resulta",
+                  "revision": "r",
+                  "role": "tool",
+                  "rule": "render",
+                  "scope": "web",
+                  "status": "passed"
+                }
+              ]
+            },
+            {
+              "criterion": "隔离",
+              "revision": "r",
+              "scope": "web",
+              "status": "pending",
+              "current": [],
+              "evidence": [],
+              "observations": []
+            }
+          ],
+          "conflicts": [],
+          "gaps": [],
+          "revisions": [
+            "r"
+          ],
+          "children": [],
+          "status": "pending"
+        }
+      },
+      "status": "pending"
+    },
+    "changed": {
+      "version": "b72b6a13a151194d92f91dcca39e75c77c8d51f99bf7f68b0c6e25a5aa0e3069",
+      "requirements": {
+        "R07": {
+          "conditions": [
+            {
+              "criterion": "展示",
+              "revision": "r",
+              "scope": "web",
+              "status": "pending",
+              "current": [
+                "rendered"
+              ],
+              "evidence": [],
+              "observations": [
+                {
+                  "actor": "fixture",
+                  "actual": 7,
+                  "at": "2026-12-27T16:10:00+08:00",
+                  "criterion": "展示",
+                  "depends": [
+                    "r"
+                  ],
+                  "environment": "sandbox",
+                  "expect": "4985796187974f7f4d20273ce7435de54f5c6ab50c2e52b968c245ba221c7139",
+                  "historical": [],
+                  "id": "R07",
+                  "observed": "实测 7",
+                  "op": "rendered",
+                  "product": "c786d8e55d77d30af5c54e6ef15a3f854e33033b",
+                  "proof": "run/rendered",
+                  "report": "resulta",
+                  "revision": "r",
+                  "role": "tool",
+                  "rule": "render",
+                  "scope": "web",
+                  "status": "passed"
+                }
+              ]
+            },
+            {
+              "criterion": "隔离",
+              "revision": "r",
+              "scope": "web",
+              "status": "pending",
+              "current": [],
+              "evidence": [],
+              "observations": []
+            }
+          ],
+          "conflicts": [],
+          "gaps": [],
+          "revisions": [
+            "r"
+          ],
+          "children": [],
+          "status": "pending"
+        }
+      },
+      "status": "pending"
+    }
+  },
+  "first": {
+    "red": {
+      "task": "M3-10",
+      "phase": "red",
+      "revision": "04c43716d21cb5a511cdb074fa428a3d46142a111eb7628b62d62507240b5225",
+      "at": "2026-12-27T14:57:23+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-10.py",
+      "test_file": "d87c0eb11e2f79ed70a5f8df8201f29f0db1943ee38e95deb2b04fd402086958",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_pending_subjective",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_task_done_not_product_done",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_supersede_retest",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_document_only",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M3-10",
+      "phase": "green",
+      "revision": "9e74d6f3d7f28edcf1ae2c57e0f6ea8525f7020c988d6e58cd9a253e104efde2",
+      "at": "2026-12-27T14:58:47+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-10.py",
+      "test_file": "d87c0eb11e2f79ed70a5f8df8201f29f0db1943ee38e95deb2b04fd402086958",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_pending_subjective",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_task_done_not_product_done",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_supersede_retest",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_document_only",
+            "ok"
+          ]
+        ]
+      }
+    }
+  }
+}

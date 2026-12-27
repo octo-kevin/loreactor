@@ -1,0 +1,97 @@
+{
+  "task": "M3-10",
+  "spec": "3b8f67584b55e8c9749545f84ec6e64c942afab67bab6f47c0ec590b6d1120c3",
+  "inputs": {
+    "M3-04": "21335a63c61819bc6b4aaaccb80fba312f0f9198a454113615e5603046b4f44a",
+    "M3-05": "45b9d4f38284f8dbf4180100585507e005c1ebfb9f0d73f29cd6340542c55ff1",
+    "M3-09": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47"
+  },
+  "revision": "41144afccb611e38dd70c7539065f83ad3729538defb447a12c2d2325157fded",
+  "command": "python3 -B -S docs/m3/tdd/M3-10.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_pending_subjective — 精确 JSON 比较处理客观条件，主观条件缺具名意见仍为待验。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_task_done_not_product_done — 子项缺证传递至父级与概览，不以任务状态代替。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_implicit_reuse_of_one_proof, test_T03_supersede_retest — 旧结论与复验分次保存，失败覆盖当前可用证明，隐式复用也必须复查。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_document_only — 无需代码任务即可按纯文档示例和具名意见确认。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "从混合结果到两次复验，父级依次 failed、failed、pending、passed。26c0d2b 纯 Git 恢复三版实际观察、具名术语审阅和凭证。另以真实门禁样本核对替换合格报告后原证据不能继续满足同一条件。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "条件、实际观察、成果版本、主体与凭证分别留存。旧证据可查，跨版归属有明确复查。",
+    "outputs": {
+      "outcomes": "work criterion / outcome / outcomes，条件记录绑定 id、scope、revision 和 criterion。当前与历史观察、子项、证据和已知失败可分别查阅，见 docs/m3/work.md。"
+    },
+    "limits": [
+      "仅对已登记的明列条件作判断。客观比较使用 JSON 精确值，原始测量和证据真实性由执行与审阅者核实。"
+    ]
+  },
+  "red": {
+    "task": "M3-10",
+    "phase": "red",
+    "revision": "8dc993b0ddb175cabc57e5c81e3c0f8078e857864188f166dd13e2d55ee0c3bc",
+    "at": "2026-12-27T14:59:23+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-10.py",
+    "test_file": "ac07b86963b700310551ac98b25ac69990451db6a187295b32369f9d3eba23ad",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_pending_subjective",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_task_done_not_product_done",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_implicit_reuse_of_one_proof",
+          "FAIL"
+        ],
+        [
+          "test_T03_supersede_retest",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_document_only",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "04c4371 首次缺成果判定接口。8dc993b 复现省略 reuse 仍可把旧成果和证明当新凭证。"
+  },
+  "prepared_at": "2026-12-27T14:56:35+08:00",
+  "tested_at": "2026-12-27T15:00:06+08:00",
+  "test_file": "ac07b86963b700310551ac98b25ac69990451db6a187295b32369f9d3eba23ad",
+  "final": "pending_user",
+  "issues": [
+    "M3-I07"
+  ],
+  "evidence_files": [
+    "docs/m3/evidence/M3-10.json"
+  ]
+}
