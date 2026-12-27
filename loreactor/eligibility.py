@@ -6,6 +6,7 @@ from .analysis import names, require
 from .codec import fields, loads, text
 from .effective import effective, overlaps, scopes
 from .errors import LoreactorError
+from .trace import catalog
 
 CONTROLLED = ("implement", "accept", "publish")
 
@@ -33,6 +34,28 @@ def _reviewed(block):
             and _covers(block.get("reviewed_scope", block.get("scope")), block.get("scope")))
 
 
+def _unresolved(frame, facts):
+    """Follow semantic links only. History remains independently inspectable."""
+    nodes = catalog(frame)
+    pending = [[fact["ref"]] for fact in facts]
+    seen = set()
+    while pending:
+        path = pending.pop()
+        ref = path[-1]
+        if ref in seen:
+            continue
+        seen.add(ref)
+        if ref not in nodes:
+            yield path
+            continue
+        node = nodes[ref]
+        if not names(node["content"].get("depends", [])):
+            yield path
+        for target, role in node["links"].items():
+            if role in ("depends", "refs"):
+                pending.append(path + [target])
+
+
 def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=None):
     """Scope restrictions to the affected work. Read and repair stay accessible."""
     state = effective(frame, identifier, scope) if state is None else state
@@ -58,11 +81,13 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
         options = [r for r in policy["results"] if r.get("name") == name]
         matches = [r for r in options if r.get("version") == frame["version"]
                    and r.get("rule") == rule and r.get("repository") == frame["repository"]
-                   and r.get("id", identifier) in (identifier, "*") and _covers(r.get("scope"), scope)]
-        if not matches or any(r.get("status") != "passed" for r in matches):
+                   and r.get("id", identifier) in (identifier, "*")
+                   and (not scopes(r.get("scope")) or overlaps(r["scope"], scope))]
+        complete = any(_covers(r.get("scope"), scope) for r in matches)
+        if not complete or any(not scopes(r.get("scope")) or r.get("status") != "passed" for r in matches):
             stop("CHECK_NOT_PASSED", "obtain matching check and query again", check=name,
                  expected=rule, observed=[r.get("status") for r in matches],
-                 mismatch=bool(options and not matches))
+                 mismatch=bool(options and not complete), areas=[r.get("scope") for r in matches])
         else:
             used.append(name)
     for gap in state["gaps"]:
@@ -71,6 +96,8 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
         if scopes(gap.get("scope")) and not overlaps(gap["scope"], scope):
             continue
         stop(gap.get("code", "UNRESOLVED_GAP"), "restore source or confirm missing basis", detail=gap)
+    for path in _unresolved(frame, state["effective"]):
+        stop("MISSING_DEPENDENCY", "restore or recheck the referenced dependency", path=path)
     for dispute in state["disputes"]:
         stop("DISPUTE", "resolve the competing revisions and verify",
              path=dispute["heads"], area=dispute["area"])
