@@ -2,6 +2,7 @@
 
 import importlib
 import unittest
+import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "m1/tdd"))
@@ -44,7 +45,7 @@ class Contract(RepoCase):
 
     def integration(self):
         return dict(self.project,branch="preview/only+v2",parent="refs/heads/preview/only+v2",
-                    workflow=dict(self.project["workflow"],branches=[]),
+                    workflow=dict(deepcopy(self.project["workflow"]),branches=[]),
                     event=dict(kind="pull_request",branch="pull_request.base.ref",
                                commit="pull_request.merge_commit_sha",meaning="received"))
 
@@ -126,7 +127,10 @@ class Contract(RepoCase):
     def test_T04_no_writeback_and_no_green_reuse_for_a_new_commit(self):
         y=self.api.generate(self.project,self.tool)
         self.assertEqual(y["permissions"],{"contents":"read"})
-        self.assertNotIn("write",str(y))
+        self.assertNotIn("write",str(y["permissions"]))
+        self.assertNotIn("git commit",str(y))
+        self.assertNotIn("git add",str(y))
+        self.assertNotIn("permissions",y["jobs"]["inspect"])
         self.assertNotIn("git push",str(y))
         job,=y["jobs"].values()
         self.assertEqual(job["steps"][0]["with"]["fetch-depth"],0)
@@ -142,6 +146,30 @@ class Contract(RepoCase):
         self.assertEqual(read([run],worker,None)["status"],"unavailable")
         self.assertEqual(read([run],worker,dict(good,digest="edited"))["status"],"unavailable")
         self.assertEqual(read([run],worker,good)["status"],"passed")
+
+    def test_T03_read_push_requires_one_run_and_job_and_verified_report(self):
+        run,job,report,_=self.observed()
+        binding={k:report[k] for k in ("repository","name","commit","project","rule")}
+        def reading(*,count=1,jobs=(job,),logs=None,fail=False):
+            paths=[]
+            def get(path):
+                paths.append(path)
+                if "/runs?" in path:
+                    self.assertIn("head_sha="+self.rev,path)
+                    return dict(total_count=count,workflow_runs=[run])
+                if "/jobs?" in path:
+                    self.assertIn("/runs/700/attempts/1/jobs?",path)
+                    return dict(total_count=len(jobs),jobs=list(jobs))
+                if fail:
+                    raise OSError
+                self.assertTrue(path.endswith("/jobs/800/logs"))
+                return logs if logs is not None else "2026-12-27T08:00:00Z LOREACTOR_REPORT "+json.dumps(report)
+            data=self.api.read_push(self.project,binding,get,self.now)
+            return observations(data,binding,300)["status"]
+        self.assertEqual(reading(),"passed")
+        for sample in (dict(count=3),dict(jobs=(job,job)),dict(logs=""),dict(fail=True),
+                       dict(logs="LOREACTOR_REPORT {}\nLOREACTOR_REPORT "+json.dumps(report))):
+            self.assertEqual(reading(**sample),"unavailable")
 
 
 if __name__ == "__main__":
