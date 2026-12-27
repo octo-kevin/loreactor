@@ -22,7 +22,7 @@ python3 -B -S -m tools.verification --task M5-07
 | 初始化空项目、处理晚合入的文档和分支冲突 | [协作操作](docs/m4/work.md)及[首份资料的提交与接续](docs/m5/intake.md) |
 | 让新会话找到当前有效要求 | [按范围查询、追溯、判断能否行动](docs/m2/query.md) |
 | 从讨论推进到交付 | [操作手册](docs/m3/work.md) · [单任务 SDD 与 TDD](docs/sdd-tdd.md) · [研发材料怎么管理](docs/m5/materials.md) |
-| 复核本次修正 | [M5 任务图](docs/m5/README.md) · [审计结论](docs/m5/review.md) · [复查命令](docs/m5/verification.md) |
+| 复核本次修正 | [自举结果和验收入口](docs/m5/acceptance.md) · [M5 任务图](docs/m5/README.md) · [审计结论](docs/m5/review.md) · [复查命令](docs/m5/verification.md) |
 
 在其他项目使用时，在目标仓库根目录以 `PYTHONPATH=/工具仓库绝对路径 python3 -P -B -S -m loreactor --help` 指定受信工具。接管必须保留旧决定、来源和真实争议。工具不会自动替用户裁决业务冲突或执行最终验收。
 
