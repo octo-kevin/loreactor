@@ -97,9 +97,14 @@ def _outstanding(rows, entries, keys):
             if not any(reviews(rows,body["key"])):
                 carried.append(dict(key=body["key"],capture=op,before=body["before"],
                                     old=body["old"],new=body["new"],use=body["use"]))
-        if row["kind"] == "source" and body.get("origin") == "repo" and not body.get("gap"):
-            uses[op] = body
-            replaced.add(body.get("prior"))
+        if row["kind"] == "source" and body.get("origin") == "repo":
+            if not body.get("gap"):
+                uses[op] = body
+                replaced.add(body.get("prior"))
+            elif body.get("gap") == "unread":
+                # A new reference needs its staged blob even when removing the
+                # file from the index leaves no delta against the base tree.
+                uses[op] = body
     for op,item in sorted(uses.items()):
         if op in replaced:
             continue
@@ -261,6 +266,8 @@ def capture(work, data):
         raw.update(origin="external",locator="removed:"+item["old"]["path"],version=item["old"]["version"])
     existing = [op for op,r in sorted(frame["operations"].items())
                 if target and r["kind"] == "source" and r["content"].get("origin") == "repo"
+                and any(s.get("commit") and s["path"] == target["path"]
+                        and s["version"] == target["version"] for s in r["sources"])
                 and all(r["content"].get(k) == expected for k,expected in (
                     ("path",target["path"]),("version",target["version"]),
                     ("purpose",data["purpose"]),("requirements",data["requirements"])))]

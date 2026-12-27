@@ -41,8 +41,8 @@ class Workspace:
             self._book = Journal(self.repo)
         return self._book
 
-    def frame(self, expect=None):
-        return snapshot(self.repo, expect=expect)
+    def frame(self, expect=None, *, strict_local=False):
+        return snapshot(self.repo, expect=expect, strict_local=strict_local)
 
     def append(self, rows, *, expect, seal=False):
         require(text(expect) and rows and type(seal) is bool, "INVALID_WRITE")
@@ -132,7 +132,7 @@ def save(work, data):
 
 def resume(work, data):
     require(fields(data, (), ("id", "scope", "expect", "policy")), "INVALID_REQUEST")
-    frame = work.frame()
+    frame = work.frame(strict_local=True)
     result = work.status(frame)
     if "id" in data or "expect" in data or "policy" in data:
         gate = guarded(frame, data.get("id"), data.get("scope", "*"), policy=data.get("policy"))

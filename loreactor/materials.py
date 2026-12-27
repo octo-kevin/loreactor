@@ -5,9 +5,10 @@ import re
 from urllib.parse import urlsplit
 
 from .analysis import names, require
+from .check import index_entries
 from .codec import digest, fields, text
 from .fragments import partition
-from .snapshot import Entry, Snapshot
+from .snapshot import Entry, Snapshot, git
 from .workspace import event, get
 
 
@@ -30,11 +31,19 @@ def _capture(root, frame, data):
         return None, None, None, "restricted"
     if origin == "repo":
         require("text" not in data, "AMBIGUOUS_ORIGINAL")
-        if frame["commit"] is None:
-            return None, version, None, "unavailable"
-        tree = Snapshot.scan(frame["commit"], root)
-        entry = next((e for e in tree.files if e.path == locator), None)
+        tree = Snapshot.scan(frame["commit"], root) if frame["commit"] else None
+        entry = next((e for e in tree.files if e.path == locator), None) if tree else None
+        if entry is None and version is not None:
+            # An explicit blob can register a new file for reference only. Never
+            # substitute the working copy, a loose blob or an update to a HEAD file.
+            staged = next((e for e in index_entries(root) if e.path == locator), None)
+            require(not locator.startswith(".loreactor/") and staged is not None
+                    and staged.mode in ("100644", "100755") and staged.oid == version,
+                    "SOURCE_CHANGED", path=locator)
+            raw = git(root, "cat-file", "blob", staged.oid, error="BLOB_UNAVAILABLE")
+            return raw, staged.oid, None, "unread"
         if entry is None or entry.mode not in ("100644", "100755"):
+            require(version is None, "SOURCE_CHANGED", path=locator)
             return None, version, None, "unavailable"
         require(version is None or version == entry.oid, "SOURCE_CHANGED")
         version, commit = entry.oid, tree.commit
@@ -80,7 +89,7 @@ def collection(work, data):
     refs = [original]
     if "prior" in data:
         refs.append(get(frame, data["prior"], "source")["op_id"])
-    fragments = partition(Entry(location, version, "100644"), raw)["fragments"] if raw is not None else []
+    fragments = partition(Entry(location, version, "100644"), raw)["fragments"] if not gap else []
     if fragments and fragments[0]["kind"] in ("opaque", "empty"):
         gap = fragments[0]["kind"]
     use = dict(original=original, origin=data["origin"], path=location, version=version,
@@ -108,6 +117,8 @@ def learn(work, data):
     use = get(work.frame(), data["use"], "source")
     item = use["content"]
     require(item["gap"] != "restricted", "REDACT_FIRST")
+    require(item.get("origin") != "repo" or item["gap"] != "unread", "UNPINNED_SOURCE",
+            remedy="collect the committed path with prior set to this use")
     version = data.get("version", item["version"])
     require(text(version) and item["version"] in (None, version), "SOURCE_CHANGED")
     source = dict(use["sources"][0], version=version)

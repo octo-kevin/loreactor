@@ -51,7 +51,7 @@ def gap(code, row=None, **detail):
             **({"op_id":row["op_id"]} if row else {}),**detail}
 
 
-def snapshot(repo=".", *, ref=None, expect=None):
+def snapshot(repo=".", *, ref=None, expect=None, strict_local=False):
     """Pin a commit once. Only an implicit ref admits current worktree operations."""
     root=Path(os.fsdecode(git(repo,"rev-parse","--show-toplevel").rstrip(b"\n"))).resolve()
     current=ref is None
@@ -76,6 +76,10 @@ def snapshot(repo=".", *, ref=None, expect=None):
         try:
             pending=_local(root,branch)
         except (sqlite3.Error,OSError,LoreactorError) as exc:
+            if strict_local:
+                if isinstance(exc, LoreactorError):
+                    raise
+                raise LoreactorError("INDEX_UNREADABLE") from exc
             pending=[]
             gaps.append(gap("LOCAL_UNAVAILABLE",reason=type(exc).__name__))
         attached={}
@@ -102,7 +106,17 @@ def snapshot(repo=".", *, ref=None, expect=None):
             records[uid]=row
         if branch!=_branch(root) or commit!=head(root):
             raise LoreactorError("SNAPSHOT_CHANGED",commit=commit)
-    if state and drift:
+    if not state:
+        # Empty-project initialization has no intake coverage to flag additions.
+        # A committed temporary reference still requires an exact addition review.
+        for uid,row in records.items():
+            body = row["content"]
+            if (row["kind"] == "source" and body.get("origin") == "repo"
+                    and body.get("gap") == "unread" and uid not in local):
+                for target in body.get("requirements") or [None]:
+                    drift.append(dict(code="SOURCE_CHANGED", path=body["path"], reviewed=None,
+                                      observed=body["version"], target=target, op_id=uid))
+    if drift:
         gaps.extend({"scope":"*",**g} for g in unresolved(records,drift))
     for op in records.values():
         for target in op["refs"]:

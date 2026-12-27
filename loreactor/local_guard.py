@@ -78,13 +78,14 @@ def require_index(root, db_path):
                                  remedy="recover the original worktree index before resuming")
 
 
-def owner(root):
+def owner(root, branch=None):
     from .journal import local_path
     marker = local_path(root,"project.json")
     project = sha256(marker.read_bytes()).hexdigest() if marker.is_file() else None
     tree = git(root,"rev-parse","--absolute-git-dir").strip()
     try:
-        ref = os.fsdecode(git(root,"symbolic-ref","--quiet","HEAD").strip())
+        ref = ("refs/heads/" + branch if branch else
+               os.fsdecode(git(root,"symbolic-ref","--quiet","HEAD").strip()))
     except LoreactorError:
         ref = None
     token = None
