@@ -85,6 +85,14 @@ class Contract(RepoCase):
         lint(source.replace("out-d","other"),"SPEC_OUTPUT")
         lint(source.replace("../m2/b.md","../m2/c.md"),"SPEC_INPUT")
         self.draft(error="SPEC_INPUT",links={"c":"c.md"})
+        swapped=source.replace("out-b","TEMP").replace("out-c","out-b").replace("TEMP","out-c")
+        lint(swapped,"SPEC_INPUT")
+
+    def test_T01_unresolved_upstream_path(self):
+        self.accepted()
+        md=self.draft()["markdown"]
+        self.put("specs/d.md",md)
+        self.bind("bad-spec",self.commit(),"specs/d.md","sdd",[self.use("d")],error="SPEC_INPUT")
 
     def test_T02_red_and_green(self):
         self.accepted()
