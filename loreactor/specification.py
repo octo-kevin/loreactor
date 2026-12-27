@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import PurePosixPath
 import re
+import posixpath
 
 from .analysis import names, require
 from .codec import digest, fields, loads, text
@@ -71,8 +72,10 @@ def parse_spec(raw, key, task=None):
         require(set(task["inputs"]) == set(inputs), "SPEC_INPUT", task=key)
         require(declared == task["outputs"], "SPEC_OUTPUT", task=key)
         for source, wanted in task["inputs"].items():
+            marker = "["+source+"]("+inputs[source]+")"
+            clause = re.split(r"\[[^\]\n]+\]\(", upstream.split(marker, 1)[1], maxsplit=1)[0]
             for item in wanted:
-                require("`"+item+"`" in upstream, "SPEC_INPUT", source=source, output=item)
+                require("`"+item+"`" in clause, "SPEC_INPUT", source=source, output=item)
     lines = [l.strip() for l in table.splitlines() if l.strip()]
     require(len(lines) >= 3 and lines[0].startswith("|") and lines[1].startswith("|"), "SPEC_TDD")
     tests = []
@@ -122,8 +125,9 @@ def spec(work, data):
         lines.append(f"- [{parent}]({links[parent]}) 提供 "+"、".join("`"+r+"`" for r in resources))
     if not links:
         lines.append("起点无前驱，依据已审计划和下列需求版本。")
-    lines.extend(["", "## 任务边界", "", "- 可改 "+"、".join(task["allow"]),
-                  "- 保持 "+"、".join(task["keep"])])
+    lines.extend(["", "## 任务边界", ""])
+    lines.extend("- 可改 "+item for item in task["allow"])
+    lines.extend("- 保持 "+item for item in task["keep"])
     for c in task["criteria"]:
         lines.append("- {id} [{scope}] `{revision}` {criterion}".format(**c))
     lines.extend(["", "## TDD", "", "| 用例 | 输入与红灯判据 | 绿灯断言 |", "| --- | --- | --- |"])
@@ -184,7 +188,15 @@ def attach(work, data):
         if data["purpose"] == "sdd":
             require(task["ready"] and PurePosixPath(source["path"]).name == key+".md",
                     "SPEC_TASK", task=key)
-            parse_spec(raw, key, task)
+            parsed = parse_spec(raw, key, task)
+            tree = Snapshot.scan(source["commit"], work.repo)
+            files = {f.path: f.oid for f in tree.files if f.mode in ("100644","100755")}
+            for parent, link in parsed["links"].items():
+                path = posixpath.normpath(posixpath.join(posixpath.dirname(source["path"]), link))
+                require(path in files, "SPEC_INPUT", source=parent, path=path)
+                upstream = parse_spec(tree.read(path, files[path]), parent)
+                require(set(task["inputs"][parent]) <= set(upstream["outputs"]),
+                        "SPEC_INPUT", source=parent, path=path)
         refs.extend([op+"#"+key, task["review"]])
         bindings[op+"#"+key] = task["task_version"]
         if use["revision"] in frame["operations"]:

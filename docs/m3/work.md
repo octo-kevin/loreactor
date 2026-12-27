@@ -72,3 +72,5 @@
 ```json
 {"op":"p1-spec","expect":"<version>","path":"docs/preview/P1.md","commit":"HEAD","purpose":"sdd","uses":[{"plan":"draft","task":"P1","id":"R07","revision":"r7","scope":"web","criterion":"展示"}]}
 ```
+
+关联 SDD 时还会在本次提交中逐个核对直接前驱的相对路径、任务编号与所引用输出，跨目录链接必须在同一快照中可解析。只读规格，不运行前驱测试。
