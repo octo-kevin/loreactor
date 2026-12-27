@@ -1,0 +1,24 @@
+{
+  "task": "M1-21",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "e0c002ba7afc3470aa9029914b1b48f86915cc22443fd6ac61a9a88f674a59fe",
+  "inputs": {
+    "M1-05": "cff1c46db9208e5d1d3646225c9f5f7c32f61857a8972fa764ca4c1a06d9b01d",
+    "M1-13": "b92cb025ef1f869de21eed5244cdf83010c6e9d405881cf89b4cb44d85643aef",
+    "M1-20": "dd00577fe6a0c4fccef5edddd4f03d12dee51e591bd4ffb31552fb8bf6a9c481"
+  },
+  "spec": "27eab04ad4e35f4f0350e98a1f5438757b9a6820f8382a2b8022ba5a4beab0d8",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T13:29:00+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "在 e0c002b 运行 python3 -B -S docs/m1/acceptance/coverage_trial.py --archive /root/projects/loreactor-audits/20261227-m16。固定版 3e1a87f 按 84 步复刻，10 需求、10 原则、23 场景、60 关联、42 附件，空库恢复 424 操作。启动 62bda30 按 115 步复刻，沿用 511 位置，登记差异 515 位置，附件增至 102，恢复 681。两份均通过，视图字节一致，另有 26 条操作的故障副本恢复后仍阻塞。未运行前驱测试。",
+    "A02": "受托复核 24 条逐项对照及独立结果。14 份正文首遍 1,029 条观察，固定后再比较。职责 5 类用途分开，主要纠正了父分支反例用途、图中强制前驱、实例与授权边界。增量 886 条观察，补件后再次纠正终验人推断和候选来源要求。真实原文副本注入 R10 反向及无编号例外，全量与增量同报 24/177、245 行。独立 Agent 结果及访问记录均保存，未作业务采纳。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m1/handoff-16.md",
+    "docs/m1/evidence/coverage-trial.json",
+    "docs/m1/evidence/M1-18.json"
+  ]
+}

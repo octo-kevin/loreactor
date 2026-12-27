@@ -1,0 +1,105 @@
+{
+  "task": "M1-21",
+  "spec": "27eab04ad4e35f4f0350e98a1f5438757b9a6820f8382a2b8022ba5a4beab0d8",
+  "inputs": {
+    "M1-05": "cff1c46db9208e5d1d3646225c9f5f7c32f61857a8972fa764ca4c1a06d9b01d",
+    "M1-13": "b92cb025ef1f869de21eed5244cdf83010c6e9d405881cf89b4cb44d85643aef",
+    "M1-20": "dd00577fe6a0c4fccef5edddd4f03d12dee51e591bd4ffb31552fb8bf6a9c481"
+  },
+  "revision": "e0c002ba7afc3470aa9029914b1b48f86915cc22443fd6ac61a9a88f674a59fe",
+  "command": "python3 -B -S docs/m1/tdd/M1-21.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_retrospective_crosswalk — 14 份原件 24 处对应保留原话、去向与偏差原因，先冻结两路，再对照候选。删去理由时拒绝通过。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_unnumbered_constraint_and_reversal — 从空库或旧版接续均报反转和清单外例外，后续材料仍被处理。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_move_wording_header_and_delete — 移动保留含义，同义调整、表头变化及删除触发范围复查，拆开和合并均只影响 R10。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_restored_and_blocked_results — 二次导入均为 0，两个合格和一个受阻样本逐操作一致。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "在 e0c002b 运行 python3 -B -S docs/m1/acceptance/coverage_trial.py --archive /root/projects/loreactor-audits/20261227-m16。固定版 3e1a87f 按 84 步复刻，10 需求、10 原则、23 场景、60 关联、42 附件，空库恢复 424 操作。启动 62bda30 按 115 步复刻，沿用 511 位置，登记差异 515 位置，附件增至 102，恢复 681。两份均通过，视图字节一致，另有 26 条操作的故障副本恢复后仍阻塞。未运行前驱测试。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "受托复核 24 条逐项对照及独立结果。14 份正文首遍 1,029 条观察，固定后再比较。职责 5 类用途分开，主要纠正了父分支反例用途、图中强制前驱、实例与授权边界。增量 886 条观察，补件后再次纠正终验人推断和候选来源要求。真实原文副本注入 R10 反向及无编号例外，全量与增量同报 24/177、245 行。独立 Agent 结果及访问记录均保存，未作业务采纳。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "固定版与验收起点按 check/3 通过资料覆盖检查。未决故障可复现，产品场景与用户终验均单列。",
+    "outputs": {
+      "coverage_handoff": "docs/m1/handoff-16.md 与 docs/m1/evidence/coverage-trial.json 包含原件 ref、隔离提交 commit、history、receipt、24 项对照、所有阻塞和核验边界。M2 从固定副本 /root/projects/loreactor-audits/20261227-m16/fixed 或 start 只读查询，按需求和版本复核。",
+      "coverage_recovery": "python3 -B -S docs/m1/acceptance/coverage_trial.py --archive /root/projects/loreactor-audits/20261227-m16；JSON 中 fixed/start/blocked 各自记录批次、受检树、检查结果、首次恢复、二次导入及视图。"
+    },
+    "limits": [
+      "资料检查不等于用户批准或产品验收。任务附件只验证角色与版本。原始样本未改，旧指南按其适用版本解释。没有给历史中缺失的原话补填确认。",
+      "原文包及封存副本只保留在本地独立目录，不随研发分支传播。"
+    ]
+  },
+  "red": {
+    "task": "M1-21",
+    "phase": "red",
+    "revision": "53f29e4e0ae200b364bca260626e24ad260334f8d97ec7439a39c381b1fa1d11",
+    "at": "2026-12-27T13:09:43+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-21.py",
+    "test_file": "602200855a9da7298dacfc247ff20d85ec2e3b4d56bce8b02e06eed136e2405a",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_retrospective_crosswalk",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_unnumbered_constraint_and_reversal",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_move_wording_header_and_delete",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_restored_and_blocked_results",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "53f29e4 逐项失败，缺少独立接管演练入口和冻结对照。"
+  },
+  "prepared_at": "2026-12-27T13:08:21+08:00",
+  "tested_at": "2026-12-27T13:28:30+08:00",
+  "test_file": "602200855a9da7298dacfc247ff20d85ec2e3b4d56bce8b02e06eed136e2405a",
+  "final": "pending_user",
+  "issues": [
+    "M16-01",
+    "M16-02",
+    "M16-03"
+  ],
+  "evidence_files": [
+    "docs/m1/handoff-16.md",
+    "docs/m1/evidence/coverage-trial.json",
+    "docs/m1/evidence/M1-18.json"
+  ],
+  "mandate": "670b520b19faa22067bc7cfa5e8d325c9f87ed825ecffd2330508b10800f3081",
+  "review": "7523bd2a78bee581760cf2d9cb2d7cd3b75a84bbbe5498c2b298cdf48e6eeb1f"
+}
