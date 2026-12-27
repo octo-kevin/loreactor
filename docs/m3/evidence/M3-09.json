@@ -1,0 +1,1377 @@
+{
+  "trial": [
+    {
+      "command": "work prepare",
+      "exit": 1,
+      "input": {
+        "expect": "17a5538c69af4f4e4aeaaf62e7d800d5f8326253efce0671c96cbc1e094a3d54",
+        "plan": "p",
+        "path": "specs/join.md",
+        "task": "join",
+        "op": "early",
+        "at": "2026-12-27T16:06:00+08:00"
+      },
+      "result": {
+        "code": "TASK_BLOCKED",
+        "reasons": [
+          {
+            "parent": "two",
+            "reason": {
+              "code": "PREDECESSOR_NOT_DONE",
+              "task": "two",
+              "status": "PENDING"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "work prepare",
+      "exit": 1,
+      "input": {
+        "expect": "0fcb08b49485f495fa013f4226419a5cfba74cfa6a169a1d3509aa14bbe79834",
+        "plan": "p",
+        "path": "specs/join.md",
+        "task": "join",
+        "op": "red",
+        "at": "2026-12-27T16:06:00+08:00"
+      },
+      "result": {
+        "code": "TASK_BLOCKED",
+        "reasons": [
+          {
+            "parent": "two",
+            "reason": {
+              "code": "PREDECESSOR_NOT_DONE",
+              "task": "two",
+              "status": "PENDING"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "result": [
+        {
+          "expect": "17a5538c69af4f4e4aeaaf62e7d800d5f8326253efce0671c96cbc1e094a3d54",
+          "op": "redprepare-two",
+          "preparation": "prepare-two",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "phase": "red",
+          "command": "trial two",
+          "exit": 1,
+          "observed": "observed missing state",
+          "tests": {
+            "T01": "fail"
+          },
+          "at": "2026-12-27T16:02:00+08:00",
+          "status": "RED",
+          "previous": null,
+          "red": "redprepare-two",
+          "task": "two"
+        },
+        {
+          "expect": "0fcb08b49485f495fa013f4226419a5cfba74cfa6a169a1d3509aa14bbe79834",
+          "op": "greenprepare-two",
+          "preparation": "prepare-two",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "phase": "green",
+          "command": "trial two",
+          "exit": 0,
+          "observed": "expected state",
+          "tests": {
+            "T01": "pass"
+          },
+          "at": "2026-12-27T16:03:00+08:00",
+          "status": "GREEN",
+          "previous": "redprepare-two",
+          "red": "redprepare-two",
+          "task": "two"
+        }
+      ],
+      "command": "observe (API)",
+      "exit": 0
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "unverified",
+        "preparation": "prepare-two",
+        "observation": "greenprepare-two",
+        "expect": "91477792407866c5263f99814cf41b4fd6c4202c7f6682b8b0b1e01f6be51bfb",
+        "report": {
+          "task": "two",
+          "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+          "inputs": {},
+          "command": "trial two",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "failed",
+              "evidence": "negative"
+            }
+          },
+          "reviewer_type": "tool",
+          "reviewer": "offline",
+          "verdict": "rejected",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-two": "output out-two"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:05:00+08:00"
+      },
+      "result": {
+        "status": "GREEN",
+        "reasons": [
+          "A01: pending",
+          "verdict: pending"
+        ],
+        "task": "two",
+        "task_version": "91739d55574c37f6acc3b6834773b736ef53e2d17e687e8843edec9a2292039b",
+        "batch": "B",
+        "digest": "936ebd12b9b67b02707b7d48bb52aa4e0c11d219ec7f29aa3538e3db7462ea22",
+        "report": "unverified",
+        "path": "specs/two.md",
+        "bindings": {
+          "two": {
+            "path": "specs/two.md",
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+            "digest": "936ebd12b9b67b02707b7d48bb52aa4e0c11d219ec7f29aa3538e3db7462ea22",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "report_path": null
+          }
+        },
+        "previous": null,
+        "final": "pending_user",
+        "preparation": "prepare-two",
+        "observation": "greenprepare-two"
+      }
+    },
+    {
+      "command": "work prepare",
+      "exit": 1,
+      "input": {
+        "expect": "27e34edfe492ca03a71692a7f4f78812cbc47ee9275cea4bfade1ed0fde58da6",
+        "plan": "p",
+        "path": "specs/join.md",
+        "task": "join",
+        "op": "unverified-join",
+        "at": "2026-12-27T16:06:00+08:00"
+      },
+      "result": {
+        "code": "TASK_BLOCKED",
+        "reasons": [
+          {
+            "parent": "two",
+            "reason": {
+              "code": "PREDECESSOR_NOT_DONE",
+              "task": "two",
+              "status": "GREEN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "failure",
+        "preparation": "prepare-two",
+        "observation": "greenprepare-two",
+        "expect": "27e34edfe492ca03a71692a7f4f78812cbc47ee9275cea4bfade1ed0fde58da6",
+        "report": {
+          "task": "two",
+          "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+          "inputs": {},
+          "command": "trial two",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "failed",
+              "evidence": "negative"
+            }
+          },
+          "reviewer_type": "tool",
+          "reviewer": "offline",
+          "verdict": "rejected",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-two": "output out-two"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:05:00+08:00"
+      },
+      "result": {
+        "status": "REJECTED",
+        "reasons": [
+          "A01: failed",
+          "verdict: rejected"
+        ],
+        "task": "two",
+        "task_version": "91739d55574c37f6acc3b6834773b736ef53e2d17e687e8843edec9a2292039b",
+        "batch": "B",
+        "digest": "0fc77253448b3023781656798cba1a857ec1013874eb306269656c6ad4c12de7",
+        "report": "failure",
+        "path": "specs/two.md",
+        "bindings": {
+          "two": {
+            "path": "specs/two.md",
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+            "digest": "0fc77253448b3023781656798cba1a857ec1013874eb306269656c6ad4c12de7",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "report_path": null
+          }
+        },
+        "previous": "unverified#check",
+        "final": "pending_user",
+        "preparation": "prepare-two",
+        "observation": "greenprepare-two"
+      }
+    },
+    {
+      "command": "work prepare",
+      "exit": 1,
+      "input": {
+        "expect": "c446f3002ad9190ab8421353bb0a770605b87f9759f76f287a14baadda669f53",
+        "plan": "p",
+        "path": "specs/join.md",
+        "task": "join",
+        "op": "failed-join",
+        "at": "2026-12-27T16:06:00+08:00"
+      },
+      "result": {
+        "code": "TASK_BLOCKED",
+        "reasons": [
+          {
+            "parent": "two",
+            "reason": {
+              "code": "PREDECESSOR_NOT_DONE",
+              "task": "two",
+              "status": "REJECTED"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "complete",
+        "preparation": "prepare-two",
+        "observation": "greenprepare-two",
+        "expect": "c446f3002ad9190ab8421353bb0a770605b87f9759f76f287a14baadda669f53",
+        "report": {
+          "task": "two",
+          "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+          "inputs": {},
+          "command": "trial two",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "passed",
+              "evidence": "isolated trial"
+            }
+          },
+          "reviewer_type": "tool",
+          "reviewer": "offline",
+          "verdict": "accepted",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-two": "output out-two"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:05:00+08:00"
+      },
+      "result": {
+        "status": "DONE",
+        "reasons": [],
+        "task": "two",
+        "task_version": "91739d55574c37f6acc3b6834773b736ef53e2d17e687e8843edec9a2292039b",
+        "batch": "B",
+        "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+        "report": "complete",
+        "path": "specs/two.md",
+        "bindings": {
+          "two": {
+            "path": "specs/two.md",
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "report_path": null
+          }
+        },
+        "previous": "failure#check",
+        "final": "pending_user",
+        "preparation": "prepare-two",
+        "observation": "greenprepare-two"
+      }
+    },
+    {
+      "command": "work prepare",
+      "exit": 0,
+      "input": {
+        "expect": "89b0ae16fb9dc263bbf9314749ec3f1ca3fcdd0afd8ee0dcca49b24b5a66deaa",
+        "plan": "p",
+        "path": "specs/join.md",
+        "task": "join",
+        "op": "actual-join",
+        "at": "2026-12-27T16:06:00+08:00"
+      },
+      "result": {
+        "expect": "89b0ae16fb9dc263bbf9314749ec3f1ca3fcdd0afd8ee0dcca49b24b5a66deaa",
+        "plan": "p",
+        "path": "specs/join.md",
+        "task": "join",
+        "op": "actual-join",
+        "at": "2026-12-27T16:06:00+08:00",
+        "batch": "B",
+        "task_version": "74eda600cb11153b840b663bc30476444c59c8564eb40949622e1f676a08801e",
+        "plan_version": "b6aaa036944b33939dc4a821da20ad1bbde2e9c7a68786a1ff6d993500029e14",
+        "inputs": {
+          "one": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+          "two": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b"
+        },
+        "bindings": {
+          "one": {
+            "digest": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "files": {
+              "specs/one.md": "73d6e1d1d1cbb862e6df444902771f496ebccfc3"
+            },
+            "path": "specs/one.md",
+            "report_path": null,
+            "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d"
+          },
+          "two": {
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "path": "specs/two.md",
+            "report_path": null,
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815"
+          }
+        },
+        "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+        "declaration": {
+          "task": "join",
+          "version": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+          "needs": [
+            "one",
+            "two"
+          ],
+          "outputs": [
+            "out-join"
+          ],
+          "human": true,
+          "links": {
+            "one": "one.md",
+            "two": "two.md"
+          },
+          "tests": [
+            "T01"
+          ],
+          "criteria": [
+            "A01"
+          ],
+          "boundary": "- 可改 join.py\n- 保持 不改主分支\n- R07 [web] `r` 展示",
+          "red_green": [
+            {
+              "id": "T01",
+              "red": "只读预览混入未确认的 14 天",
+              "green": "确认值 7 天与提议分列"
+            }
+          ],
+          "acceptance": [
+            {
+              "id": "A01",
+              "condition": "比较两个工作树的隔离结果"
+            }
+          ],
+          "state": "pending"
+        },
+        "upstream": {
+          "one": {
+            "task": "one",
+            "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+            "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d",
+            "digest": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "outputs": {
+              "out-one": "output out-one"
+            },
+            "result": "verified",
+            "limits": [
+              "offline"
+            ]
+          },
+          "two": {
+            "task": "two",
+            "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815",
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "outputs": {
+              "out-two": "output out-two"
+            },
+            "result": "verified",
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "status": "READY",
+        "commit": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4"
+      }
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "no-review",
+        "preparation": "actual-join",
+        "observation": "greenactual-join",
+        "expect": "ed58c1f208b57073e0af7a3653f547443bb612d94474ffac8d82c03a2585acd1",
+        "report": {
+          "task": "join",
+          "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+          "inputs": {
+            "one": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "two": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b"
+          },
+          "command": "trial join",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "passed",
+              "evidence": "isolated trial"
+            }
+          },
+          "reviewer_type": "tool",
+          "reviewer": "offline",
+          "verdict": "accepted",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-join": "output out-join"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:11:00+08:00"
+      },
+      "result": {
+        "status": "BLOCKED",
+        "reasons": [
+          "reviewer_type"
+        ],
+        "task": "join",
+        "task_version": "74eda600cb11153b840b663bc30476444c59c8564eb40949622e1f676a08801e",
+        "batch": "B",
+        "digest": "0c481dea0619ef6e4107d32ed87fb2cfad30709ce9f9d607fd784c20f3b6019c",
+        "report": "no-review",
+        "path": "specs/join.md",
+        "bindings": {
+          "one": {
+            "digest": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "files": {
+              "specs/one.md": "73d6e1d1d1cbb862e6df444902771f496ebccfc3"
+            },
+            "path": "specs/one.md",
+            "report_path": null,
+            "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d"
+          },
+          "two": {
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "path": "specs/two.md",
+            "report_path": null,
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815"
+          },
+          "join": {
+            "path": "specs/join.md",
+            "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+            "digest": "0c481dea0619ef6e4107d32ed87fb2cfad30709ce9f9d607fd784c20f3b6019c",
+            "files": {
+              "specs/join.md": "544f5ccd8bb7d527d12ec2256ce4380ceaebf0ec"
+            },
+            "report_path": null
+          }
+        },
+        "previous": null,
+        "final": "pending_user",
+        "preparation": "actual-join",
+        "observation": "greenactual-join"
+      }
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "lacks-opinion",
+        "preparation": "actual-join",
+        "observation": "greenactual-join",
+        "expect": "c39b6b60afc94ab120f6af6ef2b2e0a556d107ce8315f5baa3140f59d19ea631",
+        "report": {
+          "task": "join",
+          "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+          "inputs": {
+            "one": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "two": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b"
+          },
+          "command": "trial join",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "passed",
+              "evidence": "isolated trial"
+            }
+          },
+          "reviewer_type": "delegated_agent",
+          "reviewer": "agent",
+          "verdict": "accepted",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-join": "output out-join"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:11:00+08:00",
+        "review": "review"
+      },
+      "result": {
+        "status": "BLOCKED",
+        "reasons": [
+          "delegated_agent: missing authorization"
+        ],
+        "task": "join",
+        "task_version": "74eda600cb11153b840b663bc30476444c59c8564eb40949622e1f676a08801e",
+        "batch": "B",
+        "digest": "a4e3bf0e08423d5516fd1fbe69abe8ad5f397ab5bd5d5c7d6b4c17c8813db173",
+        "report": "lacks-opinion",
+        "path": "specs/join.md",
+        "bindings": {
+          "one": {
+            "digest": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "files": {
+              "specs/one.md": "73d6e1d1d1cbb862e6df444902771f496ebccfc3"
+            },
+            "path": "specs/one.md",
+            "report_path": null,
+            "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d"
+          },
+          "two": {
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "path": "specs/two.md",
+            "report_path": null,
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815"
+          },
+          "join": {
+            "path": "specs/join.md",
+            "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+            "digest": "a4e3bf0e08423d5516fd1fbe69abe8ad5f397ab5bd5d5c7d6b4c17c8813db173",
+            "files": {
+              "specs/join.md": "544f5ccd8bb7d527d12ec2256ce4380ceaebf0ec"
+            },
+            "report_path": null
+          }
+        },
+        "previous": "no-review#check",
+        "final": "pending_user",
+        "preparation": "actual-join",
+        "observation": "greenactual-join"
+      }
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "completed",
+        "preparation": "actual-join",
+        "observation": "greenactual-join",
+        "expect": "990fe538981eb478aaac29631c87c391416dc353c4a205576b994660bc2eb9a7",
+        "report": {
+          "task": "join",
+          "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+          "inputs": {
+            "one": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "two": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b"
+          },
+          "command": "trial join",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "passed",
+              "evidence": "isolated trial"
+            }
+          },
+          "reviewer_type": "delegated_agent",
+          "reviewer": "agent",
+          "verdict": "accepted",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-join": "output out-join"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:11:00+08:00",
+        "review": "full"
+      },
+      "result": {
+        "status": "DONE",
+        "reasons": [],
+        "task": "join",
+        "task_version": "74eda600cb11153b840b663bc30476444c59c8564eb40949622e1f676a08801e",
+        "batch": "B",
+        "digest": "a4e3bf0e08423d5516fd1fbe69abe8ad5f397ab5bd5d5c7d6b4c17c8813db173",
+        "report": "completed",
+        "path": "specs/join.md",
+        "bindings": {
+          "one": {
+            "digest": "bb7e3e63e06eead237e9cd0425a8257833c3a905eb86fc5f3a0d962db8882707",
+            "files": {
+              "specs/one.md": "73d6e1d1d1cbb862e6df444902771f496ebccfc3"
+            },
+            "path": "specs/one.md",
+            "report_path": null,
+            "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d"
+          },
+          "two": {
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "path": "specs/two.md",
+            "report_path": null,
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815"
+          },
+          "join": {
+            "path": "specs/join.md",
+            "spec": "c1c1755e4b34eb37d21ea5feb9246c48516d58962f56f1f843c9be7860bc18f2",
+            "digest": "a4e3bf0e08423d5516fd1fbe69abe8ad5f397ab5bd5d5c7d6b4c17c8813db173",
+            "files": {
+              "specs/join.md": "544f5ccd8bb7d527d12ec2256ce4380ceaebf0ec"
+            },
+            "report_path": null
+          }
+        },
+        "previous": "lacks-opinion#check",
+        "final": "pending_user",
+        "preparation": "actual-join",
+        "observation": "greenactual-join"
+      }
+    },
+    {
+      "command": "work report",
+      "exit": 0,
+      "input": {
+        "op": "amended",
+        "preparation": "prepare-one",
+        "observation": "greenprepare-one",
+        "expect": "d184ee672128810eda5b2728723dfd6843a996de2b05e21fec23bc9d86332460",
+        "report": {
+          "task": "one",
+          "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d",
+          "inputs": {},
+          "command": "trial one",
+          "revision": "0cdff924a8a843446ae821dd6f3064fe9d2b61f4",
+          "tdd": {
+            "T01": {
+              "status": "green",
+              "evidence": "actual output"
+            }
+          },
+          "acceptance": {
+            "A01": {
+              "status": "passed",
+              "evidence": "isolated trial"
+            }
+          },
+          "reviewer_type": "tool",
+          "reviewer": "offline",
+          "verdict": "accepted",
+          "handoff": {
+            "result": "verified",
+            "outputs": {
+              "out-one": "corrected"
+            },
+            "limits": [
+              "offline"
+            ]
+          }
+        },
+        "at": "2026-12-27T16:11:00+08:00"
+      },
+      "result": {
+        "status": "DONE",
+        "reasons": [],
+        "task": "one",
+        "task_version": "8c4f9d02e235a07231aa620380c49f07c7510e4dfa5f9b58cb2767a599208bc1",
+        "batch": "B",
+        "digest": "76f2906a6cb6cf4b0fd3941dbc8d6d859bfe1bd2698c96acc272d3d95216d0cc",
+        "report": "amended",
+        "path": "specs/one.md",
+        "bindings": {
+          "one": {
+            "path": "specs/one.md",
+            "spec": "2861caf53e91ac9076b32fc458f2700c6dcc400350b84a7585872061f2c3cf5d",
+            "digest": "76f2906a6cb6cf4b0fd3941dbc8d6d859bfe1bd2698c96acc272d3d95216d0cc",
+            "files": {
+              "specs/one.md": "73d6e1d1d1cbb862e6df444902771f496ebccfc3"
+            },
+            "report_path": null
+          }
+        },
+        "previous": "resultone#check",
+        "final": "pending_user",
+        "preparation": "prepare-one",
+        "observation": "greenprepare-one"
+      }
+    },
+    {
+      "command": "work gate",
+      "exit": 0,
+      "input": {
+        "plan": "p",
+        "task": "join"
+      },
+      "result": {
+        "status": "STALE",
+        "reasons": [
+          {
+            "code": "STALE_REPORT",
+            "task": "one"
+          }
+        ],
+        "task": "join",
+        "version": "29eb5df7f60fd2d2079a67bf619e0ab7f9f9efbef174030fed6ab97eaa2a85b9"
+      }
+    },
+    {
+      "command": "work gate",
+      "exit": 0,
+      "input": {
+        "plan": "p",
+        "task": "two"
+      },
+      "result": {
+        "batch": "B",
+        "bindings": {
+          "two": {
+            "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+            "files": {
+              "specs/two.md": "af7d878abbd87180b42026adec7826356aea8d58"
+            },
+            "path": "specs/two.md",
+            "report_path": null,
+            "spec": "a8c188417cf80318adf34c979e0e8e96cdab2f48ee4f19703f99fbdec06bb815"
+          }
+        },
+        "digest": "a28de217749e1b1a884225a289d6a1456800e7e09c217a276acd7b019f55589b",
+        "final": "pending_user",
+        "observation": "greenprepare-two",
+        "path": "specs/two.md",
+        "preparation": "prepare-two",
+        "previous": "failure#check",
+        "reasons": [],
+        "report": "complete",
+        "status": "DONE",
+        "task": "two",
+        "task_version": "91739d55574c37f6acc3b6834773b736ef53e2d17e687e8843edec9a2292039b",
+        "version": "29eb5df7f60fd2d2079a67bf619e0ab7f9f9efbef174030fed6ab97eaa2a85b9"
+      }
+    }
+  ],
+  "restored": "98604e9540eb8348d7d7392332f4f7352c9d2327",
+  "parent_calls": 0,
+  "trap": "bad.py creates poisoned; file absent",
+  "first": {
+    "red": {
+      "task": "M3-09",
+      "phase": "red",
+      "revision": "a07ecb8e1a426d1afc5c1ff673a453e4a20c5cd7b2d1f441600c13c4afb3ffaf",
+      "at": "2026-12-27T14:50:32+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-09.py",
+      "test_file": "b22d36fc2d9096a37f682efa15edaa08e505deb05040582dfa403004b9cd825c",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_fork_blocks_without_handoff",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_optimistic_report",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_review_and_input_version",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_only_descendants_change",
+            "FAIL"
+          ]
+        ],
+        "T05": [
+          [
+            "test_T05_real_observation_required",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M3-09",
+      "phase": "green",
+      "revision": "548eb8339474c702f9026955c49ddb6e414a01711e0ea3ec5b7fc2abd054e963",
+      "at": "2026-12-27T14:54:01+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-09.py",
+      "test_file": "b22d36fc2d9096a37f682efa15edaa08e505deb05040582dfa403004b9cd825c",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_fork_blocks_without_handoff",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_optimistic_report",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_review_and_input_version",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_only_descendants_change",
+            "ok"
+          ]
+        ],
+        "T05": [
+          [
+            "test_T05_real_observation_required",
+            "ok"
+          ]
+        ]
+      }
+    }
+  },
+  "legacy": {
+    "commit": "a07ecb8e1a426d1afc5c1ff673a453e4a20c5cd7b2d1f441600c13c4afb3ffaf",
+    "reports": {
+      "M1-01": {
+        "digest": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c",
+        "revision": "bf95f58b9deeea829db10a943fd595669539f8c35308437615a32af67420c30f",
+        "outputs": [
+          "inventory",
+          "reader"
+        ],
+        "reads": [
+          "docs/m1/specs/M1-01.md",
+          "docs/m1/reports/M1-01.json"
+        ]
+      },
+      "M1-06": {
+        "digest": "48cbb1fb5638be5d1d5f70e026583f609f20f0afa2fd8daba8231066d6a8e46d",
+        "revision": "01bc3fc445016d64f00ffadb0b3ab3f0034e18ed15891b481ca776ab3880e91b",
+        "outputs": [
+          "extract",
+          "citations"
+        ],
+        "reads": [
+          "docs/m1/specs/M1-06.md",
+          "docs/m1/reports/M1-06.json",
+          "docs/m1/reviews/mandate.json",
+          "docs/m1/reviews/M1-06.json"
+        ]
+      },
+      "M1-21": {
+        "digest": "bdd38b49d034400808748de87b31a309b695e4d2bf28d65d61a830fd094d4b46",
+        "revision": "e0c002ba7afc3470aa9029914b1b48f86915cc22443fd6ac61a9a88f674a59fe",
+        "outputs": [
+          "coverage_handoff",
+          "coverage_recovery"
+        ],
+        "reads": [
+          "docs/m1/specs/M1-21.md",
+          "docs/m1/reports/M1-21.json",
+          "docs/m1/mandates/670b520b19faa22067bc7cfa5e8d325c9f87ed825ecffd2330508b10800f3081.json",
+          "docs/m1/reviews/M1-21.json"
+        ]
+      },
+      "M2-01": {
+        "digest": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+        "revision": "4c90ef3331c512ca928fb31c7242c8923908e1b0055b98168a9f1a18a05357a3",
+        "outputs": [
+          "snapshot"
+        ],
+        "reads": [
+          "docs/m2/specs/M2-01.md",
+          "docs/m2/reports/M2-01.json"
+        ]
+      },
+      "M2-09": {
+        "digest": "7791cefb437485b5ed27cc6c69e43f95785a45fb07ce5d209e67dba047b64cb5",
+        "revision": "f7f9b66789d0a8170b879679d109c72d57eede8eacc5e05ba37ae1d00b26ecda",
+        "outputs": [
+          "query_skill"
+        ],
+        "reads": [
+          "docs/m2/specs/M2-09.md",
+          "docs/m2/reports/M2-09.json",
+          "docs/m2/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json",
+          "docs/m2/reviews/M2-09.json"
+        ]
+      },
+      "M3-08": {
+        "digest": "fe48ae3c7a023acc2fcdac4ac9f37f27ce6137f25bfe6646fa8e235928b82339",
+        "revision": "6c78b3c9dfed40ee4be6de0665be82e5d04a280b4bbe0f6bd8cfc2bb7fd3ecd6",
+        "outputs": [
+          "specs"
+        ],
+        "reads": [
+          "docs/m3/specs/M3-08.md",
+          "docs/m3/reports/M3-08.json",
+          "docs/m3/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json",
+          "docs/m3/reviews/M3-08.json"
+        ]
+      }
+    },
+    "cross_stage_inputs": {
+      "M1-21": "bdd38b49d034400808748de87b31a309b695e4d2bf28d65d61a830fd094d4b46"
+    },
+    "fresh_process_same": true,
+    "checked_statuses": {
+      "valid": {
+        "status": "DONE",
+        "reasons": []
+      },
+      "red": {
+        "status": "RED",
+        "reasons": [
+          "T01: red"
+        ]
+      },
+      "pending": {
+        "status": "PENDING",
+        "reasons": [
+          "T01: pending"
+        ]
+      },
+      "green": {
+        "status": "GREEN",
+        "reasons": [
+          "A01: pending"
+        ]
+      },
+      "failed": {
+        "status": "REJECTED",
+        "reasons": [
+          "A01: failed"
+        ]
+      },
+      "no_evidence": {
+        "status": "BLOCKED",
+        "reasons": [
+          "T01: missing evidence"
+        ]
+      },
+      "empty_output": {
+        "status": "BLOCKED",
+        "reasons": [
+          "outputs.snapshot"
+        ]
+      },
+      "wrong_final": {
+        "status": "BLOCKED",
+        "reasons": [
+          "final"
+        ]
+      }
+    },
+    "blocked_count": 47,
+    "rejected": {
+      "missing_binding": {
+        "code": "MISSING_BINDING"
+      },
+      "wrong_digest": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m2/reports/M2-01.json"
+      },
+      "wrong_inputs": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "inputs"
+        ]
+      },
+      "missing_inputs": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "inputs"
+        ]
+      },
+      "wrong_inputs_even_with_pin": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "inputs"
+        ]
+      },
+      "raw_bytes_changed": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m2/reports/M2-01.json"
+      },
+      "sdd_changed": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "spec"
+        ]
+      },
+      "missing_docs/m1/reviews/mandate.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m1/reviews/mandate.json"
+      },
+      "changed_docs/m1/reviews/mandate.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m1/reviews/mandate.json"
+      },
+      "missing_docs/m1/reviews/M1-06.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m1/reviews/M1-06.json"
+      },
+      "changed_docs/m1/reviews/M1-06.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m1/reviews/M1-06.json"
+      },
+      "missing_docs/m1/mandates/670b520b19faa22067bc7cfa5e8d325c9f87ed825ecffd2330508b10800f3081.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m1/reviews/mandate.json"
+      },
+      "changed_docs/m1/mandates/670b520b19faa22067bc7cfa5e8d325c9f87ed825ecffd2330508b10800f3081.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m1/mandates/670b520b19faa22067bc7cfa5e8d325c9f87ed825ecffd2330508b10800f3081.json"
+      },
+      "missing_docs/m1/reviews/M1-21.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m1/reviews/M1-21.json"
+      },
+      "changed_docs/m1/reviews/M1-21.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m1/reviews/M1-21.json"
+      },
+      "missing_docs/m2/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m2/reviews/mandate.json"
+      },
+      "changed_docs/m2/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m2/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json"
+      },
+      "missing_docs/m2/reviews/M2-09.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m2/reviews/M2-09.json"
+      },
+      "changed_docs/m2/reviews/M2-09.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m2/reviews/M2-09.json"
+      },
+      "missing_docs/m3/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m3/reviews/mandate.json"
+      },
+      "changed_docs/m3/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m3/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json"
+      },
+      "missing_docs/m3/reviews/M3-08.json": {
+        "code": "MISSING_FILE",
+        "path": "docs/m3/reviews/M3-08.json"
+      },
+      "changed_docs/m3/reviews/M3-08.json": {
+        "code": "DIGEST_MISMATCH",
+        "path": "docs/m3/reviews/M3-08.json"
+      },
+      "grant_wrong_task_version": {
+        "code": "INVALID_MANDATE"
+      },
+      "empty_instruction": {
+        "code": "INVALID_MANDATE"
+      },
+      "review_different_version": {
+        "code": "REVIEW_MISMATCH"
+      },
+      "review_wrong_inputs": {
+        "code": "REVIEW_MISMATCH"
+      },
+      "review_expired": {
+        "code": "INVALID_INTERVAL"
+      },
+      "review_missing_zone": {
+        "code": "INVALID_TIMESTAMP"
+      },
+      "review_missing_finding": {
+        "code": "INVALID_FINDINGS"
+      },
+      "review_changed_role": {
+        "code": "REVIEW_MISMATCH"
+      },
+      "report_human_override": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "reviewer_type"
+        ]
+      },
+      "review_claims_final": {
+        "code": "REVIEW_MISMATCH"
+      },
+      "absent_task": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "task"
+        ]
+      },
+      "absent_spec": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "spec"
+        ]
+      },
+      "absent_inputs": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "inputs"
+        ]
+      },
+      "absent_revision": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "revision"
+        ]
+      },
+      "absent_command": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "command"
+        ]
+      },
+      "absent_tdd": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "T01: missing or invalid status",
+          "T02: missing or invalid status",
+          "T03: missing or invalid status",
+          "T04: missing or invalid status"
+        ]
+      },
+      "absent_acceptance": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "A01: missing or invalid status"
+        ]
+      },
+      "absent_verdict": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "verdict"
+        ]
+      },
+      "absent_reviewer_type": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "reviewer_type"
+        ]
+      },
+      "absent_reviewer": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "reviewer"
+        ]
+      },
+      "absent_handoff": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "handoff.result",
+          "handoff.limits",
+          "outputs.snapshot"
+        ]
+      },
+      "absent_handoff_result": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "handoff.result"
+        ]
+      },
+      "absent_handoff_outputs": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "outputs.snapshot"
+        ]
+      },
+      "absent_handoff_limits": {
+        "code": "INVALID_REPORT",
+        "status": "BLOCKED",
+        "reasons": [
+          "handoff.limits"
+        ]
+      }
+    }
+  },
+  "original_cli": {
+    "commit": "548eb8339474c702f9026955c49ddb6e414a01711e0ea3ec5b7fc2abd054e963",
+    "no_checkout": true,
+    "sessions": [
+      {
+        "task": "docs/m1/specs/M1-21.md",
+        "exit": 0,
+        "status": "ok",
+        "digest": "bdd38b49d034400808748de87b31a309b695e4d2bf28d65d61a830fd094d4b46",
+        "version": "3cdbdf36ac4a1a352d44bd003376e8717694d93177c9bca306308b6ebdd153b9"
+      },
+      {
+        "task": "docs/m2/specs/M2-01.md",
+        "exit": 0,
+        "status": "ok",
+        "digest": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+        "version": "3cdbdf36ac4a1a352d44bd003376e8717694d93177c9bca306308b6ebdd153b9"
+      },
+      {
+        "task": "docs/m2/specs/M2-01.md",
+        "exit": 0,
+        "status": "ok",
+        "digest": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+        "version": "3cdbdf36ac4a1a352d44bd003376e8717694d93177c9bca306308b6ebdd153b9"
+      },
+      {
+        "task": "docs/m2/specs/M2-01.md",
+        "exit": 0,
+        "status": "ok",
+        "digest": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+        "version": "3cdbdf36ac4a1a352d44bd003376e8717694d93177c9bca306308b6ebdd153b9"
+      },
+      {
+        "task": "docs/m2/specs/M2-01.md",
+        "exit": 1,
+        "status": "SNAPSHOT_CHANGED",
+        "digest": null,
+        "version": null
+      },
+      {
+        "task": "docs/m2/specs/M2-01.md",
+        "exit": 1,
+        "status": "INVALID_HANDOFF",
+        "digest": null,
+        "version": null
+      },
+      {
+        "task": "docs/m2/specs/M2-01.md",
+        "exit": 1,
+        "status": "INVALID_HANDOFF",
+        "digest": null,
+        "version": null
+      }
+    ]
+  }
+}

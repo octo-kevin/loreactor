@@ -1,0 +1,116 @@
+{
+  "task": "M3-09",
+  "spec": "8600dc08c74d3616f2b0ef05663acfde328eb15a473d359ecf71086e8dde4573",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-05": "45b9d4f38284f8dbf4180100585507e005c1ebfb9f0d73f29cd6340542c55ff1",
+    "M3-07": "5169ba007ef545a7fd360e69e8a4374af0d87f54a98876903b206b496df93f2f",
+    "M3-08": "fe48ae3c7a023acc2fcdac4ac9f37f27ce6137f25bfe6646fa8e235928b82339"
+  },
+  "revision": "bda1d3af8c9ced7cfb3bfc8b0995a3dc7086b87abef19bf57f2cbee4c861fbb0",
+  "command": "python3 -B -S docs/m3/tdd/M3-09.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_fork_blocks_without_handoff — 两个输入各自齐备才开放上文，只取计划要求的真实资源及限制。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_optimistic_report — 红灯、环境问题、待测、跳过、缺证、验收失败、空交付各自得到状态和原因。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_mismatched_role_must_not_bypass_review, test_T03_review_and_input_version — 主观验收拒绝工具、无凭证的受托人、矛盾角色及旧输入。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_external_review_is_a_required_input, test_T04_only_descendants_change — 报告换版与改动外部复核均使相关路径失效，无关分支仍合格，可追加复验。"
+    },
+    "T05": {
+      "status": "green",
+      "evidence": "test_T05_real_observation_required — 拒绝借用另一任务观察和错受验版本，前驱脚本零执行。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "两路汇合试验保存 15 份阶段观察与退出值，覆盖提前准备、失败、仅绿灯、验收失败、受托意见缺项、技术完成和上游换版。98604e9 的纯 Git 副本能读到 DONE。具有写入副作用的前驱样本没有执行。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "固定 M1–M3 共 6 份真实报告，逐文件记录读取路径，47 个缺项或错版均阻止，8 种状态结果合规。M1-21 → M2-01 独立解释器可取相同下文。受托原件换版触发失效。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "已交付跨阶段直接报告查验、准备、失败与复验记录、逐项技术放行和依赖失效检查。",
+    "outputs": {
+      "gate": "loreactor/gate.py 与 delivery.py，work handoff / prepare / observe / report / gate。prepare 绑定 plan、spec、inputs 和直接上文，report 保存自述和独立检查。仅 DONE 技术移交。"
+    },
+    "limits": [
+      "受信 Git 工作流中的命令与观察由实际操作者记录。系统不自动执行测试或认证身份。自用从 M3-13 开始，未用该工具为自身放行。"
+    ]
+  },
+  "red": {
+    "task": "M3-09",
+    "phase": "red",
+    "revision": "ecefaf86f05f57e050a986186f3dd419809ac1efec38783df1b9b0478b002494",
+    "at": "2026-12-27T14:54:56+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-09.py",
+    "test_file": "6b4a4adef1d6cb7420f4e0cfd424a469f0342c34bc1eb3abb343e5a4ab025ec4",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_fork_blocks_without_handoff",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_optimistic_report",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_mismatched_role_must_not_bypass_review",
+          "FAIL"
+        ],
+        [
+          "test_T03_review_and_input_version",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_external_review_is_a_required_input",
+          "FAIL"
+        ],
+        [
+          "test_T04_only_descendants_change",
+          "ok"
+        ]
+      ],
+      "T05": [
+        [
+          "test_T05_real_observation_required",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "a07ecb8 首次 5 项缺少门禁模块。ecefaf8 补充反例证实，有意见却降级为工具、替换外部复核原件后仍会误判 DONE。"
+  },
+  "prepared_at": "2026-12-27T14:49:14+08:00",
+  "tested_at": "2026-12-27T14:56:00+08:00",
+  "test_file": "6b4a4adef1d6cb7420f4e0cfd424a469f0342c34bc1eb3abb343e5a4ab025ec4",
+  "final": "pending_user",
+  "issues": [
+    "M3-I06"
+  ],
+  "evidence_files": [
+    "docs/m3/evidence/M3-09.json"
+  ]
+}
