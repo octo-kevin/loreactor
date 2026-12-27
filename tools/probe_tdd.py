@@ -76,6 +76,23 @@ HANDOFF = {
 }
 
 
+BOOTSTRAP = {
+    "M5-08.T01": Probe("tools/bootstrap.py",
+        "Bootstrap.test_T01_green_cannot_stand_in_for_a_missing_source_or_review",
+        '"plan","task","approval","preparation","review"', '"plan","task","preparation","review"',
+        "计划必须经过复核", "遗漏任务审阅后仍接受绿灯"),
+    "M5-08.T02": Probe("tools/bootstrap.py",
+        "Bootstrap.test_T02_later_acceptance_needs_two_distinct_complete_rounds",
+        'not proofs.intersection(_proof(o["proof"]) for o in new["outcomes"])',
+        'not proofs.intersection(o["proof"] for o in new["outcomes"])',
+        "证据比较须处理相对路径别名", "同一旧证据改写路径后被当作新凭证"),
+    "M5-08.T03": Probe("tools/bootstrap.py",
+        "Bootstrap.test_T03_each_side_must_be_complete_consistent_and_unrestricted",
+        'page["disputes"]==[] and page["status"]=="current"', 'page["status"]=="current"',
+        "两端恢复相同仍需核对争议", "只保留页面状态，忽略未决争议"),
+}
+
+
 def detected(name, original, changed):
     """Reject an unrelated test failure, a skipped control or a module error."""
     log = changed.stdout.decode(errors="replace")
@@ -88,7 +105,7 @@ def detected(name, original, changed):
 
 
 def probe(base, key, attempt, output=None):
-    script = "docs/m5/checks/handoff.py" if key in HANDOFF else str(source(key))
+    script = "docs/m5/checks/handoff.py" if key in HANDOFF else str(source(key.split(".")[0]))
     def run(change):
         with TemporaryDirectory(dir=base.parent) as tmp:
             repo = Path(tmp)/"sample"
@@ -119,9 +136,10 @@ def main():
     import argparse
     cli = argparse.ArgumentParser(description=__doc__)
     choose = cli.add_mutually_exclusive_group()
-    probes = {**PROBES, **HANDOFF}
+    probes = {**PROBES, **HANDOFF, **BOOTSTRAP}
     choose.add_argument("--task",action="append",choices=sorted(probes))
     choose.add_argument("--handoff",action="store_true",help="replay six historical handoff errors")
+    choose.add_argument("--bootstrap",action="store_true",help="check the two rounds and recovery")
     cli.add_argument("--output",type=Path,help="new directory outside the source for raw logs")
     args = cli.parse_args()
     if args.output:
@@ -133,7 +151,8 @@ def main():
     with TemporaryDirectory() as tmp:
         base = Path(tmp)/"base"
         seed(base,tip)
-        for key in args.task or (HANDOFF if args.handoff else PROBES):
+        batch = BOOTSTRAP if args.bootstrap else HANDOFF if args.handoff else PROBES
+        for key in args.task or batch:
             control = probe(base,key,probes[key],args.output)
             controls.append(control)
             print(key,control["observed"],"detected",flush=True)

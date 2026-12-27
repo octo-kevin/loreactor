@@ -55,11 +55,10 @@ def source(task):
 
 
 def plan():
-    """Follow the SDD inventory. Only the currently unstarted tail of M5 may be absent in development."""
+    """Every task in the SDD inventory has exactly one current TDD entry."""
     scripts = {p.stem for p in (ROOT/"docs").glob("m[1-5]/tdd/M?-??.py")}
     specs = {p.stem for p in (ROOT/"docs").glob("m[1-5]/specs/M?-??.md")}
-    need(specs==scripts or (specs-scripts=={"M5-08"} and scripts<=specs
-                            and not (ROOT/"docs/m5/reports/M5-08.json").exists()),
+    need(specs==scripts,
          "missing or unexpected TDD scripts: "+str(sorted(specs ^ scripts)))
     need(ARCHIVE.keys()<=scripts,"historical contracts missing")
     for key in sorted(scripts):

@@ -46,9 +46,9 @@ def controls(task, values):
              or (item["signal"]=="refusal" and re.fullmatch(r"[A-Z][A-Z0-9_]+",signal)
                  and signal not in {"OK","PASS","PASSED","ERROR","EXCEPTION","FAIL","FAILED"}),
              name+" unrelated signal")
-    if task=="M5-07":
-        from tools.probe_tdd import HANDOFF, PROBES
-        probes = {**PROBES, **HANDOFF}
+    if task in ("M5-07","M5-08"):
+        from tools.probe_tdd import BOOTSTRAP, HANDOFF, PROBES
+        probes = BOOTSTRAP if task=="M5-08" else {**PROBES, **HANDOFF}
         need(cases==probes.keys(),"missing probe")
         for item in values:
             sample = probes[item["case"]]

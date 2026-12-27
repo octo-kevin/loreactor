@@ -1,0 +1,94 @@
+"""Construct a clean Git tree with one disputed business fact. Never merge a real project branch."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import runpy
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT/"docs/m1/tdd"))
+from support import RepoCase
+from loreactor.ci import check_commit
+from loreactor.codec import digest
+from loreactor.restore import inspect_ref
+from loreactor.workspace import Workspace, event
+from tools.bootstrap import check_delivery, check_restore
+
+trial = runpy.run_path(str(ROOT/"docs/m5/tdd/M5-08.py"))
+
+
+class Recovery(RepoCase):
+    def put_rules(self,*rules):
+        work = Workspace(self.repo)
+        rows = [event(op,"revision",dict(id="R51",target="period",scope=scope,
+                      status="confirmed",rules=[str(days)],criteria=["window"],
+                      supersedes=[prior] if prior else []),baseline=prior)
+                for op,scope,days,prior in rules]
+        work.append(rows,expect=work.frame()["version"])
+        self.assertEqual(work.seal()["state"],"sealed")
+        return self.commit("test-record the reviewed requirements")
+
+    def test_competition_and_cold_copy_cannot_create_an_approval(self):
+        self.put(".gitignore",".loreactor/local/\n")
+        self.commit()
+        old = self.put_rules(("base","web",30,None),("mobile","mobile",30,None))
+        left = self.put_rules(("seven","web",7,"base"))
+        right_branch = self.branch_name("other")
+        self.git("switch","-qc",right_branch,old)
+        right = self.put_rules(("fourteen","web",14,"base"),("mobile-next","mobile",21,"mobile"))
+        ab = self.cli("compare-branches","--left",left,"--right",right)
+        ba = self.cli("compare-branches","--left",right,"--right",left)
+        self.assertTrue(ab["blocking"])
+        self.assertEqual(ab["conflicts"],ba["conflicts"])
+        self.assertEqual(ab["independent"],ba["independent"])
+        self.assertEqual([gap["scope"] for gap in ab["conflicts"]],["web"])
+        self.assertEqual([gap["scope"] for gap in ab["independent"]],["mobile"])
+        # Immutable fixture commits with two parents. The temporary receiver contains both batches.
+        tree = self.git("merge-tree","--write-tree",left,right)
+        joint = self.git("commit-tree",tree,"-p",left,"-p",right,"-m","test-receive both observations")
+        target = self.base/"cold"
+        self.git("clone","-q","--no-local",str(self.repo),str(target))
+        self.git("fetch","-q",str(self.repo),joint,repo=target)
+        receiver = self.branch_name("receiver")
+        self.git("switch","-qc",receiver,joint,repo=target)
+        self.git("remote","remove","origin",repo=target)
+        self.assertFalse((target/".loreactor/local").exists())
+        config = target/".git/loreactor/checks.json"
+        config.parent.mkdir()
+        config.write_text(json.dumps(dict(schema="cross/1",parent="refs/heads/"+receiver,
+                               repository="fixture/receiver",checks=[])))
+        self.assertEqual(check_commit(target,repository="fixture/receiver",commit=joint)["status"],"failed")
+        before = inspect_ref(joint,target)["operations"]
+        restored = self.cli("restore","--ref",joint,repo=target)
+        self.assertEqual(restored["imported"],len(before))
+        received = self.cli("team-view","--ref",joint,"--publish",repo=target)
+        self.assertTrue(received["published"])
+        pages = {p["scope"]:p for p in received["view"]["pages"]}
+        web = pages["web"]
+        self.assertEqual((web["status"],web["selected"]),("held",old))
+        self.assertEqual([fact["ref"] for fact in web["facts"]],["base"])
+        self.assertCountEqual(web["disputes"][0]["heads"],["seven","fourteen"])
+        self.assertFalse(web["allowed"]["publish"])
+        self.assertTrue(pages["mobile"]["allowed"]["publish"])
+        self.assertEqual(pages["mobile"]["facts"][0]["rules"],["21"])
+        row = dict(trial["snapshot"](),commit=joint,resumed=joint,operations=digest(before),
+                   restored=len(before),count=len(before),view=received["digest"],
+                   reading=digest(received["reading"]),pages=list(pages.values()))
+        with self.assertRaisesRegex(ValueError,"unrestricted page"):
+            check_restore(row,deepcopy(row))
+        self.assertEqual(before,inspect_ref(joint,target)["operations"])
+
+    def test_old_receipt_cannot_cover_an_unobserved_failure(self):
+        data = trial["trial"](7)
+        self.assertTrue(check_delivery(data))
+        for field,replacement in (("AssertionError","ImportError"),("test_T01_calendar_7","test_other"),
+                                  ("failures=1","errors=1"),("Ran 1","Ran 0")):
+            other = deepcopy(data)
+            other["red"]["log"] = data["red"]["log"].replace(field,replacement)
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"red assertion"):
+                check_delivery(other)
+
+
+if __name__=="__main__":
+    unittest.main(verbosity=2)
