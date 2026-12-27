@@ -1,0 +1,485 @@
+{
+  "commit": "988bd96e5e93b447a8b09fff4eae215185ade73c",
+  "before": {
+    "a": "DONE",
+    "b": "DONE",
+    "c": "DONE",
+    "d": "DONE"
+  },
+  "local": {
+    "a": "DONE",
+    "b": "DONE",
+    "c": "STALE",
+    "d": "STALE"
+  },
+  "denied": "UNRESOLVED_FAILURE",
+  "final": {
+    "a": "DONE",
+    "b": "STALE",
+    "c": "DONE",
+    "d": "STALE"
+  },
+  "ranking": {
+    "version": "1f9c1b7cb760ae74daa6f994924fd80ac8da16e36f0af2d553b1cefe3e7b75a0",
+    "issues": [
+      {
+        "actor": "trial",
+        "affected": [
+          "b",
+          "d"
+        ],
+        "at": "2026-12-27T17:00:00+08:00",
+        "batch": "B",
+        "blocking": true,
+        "breach": true,
+        "cost": "low",
+        "dissent": "早期仅认为是显示问题",
+        "evidence": "replay2",
+        "expect": "1e63e230951f389620f961c890c98974e816f134c3dbe72c51a9286ded9be728",
+        "found": "M4",
+        "frequency": "repeated",
+        "id": "R07",
+        "impact": "汇合也引用旧范围",
+        "issue": "I01",
+        "next": "修正并复验",
+        "op": "escalated",
+        "owner": "M2",
+        "paths": {
+          "b": [
+            "b"
+          ],
+          "d": [
+            "b",
+            "d"
+          ]
+        },
+        "plan": "p",
+        "prior": "one",
+        "reproduce": "错误范围",
+        "scope": "web",
+        "severity": "structural",
+        "status": "open",
+        "target": "I01",
+        "tasks": [
+          "b"
+        ],
+        "version": "v1",
+        "priority": "P0",
+        "rationale": {
+          "correctness": "structural",
+          "breach": true,
+          "spread": 2,
+          "frequency": "repeated",
+          "cost": "low"
+        },
+        "history": [
+          {
+            "actor": "trial",
+            "affected": [
+              "b"
+            ],
+            "at": "2026-12-27T17:00:00+08:00",
+            "batch": "B",
+            "blocking": false,
+            "breach": false,
+            "cost": "low",
+            "evidence": "log1",
+            "expect": "dec8e59b265a790876b522defd1ac756ac4216a9160b7c40c3e204b75564496a",
+            "found": "M2",
+            "frequency": "repeated",
+            "id": "R07",
+            "impact": "仅候选提示",
+            "issue": "I01",
+            "next": "修正并复验",
+            "op": "one",
+            "owner": "M2",
+            "paths": {
+              "b": [
+                "b"
+              ]
+            },
+            "plan": "p",
+            "reproduce": "错误范围",
+            "scope": "web",
+            "severity": "improvement",
+            "status": "deferred",
+            "target": "I01",
+            "tasks": [
+              "b"
+            ],
+            "version": "v1",
+            "priority": "P3",
+            "rationale": {
+              "correctness": "improvement",
+              "breach": false,
+              "spread": 1,
+              "frequency": "repeated",
+              "cost": "low"
+            }
+          },
+          {
+            "actor": "trial",
+            "affected": [
+              "b",
+              "d"
+            ],
+            "at": "2026-12-27T17:00:00+08:00",
+            "batch": "B",
+            "blocking": true,
+            "breach": true,
+            "cost": "low",
+            "dissent": "早期仅认为是显示问题",
+            "evidence": "replay2",
+            "expect": "1e63e230951f389620f961c890c98974e816f134c3dbe72c51a9286ded9be728",
+            "found": "M4",
+            "frequency": "repeated",
+            "id": "R07",
+            "impact": "汇合也引用旧范围",
+            "issue": "I01",
+            "next": "修正并复验",
+            "op": "escalated",
+            "owner": "M2",
+            "paths": {
+              "b": [
+                "b"
+              ],
+              "d": [
+                "b",
+                "d"
+              ]
+            },
+            "plan": "p",
+            "prior": "one",
+            "reproduce": "错误范围",
+            "scope": "web",
+            "severity": "structural",
+            "status": "open",
+            "target": "I01",
+            "tasks": [
+              "b"
+            ],
+            "version": "v1",
+            "priority": "P0",
+            "rationale": {
+              "correctness": "structural",
+              "breach": true,
+              "spread": 2,
+              "frequency": "repeated",
+              "cost": "low"
+            }
+          }
+        ]
+      },
+      {
+        "actor": "trial",
+        "affected": [
+          "c"
+        ],
+        "at": "2026-12-27T17:00:00+08:00",
+        "batch": "B",
+        "blocking": false,
+        "breach": true,
+        "cost": "low",
+        "evidence": "log1",
+        "expect": "452bb814467fd159333479c3694a1423480aa75612976dba1f55bb359994fce6",
+        "fix": "v2",
+        "found": "M3",
+        "frequency": "repeated",
+        "id": "R07",
+        "impact": "展示超出",
+        "issue": "I02",
+        "next": "修正并复验",
+        "op": "repair",
+        "owner": "M3",
+        "paths": {
+          "c": [
+            "c"
+          ]
+        },
+        "plan": "p",
+        "prior": "local",
+        "reproduce": "错误范围",
+        "reviews": {
+          "c": "重开范围正确"
+        },
+        "scope": "web",
+        "severity": "defect",
+        "status": "resolved",
+        "target": "I02",
+        "tasks": [
+          "c"
+        ],
+        "version": "v1",
+        "priority": "closed",
+        "rationale": {
+          "correctness": "defect",
+          "breach": true,
+          "spread": 1,
+          "frequency": "repeated",
+          "cost": "low"
+        },
+        "history": [
+          {
+            "actor": "trial",
+            "affected": [
+              "c"
+            ],
+            "at": "2026-12-27T17:00:00+08:00",
+            "batch": "B",
+            "blocking": true,
+            "breach": true,
+            "cost": "low",
+            "evidence": "log1",
+            "expect": "89e40c968c0a56a436b586b3c3d9a20bbb90bd97542dc7a35f654e4fab3479d1",
+            "found": "M3",
+            "frequency": "repeated",
+            "id": "R07",
+            "impact": "展示超出",
+            "issue": "I02",
+            "next": "修正并复验",
+            "op": "local",
+            "owner": "M3",
+            "paths": {
+              "c": [
+                "c"
+              ]
+            },
+            "plan": "p",
+            "reproduce": "错误范围",
+            "scope": "web",
+            "severity": "defect",
+            "status": "open",
+            "target": "I02",
+            "tasks": [
+              "c"
+            ],
+            "version": "v1",
+            "priority": "P1",
+            "rationale": {
+              "correctness": "defect",
+              "breach": true,
+              "spread": 1,
+              "frequency": "repeated",
+              "cost": "low"
+            }
+          },
+          {
+            "actor": "trial",
+            "affected": [
+              "c"
+            ],
+            "at": "2026-12-27T17:00:00+08:00",
+            "batch": "B",
+            "blocking": false,
+            "breach": true,
+            "cost": "low",
+            "evidence": "log1",
+            "expect": "452bb814467fd159333479c3694a1423480aa75612976dba1f55bb359994fce6",
+            "fix": "v2",
+            "found": "M3",
+            "frequency": "repeated",
+            "id": "R07",
+            "impact": "展示超出",
+            "issue": "I02",
+            "next": "修正并复验",
+            "op": "repair",
+            "owner": "M3",
+            "paths": {
+              "c": [
+                "c"
+              ]
+            },
+            "plan": "p",
+            "prior": "local",
+            "reproduce": "错误范围",
+            "reviews": {
+              "c": "重开范围正确"
+            },
+            "scope": "web",
+            "severity": "defect",
+            "status": "resolved",
+            "target": "I02",
+            "tasks": [
+              "c"
+            ],
+            "version": "v1",
+            "priority": "closed",
+            "rationale": {
+              "correctness": "defect",
+              "breach": true,
+              "spread": 1,
+              "frequency": "repeated",
+              "cost": "low"
+            }
+          }
+        ]
+      },
+      {
+        "actor": "trial",
+        "affected": [
+          "a"
+        ],
+        "at": "2026-12-27T17:00:00+08:00",
+        "batch": "B",
+        "blocking": false,
+        "breach": false,
+        "cost": "low",
+        "evidence": "log1",
+        "expect": "64fb72ddd337dda704d31995ad8418f20c6b379d5d285aff3e8a71321335ac39",
+        "found": "M3",
+        "frequency": "repeated",
+        "id": "R07",
+        "impact": "固定范围无依赖",
+        "issue": "I03",
+        "next": "修正并复验",
+        "op": "not-affected",
+        "owner": "M2",
+        "paths": {
+          "a": [
+            "a"
+          ]
+        },
+        "plan": "p",
+        "prior": "maybe",
+        "reproduce": "错误范围",
+        "reviews": {
+          "a": "逐条核对未依赖",
+          "b": "逐条核对未依赖",
+          "c": "逐条核对未依赖",
+          "d": "逐条核对未依赖"
+        },
+        "scope": "web",
+        "severity": "improvement",
+        "status": "unaffected",
+        "target": "I03",
+        "tasks": [
+          "a"
+        ],
+        "version": "v1",
+        "priority": "closed",
+        "rationale": {
+          "correctness": "improvement",
+          "breach": false,
+          "spread": 1,
+          "frequency": "repeated",
+          "cost": "low"
+        },
+        "history": [
+          {
+            "actor": "trial",
+            "affected": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "at": "2026-12-27T17:00:00+08:00",
+            "batch": "B",
+            "blocking": true,
+            "breach": false,
+            "cost": "low",
+            "evidence": "log1",
+            "expect": "2fb62a550e0cfd37557223d4857804f95204ba594b12a2b32c1859a2166a01a6",
+            "found": "M3",
+            "frequency": "repeated",
+            "id": "R07",
+            "impact": "展示超出",
+            "issue": "I03",
+            "next": "修正并复验",
+            "op": "maybe",
+            "owner": "M2",
+            "paths": {
+              "a": [
+                "a"
+              ],
+              "b": [
+                "a",
+                "b"
+              ],
+              "c": [
+                "a",
+                "c"
+              ],
+              "d": [
+                "a",
+                "b",
+                "d"
+              ]
+            },
+            "plan": "p",
+            "reproduce": "错误范围",
+            "scope": "web",
+            "severity": "unknown",
+            "status": "open",
+            "target": "I03",
+            "tasks": [
+              "a"
+            ],
+            "version": "v1",
+            "priority": "P1",
+            "rationale": {
+              "correctness": "unknown",
+              "breach": false,
+              "spread": 4,
+              "frequency": "repeated",
+              "cost": "low"
+            }
+          },
+          {
+            "actor": "trial",
+            "affected": [
+              "a"
+            ],
+            "at": "2026-12-27T17:00:00+08:00",
+            "batch": "B",
+            "blocking": false,
+            "breach": false,
+            "cost": "low",
+            "evidence": "log1",
+            "expect": "64fb72ddd337dda704d31995ad8418f20c6b379d5d285aff3e8a71321335ac39",
+            "found": "M3",
+            "frequency": "repeated",
+            "id": "R07",
+            "impact": "固定范围无依赖",
+            "issue": "I03",
+            "next": "修正并复验",
+            "op": "not-affected",
+            "owner": "M2",
+            "paths": {
+              "a": [
+                "a"
+              ]
+            },
+            "plan": "p",
+            "prior": "maybe",
+            "reproduce": "错误范围",
+            "reviews": {
+              "a": "逐条核对未依赖",
+              "b": "逐条核对未依赖",
+              "c": "逐条核对未依赖",
+              "d": "逐条核对未依赖"
+            },
+            "scope": "web",
+            "severity": "improvement",
+            "status": "unaffected",
+            "target": "I03",
+            "tasks": [
+              "a"
+            ],
+            "version": "v1",
+            "priority": "closed",
+            "rationale": {
+              "correctness": "improvement",
+              "breach": false,
+              "spread": 1,
+              "frequency": "repeated",
+              "cost": "low"
+            }
+          }
+        ]
+      }
+    ],
+    "final": "pending_user"
+  },
+  "plans": 1
+}

@@ -1,0 +1,90 @@
+{
+  "task": "M3-11",
+  "spec": "c8ff23e8f8ce817103f3ca39e6301b24eae57ae21fc913d68555eb37da064133",
+  "inputs": {
+    "M3-05": "45b9d4f38284f8dbf4180100585507e005c1ebfb9f0d73f29cd6340542c55ff1",
+    "M3-06": "9241f04d859bac9d25549f603f03cea9aaa0cb9603125912e6e2d3d6249ce995",
+    "M3-10": "7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2"
+  },
+  "revision": "836564ae759c2f781d57aae4fbcd3fb96699f90afed25272fb926d3337e4574a",
+  "command": "python3 -B -S docs/m3/tdd/M3-11.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_owner_and_discovery — 发现阶段和修订归属可不同，结构影响路径由已审任务图求出。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_no_deferral_of_failure — 已知违约不能被延期覆盖。须附修正和逐项复核证据。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_defer_without_replan — 无违约的改进可延期，原计划和放行保持。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_rerank_with_new_evidence — 从提示改判为结构问题后保留两份判断与异议，按实际路径重排。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "四任务均已技术放行。局部问题使 c、d 待复核，拒绝改名延期，修复后恢复。另一项从可延期变为结构影响，只有 b、d 待复核。未知影响经逐项排除后解除。988bd96 副本恢复三项沿革，计划仍只有一份。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "问题登记、重新评估、依赖影响和排序可供人类复盘。",
+    "outputs": {
+      "issues": "work issue / issues，按 op、issue、prior 追加，owner 和 found 区分归属与发现。paths 标出受影响任务，priority 与 rationale 解释排序。"
+    },
+    "limits": [
+      "依赖由已声明的任务图推导。错归属、复核内容与频率成本估计需人审，优先级不自动形成计划。"
+    ]
+  },
+  "red": {
+    "task": "M3-11",
+    "phase": "red",
+    "revision": "e5def5406191fd5c3b59aa1dbda65a539650b5af68b566d78fd8ed70297dfcbf",
+    "at": "2026-12-27T15:01:16+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-11.py",
+    "test_file": "7e97f108805c5aa77099be9178461065e2670c9a51af03e6894103a4d766fa62",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_owner_and_discovery",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_no_deferral_of_failure",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_defer_without_replan",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_rerank_with_new_evidence",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "e5def54 四个用例因没有问题登记与复盘模块而失败。"
+  },
+  "prepared_at": "2026-12-27T15:00:29+08:00",
+  "tested_at": "2026-12-27T15:02:37+08:00",
+  "test_file": "7e97f108805c5aa77099be9178461065e2670c9a51af03e6894103a4d766fa62",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m3/evidence/M3-11.json"
+  ]
+}
