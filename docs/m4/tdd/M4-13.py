@@ -184,6 +184,21 @@ class Contract(RepoCase):
                 case["platform"][1][field]=replacement
                 self.assertTrue(self.api.platform(case)["gaps"])
 
+    def test_T01_input_review_excludes_later_tasks_but_keeps_cross_task_findings(self):
+        tool=self.base/"manager"
+        self.api.m4_batch.install(ROOT,tool)
+        data=self.api.history(ROOT,tool,"cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f")
+        complete=self.api.lineage(data)
+        self.assertTrue(complete["gaps"])
+        self.assertIn("M4-I28",json.dumps(complete["gaps"]))
+        inputs=self.api.lineage(data,through=12)
+        self.assertEqual(inputs["gaps"],[])
+        self.assertEqual(inputs["issues"]["M4-I01"]["missing_from_task_index"],["M4-11"])
+        self.assertNotIn("M4-I28",inputs["issues"])
+        data["records"]["M4-I28-observed"]["affected"].append("M4-11")
+        impacted=self.api.lineage(data,through=12)
+        self.assertIn("M4-I28",json.dumps(impacted["gaps"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
