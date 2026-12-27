@@ -1,0 +1,116 @@
+{
+  "task": "M5-03",
+  "spec": "c96a246db1260781b9c12a4bb2db9e9993f45f7bc09acfaf3210a5c5ea2da553",
+  "inputs": {
+    "M5-02": "d67b46913ddb2a68f97d66d5eb286853a1f5891e5139c188ea3e840335dd785b"
+  },
+  "revision": "af3ac1c0c4e1b724169799012922ab33bd3a2e91f72575b7ee5787046a20b74d",
+  "command": "python3 -B -S docs/m5/tdd/M5-03.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_reserialized_external_report_still_tracks_the_local_result — 校验传入原件摘要及注册报告的内容身份。重排后的有效报告仍能交接，过期后独立读取及准备均拒绝。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_later_attempt_on_the_same_version_revokes_the_previous_green, test_T02_prepared_task_rechecks_inputs_before_observation — 同一任务版本的完成依据随新的实测失效，重新准备后凭本轮红绿灯和报告恢复。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_restoring_head_does_not_repair_the_tested_revision — 恢复当前规格不能改变受验提交上的原件。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_only_the_report_mentions_the_old_proof, test_T04_path_spelling_cannot_renew_an_old_result, test_T04_targeted_reuse_for_the_current_revision — 对同产品同条件的路径别名和仅存于技术报告的旧证据均阻止未经许可的复用。保留新证据和显式定向许可。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "实际纠正 M5 委托后，以封存记录读旧准备得到 STALE_EVIDENCE，新准备绑定 d67b4691。另查 4 个独立交接均有效。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "新尝试使先前通过记录失效，沿原准备复交被拒。路径仅作词法比较，既未读取外部证明内容，也未执行前驱测试。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "前驱报告与最新有效实测一致。过期输入和隐式旧证据不能解锁新轮次。",
+    "outputs": {
+      "fresh_evidence": "见 loreactor/receipts.py 与 docs/m5/evidence/M5-03.json。直接交接跟随本地已登记的当前结果和实际受验规格。"
+    },
+    "limits": [
+      "外部未登记报告依赖调用者提供的独立摘要。文件复制、跨项目身份、不同 URL 是否指向同一内容不能只靠路径比较确定。"
+    ]
+  },
+  "red": {
+    "task": "M5-03",
+    "phase": "red",
+    "revision": "b4f257fb1e4a735d30b13cefc0cf85f13b61b4cf0a354ae9f0e46215f75b172c",
+    "at": "2026-12-27T23:32:47+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-03.py",
+    "test_file": "d9376e4b1570a755c29e3573ded4dc066adf841157c98760fcc9ad2becd4745e",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_reserialized_external_report_still_tracks_the_local_result",
+          "FAIL"
+        ],
+        [
+          "test_T01_reserialized_external_report_still_tracks_the_local_result",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_later_attempt_on_the_same_version_revokes_the_previous_green",
+          "FAIL"
+        ],
+        [
+          "test_T02_prepared_task_rechecks_inputs_before_observation",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_restoring_head_does_not_repair_the_tested_revision",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_only_the_report_mentions_the_old_proof",
+          "FAIL"
+        ],
+        [
+          "test_T04_path_spelling_cannot_renew_an_old_result",
+          "FAIL"
+        ],
+        [
+          "test_T04_targeted_reuse_for_the_current_revision",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "4 组均出现业务失败。外部重排、准备后失效、新一轮红灯、受测版规格不符和两种旧证据复用共 7 处失败。"
+  },
+  "prepared_at": "2026-12-27T23:32:10+08:00",
+  "tested_at": "2026-12-27T23:35:21+08:00",
+  "test_file": "d9376e4b1570a755c29e3573ded4dc066adf841157c98760fcc9ad2becd4745e",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:32:06+08:00",
+  "preparation": "M5-03-prepare-renewed",
+  "verification": {
+    "path": "docs/m5/evidence/M5-03.json",
+    "sha256": "687a205bd6dcd1251ec04c6f6b43038bd51514c07188eb977ea79c523a862a87"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-03.json"
+  ],
+  "mandate": "45a9684239f64c16863b13b96f1c7dcd0fa82f57fe1a78eb450dc9e47c558fd8",
+  "review": "7c4f24886f27d728391d6be47f412e8821000ab0b2dbd0da1ec1901c126a0107"
+}

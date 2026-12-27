@@ -1,0 +1,20 @@
+{
+  "task": "M5-03",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "af3ac1c0c4e1b724169799012922ab33bd3a2e91f72575b7ee5787046a20b74d",
+  "inputs": {
+    "M5-02": "d67b46913ddb2a68f97d66d5eb286853a1f5891e5139c188ea3e840335dd785b"
+  },
+  "spec": "c96a246db1260781b9c12a4bb2db9e9993f45f7bc09acfaf3210a5c5ea2da553",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T23:35:31+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "实际纠正 M5 委托后，以封存记录读旧准备得到 STALE_EVIDENCE，新准备绑定 d67b4691。另查 4 个独立交接均有效。",
+    "A02": "新尝试使先前通过记录失效，沿原准备复交被拒。路径仅作词法比较，既未读取外部证明内容，也未执行前驱测试。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-03.json"
+  ]
+}
