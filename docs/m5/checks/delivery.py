@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 
@@ -23,6 +24,15 @@ class ControlChecks(unittest.TestCase):
                     self.passed.replace(b"OK",b"FAILED"),self.passed+self.passed):
             self.assertFalse(tdd.verdict(log,{self.name:1}), log)
         self.assertFalse(tdd.verdict(self.passed,{"test_T02_missing":1,self.name:1}))
+
+    def test_seed_uses_a_separate_ref_and_includes_history(self):
+        with TemporaryDirectory() as tmp:
+            repo = Path(tmp)/"isolated"
+            revision = tdd.git(tdd.ROOT,"rev-parse","HEAD")
+            tdd.seed(repo,revision)
+            self.assertEqual(len(tdd.git(repo,"show-ref").splitlines()),1)
+            self.assertFalse(tdd.git(repo,"remote"))
+            self.assertEqual(tdd.git(repo,"rev-parse","3e1a87f"),tdd.M1)
 
     def test_probe_needs_a_passing_baseline_then_the_intended_assertion(self):
         before = SimpleNamespace(stdout=self.passed,returncode=0)

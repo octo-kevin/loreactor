@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 M1 = ROOT / "docs/m1"
@@ -158,7 +159,10 @@ def covered_export(book, **options):
     unresolved = evaluate(list(rows.values()), uid)["unresolved"]
     blocked = {owner for issue in unresolved for owner in issue["affects"]}
     for finding in receipt["findings"]["blocking"]:
-        if finding["kind"] != "unknown_owner" or not blocked.intersection(finding["affects"]):
+        # Pending claims may name a disputed owner. The real check must still
+        # reject this receipt until review and a new coverage assessment.
+        affected = set(finding["affects"])
+        if finding["kind"] != "unknown_owner" or not affected or not affected <= blocked:
             raise AssertionError(finding)
     return export(book, **options)
 
@@ -169,7 +173,6 @@ def current_contract(task):
     spec.loader.exec_module(original)
     if task == "M1-13":
         import handoff
-        handoff.export = covered_export
 
         class Handoff(original.Handoff):
             def test_T01_transfer_clean_sample_and_recover_without_original_state(self):
@@ -184,10 +187,9 @@ def current_contract(task):
                 audit = handoff.audit_pages(result, delivery / "view")
                 self.assertEqual(audit["page_membership_checks"], sample["membership_checks"])
 
-        return Handoff
-    original.export = covered_export
+        return handoff, Handoff
     if task == "M1-12":
-        return original.Views
+        return original, original.Views
 
     class CommitChecks(original.CommitChecks):
         def test_T02_fixes_in_current_index_are_not_blocked_by_old_head(self):
@@ -205,13 +207,16 @@ def current_contract(task):
             self.assertNotIn("approved", failure)
             self.assertEqual([p["code"] for p in failure["problems"]].count("UNRESOLVED"), 2)
 
-    return CommitChecks
+    return original, CommitChecks
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=["M1-11", "M1-12", "M1-13"])
-    contract = current_contract(parser.parse_args().task)
+    fixture, contract = current_contract(parser.parse_args().task)
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(contract)
-    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    # Scope the extra prerequisite to the test module's imported name.
+    # CLI checks, the actual export and the isolated Git hook run unchanged.
+    with patch.object(fixture, "export", new=covered_export):
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
     sys.exit(0 if result.testsRun and result.wasSuccessful() and not result.skipped else 1)

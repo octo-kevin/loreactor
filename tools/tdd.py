@@ -43,7 +43,7 @@ def seed(folder, revision):
     algorithm = git(ROOT,"rev-parse","--show-object-format")
     branch = "codex/"+date.today().strftime("%Y%m%d")+"-test-verify"
     folder.mkdir()
-    git(folder,"init","-q","--object-format="+algorithm,"-b",branch)
+    git(folder,"init","-q","--object-format="+algorithm,"-b",branch+"-init")
     git(folder,"fetch","-q","--no-tags",str(ROOT),revision+":refs/heads/"+branch)
     git(folder,"checkout","-q","--detach",revision)
     need(not git(folder,"remote") and not git(folder,"status","--porcelain")
