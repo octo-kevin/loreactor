@@ -1,0 +1,95 @@
+{
+  "task": "M1-18",
+  "spec": "7090682befbb32ff8e18e1937ac7a921bd0c7d5f8d382d71a27ae19142c071b5",
+  "inputs": {
+    "M1-08": "f16e33ff55c101e54ac8fc7458b7ebe243b72d81714d71cd1af14042372afcec",
+    "M1-16": "b3f10ed138a6f1bc71ae314fd4b8263defe598301a274eb4ebbf644569e11f26"
+  },
+  "revision": "d2bfd60842517fa145dd8da1384b5c21f8179d75b56ba161e0c3369be97db832",
+  "command": "python3 -B -S docs/m1/tdd/M1-18.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_raw_before_missing_inventory — 从原文反查，删掉清单末段仍报告第 5 行。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_one_association_is_not_enough — 计划已有链接仍能指出裁决遗漏。补齐后旧记录仍可查。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_chapter_exception_stale_and_circular — 免提取例外可见，旧分析、空理由和同主体复查均拒绝。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_distinguish_meaning_and_scope — 保存相符、冲突、参考、待核及各自作用范围。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "隔离目录仅投放原文和 Skill。首遍 seal 870f3626 固定后提供分析 c6f9757f。9 个原文片段、29 项观察全有核对。删除 local.md 第 5 行的清单项后，semantic-review 单独返回该位置。记录下指令作用范围，校验器验证 Skill 通过。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "受托逐条复核首遍原文、二遍判定。29 项中 17 项遗漏、2 项冲突、3 项相符、7 项参考。识别权限、严格拦截反转和新增离线例外，未误采纳调研。按是否应提示核算，19 个应提示项全部识别，未误报。D17 我初判待核，复查指出记下原因未保证向使用者说明，接受其遗漏判定。标题按上下文归参考。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "以隔离输入和两遍可定位证据发现语义缺失。",
+    "outputs": {
+      "semantic_review": "skills/loreactor-review/SKILL.md 说明 blind、observe、semantic-review；evidence/M1-18.json 保存原件、核对、访问记录与实测偏差。"
+    },
+    "limits": [
+      "委托只覆盖技术验收。流程隔离依赖实际输入控制，摘要不能证明复查者没有访问过其他资料。三份小样本不代表一般召回率。"
+    ]
+  },
+  "red": {
+    "task": "M1-18",
+    "phase": "red",
+    "revision": "aca954fe5589d3e4ec4169d47d0204b16749d7ac67429b8f3bc42d6e2b7e9bf1",
+    "at": "2026-12-27T12:59:31+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-18.py",
+    "test_file": "1fa6621fd3c658b2b440776df3a54343b2ef0a5f060d65ea65e3768690c740a1",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_raw_before_missing_inventory",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_one_association_is_not_enough",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_chapter_exception_stale_and_circular",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_distinguish_meaning_and_scope",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "aca954f 四个用例均缺独立观察模块。"
+  },
+  "prepared_at": "2026-12-27T12:58:39+08:00",
+  "tested_at": "2026-12-27T13:00:45+08:00",
+  "test_file": "1fa6621fd3c658b2b440776df3a54343b2ef0a5f060d65ea65e3768690c740a1",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m1/evidence/M1-18.json"
+  ],
+  "mandate": "670b520b19faa22067bc7cfa5e8d325c9f87ed825ecffd2330508b10800f3081",
+  "review": "12ac9509c50816b0e0276110e58fc10c0fcd6e25050df0b6674a9c28e336ba4f"
+}

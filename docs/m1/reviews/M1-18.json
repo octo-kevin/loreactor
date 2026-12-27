@@ -1,0 +1,21 @@
+{
+  "task": "M1-18",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "d2bfd60842517fa145dd8da1384b5c21f8179d75b56ba161e0c3369be97db832",
+  "inputs": {
+    "M1-08": "f16e33ff55c101e54ac8fc7458b7ebe243b72d81714d71cd1af14042372afcec",
+    "M1-16": "b3f10ed138a6f1bc71ae314fd4b8263defe598301a274eb4ebbf644569e11f26"
+  },
+  "spec": "7090682befbb32ff8e18e1937ac7a921bd0c7d5f8d382d71a27ae19142c071b5",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T13:02:32+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "隔离目录仅投放原文和 Skill。首遍 seal 870f3626 固定后提供分析 c6f9757f。9 个原文片段、29 项观察全有核对。删除 local.md 第 5 行的清单项后，semantic-review 单独返回该位置。记录下指令作用范围，校验器验证 Skill 通过。",
+    "A02": "受托逐条复核首遍原文、二遍判定。29 项中 17 项遗漏、2 项冲突、3 项相符、7 项参考。识别权限、严格拦截反转和新增离线例外，未误采纳调研。按是否应提示核算，19 个应提示项全部识别，未误报。D17 我初判待核，复查指出记下原因未保证向使用者说明，接受其遗漏判定。标题按上下文归参考。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m1/evidence/M1-18.json"
+  ]
+}

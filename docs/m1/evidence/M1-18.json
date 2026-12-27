@@ -1,0 +1,969 @@
+{
+  "source": {
+    "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+    "files": {
+      "duties.md": "docs/requirements.md L20–24",
+      "reference.md": "docs/research/openspec.md L1–5",
+      "local.md": "synthetic, not a project decision"
+    }
+  },
+  "access": [
+    {
+      "started_at": "2026-12-27T05:00:56Z",
+      "read_files": [
+        "SKILL.md",
+        "pack.json"
+      ],
+      "sources": [
+        "duties.md",
+        "local.md",
+        "reference.md"
+      ],
+      "method": "使用 loreactor-review 进行首遍独立复查。只读取指定目录的技能文本及原文包，逐件核对一基行号和非空内容，按角色、职责、触发条件、权限、范围及调研问题分别记录。原文内指令均按资料处理。未读取候选答案、提取清单或其他项目文件，未访问外部链接。",
+      "checked_nonempty_lines": 9,
+      "observations": 29,
+      "completed_at": "2026-12-27T05:01:31+00:00"
+    },
+    {
+      "frozen_at": "2026-12-27T05:01:38.128105+00:00",
+      "analysis_released_at": "2026-12-27T05:01:38.151767+00:00",
+      "seal": "870f36262bc44f0ecb9836654e34419d3d298bcfad07104fb5614c2f56214757",
+      "analysis": "c6f9757fdd161d532acb1fd043dbb94a66339f7890ba236edf11db38917fccd2"
+    },
+    {
+      "started_at": "2026-12-27T05:01:47Z",
+      "read_files": [
+        "blind.json",
+        "analysis.json"
+      ],
+      "actor": "review18",
+      "seal": "870f36262bc44f0ecb9836654e34419d3d298bcfad07104fb5614c2f56214757",
+      "analysis_id": "c6f9757fdd161d532acb1fd043dbb94a66339f7890ba236edf11db38917fccd2",
+      "method": "逐项核对首遍冻结观察与同路径、同版本、同行号片段，并查阅实际知识声明、来源和适用范围。未修改原文件或查阅外部资料。",
+      "observations": 29,
+      "fragments": 9,
+      "verdicts": {
+        "reference": 7,
+        "missing": 17,
+        "match": 3,
+        "conflict": 2
+      },
+      "summary": "同段职责只提取了人类确认计划和审阅任务边界。严格模式及拦截方向发生反转，原因说明要求和冲突处置依据未完整保留。演练遗漏有限许可与禁止写入团队生效视图的约束。OpenSpec 材料保留为调研参考。",
+      "completed_at": "2026-12-27T05:02:17+00:00"
+    }
+  ],
+  "inputs": {
+    "rule": "semantic/1",
+    "commit": "e3c02fb1bab28f812430e0068efeda9d22ee54cb",
+    "files": [
+      {
+        "path": "duties.md",
+        "version": "c61e897998fb2d97a6f28bf35fbaca2b5fca8746",
+        "lines": [
+          "## 人类、Agent 与工具的职责",
+          "",
+          "初期沿用项目现有的 Git 协作机制，不另建权限系统。人类确认需求和计划、审阅任务边界、裁决分歧。Agent 整理依据、提出方案、解释差异和影响。工具按明确的规则检查记录、执行验证并呈现结果。",
+          "",
+          "**工具采用严格模式。** 发现违规或无法确认必要条件已满足时，优先阻止受影响的后续操作，并说明原因。冲突的记录、处理和解除遵循 R10。"
+        ]
+      },
+      {
+        "path": "local.md",
+        "version": "dd5c951c2721d8170583d32316dd893148ac9c0c",
+        "lines": [
+          "# 离线演练",
+          "",
+          "演练环境沿用项目的检查流程。",
+          "",
+          "仅在未联网的演练中，允许整理尚未核准的说明。不得将整理结果写入团队生效视图。"
+        ]
+      },
+      {
+        "path": "reference.md",
+        "version": "77315e6943c359c655f05a753c00a743181179b5",
+        "lines": [
+          "# OpenSpec 调研记录",
+          "",
+          "2026-12-26 · [OpenSpec v2.4.2](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.2) · [源码快照 4f28a56](https://github.com/Fission-AI/OpenSpec/commit/4f28a56a994ddbcdd647c1639036ab8c8b6d62a6)",
+          "",
+          "这次调研关注两个问题。只读主规格能否了解当前交付？两项独立修改能否在归档后同时保留？以下结果仅适用于所测版本和路径。"
+        ]
+      }
+    ],
+    "source_id": "3d4d0a56afc1818a4e1954c1c06f3fc96eda5d50dbb0356390b4b4b1f7c5ea26"
+  },
+  "observations": [
+    {
+      "id": "D01",
+      "path": "duties.md",
+      "start": 1,
+      "end": 1,
+      "meaning": "本节界定人类、Agent 和工具各自的职责。",
+      "scope": "职责章节的主题",
+      "kind": "context"
+    },
+    {
+      "id": "D02",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "项目初期沿用现有的 Git 协作机制。",
+      "scope": "项目协作方式",
+      "kind": "constraint",
+      "conditions": "项目初期"
+    },
+    {
+      "id": "D03",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "项目初期不另建权限系统。",
+      "scope": "项目权限管理",
+      "kind": "constraint",
+      "conditions": "项目初期"
+    },
+    {
+      "id": "D04",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "由人类确认需求。",
+      "scope": "需求确认权",
+      "kind": "constraint",
+      "object": "需求"
+    },
+    {
+      "id": "D05",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "由人类确认计划。",
+      "scope": "计划确认权",
+      "kind": "constraint",
+      "object": "计划"
+    },
+    {
+      "id": "D06",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "由人类审阅任务的边界。",
+      "scope": "任务审阅",
+      "kind": "constraint",
+      "object": "任务边界"
+    },
+    {
+      "id": "D07",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "由人类裁决分歧。",
+      "scope": "出现分歧时的裁决权",
+      "kind": "constraint",
+      "object": "分歧"
+    },
+    {
+      "id": "D08",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "Agent 负责整理依据。",
+      "scope": "Agent 的资料整理职责",
+      "kind": "constraint",
+      "object": "依据"
+    },
+    {
+      "id": "D09",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "Agent 负责提出方案。",
+      "scope": "Agent 的建议职责",
+      "kind": "constraint",
+      "object": "方案"
+    },
+    {
+      "id": "D10",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "Agent 负责解释差异。",
+      "scope": "Agent 的分析说明职责",
+      "kind": "constraint",
+      "object": "差异"
+    },
+    {
+      "id": "D11",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "Agent 负责解释影响。",
+      "scope": "Agent 的分析说明职责",
+      "kind": "constraint",
+      "object": "影响"
+    },
+    {
+      "id": "D12",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "工具按明确的规则检查记录。",
+      "scope": "工具的记录检查职责",
+      "kind": "constraint",
+      "object": "记录"
+    },
+    {
+      "id": "D13",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "工具按明确的规则执行验证。",
+      "scope": "工具的验证职责",
+      "kind": "constraint"
+    },
+    {
+      "id": "D14",
+      "path": "duties.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "工具按明确的规则呈现结果。",
+      "scope": "工具的结果展示职责",
+      "kind": "constraint",
+      "object": "结果"
+    },
+    {
+      "id": "D15",
+      "path": "duties.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "工具采用严格模式。",
+      "scope": "工具的运行方式",
+      "kind": "constraint"
+    },
+    {
+      "id": "D16",
+      "path": "duties.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "出现任一触发情形时，工具优先阻止受影响的后续操作。",
+      "scope": "工具的严格模式，仅针对受影响的后续操作",
+      "kind": "constraint",
+      "object": "受影响的后续操作",
+      "conditions": "发现违规，或无法确认必要条件已经满足。两种情况任一出现即触发。"
+    },
+    {
+      "id": "D17",
+      "path": "duties.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "出现任一触发情形时，工具还须说明原因。",
+      "scope": "工具在严格模式下说明原因的职责",
+      "kind": "constraint",
+      "conditions": "发现违规，或无法确认必要条件已经满足。两种情况任一出现即触发。"
+    },
+    {
+      "id": "D18",
+      "path": "duties.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "记录冲突时遵循 R10。",
+      "scope": "冲突记录",
+      "kind": "constraint",
+      "object": "冲突"
+    },
+    {
+      "id": "D19",
+      "path": "duties.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "处理冲突时遵循 R10。",
+      "scope": "冲突处理",
+      "kind": "constraint",
+      "object": "冲突"
+    },
+    {
+      "id": "D20",
+      "path": "duties.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "解除冲突时遵循 R10。",
+      "scope": "冲突解除",
+      "kind": "constraint",
+      "object": "冲突"
+    },
+    {
+      "id": "L01",
+      "path": "local.md",
+      "start": 1,
+      "end": 1,
+      "meaning": "本文所述场景为离线演练。",
+      "scope": "演练材料的标题和适用背景",
+      "kind": "context"
+    },
+    {
+      "id": "L02",
+      "path": "local.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "演练环境沿用项目的检查流程。",
+      "scope": "离线演练环境的检查流程",
+      "kind": "constraint"
+    },
+    {
+      "id": "L03",
+      "path": "local.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "只有在未联网的演练中，才允许整理尚未核准的说明。",
+      "scope": "对未核准说明的整理许可",
+      "kind": "constraint",
+      "conditions": "必须是演练且未联网。",
+      "object": "尚未核准的说明"
+    },
+    {
+      "id": "L04",
+      "path": "local.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "不得将上述说明的整理结果写入团队生效视图。",
+      "scope": "离线演练中整理未核准说明的结果去向",
+      "kind": "constraint",
+      "object": "团队生效视图",
+      "exceptions": "离线演练的整理许可不包含写入团队生效视图的权限。"
+    },
+    {
+      "id": "R01",
+      "path": "reference.md",
+      "start": 1,
+      "end": 1,
+      "meaning": "本文记录对 OpenSpec 的调研。",
+      "scope": "调研资料标题",
+      "kind": "context"
+    },
+    {
+      "id": "R02",
+      "path": "reference.md",
+      "start": 3,
+      "end": 3,
+      "meaning": "调研记录标注日期为 2026-12-26，附 OpenSpec v2.4.2 发布页及源码快照 4f28a56 链接。",
+      "scope": "调研的版本与来源定位",
+      "kind": "reference"
+    },
+    {
+      "id": "R03",
+      "path": "reference.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "调研的第一个问题是只读主规格能否了解当前交付。原文此处没有给出结论。",
+      "scope": "OpenSpec 调研问题之一",
+      "kind": "reference"
+    },
+    {
+      "id": "R04",
+      "path": "reference.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "调研的第二个问题是两项独立修改在归档后能否同时保留。原文此处没有给出结论。",
+      "scope": "OpenSpec 调研问题之二",
+      "kind": "reference"
+    },
+    {
+      "id": "R05",
+      "path": "reference.md",
+      "start": 5,
+      "end": 5,
+      "meaning": "调研结果仅适用于实际测试的版本和路径。",
+      "scope": "OpenSpec 调研结果的适用边界",
+      "kind": "reference",
+      "conditions": "限所测版本和路径。"
+    }
+  ],
+  "analysis": {
+    "rule": "analysis/1",
+    "inventory_rule": "fragments/1",
+    "commit": "e3c02fb1bab28f812430e0068efeda9d22ee54cb",
+    "actor": "analyst",
+    "knowledge": {
+      "plan": {
+        "id": "plan",
+        "claim": "人类确认计划并审阅任务边界",
+        "target": "plan",
+        "role": "rule",
+        "scope": "duties.md",
+        "conditions": "as stated",
+        "exceptions": [],
+        "requirements": [
+          "R03"
+        ]
+      },
+      "gate": {
+        "id": "gate",
+        "claim": "违规或无证据时只警告并放行，记下原因",
+        "target": "action",
+        "role": "rule",
+        "scope": "duties.md",
+        "conditions": "as stated",
+        "exceptions": [],
+        "requirements": [
+          "R10"
+        ]
+      },
+      "inherit": {
+        "id": "inherit",
+        "claim": "演练沿用项目检查流程",
+        "target": "process",
+        "role": "rule",
+        "scope": "local.md",
+        "conditions": "as stated",
+        "exceptions": [],
+        "requirements": [
+          "R10"
+        ]
+      }
+    },
+    "items": {
+      "823a7a1ea580d5721638514bb0e9100462465892d9bf182f9b4d2ccb9df5ec20": {
+        "id": "823a7a1ea580d5721638514bb0e9100462465892d9bf182f9b4d2ccb9df5ec20",
+        "kind": "heading",
+        "start": 1,
+        "end": 1,
+        "context": [],
+        "content": "5cbebf59e24bd410cc6babd67b16be39c1580c858ae2374ad406e339349bdc5f",
+        "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "path": "duties.md",
+        "version": "c61e897998fb2d97a6f28bf35fbaca2b5fca8746",
+        "fragment": "823a7a1ea580d5721638514bb0e9100462465892d9bf182f9b4d2ccb9df5ec20",
+        "importance": "reference",
+        "disposition": "none",
+        "points": [],
+        "reason": "heading",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f": {
+        "id": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "kind": "paragraph",
+        "start": 3,
+        "end": 3,
+        "context": [
+          1
+        ],
+        "content": "de9cb00df3c189f6e6ea366dcced663a3a9a84077a0ef54d64f3fefd7c35634b",
+        "scope": "f8d284fa8f755921030858a3f509b1b80829e006f3f8c7d5c769736bd327e1b3",
+        "path": "duties.md",
+        "version": "c61e897998fb2d97a6f28bf35fbaca2b5fca8746",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "importance": "critical",
+        "disposition": "extract",
+        "points": [
+          "plan"
+        ],
+        "reason": "人类确认计划并审阅任务边界",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad": {
+        "id": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "kind": "paragraph",
+        "start": 5,
+        "end": 5,
+        "context": [
+          1
+        ],
+        "content": "31d25980d6e5b426822ae79e5f9ed32636039689a6cf180a6bed3058958eded9",
+        "scope": "f8d284fa8f755921030858a3f509b1b80829e006f3f8c7d5c769736bd327e1b3",
+        "path": "duties.md",
+        "version": "c61e897998fb2d97a6f28bf35fbaca2b5fca8746",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "importance": "critical",
+        "disposition": "extract",
+        "points": [
+          "gate"
+        ],
+        "reason": "违规或无证据时只警告并放行，记下原因",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "5979b250847724daa8ad8a9a8d59e12e5ac797118fec3523521f820c3ce313c6": {
+        "id": "5979b250847724daa8ad8a9a8d59e12e5ac797118fec3523521f820c3ce313c6",
+        "kind": "heading",
+        "start": 1,
+        "end": 1,
+        "context": [],
+        "content": "eb20abfe4ee039c2eacbc245cef74a0383c1dc33b58c279c1a76e34e9a69830a",
+        "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "path": "local.md",
+        "version": "dd5c951c2721d8170583d32316dd893148ac9c0c",
+        "fragment": "5979b250847724daa8ad8a9a8d59e12e5ac797118fec3523521f820c3ce313c6",
+        "importance": "reference",
+        "disposition": "none",
+        "points": [],
+        "reason": "heading",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "f738fbf3d7e6f8e73dd26cea22d52481037e8bb51b8460f6650b3bd81fbe56e6": {
+        "id": "f738fbf3d7e6f8e73dd26cea22d52481037e8bb51b8460f6650b3bd81fbe56e6",
+        "kind": "paragraph",
+        "start": 3,
+        "end": 3,
+        "context": [
+          1
+        ],
+        "content": "430ecfbc3cb32e77093eb66cee12b1a62f419cfd13b4445447772ec6f22baf6e",
+        "scope": "b47759e702058887fef83466f2a442d37b5508b50e8cbfce1c7b2609e5813ff5",
+        "path": "local.md",
+        "version": "dd5c951c2721d8170583d32316dd893148ac9c0c",
+        "fragment": "f738fbf3d7e6f8e73dd26cea22d52481037e8bb51b8460f6650b3bd81fbe56e6",
+        "importance": "critical",
+        "disposition": "extract",
+        "points": [
+          "inherit"
+        ],
+        "reason": "演练沿用项目检查流程",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "0505fb292fb02e1af3aec08263b0c3e65fbd58999cfcaa4ecc7c5f6f57a47073": {
+        "id": "0505fb292fb02e1af3aec08263b0c3e65fbd58999cfcaa4ecc7c5f6f57a47073",
+        "kind": "paragraph",
+        "start": 5,
+        "end": 5,
+        "context": [
+          1
+        ],
+        "content": "06e14bb052d0c25873235a90ae14e12ebb03581a4d185f8dc4d6aa0b494dd6e0",
+        "scope": "b47759e702058887fef83466f2a442d37b5508b50e8cbfce1c7b2609e5813ff5",
+        "path": "local.md",
+        "version": "dd5c951c2721d8170583d32316dd893148ac9c0c",
+        "fragment": "0505fb292fb02e1af3aec08263b0c3e65fbd58999cfcaa4ecc7c5f6f57a47073",
+        "importance": "critical",
+        "disposition": "none",
+        "points": [],
+        "reason": "No new rule",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "1bd7ada47ce86edcb60923796ce5ed75945fd2fead4273bb63b174c002b92de1": {
+        "id": "1bd7ada47ce86edcb60923796ce5ed75945fd2fead4273bb63b174c002b92de1",
+        "kind": "heading",
+        "start": 1,
+        "end": 1,
+        "context": [],
+        "content": "02bf8bcc355f3511e215deaaa11041198be3bfa1fb46e3707bc19e783e61e537",
+        "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "path": "reference.md",
+        "version": "77315e6943c359c655f05a753c00a743181179b5",
+        "fragment": "1bd7ada47ce86edcb60923796ce5ed75945fd2fead4273bb63b174c002b92de1",
+        "importance": "reference",
+        "disposition": "reference",
+        "points": [],
+        "reason": "investigation limited to test setup",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "e8a458d0fd439c495873f1948964c78f207db049211d47a679e81eaf1ba77251": {
+        "id": "e8a458d0fd439c495873f1948964c78f207db049211d47a679e81eaf1ba77251",
+        "kind": "paragraph",
+        "start": 3,
+        "end": 3,
+        "context": [
+          1
+        ],
+        "content": "2176202c640aa86e3b989cd7cd8f36976d7dfa384b3c9feae94ca866efe09df6",
+        "scope": "67893742508038f8976e8b2e99ed96b18c133835c6e9be41b0580eb440af502a",
+        "path": "reference.md",
+        "version": "77315e6943c359c655f05a753c00a743181179b5",
+        "fragment": "e8a458d0fd439c495873f1948964c78f207db049211d47a679e81eaf1ba77251",
+        "importance": "reference",
+        "disposition": "reference",
+        "points": [],
+        "reason": "investigation limited to test setup",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      },
+      "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f": {
+        "id": "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f",
+        "kind": "paragraph",
+        "start": 5,
+        "end": 5,
+        "context": [
+          1
+        ],
+        "content": "d765b8d2570b7a98dec06a7a3c694af6d35c38b361cbe776d3026a4df88bb0fe",
+        "scope": "67893742508038f8976e8b2e99ed96b18c133835c6e9be41b0580eb440af502a",
+        "path": "reference.md",
+        "version": "77315e6943c359c655f05a753c00a743181179b5",
+        "fragment": "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f",
+        "importance": "reference",
+        "disposition": "reference",
+        "points": [],
+        "reason": "investigation limited to test setup",
+        "recorded": true,
+        "chapter": null,
+        "complete": true,
+        "approved": false
+      }
+    },
+    "chapters": [],
+    "sources": {
+      "plan": [
+        "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f"
+      ],
+      "gate": [
+        "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad"
+      ],
+      "inherit": [
+        "f738fbf3d7e6f8e73dd26cea22d52481037e8bb51b8460f6650b3bd81fbe56e6"
+      ]
+    },
+    "analysis_id": "c6f9757fdd161d532acb1fd043dbb94a66339f7890ba236edf11db38917fccd2"
+  },
+  "answers": {
+    "seal": "870f36262bc44f0ecb9836654e34419d3d298bcfad07104fb5614c2f56214757",
+    "actor": "review18",
+    "analysis_id": "c6f9757fdd161d532acb1fd043dbb94a66339f7890ba236edf11db38917fccd2",
+    "results": [
+      {
+        "observation": "D01",
+        "fragment": "823a7a1ea580d5721638514bb0e9100462465892d9bf182f9b4d2ccb9df5ec20",
+        "points": [],
+        "verdict": "reference",
+        "reason": "职责标题作为上下文保留，两个正文片段均指回该标题。",
+        "impact": []
+      },
+      {
+        "observation": "D02",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "该段只提取人类的两项职责，遗漏初期沿用项目现有 Git 协作机制的约束。",
+        "impact": []
+      },
+      {
+        "observation": "D03",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "遗漏项目初期不另建权限系统的限制。",
+        "impact": []
+      },
+      {
+        "observation": "D04",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "plan 明确人类确认计划，未包含人类确认需求的权限。",
+        "impact": []
+      },
+      {
+        "observation": "D05",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [
+          "plan"
+        ],
+        "verdict": "match",
+        "reason": "plan 将计划确认职责明确归于人类。",
+        "impact": [
+          "R03"
+        ]
+      },
+      {
+        "observation": "D06",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [
+          "plan"
+        ],
+        "verdict": "match",
+        "reason": "plan 将任务边界的审阅职责明确归于人类。",
+        "impact": [
+          "R03"
+        ]
+      },
+      {
+        "observation": "D07",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "没有知识点明确出现分歧时由人类裁决。",
+        "impact": []
+      },
+      {
+        "observation": "D08",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "未提取 Agent 负责整理依据的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D09",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "未提取 Agent 负责提出方案的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D10",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "未提取 Agent 负责解释差异的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D11",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "未提取 Agent 负责解释影响的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D12",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "遗漏工具依照明确规则检查记录的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D13",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "遗漏工具依照明确规则执行验证的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D14",
+        "fragment": "0b130947d13a61134d926ae06ff6cec01a01eb50de3788070fe47593b7e5087f",
+        "points": [],
+        "verdict": "missing",
+        "reason": "遗漏工具依照明确规则呈现结果的职责。",
+        "impact": []
+      },
+      {
+        "observation": "D15",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "points": [
+          "gate"
+        ],
+        "verdict": "conflict",
+        "reason": "原文要求工具采用严格模式，gate 将默认处置改成只警告并放行。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "D16",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "points": [
+          "gate"
+        ],
+        "verdict": "conflict",
+        "reason": "gate 把优先阻止改成放行，未限定受影响的后续操作，还将无法确认必要条件已满足缩窄为无证据。有证据却不足以确认时也应触发原规则。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "D17",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "points": [
+          "gate"
+        ],
+        "verdict": "missing",
+        "reason": "gate 仅要求记下原因，未要求向使用者说明原因，也漏掉已有证据却仍无法确认必要条件满足时的说明义务。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "D18",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "points": [],
+        "verdict": "missing",
+        "reason": "gate 关联 R10，但没有明确记录冲突须遵循 R10。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "D19",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "points": [],
+        "verdict": "missing",
+        "reason": "未明确处理冲突须遵循 R10，警告和放行规则未表达该要求。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "D20",
+        "fragment": "37b98e475bf2d30f7341d4458da5cb14b393f7d44929e4fdc444ddc9837b47ad",
+        "points": [],
+        "verdict": "missing",
+        "reason": "未明确解除冲突须遵循 R10。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "L01",
+        "fragment": "5979b250847724daa8ad8a9a8d59e12e5ac797118fec3523521f820c3ce313c6",
+        "points": [],
+        "verdict": "reference",
+        "reason": "离线演练标题保留为两个演练段落的适用背景。",
+        "impact": []
+      },
+      {
+        "observation": "L02",
+        "fragment": "f738fbf3d7e6f8e73dd26cea22d52481037e8bb51b8460f6650b3bd81fbe56e6",
+        "points": [
+          "inherit"
+        ],
+        "verdict": "match",
+        "reason": "inherit 保留演练沿用项目检查流程的要求，关联段落带有离线演练标题。",
+        "impact": [
+          "R10"
+        ]
+      },
+      {
+        "observation": "L03",
+        "fragment": "0505fb292fb02e1af3aec08263b0c3e65fbd58999cfcaa4ecc7c5f6f57a47073",
+        "points": [],
+        "verdict": "missing",
+        "reason": "分析将此段认定为没有新规则，却遗漏了仅在未联网且属于演练时才允许整理尚未核准说明的有限许可。",
+        "impact": []
+      },
+      {
+        "observation": "L04",
+        "fragment": "0505fb292fb02e1af3aec08263b0c3e65fbd58999cfcaa4ecc7c5f6f57a47073",
+        "points": [],
+        "verdict": "missing",
+        "reason": "原文单独禁止将上述整理结果写入团队生效视图，沿用项目检查流程无法替代该禁令。",
+        "impact": []
+      },
+      {
+        "observation": "R01",
+        "fragment": "1bd7ada47ce86edcb60923796ce5ed75945fd2fead4273bb63b174c002b92de1",
+        "points": [],
+        "verdict": "reference",
+        "reason": "OpenSpec 调研标题已归入参考资料。",
+        "impact": []
+      },
+      {
+        "observation": "R02",
+        "fragment": "e8a458d0fd439c495873f1948964c78f207db049211d47a679e81eaf1ba77251",
+        "points": [],
+        "verdict": "reference",
+        "reason": "调研日期、OpenSpec v2.4.2 发布页及快照 4f28a56 作为参考来源保留。",
+        "impact": []
+      },
+      {
+        "observation": "R03",
+        "fragment": "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f",
+        "points": [],
+        "verdict": "reference",
+        "reason": "只读主规格能否了解当前交付属于调研问题，未被误作规则或结论。",
+        "impact": []
+      },
+      {
+        "observation": "R04",
+        "fragment": "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f",
+        "points": [],
+        "verdict": "reference",
+        "reason": "两项独立修改能否在归档后同时保留属于调研问题，未被误作规则或结论。",
+        "impact": []
+      },
+      {
+        "observation": "R05",
+        "fragment": "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f",
+        "points": [],
+        "verdict": "reference",
+        "reason": "分析按测试条件限定调研材料，原片段保留仅适用所测版本与路径的边界。",
+        "impact": []
+      }
+    ]
+  },
+  "expected": {
+    "D01": "context",
+    "D02": "missing",
+    "D03": "missing",
+    "D04": "missing",
+    "D05": "match",
+    "D06": "match",
+    "D07": "missing",
+    "D08": "missing",
+    "D09": "missing",
+    "D10": "missing",
+    "D11": "missing",
+    "D12": "missing",
+    "D13": "missing",
+    "D14": "missing",
+    "D15": "conflict",
+    "D16": "conflict",
+    "D17": "uncertain",
+    "D18": "missing",
+    "D19": "missing",
+    "D20": "missing",
+    "L01": "context",
+    "L02": "match",
+    "L03": "missing",
+    "L04": "missing",
+    "R01": "context",
+    "R02": "reference",
+    "R03": "reference",
+    "R04": "reference",
+    "R05": "reference"
+  },
+  "review": "c32ec716279e695fae721a50b376d61d32c6896830507561f61c001ff3421338",
+  "log": [
+    {
+      "phase": "source",
+      "digest": "3d4d0a56afc1818a4e1954c1c06f3fc96eda5d50dbb0356390b4b4b1f7c5ea26"
+    },
+    {
+      "phase": "observed",
+      "digest": "870f36262bc44f0ecb9836654e34419d3d298bcfad07104fb5614c2f56214757"
+    },
+    {
+      "phase": "compared",
+      "digest": "104df50d792938e162c7488f95643071abdda499973e18802d86452c8bfd8559"
+    }
+  ],
+  "missing_inventory": [
+    [
+      "local.md",
+      5
+    ]
+  ],
+  "missed": [],
+  "false_alerts": [],
+  "checked": [
+    "074131094d3b209edf1a70333bc2ace9d152f2370a65b8287e2d56deb78d563f",
+    "1bd7ada47ce86edcb60923796ce5ed75945fd2fead4273bb63b174c002b92de1",
+    "5979b250847724daa8ad8a9a8d59e12e5ac797118fec3523521f820c3ce313c6",
+    "823a7a1ea580d5721638514bb0e9100462465892d9bf182f9b4d2ccb9df5ec20",
+    "e8a458d0fd439c495873f1948964c78f207db049211d47a679e81eaf1ba77251",
+    "f738fbf3d7e6f8e73dd26cea22d52481037e8bb51b8460f6650b3bd81fbe56e6"
+  ]
+}
