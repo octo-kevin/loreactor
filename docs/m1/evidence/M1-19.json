@@ -1,0 +1,122 @@
+{
+  "ok": [],
+  "missing": [
+    {
+      "kind": "lost_source",
+      "target": "global",
+      "scope": "?",
+      "field": "coverage",
+      "affects": [
+        "R10"
+      ],
+      "history": null,
+      "baseline": {
+        "value": {
+          "id": "global",
+          "target": "gate",
+          "scope": "project",
+          "conditions": "always",
+          "exceptions": [],
+          "claim": "stop",
+          "role": "rule",
+          "requirements": [
+            "R10"
+          ],
+          "value": "stop"
+        }
+      },
+      "blocking": true,
+      "reason": "lost_source",
+      "remedy": "supply evidence and independently recheck",
+      "id": "7d7c9efbdf8e03106e22b6bfb3bb1e35e3e273dec1988b6a9aca7cd53f5756a2"
+    },
+    {
+      "kind": "missing_position",
+      "target": "policy.md",
+      "scope": "?",
+      "field": "coverage",
+      "affects": [],
+      "history": null,
+      "baseline": {
+        "source": {
+          "path": "policy.md",
+          "version": "ed42732a102eebb57056695c778becf9b0238916",
+          "start": 1,
+          "end": 1,
+          "commit": "fbf15cf388080fe9a89791f94f6324f3c29d5e79",
+          "fragment": "573499062822389f0794a86e0e3bedd9f09320015e1ec91811738aacf1620050"
+        },
+        "value": [],
+        "status": "inventory"
+      },
+      "blocking": true,
+      "reason": "missing_position",
+      "remedy": "supply evidence and independently recheck",
+      "id": "d1e7c19507bc51466c1aa916ed5a1c6df6dc90529348891fe20edf564d5b5932"
+    }
+  ],
+  "conflict": [
+    {
+      "kind": "conflict",
+      "target": "gate",
+      "scope": "checkout",
+      "field": "claim",
+      "affects": [
+        "R10"
+      ],
+      "history": {
+        "source": {
+          "path": "policy.md",
+          "version": "2a0aea133e1dda866fef695727045f834cd46095",
+          "start": 1,
+          "end": 1,
+          "commit": "6914e58123a0af4acd4542b321091c246d554d64",
+          "fragment": "b83de4ba8b37bcc5b92e41a2a86b686f0c990aff981fb9f63e92aca7f673ac03"
+        },
+        "value": {
+          "id": "global",
+          "target": "gate",
+          "scope": "project",
+          "conditions": "always",
+          "exceptions": [],
+          "claim": "stop",
+          "role": "rule",
+          "requirements": [
+            "R10"
+          ],
+          "value": "stop"
+        },
+        "status": "extract"
+      },
+      "baseline": {
+        "source": {
+          "path": "policy.md",
+          "version": "2a0aea133e1dda866fef695727045f834cd46095",
+          "start": 3,
+          "end": 3,
+          "commit": "6914e58123a0af4acd4542b321091c246d554d64",
+          "fragment": "d7df508d07daf66a62c2b67b6a9743eec797d2f959bcf71c784caba1ff01970d"
+        },
+        "value": {
+          "id": "local",
+          "target": "gate",
+          "scope": "checkout",
+          "conditions": "always",
+          "exceptions": [],
+          "claim": "warn",
+          "role": "rule",
+          "requirements": [
+            "R10"
+          ],
+          "value": "warn"
+        },
+        "status": "extract"
+      },
+      "blocking": true,
+      "reason": "overlapping rules need comparison",
+      "remedy": "locate both rules, resolve disputed scope and recheck",
+      "id": "6222857bd7e8fea05546bcbad2051477d15ad837419c8cb4f51628c77a087620"
+    }
+  ],
+  "irrelevant": []
+}

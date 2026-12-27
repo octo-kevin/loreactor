@@ -1,0 +1,90 @@
+{
+  "task": "M1-19",
+  "spec": "3400d0d594cb3798bb2c520d73d21c0288243605c0fd1b1c88b3b2ce12678573",
+  "inputs": {
+    "M1-09": "aefe911ee8208914ddb911aae15f66a9871613794e3301f6cb83aa6ce500137a",
+    "M1-17": "85f0ee128b360ac20897843a63692c0b8e67c772e2a5624c248322c058728fe0",
+    "M1-18": "64abf3eafba77bd971976becd750e12322761be843cc0e567ebcb6c7bb190d3d"
+  },
+  "revision": "105644a75d4db11bde045417b7cb524ace528542eece85f513c958030257845b",
+  "command": "python3 -B -S docs/m1/tdd/M1-19.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_counts_cannot_hide_duplicate_positions — 总量相同仍分别定位重复和缺失。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_both_sides_hold_same_internal_conflict — 两路主张相同，项目级与 checkout 范围相反仍生成 R10 冲突。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_conditions_and_reference_roles — 同义和范围互斥的解释保留证据，提案及示例等不成为规则。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_stale_review_and_unreadable_material — 区分缺审、过期、待核和已由独立复查判明的普通参考。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "4 组隔离 CLI 输入。完整与新增无关文档各 0 项；漏项返回 missing_position，缺侧为 null；矛盾定位同件第 1、3 行并指向 R10。两路 items/knowledge 逆序后四组完整结果均相同。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "逐处比对原件和知识并检查同版有效约束的作用范围。",
+    "outputs": {
+      "coverage_findings": "coverage-findings 只读接收四份输入，产出可转 conflict_data 的 differences、blocking 和 warnings。见 docs/m1/coverage-findings.md。"
+    },
+    "limits": [
+      "同义、条件交叠与影响的判断依赖已绑定的语义输入。未知范围继续阻止。"
+    ]
+  },
+  "red": {
+    "task": "M1-19",
+    "phase": "red",
+    "revision": "ad2fc09d34067cfc3b3a54023d2cbfb72fb7b9a6d055020e2eb4a212759745cc",
+    "at": "2026-12-27T13:03:26+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-19.py",
+    "test_file": "49aaa3c57eddc9fed5cb3d3bb066c139aa7eca28ee63a3499f4fe3fb2001025e",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_counts_cannot_hide_duplicate_positions",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_both_sides_hold_same_internal_conflict",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_conditions_and_reference_roles",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_stale_review_and_unreadable_material",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "ad2fc09 四项因缺少覆盖差异模块失败。"
+  },
+  "prepared_at": "2026-12-27T13:02:47+08:00",
+  "tested_at": "2026-12-27T13:04:27+08:00",
+  "test_file": "49aaa3c57eddc9fed5cb3d3bb066c139aa7eca28ee63a3499f4fe3fb2001025e",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m1/evidence/M1-19.json"
+  ]
+}
