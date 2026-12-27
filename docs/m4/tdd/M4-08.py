@@ -139,6 +139,61 @@ class Contract(RepoCase):
         self.assertTrue(self.api.valid(final))
         self.assertEqual(self.command(bad,1),before)
 
+    def test_T03_project_marker_loss_cannot_be_hidden_by_a_later_commit(self):
+        from loreactor.identity import PROJECT, FORMAT, SCHEMA
+        self.put(PROJECT,json.dumps(dict(schema=FORMAT,id="a"*32,records=SCHEMA)))
+        with_marker=self.commit()
+        self.assertEqual(self.command(with_marker)["status"],"passed")
+        (self.repo/PROJECT).unlink()
+        removed=self.commit()
+        self.assertEqual(self.command(removed,1)["status"],"failed")
+        self.put("index.py","print(1)\n")
+        later=self.commit()
+        self.assertIn("PROJECT_MARKER_CHANGED",[p["code"] for p in self.command(later,1)["problems"]])
+        self.git("restore","--source",with_marker,"--",PROJECT)
+        self.command(self.commit())
+
+    def test_T04_immediate_recovery_requires_the_exact_original(self):
+        path=next((self.repo/".loreactor/records").rglob("*.jsonl"))
+        relative=str(path.relative_to(self.repo))
+        path.unlink()
+        lost=self.commit()
+        self.command(lost,1)
+        self.git("restore","--source",self.start,"--",relative)
+        fixed=self.commit()
+        self.assertEqual(self.command(fixed)["status"],"passed")
+        self.assertEqual(self.command(lost,1)["status"],"failed")
+
+    def test_T03_invalid_report_with_new_digest_and_interrupted_checker(self):
+        from loreactor.codec import digest
+        good=self.check(self.old)
+        for override in (dict(parents=[]),dict(base=None),dict(tree="bad"),dict(parents=[self.old])):
+            changed=dict(good,tree_check=dict(good["tree_check"],**override))
+            changed.pop("digest")
+            self.assertFalse(self.api.valid(dict(changed,digest=digest(changed))),override)
+        with patch.object(self.api,"committed",return_value=dict(good["tree_check"],passed=False,
+                          problems=[dict(code="GIT_READ_FAILED")])):
+            self.assertEqual(self.check(self.old)["status"],"unavailable")
+
+    def test_T03_pending_assessment_requires_the_matching_clearance(self):
+        from loreactor.recheck import assess,resolve
+        derived=event("doc","analysis",dict(id="R07",scope="web",target="retention"),refs=["base"])
+        self.work.append([derived,self.rev("new","14","base")],expect=self.work.frame()["version"])
+        result=assess(self.work,dict(op="assess",id="R07",scope="web",expect=self.work.frame()["version"],
+                      before="base",after="new",reason="changed period"))
+        check,=result["checks"]
+        self.work.seal()
+        pending=self.commit()
+        problems=self.command(pending,1)["problems"]
+        self.assertTrue(any(p["code"]=="REVIEW_REQUIRED" and p["id"]=="R07" and p["scope"]=="web"
+                            and check["ref"] in p["ops"] for p in problems))
+        resolve(self.work,dict(op="done",expect=self.work.frame()["version"],check=check["ref"],
+                     scope=check["scope"],version=check["version"],decision="reuse",
+                     actor="fixture",proof="compatible in scope"))
+        self.work.seal()
+        self.command(self.commit())
+        self.command(pending,1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
