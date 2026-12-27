@@ -1,0 +1,38 @@
+{
+  "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+  "snapshot_rule": "snapshot/1",
+  "check_rule": "check/3",
+  "skill": {
+    "path": "skills/loreactor-query/SKILL.md",
+    "sha256": "0be0598f182f343ea80157b11dfdeaba9d1233669d32684f60640bc45ff5b402"
+  },
+  "commands": [
+    "restore --ref HEAD",
+    "query snapshot",
+    "query lookup --id R04",
+    "query context R04 --purpose analyze",
+    "query context R07 --purpose review",
+    "query activity R04",
+    "query trace <ref>",
+    "query diff <old> <new>",
+    "query impact <old> <new>",
+    "query eligibility R04 --checks -"
+  ],
+  "examples": {
+    "allowed": {
+      "required": {},
+      "results": []
+    },
+    "blocked": {
+      "required": {
+        "ci": "gate/1"
+      },
+      "results": []
+    }
+  },
+  "reports": {
+    "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+    "M2-08": "03f788308b1dcb039b3203826c26b2fdd96a7d3319822490677cc0d8d3a0a774",
+    "M2-09": "7791cefb437485b5ed27cc6c69e43f95785a45fb07ce5d209e67dba047b64cb5"
+  }
+}
