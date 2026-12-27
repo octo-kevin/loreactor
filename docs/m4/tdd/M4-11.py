@@ -220,6 +220,52 @@ class Contract(RepoCase):
             obs=self.api.observe(data,identity,[r],job,report,self.now)
             self.assertEqual(observations(obs,binding,300)["status"],"unavailable")
 
+    def test_T01_checkout_supports_both_git_object_formats(self):
+        flow=self.api.generate(self.project,self.tool)
+        checkout=flow["jobs"]["inspect"]["steps"][0]
+        # The earlier checkout chose SHA-1 even for the actual SHA-256 test repository.
+        self.assertEqual(checkout["uses"],"actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10")
+        for oid in ("a"*40,"b"*64):
+            self.assertEqual(self.api.select(self.project,"push",dict(self.push,after=oid)),oid)
+
+    def test_T03_filtered_connector_proof_needs_an_exact_query_and_stable_job(self):
+        run,worker,report,_=self.observed()
+        self.assertTrue(hasattr(self.api,"read_filtered"))
+        workflow=self.api.yaml(self.api.generate(self.project,self.tool))
+        run.update(workflow_id=63)
+        for k in ("run_attempt","head_sha","head_branch","repository","event","path"):
+            del run[k]
+        for k in ("run_attempt","head_sha"):
+            del worker[k]
+        worker.update(steps=[dict(name="Inspect received commit",status="completed",conclusion="success")])
+        binding=dict({k:report[k] for k in ("repository","name","commit","project","rule")},workflow_id=63)
+        def sample(change=None):
+            seen=[]
+            def get(kind,repo,*params):
+                self.assertEqual(repo,self.project["repository"])
+                seen.append(kind)
+                if kind=="workflow":
+                    self.assertEqual(params,(self.api.PATH,self.rev))
+                    return workflow+" " if change=="workflow" else workflow
+                if kind=="runs":
+                    self.assertEqual(params,(self.rev,"push"))
+                    return [dict(run,workflow_id=9)] if change=="id" else [run]
+                if kind=="jobs":
+                    self.assertEqual(params,(run["id"],))
+                    return [dict(worker,id=810)] if seen.count(kind)>1 and change=="rerun" else [worker]
+                self.assertEqual((kind,params),("logs",(worker["id"],)))
+                return "LOREACTOR_REPORT "+json.dumps(dict(report,commit=self.base_rev) if change=="log" else report)
+            data=self.api.read_filtered(self.project,binding,self.tool,get,self.now)
+            state=observations(data,binding,300)
+            if not change:
+                self.assertIn(str(worker["id"]),state["run"])
+                self.assertEqual(seen.count("jobs"),2)
+                self.assertEqual(seen.count("runs"),2)
+            return state["status"]
+        self.assertEqual(sample(),"passed")
+        for change in ("workflow","id","rerun","log"):
+            self.assertEqual(sample(change),"unavailable")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
