@@ -1,0 +1,148 @@
+"""M4-11 offline behavior checks."""
+
+import importlib
+import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "m1/tdd"))
+from support import ROOT, RepoCase
+from copy import deepcopy
+from datetime import datetime, timezone
+from loreactor.workspace import Workspace, event
+from loreactor.codec import loads
+from loreactor.errors import LoreactorError
+from loreactor.ci import check_commit
+from loreactor.ci_guide import suggest
+from loreactor.status_source import observations
+
+
+class Contract(RepoCase):
+    def setUp(self):
+        super().setUp()
+        try:
+            self.api = importlib.import_module("docs.m4.ci.github_example")
+        except ModuleNotFoundError as error:
+            if error.name != "docs.m4.ci.github_example":
+                raise
+            self.fail("missing implementation: " + error.name)
+
+
+        self.put("bootstrap","x")
+        self.base_rev=self.commit()
+        self.work=Workspace(self.repo)
+        self.work.append([event("root","revision",dict(id="S1",scope="web",target="limit",
+                            status="confirmed",rules=["30"],supersedes=[]))],expect=self.work.frame()["version"])
+        self.work.seal()
+        self.rev=self.commit()
+        self.project=loads((ROOT/"docs/m4/ci/push.json").read_bytes())
+        self.project.update(branch="codex/demo",parent="refs/heads/codex/demo")
+        self.project["workflow"]["branches"].append("codex/demo")
+        self.tool="a"*64
+        self.now=datetime.now(timezone.utc).isoformat()
+        self.push=dict(repository={"full_name":self.project["repository"]},ref="refs/heads/codex/demo",
+                       deleted=False,after=self.rev,before=self.base_rev)
+
+    def integration(self):
+        return dict(self.project,branch="preview/only+v2",parent="refs/heads/preview/only+v2",
+                    workflow=dict(self.project["workflow"],branches=[]),
+                    event=dict(kind="pull_request",branch="pull_request.base.ref",
+                               commit="pull_request.merge_commit_sha",meaning="received"))
+
+    def test_T01_choose_accepted_side_on_merge_and_push_without_following_head(self):
+        other=self.integration()
+        self.put("after","moved")
+        self.commit()
+        merge=dict(repository=self.push["repository"],action="closed",pull_request=dict(merged=True,
+                   base=dict(ref=other["branch"]),head=dict(sha=self.base_rev),merge_commit_sha=self.rev))
+        choose=self.api.select
+        self.assertEqual(choose(other,"pull_request",merge),self.rev)
+        self.assertEqual(choose(self.project,"push",self.push),self.rev)
+        self.assertIsNone(choose(self.project,"pull_request",merge))
+        for k,v in [("merged",False),("base",dict(ref="elsewhere"))]:
+            self.assertIsNone(choose(other,"pull_request",dict(merge,pull_request=dict(merge["pull_request"],**{k:v}))))
+        for patch in (dict(after=None),dict(after="0"*40),dict(deleted=True),
+                      dict(repository={"full_name":"other/project"}),dict(after="HEAD")):
+            with self.assertRaises(LoreactorError):
+                choose(self.project,"push",dict(self.push,**patch))
+        with self.assertRaises(LoreactorError):
+            choose(other,"pull_request",dict(merge,pull_request=dict(merge["pull_request"],merge_commit_sha=None)))
+
+    def test_T02_separate_conditional_samples_preserve_existing_jobs(self):
+        for data in (self.project,self.integration()):
+            before=deepcopy(data)
+            y=self.api.generate(data,self.tool)
+            self.assertEqual(data,before)
+            key=data["event"]["kind"]
+            self.assertEqual(list(y["on"]),[key])
+            # GitHub branch filters use glob syntax. The plus belongs to the literal name.
+            self.assertEqual(y["on"][key]["branches"],[data["branch"].replace("+","\\+")])
+            self.assertEqual(len(y["jobs"]),1)
+            job,=y["jobs"].values()
+            self.assertEqual(job["name"],data["name"])
+            self.assertIn("github.event."+data["event"]["commit"],str(y))
+            if key=="pull_request":
+                self.assertEqual(y["on"][key]["types"],["closed"])
+                self.assertIn("merged",job["if"])
+            data["workflow"]["jobs"][data["name"]]=suggest(data)["patch"][0]["job"]
+            self.assertIsNone(self.api.generate(data,self.tool))
+            data["workflow"]["jobs"][data["name"]]={"other":True}
+            with self.assertRaises(LoreactorError):
+                self.api.generate(data,self.tool)
+
+    def observed(self):
+        a=self.project
+        report=check_commit(self.repo,commit=self.rev,repository=a["repository"],name=a["name"],watch=a["watch"])
+        self.assertEqual(report["status"],"passed")
+        binding={k:report[k] for k in ("repository","name","commit","project","rule")}
+        cfg=self.api.generate(a,self.tool)
+        run=dict(id=700,run_attempt=1,run_number=20,head_branch=a["branch"],head_sha=self.rev,
+                 repository=self.push["repository"],event="push",path=self.api.PATH,
+                 status="completed",conclusion="success",name=cfg["name"])
+        job=dict(id=800,run_id=700,run_attempt=1,head_sha=self.rev,name=a["name"],
+                 status="completed",conclusion="success")
+        def read(runs=[run],j=job,doc=report):
+            data=self.api.observe(a,binding,runs,j,doc,self.now)
+            return observations(data,binding,300)
+        return run,job,report,read
+
+    def test_T03_match_run_attempt_and_job_and_preserve_platform_failures(self):
+        run,job,report,read=self.observed()
+        self.assertTrue(read()["verified"])
+        self.assertIn("700",read()["run"])
+        for conclusion,status in [("failure","failed"),("cancelled","cancelled"),("neutral","unavailable"),
+                                  ("skipped","unavailable"),("timed_out","unavailable")]:
+            result=read([dict(run,conclusion=conclusion)],dict(job,conclusion=conclusion),None)
+            self.assertEqual(result["status"],status)
+            self.assertFalse(result["verified"])
+        later=dict(run,run_attempt=2,status="in_progress",conclusion=None)
+        self.assertEqual(read([later,run],None,None)["status"],"pending")
+        for bad in (None,[],[run,run],[dict(run,path="other")],[dict(run,head_sha=self.base_rev)],
+                    [dict(run,repository={"full_name":"other/project"})],[dict(run,head_branch="elsewhere")]):
+            self.assertEqual(read(bad)["status"],"unavailable")
+        for patch in (dict(run_id=701),dict(run_attempt=8),dict(head_sha=self.base_rev),
+                      dict(conclusion="failure"),dict(name="other")):
+            self.assertEqual(read([run],dict(job,**patch))["status"],"unavailable")
+
+    def test_T04_no_writeback_and_no_green_reuse_for_a_new_commit(self):
+        y=self.api.generate(self.project,self.tool)
+        self.assertEqual(y["permissions"],{"contents":"read"})
+        self.assertNotIn("write",str(y))
+        self.assertNotIn("git push",str(y))
+        job,=y["jobs"].values()
+        self.assertEqual(job["steps"][0]["with"]["fetch-depth"],0)
+        self.assertIs(job["steps"][0]["with"]["persist-credentials"],False)
+        self.assertIn(self.tool,str(job))
+        self.assertIn("loreactor.ci",str(job))
+        run,worker,good,read=self.observed()
+        self.put("docs/issue.md","new")
+        later=self.commit()
+        fail=check_commit(self.repo,commit=later,repository=good["repository"],name=good["name"],watch=["docs"])
+        self.assertEqual(fail["status"],"failed")
+        self.assertEqual(read([run],worker,fail)["status"],"unavailable")
+        self.assertEqual(read([run],worker,None)["status"],"unavailable")
+        self.assertEqual(read([run],worker,dict(good,digest="edited"))["status"],"unavailable")
+        self.assertEqual(read([run],worker,good)["status"],"passed")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
