@@ -1,0 +1,88 @@
+{
+  "task": "M2-02",
+  "spec": "b97d06fc50b6760e5a348059bb9a1e0399364470d6e5cdbad90062feeb0baadd",
+  "inputs": {
+    "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
+  },
+  "revision": "7dd9176aca7def6f15f981129b90180c31ad77d231659ad98e7d51fb7154367f",
+  "command": "python3 -B -S docs/m2/tdd/M2-02.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_exact — 精确编号只给 R04，旧修订单列。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_no_winner — 全文和别名保留同名两项，废弃原文另列位置。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_intersection — 资料的两个用途同时可查，行号、片段、多个标签按交集收窄。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_diagnostics — 已登记孤立链接与无匹配分开，变条件与追加操作均拒绝复用游标。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "固定接管副本增加同名 R040 及废弃 R05a。精确 R04 命中一当前、三历史。按标题两条一页重复三页一致，共六条，无误命中或遗漏。paper 两用途，片段只取废弃项。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "可从稳定身份、词、标签和资料位置进入查询，所有匹配保留范围、状态及理由。",
+    "outputs": {
+      "lookup": "loreactor.lookup.lookup(frame, identifier=…/query=…/source=…/fragment=…/tags=…) 或 query lookup。current/history 含 ref、matched、sources，next 绑定版本和条件，状态含 unlinked、no_match。见 docs/m2/query.md。"
+    },
+    "limits": [
+      "文本按连续字面匹配。当前候选含待决，不作效力判断。"
+    ]
+  },
+  "red": {
+    "task": "M2-02",
+    "phase": "red",
+    "revision": "364b72212457f059dffe0aa7d6293efd40a2c005de3074284cfe3dff8990292f",
+    "at": "2026-12-27T13:34:16+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-02.py",
+    "test_file": "1a9d95977f4513bde5e697836271b3bae5e290e5b67729da34056ecaba9d235d",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_exact",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_no_winner",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_intersection",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_diagnostics",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "定位模块缺失，四项均无法返回候选。"
+  },
+  "prepared_at": "2026-12-27T13:32:03+08:00",
+  "tested_at": "2026-12-27T13:35:18+08:00",
+  "test_file": "1a9d95977f4513bde5e697836271b3bae5e290e5b67729da34056ecaba9d235d",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m2/evidence/M2-02.json"
+  ]
+}

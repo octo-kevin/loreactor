@@ -1,0 +1,336 @@
+{
+  "exact": {
+    "version": "b2f4082534247faec7df0461021f04f849998303d3df563c82c2e5ac50c1f321",
+    "gaps": [],
+    "status": "matched",
+    "total": 4,
+    "ambiguous": false,
+    "current": [
+      {
+        "id": "R04",
+        "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "scope": "project",
+        "title": "管理修订、变更与影响范围",
+        "status": "recorded",
+        "sources": [
+          {
+            "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+            "end": 116,
+            "path": "docs/requirements.md",
+            "start": 98,
+            "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+          }
+        ],
+        "matched": [
+          "id"
+        ],
+        "history": false
+      }
+    ],
+    "history": [
+      {
+        "id": "R04",
+        "ref": "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c",
+        "scope": "project",
+        "title": "管理修订、变更与影响范围",
+        "status": "recorded",
+        "sources": [
+          {
+            "commit": "aaf05b2eee218309320ff8872f5acfb833a1cd32edea47c2fe7e52c3f4ee2c2d",
+            "end": 113,
+            "path": "docs/requirements.md",
+            "start": 95,
+            "version": "d4a0733066b827ed55fb2f2d9ac67709cd558619d7d76d8e0f594bc44ec15fe3"
+          }
+        ],
+        "matched": [
+          "id"
+        ],
+        "history": true
+      },
+      {
+        "id": "R04",
+        "ref": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "scope": "project",
+        "title": "管理修订、变更与影响范围",
+        "status": "recorded",
+        "sources": [
+          {
+            "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+            "end": 111,
+            "path": "docs/requirements.md",
+            "start": 95,
+            "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+          }
+        ],
+        "matched": [
+          "id"
+        ],
+        "history": true
+      },
+      {
+        "id": "R04",
+        "ref": "fact-c521a15e54e90c873f346547cef7f353f5eb166248734e5676a1ba99f12bc753",
+        "scope": "project",
+        "title": "管理修订、变更与影响范围",
+        "status": "recorded",
+        "sources": [
+          {
+            "commit": "cac235607837ed0b9c658076df104a366ea438b41cd7eb25da9178cd64f8596f",
+            "end": 71,
+            "path": "docs/requirements.md",
+            "start": 61,
+            "version": "98f85bf42123bb23610c8e26fd6a96c009bc54702c139df96544efe594228310"
+          }
+        ],
+        "matched": [
+          "id"
+        ],
+        "history": true
+      }
+    ],
+    "next": null
+  },
+  "pages": [
+    {
+      "version": "b2f4082534247faec7df0461021f04f849998303d3df563c82c2e5ac50c1f321",
+      "gaps": [],
+      "status": "matched",
+      "total": 6,
+      "ambiguous": true,
+      "current": [
+        {
+          "id": "R04",
+          "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+          "scope": "project",
+          "title": "管理修订、变更与影响范围",
+          "status": "recorded",
+          "sources": [
+            {
+              "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+              "end": 116,
+              "path": "docs/requirements.md",
+              "start": 98,
+              "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+            }
+          ],
+          "matched": [
+            "title"
+          ],
+          "history": false
+        },
+        {
+          "id": "R040",
+          "ref": "similar",
+          "scope": "test",
+          "title": "管理修订、变更与影响范围",
+          "status": "confirmed",
+          "sources": [
+            {
+              "fragment": "similar",
+              "path": "paper",
+              "version": "p"
+            }
+          ],
+          "matched": [
+            "title"
+          ],
+          "history": false
+        }
+      ],
+      "history": [],
+      "next": "2.cb70745c74f99c472bccee42a7c8c8f7a9f75c738b0e99bba8f463ffdfa343a2"
+    },
+    {
+      "version": "b2f4082534247faec7df0461021f04f849998303d3df563c82c2e5ac50c1f321",
+      "gaps": [],
+      "status": "matched",
+      "total": 6,
+      "ambiguous": true,
+      "current": [],
+      "history": [
+        {
+          "id": "R04",
+          "ref": "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c",
+          "scope": "project",
+          "title": "管理修订、变更与影响范围",
+          "status": "recorded",
+          "sources": [
+            {
+              "commit": "aaf05b2eee218309320ff8872f5acfb833a1cd32edea47c2fe7e52c3f4ee2c2d",
+              "end": 113,
+              "path": "docs/requirements.md",
+              "start": 95,
+              "version": "d4a0733066b827ed55fb2f2d9ac67709cd558619d7d76d8e0f594bc44ec15fe3"
+            }
+          ],
+          "matched": [
+            "title"
+          ],
+          "history": true
+        },
+        {
+          "id": "R04",
+          "ref": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+          "scope": "project",
+          "title": "管理修订、变更与影响范围",
+          "status": "recorded",
+          "sources": [
+            {
+              "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+              "end": 111,
+              "path": "docs/requirements.md",
+              "start": 95,
+              "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+            }
+          ],
+          "matched": [
+            "title"
+          ],
+          "history": true
+        }
+      ],
+      "next": "4.ddbb358525fd3478cea597c7eb7d2d5e6d57407219f583bc3a96f9c42e6a9923"
+    },
+    {
+      "version": "b2f4082534247faec7df0461021f04f849998303d3df563c82c2e5ac50c1f321",
+      "gaps": [],
+      "status": "matched",
+      "total": 6,
+      "ambiguous": true,
+      "current": [],
+      "history": [
+        {
+          "id": "R04",
+          "ref": "fact-c521a15e54e90c873f346547cef7f353f5eb166248734e5676a1ba99f12bc753",
+          "scope": "project",
+          "title": "管理修订、变更与影响范围",
+          "status": "recorded",
+          "sources": [
+            {
+              "commit": "cac235607837ed0b9c658076df104a366ea438b41cd7eb25da9178cd64f8596f",
+              "end": 71,
+              "path": "docs/requirements.md",
+              "start": 61,
+              "version": "98f85bf42123bb23610c8e26fd6a96c009bc54702c139df96544efe594228310"
+            }
+          ],
+          "matched": [
+            "title"
+          ],
+          "history": true
+        },
+        {
+          "id": "R05a",
+          "ref": "past",
+          "scope": "test",
+          "title": "管理修订、变更与影响范围",
+          "status": "retired",
+          "sources": [
+            {
+              "fragment": "past",
+              "path": "paper",
+              "version": "p"
+            }
+          ],
+          "matched": [
+            "title"
+          ],
+          "history": true
+        }
+      ],
+      "next": null
+    }
+  ],
+  "sources": {
+    "version": "b2f4082534247faec7df0461021f04f849998303d3df563c82c2e5ac50c1f321",
+    "gaps": [],
+    "status": "matched",
+    "total": 2,
+    "ambiguous": true,
+    "current": [
+      {
+        "id": "R040",
+        "ref": "similar",
+        "scope": "test",
+        "title": "管理修订、变更与影响范围",
+        "status": "confirmed",
+        "sources": [
+          {
+            "fragment": "similar",
+            "path": "paper",
+            "version": "p"
+          }
+        ],
+        "matched": [
+          "source"
+        ],
+        "history": false
+      }
+    ],
+    "history": [
+      {
+        "id": "R05a",
+        "ref": "past",
+        "scope": "test",
+        "title": "管理修订、变更与影响范围",
+        "status": "retired",
+        "sources": [
+          {
+            "fragment": "past",
+            "path": "paper",
+            "version": "p"
+          }
+        ],
+        "matched": [
+          "source"
+        ],
+        "history": true
+      }
+    ],
+    "next": null
+  },
+  "fragment": {
+    "version": "b2f4082534247faec7df0461021f04f849998303d3df563c82c2e5ac50c1f321",
+    "gaps": [],
+    "status": "matched",
+    "total": 1,
+    "ambiguous": false,
+    "current": [],
+    "history": [
+      {
+        "id": "R05a",
+        "ref": "past",
+        "scope": "test",
+        "title": "管理修订、变更与影响范围",
+        "status": "retired",
+        "sources": [
+          {
+            "fragment": "past",
+            "path": "paper",
+            "version": "p"
+          }
+        ],
+        "matched": [
+          "fragment"
+        ],
+        "history": true
+      }
+    ],
+    "next": null
+  },
+  "expected": [
+    [
+      "R04",
+      "R040"
+    ],
+    [
+      "R04",
+      "R04",
+      "R04",
+      "R05a"
+    ]
+  ],
+  "extra": [],
+  "missing": []
+}
