@@ -16,7 +16,7 @@ python3 -B tools/m1_gate.py status
 
 - [本地接管与恢复](docs/m1/cli.md)说明如何操作隔离副本、检查批次并重建视图。
 - [开发复核索引](docs/m1/review.md)列出每个任务的测试、修复提交、验收报告及待用户复核项。
-- [单任务 SDD 与 TDD 建议稿](docs/sdd-tdd.md)整理开发规则及需求附件的关联方式。
+- [SDD 与 TDD 开发流程](docs/sdd-tdd.md)记录已确认的里程碑职责边界、单任务开发约束和需求附件建议。
 
 ## 设计文档
 
