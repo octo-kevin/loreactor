@@ -1,0 +1,180 @@
+{
+  "task": "M4-11",
+  "spec": "9d1917e9d15750f488907b6906c78faf6f2089bbda33e1a3a96cb51b9c61f321",
+  "inputs": {
+    "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+    "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e",
+    "M4-10": "5e128599b65297ea0714eeb0f916b3ac1122863abf1e55408ae02252a7536c5b"
+  },
+  "revision": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+  "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_checkout_supports_both_git_object_formats, test_T01_choose_accepted_side_on_merge_and_push_without_following_head, test_T01_reject_a_different_pull_request_base_repository — 按落地事件取精确结果，拒绝缺失或错配来源。新 checkout 支持测试库的 SHA-256，旧版在真实运行跳过检查。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_separate_conditional_samples_preserve_existing_jobs — 独立生成 push 与只在合入后运行的 PR 配置，保留原 build、分支过滤和重入条件。两份 YAML 均逐字节重建。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_an_invalid_or_unrelated_source_cannot_bind_a_valid_receiver_report, test_T03_filtered_connector_proof_needs_an_exact_query_and_stable_job, test_T03_match_run_attempt_and_job_and_preserve_platform_failures, test_T03_read_push_requires_one_run_and_job_and_verified_report, test_T03_reused_pages_must_not_mask_changed_api_data — 按真实工作流、提交和作业观察，校验步骤、状态、规则、快照类型及来源。c90f193 的 11 个本任务测试和独立 710 项断言均通过。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_keep_workflow_and_runtime_bindings_distinct, test_T04_no_writeback_and_no_green_reuse_for_a_new_commit — 三份受检提交分别保留，作业只读，故障留在原版。新通过不能清除旧版失败，平台引用仅按指定提交更新。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "私有隔离分支上实际运行 52089443736 通过，52089616573 同报两项竞争与游离材料，52089777202 重检通过。三个输出与完整本地检查逐字节一致。首次 52088656292 检出故障单列。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "三个预检出工作树，13 组平台观察与 39 项动作验证。等待、缺状态、错版和失败均受限，读与补证保持。双读和引用对照未见作业回写。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "GitHub Actions 实证与项目接入示例齐备，工作流仅放在文档样例目录。",
+    "outputs": {
+      "actions_proof": "docs/m4/ci/actions/README.md 生成与复核路径，push.json、merged.json 及同名 YAML。docs/m4/ci/github_example.py 的 select、generate、read_push 和 read_filtered。docs/m4/evidence/M4-11.json 的 platform 含每次实际版本、作业、报告、旧树反应及引用差异。"
+    },
+    "limits": [
+      "实际平台只执行获准的私有 push 分支，合并条件仅离线复核。20 模块的受限检查器用于脱敏样例，通用接入用完整工具。",
+      "读取示例依赖受信查询。完整接口若未提供工作流 ID 无法按 ID 排异。实测连接器用固定 ID、工作流原文、精确提交和稳定作业代替猜测尝试号。旧状态重查不能续用历史时间。"
+    ]
+  },
+  "red": {
+    "task": "M4-11",
+    "phase": "red",
+    "revision": "049121406d6d76904e9f0b572fa6568cc1cbe2632278d70161d69067fd0c3b8a",
+    "at": "2026-12-27T17:41:45+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+    "test_file": "b5e1a28f9995a06a008368b5c74d850b0131563a2a457a45bdf1cb5457d0989f",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_checkout_supports_both_git_object_formats",
+          "ok"
+        ],
+        [
+          "test_T01_choose_accepted_side_on_merge_and_push_without_following_head",
+          "ok"
+        ],
+        [
+          "test_T01_reject_a_different_pull_request_base_repository",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_separate_conditional_samples_preserve_existing_jobs",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_an_invalid_or_unrelated_source_cannot_bind_a_valid_receiver_report",
+          "ok"
+        ],
+        [
+          "test_T03_filtered_connector_proof_needs_an_exact_query_and_stable_job",
+          "ok"
+        ],
+        [
+          "test_T03_match_run_attempt_and_job_and_preserve_platform_failures",
+          "ok"
+        ],
+        [
+          "test_T03_read_push_requires_one_run_and_job_and_verified_report",
+          "ok"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ],
+        [
+          "test_T03_reused_pages_must_not_mask_changed_api_data",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_keep_workflow_and_runtime_bindings_distinct",
+          "ok"
+        ],
+        [
+          "test_T04_no_writeback_and_no_green_reuse_for_a_new_commit",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "初次四个用例缺实现。纠正共享 fixture 和写回判据后重取红灯。追加来源不合法、检出失败及两次读取共用列表的反例。0491214 的 T03 有 12 次错误放行，原过程和真实环境故障另附。"
+  },
+  "prepared_at": "2026-12-27T17:20:01+08:00",
+  "tested_at": "2026-12-27T17:42:38+08:00",
+  "test_file": "b5e1a28f9995a06a008368b5c74d850b0131563a2a457a45bdf1cb5457d0989f",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T17:19:54+08:00",
+  "preparation": "M4-11-prepare",
+  "issues": [
+    "M4-I19",
+    "M4-I20",
+    "M4-I21",
+    "M4-I22"
+  ],
+  "evidence_files": [
+    "docs/m4/ci/actions/README.md",
+    "docs/m4/ci/github_example.py",
+    "docs/m4/ci/source_subset.py",
+    "docs/m4/ci/actions/push.yml",
+    "docs/m4/ci/actions/merged.yml",
+    "docs/m4/evidence/M4-11.json"
+  ]
+}

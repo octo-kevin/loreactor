@@ -1,0 +1,2960 @@
+{
+  "product": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+  "scope": "仅私有 octo-kevin/loreactor 独立测试分支。记录均为脱敏样例，无开发分支推送、正式配置修改或合并。",
+  "authorization": "允许在私有 octo-kevin/loreactor 的独立 codex/ 测试分支推送最小检查代码、脱敏样例和测试工作流并触发 Actions，不推送研发分支、不合并",
+  "workflow_id": 470130842,
+  "infra": {
+    "mode": "bootstrap",
+    "commit": "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b",
+    "run": {
+      "id": 52088656292,
+      "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52088656292/jobs",
+      "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52088656292/logs",
+      "workflow_id": 470130842
+    },
+    "job": {
+      "id": 161061929359,
+      "name": "knowledge",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 52088656292,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 2
+        },
+        {
+          "name": "Inspect received commit",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      ]
+    },
+    "cause": [
+      "2026-12-27T09:32:46.2567340Z   fetch-depth: 0",
+      "2026-12-27T09:32:50.3524835Z git version 2.56.1",
+      "2026-12-27T09:32:50.4099402Z [command]/usr/bin/git init $GITHUB_WORKSPACE",
+      "2026-12-27T09:32:51.1998410Z ##[error]fatal: mismatched algorithms: client sha1; server sha256",
+      "2026-12-27T09:32:51.2013549Z The process '/usr/bin/git' failed with exit code 128",
+      "2026-12-27T09:33:05.3683022Z ##[error]fatal: mismatched algorithms: client sha1; server sha256",
+      "2026-12-27T09:33:05.3706894Z The process '/usr/bin/git' failed with exit code 128",
+      "2026-12-27T09:33:15.5358997Z ##[error]fatal: mismatched algorithms: client sha1; server sha256",
+      "2026-12-27T09:33:15.6149836Z ##[error]The process '/usr/bin/git' failed with exit code 128",
+      "2026-12-27T09:33:15.7166604Z git version 2.56.1"
+    ],
+    "before": {
+      "refs": {
+        "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+        "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+      },
+      "current_time": "2026-12-27 09:32:20 UTC"
+    },
+    "after": {
+      "refs": {
+        "refs/heads/codex/20261227-test-loreactor-ci": "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b",
+        "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+        "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+      },
+      "current_time": "2026-12-27 09:33:49 UTC"
+    },
+    "times": [
+      {
+        "current_time": "2026-12-27 09:32:38 UTC",
+        "items": []
+      },
+      {
+        "current_time": "2026-12-27 09:32:54 UTC",
+        "items": [
+          {
+            "id": 52088656292,
+            "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+            "run_number": 1,
+            "status": "in_progress",
+            "conclusion": null,
+            "workflow_id": 470130842
+          }
+        ]
+      },
+      {
+        "current_time": "2026-12-27 09:33:22 UTC",
+        "items": [
+          {
+            "id": 52088656292,
+            "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+            "run_number": 1,
+            "status": "completed",
+            "conclusion": "failure",
+            "workflow_id": 470130842
+          }
+        ]
+      }
+    ],
+    "file": {
+      "match": true,
+      "path": ".github/workflows/loreactor-example.yml",
+      "commit": "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b",
+      "url": "https://github.com/octo-kevin/loreactor/blob/43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b/.github/workflows/loreactor-example.yml"
+    },
+    "report": null,
+    "meaning": "环境检出失败，未运行知识检查。保留在相同私有测试分支上，后续从该提交向前修订。"
+  },
+  "initial": {
+    "tool": "9bcadac1b5bcd93617340f2c3f376385f960adb1e9bb9c6481f8172bee8cad5c",
+    "version": "8a7192a052116a4742e79622044094aea6a8693fe5e0ffd33498142f2a7badc9",
+    "branch": "codex/20261227-test-loreactor-ci",
+    "repo": "octo-kevin/loreactor",
+    "workflow": ".github/workflows/loreactor-example.yml",
+    "workflow_digest": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0",
+    "created": "2026-12-27T17:39:23+08:00",
+    "checked_out": "2026-12-27T17:39:24+08:00",
+    "settings": {
+      "schema": "cross/1",
+      "repository": "octo-kevin/loreactor",
+      "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+      "checks": [
+        {
+          "name": "knowledge",
+          "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+          "max_age": 900
+        }
+      ]
+    }
+  },
+  "platform": [
+    {
+      "id": "good",
+      "sha": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+      "file": {
+        "match": true,
+        "path": ".github/workflows/loreactor-example.yml",
+        "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "url": "https://github.com/octo-kevin/loreactor/blob/17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace/.github/workflows/loreactor-example.yml"
+      },
+      "subject": {
+        "sha": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "url": "https://github.com/octo-kevin/loreactor/commit/17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "files": [
+          ".github/workflows/loreactor-example.yml"
+        ],
+        "time": "2026-12-27T09:39:13Z"
+      },
+      "history": [
+        {
+          "current_time": "2026-12-27 09:39:51 UTC",
+          "items": []
+        },
+        {
+          "current_time": "2026-12-27 09:39:58 UTC",
+          "items": [
+            {
+              "id": 52089443736,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 2,
+              "status": "in_progress",
+              "conclusion": null,
+              "workflow_id": 470130842
+            }
+          ]
+        },
+        {
+          "current_time": "2026-12-27 09:40:08 UTC",
+          "items": [
+            {
+              "id": 52089443736,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "workflow_id": 470130842
+            }
+          ]
+        },
+        {
+          "current_time": "2026-12-27 09:40:14 UTC",
+          "items": [
+            {
+              "id": 52089443736,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "workflow_id": 470130842
+            }
+          ]
+        }
+      ],
+      "before": {
+        "refs": {
+          "refs/heads/codex/20261227-test-loreactor-ci": "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b",
+          "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+          "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+        },
+        "current_time": "2026-12-27 09:39:38 UTC"
+      },
+      "after": {
+        "refs": {
+          "refs/heads/codex/20261227-test-loreactor-ci": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+          "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+        },
+        "current_time": "2026-12-27 09:40:23 UTC"
+      },
+      "at": {
+        "current_time": "2026-12-27 09:40:23 UTC"
+      },
+      "run": {
+        "id": 52089443736,
+        "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 2,
+        "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089443736/jobs",
+        "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089443736/logs",
+        "workflow_id": 470130842
+      },
+      "job": {
+        "id": 161064513082,
+        "name": "knowledge",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52089443736,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Inspect received commit",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      "reread": {
+        "runs": [
+          {
+            "id": 52089443736,
+            "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 2,
+            "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089443736/jobs",
+            "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089443736/logs",
+            "workflow_id": 470130842
+          }
+        ],
+        "jobs": [
+          {
+            "id": 161064513082,
+            "name": "knowledge",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 52089443736,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Inspect received commit",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              }
+            ]
+          }
+        ]
+      },
+      "pushed": {
+        "current_time": "2026-12-27 09:39:50 UTC",
+        "mode": "good",
+        "sha": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "name": "codex/20261227-test-loreactor-ci"
+      },
+      "raw_report_at": "2026-12-27T09:40:00.2730524Z",
+      "local": {
+        "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "exit": 0,
+        "action": {
+          "repository": {
+            "full_name": "octo-kevin/loreactor"
+          },
+          "ref": "refs/heads/codex/20261227-test-loreactor-ci",
+          "after": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "before": "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b",
+          "deleted": false
+        },
+        "before": {
+          "status": "",
+          "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "tree": "d4cf36abc22937530031ebf0b79558d15298a213e40b199b78cb04f4b1127e66",
+          "refs": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c refs/heads/codex/20261227-test-loreactor-ci\n43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b refs/remotes/origin/codex/20261227-test-loreactor-ci",
+          "files": "e44d4db6dff5b0f2e8209772a6398fc34d7d8327d4f35b5ad257039721a927ba",
+          "index": "f5398354a9c89f1404b321f892fb858b70425d4a85802df5194329f77d622290"
+        },
+        "unchanged": true,
+        "byte_equal": true,
+        "stdout_sha256": "27b0aa19636f1adf4e904ca6c489615d7d6273f6fb08193640216d1ff96ee1bc",
+        "digest": "1ca7d9b8cd142690ab1c1a094853e1c73c802d364bf4c0aaca760981bfe13466"
+      },
+      "adapter": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "queries": [
+        {
+          "es": [
+            [
+              "workflow",
+              "octo-kevin/loreactor",
+              ".github/workflows/loreactor-example.yml",
+              "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace"
+            ],
+            [
+              "runs",
+              "octo-kevin/loreactor",
+              "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+              "push"
+            ]
+          ],
+          "result": {
+            "schema": "observations/1",
+            "runs": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "run": "unknown",
+                "observed_at": "2026-12-27T09:39:51+00:00",
+                "status": "unavailable"
+              }
+            ]
+          },
+          "queried_at": "2026-12-27 09:39:51 UTC"
+        },
+        {
+          "es": [
+            [
+              "workflow",
+              "octo-kevin/loreactor",
+              ".github/workflows/loreactor-example.yml",
+              "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace"
+            ],
+            [
+              "runs",
+              "octo-kevin/loreactor",
+              "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+              "push"
+            ]
+          ],
+          "result": {
+            "schema": "observations/1",
+            "runs": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "run": "52089443736",
+                "observed_at": "2026-12-27T09:39:58+00:00",
+                "status": "pending",
+                "location": "https://github.com/octo-kevin/loreactor/actions/runs/52089443736"
+              }
+            ]
+          },
+          "queried_at": "2026-12-27 09:39:58 UTC"
+        }
+      ],
+      "observations": [
+        {
+          "work": "first",
+          "version": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "unavailable",
+                "reason": "CHECK_UNAVAILABLE",
+                "run": "unknown",
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "first",
+          "version": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "pending",
+                "reason": "CHECK_PENDING",
+                "run": "52089443736",
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "first",
+          "version": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "passed",
+                "reason": "CHECK_PASSED",
+                "run": "52089443736/job/161064513082",
+                "verified": true,
+                "problems": [],
+                "independent": false,
+                "accepted": true
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        }
+      ],
+      "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+      "approach": "native connector precise push + matching workflow + stable job",
+      "now": "2026-12-27T17:43:26+08:00",
+      "observation": {
+        "repository": "octo-kevin/loreactor",
+        "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+        "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "name": "knowledge",
+        "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+        "run": "52089443736/job/161064513082",
+        "observed_at": "2026-12-27T09:40:23+00:00",
+        "status": "passed",
+        "location": "https://github.com/octo-kevin/loreactor/actions/runs/52089443736/job/161064513082",
+        "report": {
+          "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "digest": "1ca7d9b8cd142690ab1c1a094853e1c73c802d364bf4c0aaca760981bfe13466",
+          "name": "knowledge",
+          "policy": {
+            "base": null,
+            "intake": "check/3",
+            "schema": "ci/1",
+            "tree": "tree-check/2",
+            "watch": [
+              "docs"
+            ]
+          },
+          "problems": [],
+          "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+          "repository": "octo-kevin/loreactor",
+          "reproduce": [
+            "python3",
+            "-P",
+            "-B",
+            "-S",
+            "-m",
+            "loreactor.ci",
+            "--repository",
+            "octo-kevin/loreactor",
+            "--commit",
+            "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "--name",
+            "knowledge",
+            "--watch=docs"
+          ],
+          "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+          "schema": "ci/1",
+          "scope": "*",
+          "status": "passed",
+          "tree_check": {
+            "base": null,
+            "operations": 1,
+            "parents": [
+              "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b"
+            ],
+            "passed": true,
+            "problems": [],
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "rule": "tree-check/2",
+            "tree": "d4cf36abc22937530031ebf0b79558d15298a213e40b199b78cb04f4b1127e66",
+            "watch": [
+              "docs"
+            ]
+          }
+        }
+      },
+      "api": [
+        [
+          "workflow",
+          "octo-kevin/loreactor",
+          ".github/workflows/loreactor-example.yml",
+          "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace"
+        ],
+        [
+          "runs",
+          "octo-kevin/loreactor",
+          "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "push"
+        ],
+        [
+          "jobs",
+          "octo-kevin/loreactor",
+          52089443736
+        ],
+        [
+          "logs",
+          "octo-kevin/loreactor",
+          161064513082
+        ],
+        [
+          "jobs",
+          "octo-kevin/loreactor",
+          52089443736
+        ],
+        [
+          "runs",
+          "octo-kevin/loreactor",
+          "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "push"
+        ]
+      ],
+      "local_equal": true,
+      "sha256_output": "27b0aa19636f1adf4e904ca6c489615d7d6273f6fb08193640216d1ff96ee1bc"
+    },
+    {
+      "id": "bad",
+      "sha": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+      "file": {
+        "match": true,
+        "path": ".github/workflows/loreactor-example.yml",
+        "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "url": "https://github.com/octo-kevin/loreactor/blob/ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c/.github/workflows/loreactor-example.yml"
+      },
+      "subject": {
+        "sha": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "url": "https://github.com/octo-kevin/loreactor/commit/ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "files": [
+          ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21-0000.jsonl",
+          ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21.json",
+          "docs/orphan.md"
+        ],
+        "time": "2026-12-27T09:39:17Z"
+      },
+      "history": [
+        {
+          "current_time": "2026-12-27 09:41:21 UTC",
+          "items": []
+        },
+        {
+          "current_time": "2026-12-27 09:41:25 UTC",
+          "items": []
+        },
+        {
+          "current_time": "2026-12-27 09:41:32 UTC",
+          "items": [
+            {
+              "id": 52089616573,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 3,
+              "status": "completed",
+              "conclusion": "failure",
+              "workflow_id": 470130842
+            }
+          ]
+        },
+        {
+          "current_time": "2026-12-27 09:41:38 UTC",
+          "items": [
+            {
+              "id": 52089616573,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 3,
+              "status": "completed",
+              "conclusion": "failure",
+              "workflow_id": 470130842
+            }
+          ]
+        }
+      ],
+      "before": {
+        "refs": {
+          "refs/heads/codex/20261227-test-loreactor-ci": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+          "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+        },
+        "current_time": "2026-12-27 09:41:08 UTC"
+      },
+      "after": {
+        "refs": {
+          "refs/heads/codex/20261227-test-loreactor-ci": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+          "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+        },
+        "current_time": "2026-12-27 09:41:50 UTC"
+      },
+      "at": {
+        "current_time": "2026-12-27 09:41:51 UTC"
+      },
+      "run": {
+        "id": 52089616573,
+        "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_number": 3,
+        "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089616573/jobs",
+        "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089616573/logs",
+        "workflow_id": 470130842
+      },
+      "job": {
+        "id": 161065059396,
+        "name": "knowledge",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 52089616573,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Inspect received commit",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      "reread": {
+        "runs": [
+          {
+            "id": 52089616573,
+            "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_number": 3,
+            "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089616573/jobs",
+            "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089616573/logs",
+            "workflow_id": 470130842
+          }
+        ],
+        "jobs": [
+          {
+            "id": 161065059396,
+            "name": "knowledge",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 52089616573,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Inspect received commit",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 3
+              },
+              {
+                "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              }
+            ]
+          }
+        ]
+      },
+      "pushed": {
+        "current_time": "2026-12-27 09:41:19 UTC",
+        "mode": "bad",
+        "sha": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "name": "codex/20261227-test-loreactor-ci"
+      },
+      "raw_report_at": "2026-12-27T09:41:28.9400280Z",
+      "local": {
+        "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "exit": 1,
+        "action": {
+          "repository": {
+            "full_name": "octo-kevin/loreactor"
+          },
+          "ref": "refs/heads/codex/20261227-test-loreactor-ci",
+          "after": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "before": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "deleted": false
+        },
+        "before": {
+          "status": "",
+          "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "tree": "684902bcfda22db25b892760bda1e5044de3c8f4f7b1ee0598f8d0d9e243ab46",
+          "refs": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c refs/heads/codex/20261227-test-loreactor-ci\n43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b refs/remotes/origin/codex/20261227-test-loreactor-ci",
+          "files": "6e11a38a6d545d803e63768e8b3814854905cda7484f09b14a20f744dd86a8ad",
+          "index": "505f367054ca78e3afe9aef09a851e26608e657fecf8dadcac095ef131261033"
+        },
+        "unchanged": true,
+        "byte_equal": true,
+        "stdout_sha256": "a63babe66a90b7673b81c0dc55102d991cd2ac8597121dce8c980f4803c626fd",
+        "digest": "bfbd100c82d575e3e3ea54e913f9d459762e9a343a1f9264e5a0f443bc9a5bbf"
+      },
+      "adapter": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "queries": [
+        {
+          "es": [
+            [
+              "workflow",
+              "octo-kevin/loreactor",
+              ".github/workflows/loreactor-example.yml",
+              "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c"
+            ],
+            [
+              "runs",
+              "octo-kevin/loreactor",
+              "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+              "push"
+            ]
+          ],
+          "result": {
+            "schema": "observations/1",
+            "runs": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "run": "unknown",
+                "observed_at": "2026-12-27T09:41:21+00:00",
+                "status": "unavailable"
+              }
+            ]
+          },
+          "queried_at": "2026-12-27 09:41:21 UTC"
+        },
+        {
+          "es": [
+            [
+              "workflow",
+              "octo-kevin/loreactor",
+              ".github/workflows/loreactor-example.yml",
+              "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c"
+            ],
+            [
+              "runs",
+              "octo-kevin/loreactor",
+              "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+              "push"
+            ]
+          ],
+          "result": {
+            "schema": "observations/1",
+            "runs": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "run": "unknown",
+                "observed_at": "2026-12-27T09:41:25+00:00",
+                "status": "unavailable"
+              }
+            ]
+          },
+          "queried_at": "2026-12-27 09:41:25 UTC"
+        }
+      ],
+      "observations": [
+        {
+          "work": "problem",
+          "version": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "unavailable",
+                "reason": "CHECK_UNAVAILABLE",
+                "run": "unknown",
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "NO_EFFECTIVE_VALUE",
+            "DISPUTE",
+            "PARENT_RESTRICTION",
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "problem",
+          "version": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "unavailable",
+                "reason": "CHECK_UNAVAILABLE",
+                "run": "unknown",
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "NO_EFFECTIVE_VALUE",
+            "DISPUTE",
+            "PARENT_RESTRICTION",
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "problem",
+          "version": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "failed",
+                "reason": "CHECK_FAILED",
+                "run": "52089616573/job/161065059396",
+                "verified": true,
+                "problems": [
+                  {
+                    "code": "DISPUTE",
+                    "scope": "web",
+                    "id": "S1",
+                    "target": "limit"
+                  },
+                  {
+                    "code": "UNREVIEWED_MATERIAL",
+                    "scope": "*"
+                  }
+                ],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "NO_EFFECTIVE_VALUE",
+            "DISPUTE",
+            "PARENT_RESTRICTION",
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        }
+      ],
+      "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+      "approach": "native connector precise push + matching workflow + stable job",
+      "now": "2026-12-27T17:43:31+08:00",
+      "observation": {
+        "repository": "octo-kevin/loreactor",
+        "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+        "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "name": "knowledge",
+        "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+        "run": "52089616573/job/161065059396",
+        "observed_at": "2026-12-27T09:41:51+00:00",
+        "status": "failed",
+        "location": "https://github.com/octo-kevin/loreactor/actions/runs/52089616573/job/161065059396",
+        "report": {
+          "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "digest": "bfbd100c82d575e3e3ea54e913f9d459762e9a343a1f9264e5a0f443bc9a5bbf",
+          "name": "knowledge",
+          "policy": {
+            "base": null,
+            "intake": "check/3",
+            "schema": "ci/1",
+            "tree": "tree-check/2",
+            "watch": [
+              "docs"
+            ]
+          },
+          "problems": [
+            {
+              "code": "DISPUTE",
+              "id": "S1",
+              "locations": [
+                {
+                  "batch": "d63e7ca6e43b4478bfde11a02d5f0f21",
+                  "file": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21-0000.jsonl",
+                  "line": 2,
+                  "manifest": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21.json",
+                  "op": "three"
+                },
+                {
+                  "batch": "d63e7ca6e43b4478bfde11a02d5f0f21",
+                  "file": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21-0000.jsonl",
+                  "line": 1,
+                  "manifest": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21.json",
+                  "op": "two"
+                }
+              ],
+              "ops": [
+                "three",
+                "two"
+              ],
+              "reason": "competing",
+              "scope": "web",
+              "target": "limit"
+            },
+            {
+              "code": "UNREVIEWED_MATERIAL",
+              "fragments": [
+                "696f615aebfda8c861bd6b95fd05389583217768d9243953b5d3b0d25cab7486",
+                "7e649f80ac87dc52fae5a2b8c08d59590d4b3fa16735c54e07b40fa589ade43e"
+              ],
+              "key": "14fc9a9ae5bd60b65ba64a3bac5072a1ca7933a86059c0577756bcef729d423d",
+              "locations": [],
+              "missing": [
+                "capture",
+                "analysis",
+                "review"
+              ],
+              "ops": [],
+              "path": "docs/orphan.md",
+              "scope": "*"
+            }
+          ],
+          "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+          "repository": "octo-kevin/loreactor",
+          "reproduce": [
+            "python3",
+            "-P",
+            "-B",
+            "-S",
+            "-m",
+            "loreactor.ci",
+            "--repository",
+            "octo-kevin/loreactor",
+            "--commit",
+            "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "--name",
+            "knowledge",
+            "--watch=docs"
+          ],
+          "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+          "schema": "ci/1",
+          "scope": "*",
+          "status": "failed",
+          "tree_check": {
+            "base": null,
+            "operations": 3,
+            "parents": [
+              "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace"
+            ],
+            "passed": false,
+            "problems": [
+              {
+                "code": "DISPUTE",
+                "id": "S1",
+                "locations": [
+                  {
+                    "batch": "d63e7ca6e43b4478bfde11a02d5f0f21",
+                    "file": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21-0000.jsonl",
+                    "line": 2,
+                    "manifest": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21.json",
+                    "op": "three"
+                  },
+                  {
+                    "batch": "d63e7ca6e43b4478bfde11a02d5f0f21",
+                    "file": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21-0000.jsonl",
+                    "line": 1,
+                    "manifest": ".loreactor/records/d6/d63e7ca6e43b4478bfde11a02d5f0f21.json",
+                    "op": "two"
+                  }
+                ],
+                "ops": [
+                  "three",
+                  "two"
+                ],
+                "reason": "competing",
+                "scope": "web",
+                "target": "limit"
+              },
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "fragments": [
+                  "696f615aebfda8c861bd6b95fd05389583217768d9243953b5d3b0d25cab7486",
+                  "7e649f80ac87dc52fae5a2b8c08d59590d4b3fa16735c54e07b40fa589ade43e"
+                ],
+                "key": "14fc9a9ae5bd60b65ba64a3bac5072a1ca7933a86059c0577756bcef729d423d",
+                "locations": [],
+                "missing": [
+                  "capture",
+                  "analysis",
+                  "review"
+                ],
+                "ops": [],
+                "path": "docs/orphan.md",
+                "scope": "*"
+              }
+            ],
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "rule": "tree-check/2",
+            "tree": "684902bcfda22db25b892760bda1e5044de3c8f4f7b1ee0598f8d0d9e243ab46",
+            "watch": [
+              "docs"
+            ]
+          }
+        }
+      },
+      "api": [
+        [
+          "workflow",
+          "octo-kevin/loreactor",
+          ".github/workflows/loreactor-example.yml",
+          "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c"
+        ],
+        [
+          "runs",
+          "octo-kevin/loreactor",
+          "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "push"
+        ],
+        [
+          "jobs",
+          "octo-kevin/loreactor",
+          52089616573
+        ],
+        [
+          "logs",
+          "octo-kevin/loreactor",
+          161065059396
+        ],
+        [
+          "jobs",
+          "octo-kevin/loreactor",
+          52089616573
+        ],
+        [
+          "runs",
+          "octo-kevin/loreactor",
+          "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "push"
+        ]
+      ],
+      "local_equal": true,
+      "sha256_output": "a63babe66a90b7673b81c0dc55102d991cd2ac8597121dce8c980f4803c626fd"
+    },
+    {
+      "id": "fixed",
+      "sha": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+      "file": {
+        "match": true,
+        "path": ".github/workflows/loreactor-example.yml",
+        "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "url": "https://github.com/octo-kevin/loreactor/blob/1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c/.github/workflows/loreactor-example.yml"
+      },
+      "subject": {
+        "sha": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "url": "https://github.com/octo-kevin/loreactor/commit/1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "files": [
+          ".loreactor/records/91/915eef6d560a41ec8e46fa03d91f5b7e-0000.jsonl",
+          ".loreactor/records/91/915eef6d560a41ec8e46fa03d91f5b7e.json",
+          "docs/orphan.md"
+        ],
+        "time": "2026-12-27T09:39:22Z"
+      },
+      "history": [
+        {
+          "current_time": "2026-12-27 09:42:48 UTC",
+          "items": []
+        },
+        {
+          "current_time": "2026-12-27 09:42:51 UTC",
+          "items": [
+            {
+              "id": 52089777202,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 4,
+              "status": "in_progress",
+              "conclusion": null,
+              "workflow_id": 470130842
+            }
+          ]
+        },
+        {
+          "current_time": "2026-12-27 09:43:02 UTC",
+          "items": [
+            {
+              "id": 52089777202,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "workflow_id": 470130842
+            }
+          ]
+        },
+        {
+          "current_time": "2026-12-27 09:43:07 UTC",
+          "items": [
+            {
+              "id": 52089777202,
+              "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+              "run_number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "workflow_id": 470130842
+            }
+          ]
+        }
+      ],
+      "before": {
+        "refs": {
+          "refs/heads/codex/20261227-test-loreactor-ci": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+          "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+        },
+        "current_time": "2026-12-27 09:42:32 UTC"
+      },
+      "after": {
+        "refs": {
+          "refs/heads/codex/20261227-test-loreactor-ci": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "refs/heads/develop": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+          "refs/heads/main": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef"
+        },
+        "current_time": "2026-12-27 09:43:20 UTC"
+      },
+      "at": {
+        "current_time": "2026-12-27 09:43:20 UTC"
+      },
+      "run": {
+        "id": 52089777202,
+        "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 4,
+        "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089777202/jobs",
+        "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089777202/logs",
+        "workflow_id": 470130842
+      },
+      "job": {
+        "id": 161065580324,
+        "name": "knowledge",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52089777202,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Inspect received commit",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          }
+        ]
+      },
+      "reread": {
+        "runs": [
+          {
+            "id": 52089777202,
+            "name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+            "status": "completed",
+            "conclusion": "success",
+            "run_number": 4,
+            "jobs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089777202/jobs",
+            "logs_url": "https://api.github.com/repos/octo-kevin/loreactor/actions/runs/52089777202/logs",
+            "workflow_id": 470130842
+          }
+        ],
+        "jobs": [
+          {
+            "id": 161065580324,
+            "name": "knowledge",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 52089777202,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Inspect received commit",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Post Run actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              }
+            ]
+          }
+        ]
+      },
+      "pushed": {
+        "current_time": "2026-12-27 09:42:46 UTC",
+        "mode": "fixed",
+        "sha": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "name": "codex/20261227-test-loreactor-ci"
+      },
+      "raw_report_at": "2026-12-27T09:42:56.0020359Z",
+      "local": {
+        "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "exit": 0,
+        "action": {
+          "repository": {
+            "full_name": "octo-kevin/loreactor"
+          },
+          "ref": "refs/heads/codex/20261227-test-loreactor-ci",
+          "after": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "before": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "deleted": false
+        },
+        "before": {
+          "status": "",
+          "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "tree": "d00686ec09e674405f49e2aaa05a15af83b783cea9694a009c32878389b28166",
+          "refs": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c refs/heads/codex/20261227-test-loreactor-ci\n43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b refs/remotes/origin/codex/20261227-test-loreactor-ci",
+          "files": "4ea5cb194946bdef212f99efa560847841a70f6a30d3033b9b41a29059507088",
+          "index": "626aa0e0e0a134cf238889677c17421239e3de8297a6ee77d07f1840b52f04eb"
+        },
+        "unchanged": true,
+        "byte_equal": true,
+        "stdout_sha256": "36c2a794489bde3b7b8dc9c8ff01ec07d472db07f44296a0fe9f36f949db5687",
+        "digest": "342617dc0fc175bf8707f48214c175725b9929cf0d1d93a950607c1ffcbdf9b1"
+      },
+      "adapter": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "queries": [
+        {
+          "es": [
+            [
+              "workflow",
+              "octo-kevin/loreactor",
+              ".github/workflows/loreactor-example.yml",
+              "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+            ],
+            [
+              "runs",
+              "octo-kevin/loreactor",
+              "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+              "push"
+            ]
+          ],
+          "result": {
+            "schema": "observations/1",
+            "runs": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "run": "unknown",
+                "observed_at": "2026-12-27T09:42:48+00:00",
+                "status": "unavailable"
+              }
+            ]
+          },
+          "queried_at": "2026-12-27 09:42:48 UTC"
+        },
+        {
+          "es": [
+            [
+              "workflow",
+              "octo-kevin/loreactor",
+              ".github/workflows/loreactor-example.yml",
+              "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+            ],
+            [
+              "runs",
+              "octo-kevin/loreactor",
+              "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+              "push"
+            ]
+          ],
+          "result": {
+            "schema": "observations/1",
+            "runs": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "run": "52089777202",
+                "observed_at": "2026-12-27T09:42:51+00:00",
+                "status": "pending",
+                "location": "https://github.com/octo-kevin/loreactor/actions/runs/52089777202"
+              }
+            ]
+          },
+          "queried_at": "2026-12-27 09:42:51 UTC"
+        }
+      ],
+      "observations": [
+        {
+          "work": "final",
+          "version": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "unavailable",
+                "reason": "CHECK_UNAVAILABLE",
+                "run": "unknown",
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "final",
+          "version": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "pending",
+                "reason": "CHECK_PENDING",
+                "run": "52089777202",
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "final",
+          "version": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "passed",
+                "reason": "CHECK_PASSED",
+                "run": "52089777202/job/161065580324",
+                "verified": true,
+                "problems": [],
+                "independent": false,
+                "accepted": true
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "problem",
+          "version": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "mismatch",
+                "reason": "CHECK_MISMATCH",
+                "run": null,
+                "verified": false,
+                "problems": [],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "NO_EFFECTIVE_VALUE",
+            "DISPUTE",
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "first",
+          "version": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "passed",
+                "reason": "CHECK_PASSED",
+                "run": "52089443736/job/161064513082",
+                "verified": true,
+                "problems": [],
+                "independent": false,
+                "accepted": true
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "problem",
+          "version": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "failed",
+                "reason": "CHECK_FAILED",
+                "run": "52089616573/job/161065059396",
+                "verified": true,
+                "problems": [
+                  {
+                    "code": "DISPUTE",
+                    "scope": "web",
+                    "id": "S1",
+                    "target": "limit"
+                  },
+                  {
+                    "code": "UNREVIEWED_MATERIAL",
+                    "scope": "*"
+                  }
+                ],
+                "independent": false,
+                "accepted": false
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": false,
+            "accept": false,
+            "publish": false
+          },
+          "reasons": [
+            "NO_EFFECTIVE_VALUE",
+            "DISPUTE",
+            "CHECK_NOT_PASSED"
+          ],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "work": "final",
+          "version": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "inspection": {
+            "schema": "cross/1",
+            "local": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "checks": [
+              {
+                "repository": "octo-kevin/loreactor",
+                "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+                "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+                "name": "knowledge",
+                "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+                "status": "passed",
+                "reason": "CHECK_PASSED",
+                "run": "52089777202/job/161065580324",
+                "verified": true,
+                "problems": [],
+                "independent": false,
+                "accepted": true
+              }
+            ],
+            "required": true,
+            "parent": "refs/remotes/verification/codex/20261227-test-loreactor-ci",
+            "repository": "octo-kevin/loreactor",
+            "config": "9a27224fbf646ef2edf9f7aa75f709e2e6b72b437f1533d9211b229b4fc25370",
+            "tip": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "affected": [
+              {
+                "id": "S1",
+                "scope": "web"
+              }
+            ]
+          },
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "unchanged": true,
+          "checked_actions": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        }
+      ],
+      "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+      "approach": "native connector precise push + matching workflow + stable job",
+      "now": "2026-12-27T17:43:35+08:00",
+      "observation": {
+        "repository": "octo-kevin/loreactor",
+        "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+        "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "name": "knowledge",
+        "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+        "run": "52089777202/job/161065580324",
+        "observed_at": "2026-12-27T09:43:20+00:00",
+        "status": "passed",
+        "location": "https://github.com/octo-kevin/loreactor/actions/runs/52089777202/job/161065580324",
+        "report": {
+          "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "digest": "342617dc0fc175bf8707f48214c175725b9929cf0d1d93a950607c1ffcbdf9b1",
+          "name": "knowledge",
+          "policy": {
+            "base": null,
+            "intake": "check/3",
+            "schema": "ci/1",
+            "tree": "tree-check/2",
+            "watch": [
+              "docs"
+            ]
+          },
+          "problems": [],
+          "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+          "repository": "octo-kevin/loreactor",
+          "reproduce": [
+            "python3",
+            "-P",
+            "-B",
+            "-S",
+            "-m",
+            "loreactor.ci",
+            "--repository",
+            "octo-kevin/loreactor",
+            "--commit",
+            "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+            "--name",
+            "knowledge",
+            "--watch=docs"
+          ],
+          "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+          "schema": "ci/1",
+          "scope": "*",
+          "status": "passed",
+          "tree_check": {
+            "base": null,
+            "operations": 4,
+            "parents": [
+              "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c"
+            ],
+            "passed": true,
+            "problems": [],
+            "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+            "rule": "tree-check/2",
+            "tree": "d00686ec09e674405f49e2aaa05a15af83b783cea9694a009c32878389b28166",
+            "watch": [
+              "docs"
+            ]
+          }
+        }
+      },
+      "api": [
+        [
+          "workflow",
+          "octo-kevin/loreactor",
+          ".github/workflows/loreactor-example.yml",
+          "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        [
+          "runs",
+          "octo-kevin/loreactor",
+          "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "push"
+        ],
+        [
+          "jobs",
+          "octo-kevin/loreactor",
+          52089777202
+        ],
+        [
+          "logs",
+          "octo-kevin/loreactor",
+          161065580324
+        ],
+        [
+          "jobs",
+          "octo-kevin/loreactor",
+          52089777202
+        ],
+        [
+          "runs",
+          "octo-kevin/loreactor",
+          "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "push"
+        ]
+      ],
+      "local_equal": true,
+      "sha256_output": "36c2a794489bde3b7b8dc9c8ff01ec07d472db07f44296a0fe9f36f949db5687"
+    }
+  ],
+  "checks": "三份副本先行检出。每次以真实查询时间、事件提交、同版配置、日志对应报告及查询前后双份运行与作业作对照。c90f193 重读归档观察，未刷新读取时间。保留 13 组状态和 39 项受限动作实测。只记录业务报告和脱敏步骤。",
+  "prior": {
+    "first": {
+      "red": {
+        "task": "M4-11",
+        "phase": "red",
+        "revision": "8ae589e1f051f51bde8af2bd59adc9827e8538f8fe386e0d8555c97f6b61944c",
+        "at": "2026-12-27T17:23:01+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "test_file": "99b3c94f7918d80c936099203de8d8cda403dad618bd895eac655deb645c4c86",
+        "exit": 1,
+        "results": {
+          "T01": [
+            [
+              "test_T01_choose_accepted_side_on_merge_and_push_without_following_head",
+              "FAIL"
+            ]
+          ],
+          "T02": [
+            [
+              "test_T02_separate_conditional_samples_preserve_existing_jobs",
+              "FAIL"
+            ]
+          ],
+          "T03": [
+            [
+              "test_T03_match_run_attempt_and_job_and_preserve_platform_failures",
+              "FAIL"
+            ]
+          ],
+          "T04": [
+            [
+              "test_T04_no_writeback_and_no_green_reuse_for_a_new_commit",
+              "FAIL"
+            ]
+          ]
+        }
+      },
+      "receipt": {
+        "expect": "a98eb3eeedc51e40f2039171508341155c14f37dec7a33657144818da3abdf63",
+        "op": "M4-11-red-8ae589e1f051",
+        "preparation": "M4-11-prepare",
+        "phase": "red",
+        "revision": "8ae589e1f051f51bde8af2bd59adc9827e8538f8fe386e0d8555c97f6b61944c",
+        "at": "2026-12-27T17:23:01+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 1,
+        "tests": {
+          "T01": "fail",
+          "T02": "fail",
+          "T03": "fail",
+          "T04": "fail"
+        },
+        "attachment": "M4-11-red-8ae589e1f051-file",
+        "observed": "AssertionError: missing implementation: docs.m4.ci.github_example",
+        "status": "RED",
+        "previous": null,
+        "red": "M4-11-red-8ae589e1f051",
+        "task": "M4-11"
+      },
+      "issue": "首次试跑时两项目共享 jobs 映射，前一负例污染后一项目。权限断言误把临时工具副本的 write_bytes 判成仓库回写。试跑无绿灯。拆开输入并检查实际权限、Git 写回指令和运行后仓库状态。"
+    },
+    "before-fix": {
+      "red": {
+        "expect": "12676134834951c0621c7a13cb172d442aac4c8195c8e77f8d71269fb7e01cd3",
+        "op": "M4-11-red-a0114b23cac0",
+        "preparation": "M4-11-prepare",
+        "phase": "red",
+        "revision": "a0114b23cac03171a7edc2dd1996703b5a6f1d9c4e7dd27a0e9935193803d1d3",
+        "at": "2026-12-27T17:26:27+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 1,
+        "tests": {
+          "T01": "fail",
+          "T02": "fail",
+          "T03": "fail",
+          "T04": "fail"
+        },
+        "attachment": "M4-11-red-a0114b23cac0-file",
+        "observed": "AssertionError: missing implementation: docs.m4.ci.github_example",
+        "status": "RED",
+        "previous": "M4-11-red-8ae589e1f051",
+        "red": "M4-11-red-a0114b23cac0",
+        "task": "M4-11"
+      },
+      "green": {
+        "expect": "9a5d0570b7257859aba4396a504b369d2661fd52d7a99c3a8bd3f1b5cc0e9e40",
+        "op": "M4-11-green-b3cded3fa88c",
+        "preparation": "M4-11-prepare",
+        "phase": "green",
+        "revision": "b3cded3fa88c5450c250b6fe5efc0163996939e06e73d93b3cf840c4a1207097",
+        "at": "2026-12-27T17:27:28+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 0,
+        "tests": {
+          "T01": "pass",
+          "T02": "pass",
+          "T03": "pass",
+          "T04": "pass"
+        },
+        "attachment": "M4-11-green-b3cded3fa88c-file",
+        "observed": "Ran 5 tests in 1.276s  OK",
+        "status": "GREEN",
+        "previous": "M4-11-red-a0114b23cac0",
+        "red": "M4-11-red-a0114b23cac0",
+        "task": "M4-11"
+      }
+    },
+    "before-checkout": {
+      "red": {
+        "expect": "cd4bcf7cc33c7083f7be759c9b31f2c449d3b615cf8fe1a7ea54bdb248473d17",
+        "op": "M4-11-red-0dddf4906dfa",
+        "preparation": "M4-11-prepare",
+        "phase": "red",
+        "revision": "0dddf4906dfaca57e9952776a63c4fd7c105b65b1cf58893d94c7fc3b2b8ae13",
+        "at": "2026-12-27T17:29:45+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 1,
+        "tests": {
+          "T01": "fail",
+          "T02": "pass",
+          "T03": "fail",
+          "T04": "fail"
+        },
+        "attachment": "M4-11-red-0dddf4906dfa-file",
+        "observed": "AssertionError: LoreactorError not raised / AssertionError: 'passed' != 'unavailable' / AssertionError: 'Loreactor isolated check' == 'Loreactor isolated check'",
+        "status": "RED",
+        "previous": "M4-11-green-b3cded3fa88c",
+        "red": "M4-11-red-0dddf4906dfa",
+        "task": "M4-11"
+      },
+      "green": {
+        "expect": "28c4b07513d7b62c0f2bb03cea05ac8fbe5e469e9a8374807580cdbcc7d3d10a",
+        "op": "M4-11-green-bdbc02925ede",
+        "preparation": "M4-11-prepare",
+        "phase": "green",
+        "revision": "bdbc02925ede69163168f105831e3b494853ad9e5dd3dcb1d9b29b8cb05e805b",
+        "at": "2026-12-27T17:30:49+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 0,
+        "tests": {
+          "T01": "pass",
+          "T02": "pass",
+          "T03": "pass",
+          "T04": "pass"
+        },
+        "attachment": "M4-11-green-bdbc02925ede-file",
+        "observed": "Ran 8 tests in 1.893s  OK",
+        "status": "GREEN",
+        "previous": "M4-11-red-0dddf4906dfa",
+        "red": "M4-11-red-0dddf4906dfa",
+        "task": "M4-11"
+      }
+    },
+    "priorlight": {
+      "red": {
+        "expect": "c69a360991f29fa3297e936dacd990476981fc108a5c6dbcabd698c85cc67bc7",
+        "op": "M4-11-red-6aa5bffc4d4d",
+        "preparation": "M4-11-prepare",
+        "phase": "red",
+        "revision": "6aa5bffc4d4db4d0c79e2b56435ef96b6345fe0a7285586a716729cc6b55bb43",
+        "at": "2026-12-27T17:35:55+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 1,
+        "tests": {
+          "T01": "fail",
+          "T02": "pass",
+          "T03": "fail",
+          "T04": "pass"
+        },
+        "attachment": "M4-11-red-6aa5bffc4d4d-file",
+        "observed": "AssertionError: 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' != 'actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10' / AssertionError: False is not true",
+        "status": "RED",
+        "previous": "M4-11-green-bdbc02925ede",
+        "red": "M4-11-red-6aa5bffc4d4d",
+        "task": "M4-11"
+      },
+      "green": {
+        "expect": "f4ed5edc543ef3502dc3cdbde377403992df70b58b9fa4b9a448caafef832a59",
+        "op": "M4-11-green-8a7192a05211",
+        "preparation": "M4-11-prepare",
+        "phase": "green",
+        "revision": "8a7192a052116a4742e79622044094aea6a8693fe5e0ffd33498142f2a7badc9",
+        "at": "2026-12-27T17:38:45+08:00",
+        "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+        "exit": 0,
+        "tests": {
+          "T01": "pass",
+          "T02": "pass",
+          "T03": "pass",
+          "T04": "pass"
+        },
+        "attachment": "M4-11-green-8a7192a05211-file",
+        "observed": "Ran 10 tests in 2.258s  OK",
+        "status": "GREEN",
+        "previous": "M4-11-red-6aa5bffc4d4d",
+        "red": "M4-11-red-6aa5bffc4d4d",
+        "task": "M4-11"
+      }
+    }
+  },
+  "independent": {
+    "location": "$BATCH/event411",
+    "scope": "独立离线复核。运行号均为样例，与上方 platform 单列。",
+    "initial": {
+      "task": "M4-11",
+      "verdict": "offline_passed",
+      "github_remote_run": false,
+      "original": {
+        "subject": "b3cded3fa88c5450c250b6fe5efc0163996939e06e73d93b3cf840c4a1207097",
+        "assertions": 380,
+        "passed": 374,
+        "observational_count": 21,
+        "evidence_sha256": "7dab6049e8b7a777d3f0c34aa75d15a4c11f990cfc7320fd2d5885229e5ad4d4"
+      },
+      "revision": {
+        "subject": "bdbc02925ede69163168f105831e3b494853ad9e5dd3dcb1d9b29b8cb05e805b",
+        "assertions": 427,
+        "passed": 427,
+        "observational_count": 21,
+        "evidence_sha256": "c552f476d10cdab5825d6859ad6105f42348106b7de00992f4eccbd43c25eda5"
+      },
+      "comparison": {
+        "added_assertions": 47,
+        "fixed_assertions": 6,
+        "changed_supplemental": 11,
+        "regressions": 0,
+        "finding": "首轮仅比对相等，来源、运行及作业使用同一无效提交值时错误放行。修订后六类均不可用。",
+        "supplemental": "接收库、来源、分支、工作流名、工具版本、分页计数失配均已阻断。"
+      },
+      "workflow_id": {
+        "pinned": 107,
+        "wrong_id": 99999,
+        "observed": "unavailable",
+        "without_pin": "passed",
+        "boundary": "未指定 workflow_id 时，同名同路径但 ID 不同的运行仍可通过。初次接入需先独立核验文件，已知 ID 后固定。"
+      },
+      "initial_files_verified": true,
+      "pin_sha256": "36e47188ebe5633c8389d51032bb1001a8bc8bd39d03045921bd3306a23a6aac",
+      "simulated_runs": [
+        {
+          "run": "910040041/1",
+          "status": "passed",
+          "commit": "dd76be013edefd2383c922bde44c45f8714ef1d7"
+        },
+        {
+          "run": "910040042/1",
+          "status": "failed",
+          "commit": "78daba6b6ce07f7f91e41c09833fc07f10aed78a"
+        },
+        {
+          "run": "910040043/1",
+          "status": "passed",
+          "commit": "67e65a895ad583c421fa66badf2c3961927f6898"
+        },
+        {
+          "run": "910040041/2",
+          "status": "pending",
+          "commit": "dd76be013edefd2383c922bde44c45f8714ef1d7"
+        }
+      ],
+      "local_ci_failure": [
+        "DISPUTE R74 harbor/load-limit left:1 right:2",
+        "UNREVIEWED_MATERIAL manual/drift.md"
+      ],
+      "local_generated_script_exits": {
+        "push": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        "pull_request": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "old_tree": [
+        "failed",
+        "mismatch",
+        "mismatch",
+        "passed",
+        "pending",
+        "stale",
+        "unavailable",
+        "passed"
+      ],
+      "refs_index_files_unchanged": true,
+      "comparison_file": "delta.json",
+      "comparison_sha256": "f3d055a2342df5a51b70d023df4e486d8dcad76145da73eb7a430023dadc3993"
+    },
+    "filtered": {
+      "task": "M4-11",
+      "subject": "8a7192a052116a4742e79622044094aea6a8693fe5e0ffd33498142f2a7badc9",
+      "github_remote_run": false,
+      "verdict": "offline_changes_required",
+      "assertions": 688,
+      "passed": 677,
+      "failed": 11,
+      "original_events": {
+        "assertions": 427,
+        "passed": 427,
+        "failed": 0,
+        "observational_count": 21,
+        "review": [
+          "unbound-workflow_id"
+        ]
+      },
+      "read_filtered": {
+        "assertions": 261,
+        "passed": 250,
+        "failed": 11,
+        "observational_count": 1,
+        "review": [
+          "different-job-workflow-id"
+        ]
+      },
+      "simulated_trimmed": [
+        {
+          "run": "71660007/job/83110007",
+          "status": "passed",
+          "commit": "dd76be013edefd2383c922bde44c45f8714ef1d7"
+        },
+        {
+          "run": "71660008/job/83110008",
+          "status": "failed",
+          "commit": "78daba6b6ce07f7f91e41c09833fc07f10aed78a"
+        },
+        {
+          "run": "71660009/job/83110009",
+          "status": "passed",
+          "commit": "67e65a895ad583c421fa66badf2c3961927f6898"
+        }
+      ],
+      "local_ci": [
+        "passed",
+        "failed: DISPUTE R74 + UNREVIEWED_MATERIAL manual/drift.md",
+        "passed"
+      ],
+      "failures_by_group": {
+        "snapshot": 6,
+        "snapshot-types": 4,
+        "envelope": 1
+      },
+      "refs_index_files_unchanged": true,
+      "earlier_evidence_unchanged": true,
+      "evidence": {
+        "events": {
+          "path": "review-8a7192a/8a7192a052116a/inputs-and-observations.json",
+          "sha256": "2b7ab89772a2050efffb1bf9ba95f190ddbccbc2cfe1c4e24683e33c56c34298"
+        },
+        "filtered": {
+          "path": "review-8a7192a/8a7192a052116a/filtered-evidence.json",
+          "sha256": "b08f10d4d74cdeb5e6c94180c08db0c44b178815a8a8d8bb041c13269e3c84e0"
+        },
+        "flagged": {
+          "path": "review-8a7192a/8a7192a052116a/filtered-failures.json",
+          "sha256": "a4f5e3c07f52cb2d77ea5761e2ba74ef6a8cf6538ab79df00e77c5bab780679b"
+        },
+        "pinned": {
+          "path": "review-8a7192a/8a7192a052116a/pinned-identity.json",
+          "sha256": "0496c514461efde54926207edce408385d0df0b62b83b60d1fbde60d4b0cf8f4"
+        },
+        "script": {
+          "path": "review-8a7192a/filtered.py",
+          "sha256": "926551a018aa4ffbde0d38dfbc97578a0df0f50093b439266d73779f598f5ec0"
+        }
+      },
+      "finding": "二读复用同一列表导致初值被覆盖 6 例。数字类型变化未识别 4 例。推送来源仓库失配 1 例。均错误放行。",
+      "limits": "仅在离线样本执行。原接口省略 workflow_id 时不能借 ID 排异，裁剪视图必须预先固定该 ID。"
+    },
+    "verified": {
+      "task": "M4-11",
+      "issue": "M4-I22",
+      "scope": "independent_offline",
+      "verdict": "offline_passed",
+      "subject": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "github_remote_run": false,
+      "assertions": 710,
+      "passed": 710,
+      "failed": 0,
+      "original": {
+        "assertions": 688,
+        "passed": 688,
+        "original_events": {
+          "assertions": 427,
+          "passed": 427,
+          "failed": 0,
+          "observational_count": 21,
+          "review": [
+            "unbound-workflow_id"
+          ]
+        },
+        "read_filtered": {
+          "assertions": 261,
+          "passed": 261,
+          "failed": 0,
+          "observational_count": 1,
+          "review": []
+        }
+      },
+      "added": {
+        "assertions": 22,
+        "failed": [],
+        "group": "job.workflow_id",
+        "passed": 22,
+        "subject": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11"
+      },
+      "prior": {
+        "path": "final.json",
+        "sha256": "a2c2240ce7828e404d8ec7f801ba55b083948dc85eb8cd7e8e43dcc430b6729f"
+      },
+      "fixed": {
+        "cached_response": 6,
+        "numeric_type": 4,
+        "head_repository": 1,
+        "prior_job_workflow_id_observation": 1,
+        "regressions": 0
+      },
+      "simulated_trimmed": [
+        {
+          "run": "71660007/job/83110007",
+          "status": "passed",
+          "commit": "dd76be013edefd2383c922bde44c45f8714ef1d7"
+        },
+        {
+          "run": "71660008/job/83110008",
+          "status": "failed",
+          "commit": "78daba6b6ce07f7f91e41c09833fc07f10aed78a"
+        },
+        {
+          "run": "71660009/job/83110009",
+          "status": "passed",
+          "commit": "67e65a895ad583c421fa66badf2c3961927f6898"
+        }
+      ],
+      "local_ci": [
+        "passed",
+        "failed: DISPUTE R74 + UNREVIEWED_MATERIAL manual/drift.md",
+        "passed"
+      ],
+      "earlier_evidence_unchanged": true,
+      "refs_index_files_unchanged": true,
+      "evidence": {
+        "events": {
+          "path": "review-c90f193/c90f193fa1f5d0/inputs-and-observations.json",
+          "sha256": "f8657af5757bf84b2697eed161989475717a9999cf954837f90428d4038e5bf8"
+        },
+        "filtered": {
+          "path": "review-c90f193/c90f193fa1f5d0/filtered-evidence.json",
+          "sha256": "3c21a64b110505c9f5bbdebca8bb6b3fc0649da2847743746b85ec12e75488ca"
+        },
+        "pinned": {
+          "path": "review-c90f193/c90f193fa1f5d0/pinned-identity.json",
+          "sha256": "baddba86d47644fd5ee2bcb6a2e2a6d03c93c4be33c794d01527a1f60229d569"
+        },
+        "script": {
+          "path": "review-c90f193/filtered.py",
+          "sha256": "926551a018aa4ffbde0d38dfbc97578a0df0f50093b439266d73779f598f5ec0"
+        },
+        "fixed": {
+          "path": "review-c90f193/c90f193fa1f5d0/fixed-cases.json",
+          "sha256": "fdc4d28ebead7745ac892cca1465c39b3a79ef3c8163ef2a55e0bc599cd2cd5d"
+        },
+        "additional": {
+          "path": "review-c90f193/c90f193fa1f5d0/job-id-evidence.json",
+          "sha256": "377c3d54533dc2f4c9b579237e2fbf994971d9d84f5f96f09abab86883a28c2f"
+        },
+        "additional_script": {
+          "path": "review-c90f193/workflow_job.py",
+          "sha256": "adef751561860b25ab755f4a3e544ae792c96f5a1c0a5fd62c08fcdb4f615d85"
+        }
+      },
+      "limits": "GitHub 输入和运行号均为模拟。旧 observe 接口省略 workflow_id 时无法按 ID 排异。read_filtered 要求固定可信 ID。"
+    },
+    "subset": [
+      "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+      "Python 3.14.4",
+      "git version 2.53.0",
+      "6cdb46f07dc2911d7d0029b035678f48e0bf91ff08776a2039ec8844513e704f  extract.py",
+      "637cca1491cda86f5e9bc1a2a661e5f7603e1e5e9a35e857065642f08eeaae93  verify.py",
+      "8984e21531c03a6123ce45deee641993df538871852e0fa44f9ebd998b7b0bf4  boundaries.py",
+      "a972b3a273dfc3750d10c7aea63fc8a9d52eda81f30c59a23aa7950e7a6b44e6  tool.sha256",
+      "tool/loreactor/__init__.py: OK",
+      "tool/loreactor/analysis.py: OK",
+      "tool/loreactor/batches.py: OK",
+      "tool/loreactor/check.py: OK",
+      "tool/loreactor/ci.py: OK",
+      "tool/loreactor/codec.py: OK",
+      "tool/loreactor/effective.py: OK",
+      "tool/loreactor/errors.py: OK",
+      "tool/loreactor/fragments.py: OK",
+      "tool/loreactor/identity.py: OK",
+      "tool/loreactor/journal.py: OK",
+      "tool/loreactor/legacy.py: OK",
+      "tool/loreactor/legacy_links.py: OK",
+      "tool/loreactor/lineage.py: OK",
+      "tool/loreactor/merge_candidates.py: OK",
+      "tool/loreactor/projection.py: OK",
+      "tool/loreactor/restore.py: OK",
+      "tool/loreactor/snapshot.py: OK",
+      "tool/loreactor/tree_check.py: OK",
+      "tool/loreactor/tree_records.py: OK",
+      "second extraction is identical",
+      "python3 -P -S -B verify.py",
+      "roots a9019b6fa0 passed [] 84266d74eb36af283d98c8553c1749a359a46d9060771e3c3b256ce2a6c43f20 byte-identical",
+      "roots 51cadb036a failed ['DISPUTE', 'UNREVIEWED_MATERIAL'] 05fde63edb2f32982350c52d64a4c89c4c55cc12d81b9a8a379f84ad9b6bb378 byte-identical",
+      "roots e43b01347a passed [] fff7bdceabe81011a2ca425adefe2f854cbb5d426ed6d3d468e18cb7816aefe2 byte-identical",
+      "marker 1fa086d411 passed [] cb17bbe20a53916d807ab00d53481fe2a77d1f655f73b016c5bec6d3a0644fee byte-identical",
+      "marker 5cbb24e1e7 failed ['DISPUTE', 'UNREVIEWED_MATERIAL'] 498ed8c028c0a9e0600dd3c432ea0d26722812cf03e10e95d66ec2e497f92bf1 byte-identical",
+      "marker d39bb3db92 passed [] 45ba7b989e94c5d4ffe6fbc552fc4f6fd314e11761373696c2534d023452e415 byte-identical",
+      "python3 -P -S -B boundaries.py",
+      "71/77 top-level definitions identical to pinned upstream. Changed: ['identity.repository_id', 'legacy.compare_entries', 'projection.requirements', 'tree_check._actions', 'tree_check._materials', 'tree_check.evaluate']",
+      "Only Git commands from CLI: ['cat-file', 'log', 'ls-tree', 'rev-list', 'rev-parse']",
+      "sha256 fcd40d5cc 2 PROJECT_NOT_INITIALIZED identical",
+      "sha256 6a174efd5 0 PASS identical",
+      "sha256 6a174efd5 2 UNSUPPORTED_CHECK_POLICY rejected",
+      "sha256 6a174efd5 2 UNSUPPORTED_CHECK_POLICY rejected",
+      "sha256 HEAD 2 PINNED_INPUT_REQUIRED identical",
+      "sha256 000000000 2 REF_NOT_FOUND identical",
+      "sha256 f40d4fd6a 1 DISPUTE identical",
+      "sha256 ef42a0bc9 1 UNREVIEWED_MATERIAL,UNREVIEWED_MATERIAL identical",
+      "sha256 b4fa431a4 0 PASS identical",
+      "sha256 d77565168 1 DISPUTE identical",
+      "sha256 f0c750583 2 UNSUPPORTED_CHECK_RECORD rejected",
+      "sha256 6a174efd5 0 PASS identical",
+      "sha256 f40d4fd6a 1 DISPUTE identical",
+      "sha256 ef42a0bc9 1 UNREVIEWED_MATERIAL,UNREVIEWED_MATERIAL identical",
+      "sha1 145a30912 2 PROJECT_NOT_INITIALIZED identical",
+      "sha1 68c85701b 0 PASS identical",
+      "sha1 68c85701b 2 UNSUPPORTED_CHECK_POLICY rejected",
+      "sha1 68c85701b 2 UNSUPPORTED_CHECK_POLICY rejected",
+      "sha1 HEAD 2 PINNED_INPUT_REQUIRED identical",
+      "sha1 000000000 2 REF_NOT_FOUND identical",
+      "sha1 16c855c7a 1 DISPUTE identical",
+      "sha1 3ca432714 1 UNREVIEWED_MATERIAL,UNREVIEWED_MATERIAL identical",
+      "sha1 d126253b0 0 PASS identical",
+      "sha1 102b7a723 1 DISPUTE identical",
+      "sha1 dfe79eed3 2 UNSUPPORTED_CHECK_RECORD rejected",
+      "sha1 68c85701b 0 PASS identical",
+      "sha1 16c855c7a 1 DISPUTE identical",
+      "sha1 3ca432714 1 UNREVIEWED_MATERIAL,UNREVIEWED_MATERIAL identical"
+    ]
+  },
+  "issues": [
+    {
+      "op": "M4-I19-observed",
+      "issue": "M4-I19",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-10",
+        "M4-11"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+      "severity": "improvement",
+      "breach": false,
+      "status": "deferred",
+      "reproduce": "独立项目原来只有 queue.trial 队列试跑，既没有落地的接收版本也没有接收事件。描述会列出 event.meaning 待补。",
+      "impact": "只有合并前预检的项目需先提供实际落地事件。手工归一化原作业时也需检查同名异键与重叠过滤条件，工具不能从不同平台脚本自动推断。",
+      "evidence": "docs/m4/evidence/M4-10.json",
+      "frequency": "once",
+      "cost": "low",
+      "next": "保留接收检查的证据边界。若将来有需要，另行描述队列预检结果和落地结果的对应关系，不能用临时提交放行。",
+      "refs": [
+        "M4-10-prepare"
+      ]
+    },
+    {
+      "op": "M4-I20-closed",
+      "issue": "M4-I20",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-11"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "bdbc02925ede69163168f105831e3b494853ad9e5dd3dcb1d9b29b8cb05e805b",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "PR 事件中来源提交、运行及作业带相同空值、HEAD 或非标识值。接收内容的报告虽然有效，仍不能证明这次运行属于该来源。",
+      "impact": "首版 6 个无效来源场景误报通过。可核对的来源分支、仓库、作业元数据与工具版本也要校验。",
+      "evidence": "docs/m4/evidence/M4-11.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-11-green-bdbc02925ede"
+      ],
+      "prior": "M4-I20-observed",
+      "fix": "bdbc02925ede69163168f105831e3b494853ad9e5dd3dcb1d9b29b8cb05e805b",
+      "reviews": {
+        "M4-11": "重放 427 项独立断言。6 组相同无效提交的错误放行与 11 处额外输入异常均修正。已固定工作流号时验证 107 对照，未固定时仍由接入层核实。两种配置均按独立摘要重建。"
+      }
+    },
+    {
+      "op": "M4-I21-closed",
+      "issue": "M4-I21",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-11"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "GitHub Actions 首次运行 52088656292 在检出中断。测试项目使用 SHA-256，固定 checkout 在运行器初始化 SHA-1，三次 fetch 均以 128 退出。",
+      "impact": "即便检查命令本身兼容两种 Git 对象，实际拿不到受检版本时也没有有效报告。首次运行不具备 A01 成功或知识冲突的验收效力。",
+      "evidence": "docs/m4/evidence/M4-11.json",
+      "frequency": "once",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-11-green-c90f193fa1f5"
+      ],
+      "prior": "M4-I21-observed",
+      "fix": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "reviews": {
+        "M4-11": "首次 52088656292 只在检出失败。更新固定检出后真实运行 52089443736 正常、52089616573 报 DISPUTE 与 UNREVIEWED_MATERIAL、52089777202 修复通过。三版与完整检查器输出逐字节相等，先行检出树正确拒绝错版替代。"
+      }
+    },
+    {
+      "op": "M4-I22-closed",
+      "issue": "M4-I22",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-11"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "独立复核发现连接器复用对象时，二次读取原地修改运行或作业，前后两份结果仍相等。相等值的浮点编号、不同推送源也会被放行。",
+      "impact": "错误引用其他运行、工作流或作业时，旧树可能采信过期的绿灯。",
+      "evidence": "docs/m4/evidence/M4-11.json",
+      "frequency": "once",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-11-green-c90f193fa1f5"
+      ],
+      "prior": "M4-I22-observed",
+      "fix": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "reviews": {
+        "M4-11": "c90f193 保留初次 API 快照并核对来源和作业归属。独立断言 688 项复核全过，新增 22 项作业工作流身份对照也全部通过。三次精确真实观察回放得到 13 个正确旧树状态及 39 项动作判定。"
+      }
+    }
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:19:59+08:00",
+        "version": "c21397cd1a002d94cd2a23cc415d36e7fb016400ac14c116aa55ebff20597493",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:20:00+08:00",
+        "version": "c21397cd1a002d94cd2a23cc415d36e7fb016400ac14c116aa55ebff20597493",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:23:11+08:00",
+        "version": "3d4a85ebf32c85ffaf698a3344c85143a1c2a83992f618a361e7764150d80af7",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:23:12+08:00",
+        "version": "3d4a85ebf32c85ffaf698a3344c85143a1c2a83992f618a361e7764150d80af7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:26:36+08:00",
+        "version": "d644775b3c4b4cf47e5fde4eb2473cb83c6c733c6726e39f453cd4eec44b63cf",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:26:38+08:00",
+        "version": "d644775b3c4b4cf47e5fde4eb2473cb83c6c733c6726e39f453cd4eec44b63cf",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:27:38+08:00",
+        "version": "7aab8d473f719c61d60c26c202c98badc118c727f665fd5d66baecb85bf9493b",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:29:54+08:00",
+        "version": "204843bd123f61ccef321db40082eb9e9ad55f45027c5243511e8cd5deb4decf",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:29:55+08:00",
+        "version": "204843bd123f61ccef321db40082eb9e9ad55f45027c5243511e8cd5deb4decf",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:30:59+08:00",
+        "version": "f2fee90a8fedb5d6f019dfc650b601b043215e8c0eb5b4326d611247f20e459c",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:36:04+08:00",
+        "version": "022a0407afdedea3ec79accf5fa4327d23d9fd2004e4ff451c1605d24efb0b72",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:36:05+08:00",
+        "version": "022a0407afdedea3ec79accf5fa4327d23d9fd2004e4ff451c1605d24efb0b72",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:38:55+08:00",
+        "version": "a9fbd13f8e4b8b6b0988cadda50cd618633a3d238a54f7104c6d2dd3aa85e8c2",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:41:55+08:00",
+        "version": "99c4d2608311a5a4acddefd72ee3e9a6d04e38c46a726c8ea82b9cce347d0d25",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:41:56+08:00",
+        "version": "99c4d2608311a5a4acddefd72ee3e9a6d04e38c46a726c8ea82b9cce347d0d25",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:42:51+08:00",
+        "version": "db4a379c20982ae6343187eb396aef3757a11cc7014fa6044e7ec2eac3caf78f",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "64aed4909d913b636a0875b93fbf46568b82dcfdb958436a207a8f2bb0ed8c34",
+      "op": "M4-11-red-049121406d6d",
+      "preparation": "M4-11-prepare",
+      "phase": "red",
+      "revision": "049121406d6d76904e9f0b572fa6568cc1cbe2632278d70161d69067fd0c3b8a",
+      "at": "2026-12-27T17:41:45+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+      "exit": 1,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "fail",
+        "T04": "pass"
+      },
+      "attachment": "M4-11-red-049121406d6d-file",
+      "observed": "AssertionError: 'passed' != 'unavailable'",
+      "status": "RED",
+      "previous": "M4-11-green-8a7192a05211",
+      "red": "M4-11-red-049121406d6d",
+      "task": "M4-11"
+    },
+    "last-green": {
+      "expect": "d9b4ebc4823e1306b9e8a75a5601d7cdf369bcb4a7bff7e40df4b777feafcc41",
+      "op": "M4-11-green-c90f193fa1f5",
+      "preparation": "M4-11-prepare",
+      "phase": "green",
+      "revision": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+      "at": "2026-12-27T17:42:38+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-11.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-11-green-c90f193fa1f5-file",
+      "observed": "Ran 11 tests in 2.373s  OK",
+      "status": "GREEN",
+      "previous": "M4-11-red-049121406d6d",
+      "red": "M4-11-red-049121406d6d",
+      "task": "M4-11"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "d04b0cafa406cd49b4bfb0f883519745cdeb9e01f3267e87d997241a295b22fd",
+      "at": "2026-12-27T17:20:01+08:00",
+      "inputs": {
+        "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+        "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e",
+        "M4-10": "5e128599b65297ea0714eeb0f916b3ac1122863abf1e55408ae02252a7536c5b"
+      },
+      "op": "M4-11-prepare",
+      "commit": "bf543fb3f2071384603b081acaf7a428c0bb365aa558de523e9db331764a5a2f"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
