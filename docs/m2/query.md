@@ -32,3 +32,9 @@
 `activity R04 --scope web` 聚合 proposal、analysis、task、boundary、recheck、outcome 和 issue 记录。变更用 change_id 关联，每个提议只改一个 target。shared 列共享目标。基线、当时分支和提交、操作身份、前后引用及未提交标志随结果返回。direct、shared、linked 分别代表直接、重叠和引用，重叠仅是线索。
 
 decision 在同一变更中引用提议并指定目标和范围，或在处理记录的 closes 数组中列出要结束的操作。归档 change 只结束相应提议。active、closed、uncertain 分列活跃、已决与缺定位项。rules 与 evidence_gaps 另列规则和缺证。
+
+## 影响清单
+
+`impact <旧ref> [新ref] --scope web` 沿 refs 和 depends 反查，路径每段取适用范围的交集。review 是待复查项，stale 仅说明证据需要重核。历史、废弃和 supersedes 在 stops 中解释。display 只列入 redraw。缺少显式引用的共同目标列在 possible，由 Agent 核查。visited 是实际扩展的对象与范围对数，inspected 是本次构造索引的记录数。
+
+只在 equivalence 操作有 before、after、适用范围、理由 reason 和 verified 结论时采用 relocate，保留原始位置。未核对内容时 certain 为假。影响清单本身不授予执行许可。

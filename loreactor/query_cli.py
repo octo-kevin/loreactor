@@ -3,6 +3,7 @@ from .lookup import lookup
 from .effective import effective
 from .trace import trace, diff
 from .activity import activity
+from .impact import impact
 from .query_snapshot import snapshot, describe
 
 
@@ -48,3 +49,8 @@ def install(commands):
                   lambda data, a: activity(data, a.id, a.scope))
     busy.add_argument("id")
     busy.add_argument("--scope", default="*")
+    why = option(actions, "impact", "follow affected consumers",
+                 lambda data, a: impact(data, a.before, a.after, scope=a.scope))
+    why.add_argument("before")
+    why.add_argument("after", nargs="?")
+    why.add_argument("--scope", default="*")
