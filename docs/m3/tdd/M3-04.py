@@ -142,6 +142,43 @@ class Contract(RepoCase):
         self.assertNotIn("ok#label",self.work.frame()["operations"])
         self.assertIn("freeok#free",self.work.frame()["operations"])
 
+    def test_T04_whole_group_cannot_overlap(self):
+        items=[self.item("all",id="R11",scope="project",group="g"),
+               self.item("some",id="R11",group="g")]
+        self.decide(self.proposal("group",items),error="MULTIPLE_VALUES")
+        self.assertFalse(self.cli("query","effective","R11")["effective"])
+
+    def test_T04_partial_basis(self):
+        self.decide(self.proposal("all",[self.item(scope="project")]),error="SPLIT_SCOPES")
+
+    def test_T04_unknown_scope(self):
+        self.decide(self.proposal("unsure",[self.item(scope="待确认")]),error="UNKNOWN_SCOPE")
+
+    def test_T02_retirement_is_a_version(self):
+        stale=self.proposal("earlier",[self.item(id="R11")])
+        self.decide(self.proposal("new",[self.item(id="R11")]),"choose")
+        self.decide(self.proposal("retire",[self.item(id="R11")]),"drop",{"days":"retire"})
+        self.decide(stale,"stale",error="BASE_CHANGED")
+        page=self.proposal("restore",[self.item(id="R11")])
+        self.assertEqual(page["items"][0]["base"],"drop#days")
+        self.decide(page,"restored",{"days":"correct"})
+        self.assertEqual(self.cli("query","effective","R11")["effective"][0]["ref"],"restored#days")
+
+    def test_T03_split_cannot_borrow_another_scope(self):
+        self.proposal("ask",[self.item(scope="ios")])
+        self.cli("work","clarify",data=dict(expect=self.work.frame()["version"],op="mobile",
+                 proposal="ask",source="words",key="days",reason="拆手机端"))
+        proposal=self.proposal("structure",[self.item(),self.item("c",id="C",
+            after=dict(parents=["R04"],criteria=["周期"]))],structure=dict(kind="split",
+            trigger="requested",clarification="mobile",origins=["days"],destinations=["c"],
+            routes={"days":{"周期":["c"]}}))
+        self.decide(proposal,error="CLARIFICATION_REQUIRED",approve_structure=True)
+
+    def test_T03_child_still_points_to_parent(self):
+        self.work.append([event("child","revision",dict(id="C",status="confirmed",scope="web",
+                          target="C",parents=["R04"],rules=["继承"]))],expect=self.work.frame()["version"])
+        self.decide(self.proposal("drop",[self.item()]),actions={"days":"retire"},error="LIVE_CHILD")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
