@@ -64,6 +64,47 @@ class Contract(RepoCase):
         mobile = self.current("mobile")
         self.assertEqual([x["ref"] for x in mobile["effective"]],["manual"])
         self.assertIn("withdraw",[x["ref"] for x in mobile["inactive"]])
+        self.assert_mobile_gap(mobile)
+
+    def assert_mobile_gap(self, page):
+        self.assertTrue(any(g.get("scope") == "mobile" and
+                            g["code"] in ("NO_EFFECTIVE_VALUE", "INCOMPLETE_SCOPE")
+                            for g in page["gaps"]), page["gaps"])
+
+    def test_T03_partial_retirement(self):
+        both = ["web", "mobile"]
+        save(self.book, "before", scope=both, rules=["30"])
+        save(self.book, "new-web", scope="web", rules=["7"], supersedes=["before"])
+        before = self.api.effective(snapshot(self.repo), "R01", both)
+        self.assertEqual({r["area"]: r["rules"] for r in before["effective"]},
+                         {"web": ["7"], "mobile": ["30"]})
+        self.assertEqual(before["gaps"], [])
+        save(self.book, "ret-mobile", scope="mobile", status="retired", supersedes=["before"])
+        for shared in (False, True):
+            if shared:
+                save(self.book, "manual", target="manual", scope="project",
+                     exceptions=["keep user choice"])
+            frame = snapshot(self.repo)
+            self.assertEqual(self.api.effective(frame, "R01", "web")["gaps"], [])
+            for scope in (both, "*"):
+                with self.subTest(shared=shared, scope=scope):
+                    page = self.api.effective(frame, "R01", scope)
+                    values = {(r["area"], r["ref"]) for r in page["effective"]}
+                    self.assertIn(("web", "new-web"), values)
+                    self.assertNotIn(("mobile", "before"), values)
+                    if shared:
+                        self.assertIn(("mobile", "manual"), values)
+                    self.assert_mobile_gap(page)
+
+    def test_T03_uncovered_area(self):
+        save(self.book, "only-web", scope="web", rules=["7"])
+        both = ["web", "mobile"]
+        with self.subTest(scope=both):
+            self.assert_mobile_gap(self.api.effective(snapshot(self.repo), "R01", both))
+        save(self.book, "maybe-mobile", scope="mobile", status="proposed", rules=["14"])
+        page = self.current("*")
+        self.assertEqual([r["ref"] for r in page["pending"]], ["maybe-mobile"])
+        self.assert_mobile_gap(page)
 
     def test_T04_no_pass_by_assertion(self):
         save(self.book,"rule",criteria=["A","B"],rules=["visible"])
@@ -76,6 +117,22 @@ class Contract(RepoCase):
         self.assertEqual(item["claims"],["pass"])
         self.assertEqual(item["evidence"],{"A":[{"ref":"one","proof":"report@1"}],"B":[]})
         self.assertEqual(item["missing"],["B"])
+
+    def test_T04_web_proof_does_not_cover_project(self):
+        save(self.book, "general", scope="project", rules=["30"], criteria=["period"])
+        save(self.book, "web-only", kind="evidence", scope="web", criterion="period",
+             revision="general", status="verified", proof="run-web/7")
+        web = self.current("web")["effective"][0]
+        self.assertEqual(web["missing"], [])
+        self.assertEqual(web["evidence"]["period"], [{"ref": "web-only", "proof": "run-web/7"}])
+        for scope, area in (("mobile", "mobile"), ("*", "project"), ("project", "project")):
+            with self.subTest(scope=scope):
+                rows = {r["area"]: r for r in self.current(scope)["effective"]}
+                self.assertEqual(rows[area]["missing"], ["period"])
+                self.assertEqual(rows[area]["evidence"]["period"], [])
+        save(self.book, "all-proof", kind="evidence", scope="project", criterion="period",
+             revision="general", status="verified", proof="run-all/8")
+        self.assertTrue(all(r["missing"] == [] for r in self.current("*")["effective"]))
 
 
 if __name__ == "__main__":
