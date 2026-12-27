@@ -242,6 +242,60 @@ class Contract(RepoCase):
         self.assertEqual((new["rules"],new.get("title"),new.get("constraints")),
                          (["7"],"Recovered rule",["offline"]))
 
+    def test_T04_title_edit_does_not_erase_an_earlier_scope_decision(self):
+        rows=self.prepare()
+        old=self.git("rev-parse",self.merged+"^2")
+        for item in rows.values():
+            self.review(item,self.decide(item))
+        self.flush()
+        previous=effective(self.work.frame(),"R07","web")["effective"][0]["ref"]
+        at=self.add(self.rule("title","7",prior=previous,title="Retention"))
+        self.git("switch","-qc",self.branch_name("first"),old)
+        late=self.add(self.rule("extra","9",prior="a"))
+        self.git("switch","-qc",self.branch_name("integration"),at)
+        self.register(self.merge(late))
+        self.assertFalse(self.gate("web")["accept"])
+        page=self.state()
+        case,=[page["cases"][k] for k in page["blocking"]]
+        self.assertEqual((case["type"],case["scope"]),("conflict","web"))
+        self.review(case,self.decide(case,"title"))
+        new,=effective(self.work.frame(),"R07","web")["effective"]
+        self.assertEqual((new["rules"],new["title"]),(["7"],"Retention"))
+
+    def test_T01_reverted_tip_has_no_net_change_but_is_not_an_unreconciled_head(self):
+        left=self.add(self.rule("x","33"),self.rule("back","30",prior="x"))
+        self.git("switch","-qc",self.branch_name("fourteen"),self.base_rev)
+        self.add(self.rule("other","14"))
+        self.register(self.merge(left))
+        self.assertFalse(self.state()["blocking"])
+        self.assertTrue(self.gate("web")["accept"])
+        rule,=effective(self.work.frame(),"R07","web")["effective"]
+        self.assertEqual((rule["rules"],set(rule["supersedes"])),(["14"],{"back","other"}))
+
+    def test_T02_review_and_result_ownership_cannot_be_swapped(self):
+        web=self.prepare()["web"]
+        saved=self.review(web,self.decide(web))
+        frame=self.work.frame()
+        for name in ("review","revision"):
+            for key in ("head","branch"):
+                altered=deepcopy(frame)
+                altered["operations"][saved[name]][key]="elsewhere"
+                self.assertFalse(eligibility(altered,"R07","web")["allowed"]["accept"])
+
+    def test_T01_explicit_second_choice_on_restoration_is_respected(self):
+        stop=self.rule("retired","30")
+        stop["content"]["status"]="retired"
+        stage=self.add(stop)
+        left=self.add(self.rule("a","7",prior="retired",constraints=["offline"]))
+        self.git("switch","-qc",self.branch_name("reinstate"),stage)
+        self.add(self.rule("b","14",prior="retired",title="Retain"))
+        self.register(self.merge(left))
+        case,=self.state()["cases"].values()
+        self.review(case,self.decide(case,"b"))
+        result=self.flush()
+        fact,=effective(snapshot(self.repo,ref=result),"R07","web")["effective"]
+        self.assertEqual((fact["rules"],fact["constraints"],fact["title"]),(["14"],["offline"],"Retain"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
