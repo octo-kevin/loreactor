@@ -1,5 +1,7 @@
 """Worktree-only safety metadata. Never infer unsaved work from an empty replacement DB."""
+from contextlib import closing
 from hashlib import sha256
+import sqlite3
 import os
 from pathlib import Path
 import subprocess
@@ -8,6 +10,9 @@ from tempfile import NamedTemporaryFile
 from .codec import canonical, digest, loads
 from .errors import LoreactorError
 from .snapshot import git
+
+_PENDING = """SELECT op_id,raw FROM operations o LEFT JOIN exports e USING(batch)
+                               WHERE o.batch IS NULL OR e.state IN ('sealed','reserved')"""
 
 
 def ignored(root):
@@ -33,6 +38,8 @@ def read(root):
     try:
         data = loads(path.read_bytes())
         if isinstance(data,dict) and all(isinstance(v,dict) and set(v)=={"owner","digest"}
+                                         and isinstance(v["digest"],str) and len(v["digest"])==64
+                                         and isinstance(v["owner"],dict)
                                          for v in data.values()):
             return data
     except (OSError,LoreactorError):
@@ -41,19 +48,33 @@ def read(root):
 
 
 def require_index(root, db_path):
-    if db_path.is_file():
-        if db_path.stat().st_size == 0:
-            raise LoreactorError("INDEX_UNREADABLE",path=str(db_path))
-        return
     expected = read(root)
+    present = db_path.is_file()
+    if db_path.is_symlink():
+        raise LoreactorError("UNSAFE_PATH")
+    if db_path.exists() and (not present or db_path.stat().st_size == 0):
+        raise LoreactorError("INDEX_UNREADABLE",path=str(db_path))
+    if not expected:
+        return
+    if present:
+        try:
+            with closing(sqlite3.connect(db_path.as_uri()+"?mode=ro",uri=True)) as db:
+                for key,raw in db.execute(_PENDING):
+                    if key in expected and sha256(raw).hexdigest() == expected[key]["digest"]:
+                        del expected[key]
+        except (sqlite3.Error, TypeError) as exc:
+            raise LoreactorError("INDEX_UNREADABLE",path=str(db_path)) from exc
     if expected:
         from .restore import inspect_ref
         try:
             committed = inspect_ref("HEAD",root)["operations"]
         except LoreactorError:
             committed = {}
-        if not all(k in committed and digest(committed[k])==pin["digest"] for k,pin in expected.items()):
-            raise LoreactorError("LOCAL_INDEX_MISSING",path=str(db_path),
+        lost = sorted(k for k,pin in expected.items()
+                      if k not in committed or digest(committed[k]) != pin["digest"])
+        if lost:
+            code = "LOCAL_INDEX_INCOMPLETE" if present else "LOCAL_INDEX_MISSING"
+            raise LoreactorError(code,path=str(db_path),operations=lost,
                                  remedy="recover the original worktree index before resuming")
 
 
@@ -93,8 +114,7 @@ def track(root, db):
     current = read(root)
     latest = {}
     stamp = None
-    for key,raw in db.execute("""SELECT op_id,raw FROM operations o LEFT JOIN exports e USING(batch)
-                               WHERE o.batch IS NULL OR e.state IN ('sealed','reserved')"""):
+    for key,raw in db.execute(_PENDING):
         if key in current:
             latest[key] = current[key]
         else:
