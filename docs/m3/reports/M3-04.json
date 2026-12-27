@@ -1,0 +1,117 @@
+{
+  "task": "M3-04",
+  "spec": "b6928c8ce8bc4a8b21a0876648fedaa54eb9baece52d7c86bc150ca9db95b306",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-03": "21a919aa5fd8f8c9f55689a4871e1624cbacca6663f9642b802dcd769c622e67"
+  },
+  "revision": "0f2b8d3c1f1af94131bba27dc515f2942e0aa60ec87a54a8d244ffdd20d41a21",
+  "command": "python3 -B -S docs/m3/tdd/M3-04.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_pin_and_except — 旧提议及错版答复均被拒，解析和逐项例外单独保存。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_correct_retire, test_T02_retirement_is_a_version — 纠错链、废弃墓碑及恢复经过同版确认，已过期的空基线不得重用。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_child_still_points_to_parent, test_T03_split_cannot_borrow_another_scope, test_T03_structural_review — 无拆分审阅、漏分条件、跨范围和包含环均拒绝。仍有活跃子项时不能独自废弃父级。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_atomic_and_stale, test_T04_partial_basis, test_T04_unknown_scope, test_T04_whole_group_cannot_overlap — 通过故障注入检查整组回滚。重叠、未知范围与窄基线均拒绝，独立项保留。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "真实落盘再从 382b9fd 的纯 Git 副本恢复 18 条决定或修订。7→30、部分采用、撤回、拆分、废弃子项再合并、拒绝包含环均可追溯，仅 R04、R22 在用，下一版未采纳且没有计划。独立探针复核 48 行结果，跨范围绕过三节点环已关闭，Y 仍可实施。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "一次确认只改变已审版本、项目和范围，旧版与拆合去向保留。",
+    "outputs": {
+      "revision": "loreactor/revision.py 与 work decide，参数和示例见 docs/m3/work.md。revisions 与 decisions 按 key 给出记录，变更沿 supersedes 追溯，change 展示替代和既有决定。"
+    },
+    "limits": [
+      "沿用 Git 协作。真实答复、触发缘由和例外含义由操作者核对。结构调整先澄清再单独审阅，跨范围须拆开呈现。"
+    ]
+  },
+  "red": {
+    "task": "M3-04",
+    "phase": "red",
+    "revision": "85cdba9f29904c14c337e85f05e6e6524c7e2df8505e502bd9689ac460b5360e",
+    "at": "2026-12-27T14:30:59+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-04.py",
+    "test_file": "f51ca16299f49c28d5ff2d5acbbc05df211c6b2d27f01d35ffbd7428894c8471",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_pin_and_except",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_correct_retire",
+          "ok"
+        ],
+        [
+          "test_T02_retirement_is_a_version",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_child_still_points_to_parent",
+          "FAIL"
+        ],
+        [
+          "test_T03_split_cannot_borrow_another_scope",
+          "FAIL"
+        ],
+        [
+          "test_T03_structural_review",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_atomic_and_stale",
+          "ok"
+        ],
+        [
+          "test_T04_partial_basis",
+          "FAIL"
+        ],
+        [
+          "test_T04_unknown_scope",
+          "FAIL"
+        ],
+        [
+          "test_T04_whole_group_cannot_overlap",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "e0afe35 首次缺少决定入口。c571679 四例绿后独立复核发现越界。85cdba9 六个补充反例全部失败，涉及重叠、窄基线、未知范围、废弃、跨范围澄清与孤儿。"
+  },
+  "prepared_at": "2026-12-27T14:26:22+08:00",
+  "tested_at": "2026-12-27T14:32:18+08:00",
+  "test_file": "f51ca16299f49c28d5ff2d5acbbc05df211c6b2d27f01d35ffbd7428894c8471",
+  "final": "pending_user",
+  "issues": [
+    "M3-I01",
+    "M3-I02"
+  ],
+  "evidence_files": [
+    "docs/m3/evidence/M3-04.json"
+  ]
+}

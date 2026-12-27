@@ -1,0 +1,1003 @@
+{
+  "source": "382b9fde839ed41494a286a1fc5d9c676181546a",
+  "error": "CONTAINMENT_CYCLE",
+  "records": {
+    "correction#days": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "correction#decision#days",
+      "id": "R04",
+      "rules": [
+        "30 天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [
+        "initial#days"
+      ],
+      "target": "period"
+    },
+    "correction#decision#days": {
+      "action": "correct",
+      "actor": "fixture-owner",
+      "approve_structure": false,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": "initial#days",
+      "exceptions": [],
+      "expect": "572624cc08ab1055b849cb3f5bd8638829d3da019157aa27bd7caa83fd90474d",
+      "id": "R04",
+      "key": "days",
+      "kind": "requirement",
+      "op": "correction",
+      "proposal": "second",
+      "proposal_version": "060dc3ef43e2adf8d300a06614f71ebf71773bc5d491bb929837c86b76696c76",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "confirmed",
+      "structure": null,
+      "target": "period",
+      "version": "3ad324fdcce3cee11703be0e65de11baccd40022c5d7487a1b61a88b1d3069ee"
+    },
+    "initial#days": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "initial#decision#days",
+      "id": "R04",
+      "rules": [
+        "7 天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [
+        "old"
+      ],
+      "target": "period"
+    },
+    "initial#decision#days": {
+      "action": "confirm",
+      "actor": "fixture-owner",
+      "approve_structure": false,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": "old",
+      "exceptions": [],
+      "expect": "44d6ecbd6ec87218fb540bb6f5bdfd393df601bb17ef4d9eeba22da3572d8acd",
+      "id": "R04",
+      "key": "days",
+      "kind": "requirement",
+      "op": "initial",
+      "proposal": "first",
+      "proposal_version": "7f47bf8c0a5ca0eab50d81bb00e3bf6d6fe47c37c5b74c33b473c5c702a58ebc",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "confirmed",
+      "structure": null,
+      "target": "period",
+      "version": "5884c5fcd29c498e82ba81616a125243490d69045766631334120464b606cc90"
+    },
+    "joinok#a": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "joinok#decision#a",
+      "id": "R20",
+      "parents": [
+        "R04"
+      ],
+      "rules": [
+        "保留30天"
+      ],
+      "scope": "web",
+      "status": "retired",
+      "supersedes": [
+        "splitok#a"
+      ],
+      "target": "R20"
+    },
+    "joinok#b": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "joinok#decision#b",
+      "id": "R21",
+      "parents": [
+        "R04"
+      ],
+      "rules": [
+        "保留30天"
+      ],
+      "scope": "web",
+      "status": "retired",
+      "supersedes": [
+        "splitok#b"
+      ],
+      "target": "R21"
+    },
+    "joinok#c": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "joinok#decision#c",
+      "id": "R22",
+      "parents": [
+        "R04"
+      ],
+      "rules": [
+        "保留30天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [],
+      "target": "R22"
+    },
+    "joinok#decision#a": {
+      "action": "retire",
+      "actor": "fixture-owner",
+      "approve_structure": true,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": "splitok#a",
+      "exceptions": [],
+      "expect": "4803aa2a645be494345ff06771573377739504e8fae3d4aa3c74c95d7536442b",
+      "id": "R20",
+      "key": "a",
+      "kind": "requirement",
+      "op": "joinok",
+      "proposal": "join",
+      "proposal_version": "fb2d77bda6059c00ec874025a8dd629a16961cc9a3998530524b1185cd547307",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "retired",
+      "structure": {
+        "clarification": "scope-merge",
+        "destinations": [
+          "c"
+        ],
+        "kind": "merge",
+        "origins": [
+          "a",
+          "b"
+        ],
+        "routes": {
+          "a": {
+            "手动不改": [
+              "c"
+            ],
+            "跨度": [
+              "c"
+            ]
+          },
+          "b": {
+            "手动不改": [
+              "c"
+            ],
+            "跨度": [
+              "c"
+            ]
+          }
+        },
+        "trigger": "requested"
+      },
+      "target": "R20",
+      "version": "b12c247eb21f403370f2741b59afc3f65f92ee72d37acd061aedcec735346ca5"
+    },
+    "joinok#decision#b": {
+      "action": "retire",
+      "actor": "fixture-owner",
+      "approve_structure": true,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": "splitok#b",
+      "exceptions": [],
+      "expect": "4803aa2a645be494345ff06771573377739504e8fae3d4aa3c74c95d7536442b",
+      "id": "R21",
+      "key": "b",
+      "kind": "requirement",
+      "op": "joinok",
+      "proposal": "join",
+      "proposal_version": "fb2d77bda6059c00ec874025a8dd629a16961cc9a3998530524b1185cd547307",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "retired",
+      "structure": {
+        "clarification": "scope-merge",
+        "destinations": [
+          "c"
+        ],
+        "kind": "merge",
+        "origins": [
+          "a",
+          "b"
+        ],
+        "routes": {
+          "a": {
+            "手动不改": [
+              "c"
+            ],
+            "跨度": [
+              "c"
+            ]
+          },
+          "b": {
+            "手动不改": [
+              "c"
+            ],
+            "跨度": [
+              "c"
+            ]
+          }
+        },
+        "trigger": "requested"
+      },
+      "target": "R21",
+      "version": "5eb677198544785c2ac692b2066804536dd2fbe569bca82619dc5dd2ce565639"
+    },
+    "joinok#decision#c": {
+      "action": "confirm",
+      "actor": "fixture-owner",
+      "approve_structure": true,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": null,
+      "exceptions": [],
+      "expect": "4803aa2a645be494345ff06771573377739504e8fae3d4aa3c74c95d7536442b",
+      "id": "R22",
+      "key": "c",
+      "kind": "requirement",
+      "op": "joinok",
+      "proposal": "join",
+      "proposal_version": "fb2d77bda6059c00ec874025a8dd629a16961cc9a3998530524b1185cd547307",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "confirmed",
+      "structure": {
+        "clarification": "scope-merge",
+        "destinations": [
+          "c"
+        ],
+        "kind": "merge",
+        "origins": [
+          "a",
+          "b"
+        ],
+        "routes": {
+          "a": {
+            "手动不改": [
+              "c"
+            ],
+            "跨度": [
+              "c"
+            ]
+          },
+          "b": {
+            "手动不改": [
+              "c"
+            ],
+            "跨度": [
+              "c"
+            ]
+          }
+        },
+        "trigger": "requested"
+      },
+      "target": "R22",
+      "version": "3c750d4113b0181b4504ea5313dbb2e6d8bc816dc87f2cac2e27197e21f16ea6"
+    },
+    "no-label#decision#label": {
+      "action": "withdraw",
+      "actor": "fixture-owner",
+      "approve_structure": false,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": null,
+      "exceptions": [],
+      "expect": "b2c3016ff96bccb06bab97374cca78d18ac16173fe3e730faac4f0999ee2dc14",
+      "id": "R04",
+      "key": "label",
+      "kind": "requirement",
+      "op": "no-label",
+      "proposal": "first",
+      "proposal_version": "7f47bf8c0a5ca0eab50d81bb00e3bf6d6fe47c37c5b74c33b473c5c702a58ebc",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "withdrawn",
+      "structure": null,
+      "target": "label",
+      "version": "35a7a7a6cb7e35c8568ce450d1b16f202aaea25533389a38d9f4f97deefcd23b"
+    },
+    "old": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "id": "R04",
+      "rules": [
+        "30 天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "target": "period"
+    },
+    "splitok#a": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "splitok#decision#a",
+      "id": "R20",
+      "parents": [
+        "R04"
+      ],
+      "rules": [
+        "保留30天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [],
+      "target": "R20"
+    },
+    "splitok#b": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "splitok#decision#b",
+      "id": "R21",
+      "parents": [
+        "R04"
+      ],
+      "rules": [
+        "保留30天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [],
+      "target": "R21"
+    },
+    "splitok#days": {
+      "constraints": [
+        "仅网页"
+      ],
+      "criteria": [
+        "跨度",
+        "手动不改"
+      ],
+      "decision": "splitok#decision#days",
+      "id": "R04",
+      "rules": [
+        "30 天"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [
+        "correction#days"
+      ],
+      "target": "period"
+    },
+    "splitok#decision#a": {
+      "action": "confirm",
+      "actor": "fixture-owner",
+      "approve_structure": true,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": null,
+      "exceptions": [],
+      "expect": "bc893b7559e6b6aa0f84e334849e3d54c22b574a1d479152d997bd8a8373ac02",
+      "id": "R20",
+      "key": "a",
+      "kind": "requirement",
+      "op": "splitok",
+      "proposal": "split",
+      "proposal_version": "f9d200f08c74468a2516622fb9bc6591585ac1394f497fd322d362ea2047baee",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "confirmed",
+      "structure": {
+        "clarification": "scope-split",
+        "destinations": [
+          "a",
+          "b"
+        ],
+        "kind": "split",
+        "origins": [
+          "days"
+        ],
+        "routes": {
+          "days": {
+            "手动不改": [
+              "a",
+              "b"
+            ],
+            "跨度": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "trigger": "requested"
+      },
+      "target": "R20",
+      "version": "1a9cc10b6d9deabc566712fb2fa3fa1906dce1285f8833f37de3093f160bcaf5"
+    },
+    "splitok#decision#b": {
+      "action": "confirm",
+      "actor": "fixture-owner",
+      "approve_structure": true,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": null,
+      "exceptions": [],
+      "expect": "bc893b7559e6b6aa0f84e334849e3d54c22b574a1d479152d997bd8a8373ac02",
+      "id": "R21",
+      "key": "b",
+      "kind": "requirement",
+      "op": "splitok",
+      "proposal": "split",
+      "proposal_version": "f9d200f08c74468a2516622fb9bc6591585ac1394f497fd322d362ea2047baee",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "confirmed",
+      "structure": {
+        "clarification": "scope-split",
+        "destinations": [
+          "a",
+          "b"
+        ],
+        "kind": "split",
+        "origins": [
+          "days"
+        ],
+        "routes": {
+          "days": {
+            "手动不改": [
+              "a",
+              "b"
+            ],
+            "跨度": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "trigger": "requested"
+      },
+      "target": "R21",
+      "version": "815d22626e5689856883bc3c04a5159e5f8544e2f84e01b5f15b9c184dd7d50c"
+    },
+    "splitok#decision#days": {
+      "action": "confirm",
+      "actor": "fixture-owner",
+      "approve_structure": true,
+      "at": "2026-12-27T14:28:00+08:00",
+      "base": "correction#days",
+      "exceptions": [],
+      "expect": "bc893b7559e6b6aa0f84e334849e3d54c22b574a1d479152d997bd8a8373ac02",
+      "id": "R04",
+      "key": "days",
+      "kind": "requirement",
+      "op": "splitok",
+      "proposal": "split",
+      "proposal_version": "f9d200f08c74468a2516622fb9bc6591585ac1394f497fd322d362ea2047baee",
+      "reply": "按本版逐项决定",
+      "scope": "web",
+      "status": "confirmed",
+      "structure": {
+        "clarification": "scope-split",
+        "destinations": [
+          "a",
+          "b"
+        ],
+        "kind": "split",
+        "origins": [
+          "days"
+        ],
+        "routes": {
+          "days": {
+            "手动不改": [
+              "a",
+              "b"
+            ],
+            "跨度": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "trigger": "requested"
+      },
+      "target": "period",
+      "version": "5f975c5bd1c8cf97a2c078c26737c6a9d6db3ac70b336fe193f06bcce2b3cab1"
+    }
+  },
+  "after": {
+    "R04": [
+      {
+        "constraints": [
+          "仅网页"
+        ],
+        "criteria": [
+          "跨度",
+          "手动不改"
+        ],
+        "decision": "splitok#decision#days",
+        "id": "R04",
+        "rules": [
+          "30 天"
+        ],
+        "scope": "web",
+        "status": "confirmed",
+        "supersedes": [
+          "correction#days"
+        ],
+        "target": "period",
+        "ref": "splitok#days",
+        "sources": [],
+        "baseline": false,
+        "history": false,
+        "area": "web",
+        "evidence": {
+          "跨度": [],
+          "手动不改": []
+        },
+        "claims": [],
+        "missing": [
+          "跨度",
+          "手动不改"
+        ]
+      }
+    ],
+    "R20": [],
+    "R21": [],
+    "R22": [
+      {
+        "constraints": [
+          "仅网页"
+        ],
+        "criteria": [
+          "跨度",
+          "手动不改"
+        ],
+        "decision": "joinok#decision#c",
+        "id": "R22",
+        "parents": [
+          "R04"
+        ],
+        "rules": [
+          "保留30天"
+        ],
+        "scope": "web",
+        "status": "confirmed",
+        "supersedes": [],
+        "target": "R22",
+        "ref": "joinok#c",
+        "sources": [],
+        "baseline": false,
+        "history": false,
+        "area": "web",
+        "evidence": {
+          "跨度": [],
+          "手动不改": []
+        },
+        "claims": [],
+        "missing": [
+          "跨度",
+          "手动不改"
+        ]
+      }
+    ]
+  },
+  "active": [
+    {
+      "op": "cycle#days",
+      "change": "range",
+      "kind": "proposal",
+      "owner": "R04",
+      "branch": "codex/20261227-test-local",
+      "head": "f5ea6346dc28be0f1cf5db0633678f7c0a133f11",
+      "local": false,
+      "baseline": "correction#days",
+      "refs": [
+        "cycle#analysis"
+      ],
+      "before": {
+        "constraints": [
+          "仅网页"
+        ],
+        "criteria": [
+          "跨度",
+          "手动不改"
+        ],
+        "rules": [
+          "30 天"
+        ]
+      },
+      "after": {
+        "constraints": [
+          "仅网页"
+        ],
+        "criteria": [
+          "跨度",
+          "手动不改"
+        ],
+        "parents": [
+          "R21"
+        ],
+        "rules": [
+          "30 天"
+        ]
+      },
+      "status": "proposed",
+      "boundary": null,
+      "target": "period",
+      "scope": "web",
+      "reason": "direct",
+      "overlap": [
+        "period"
+      ],
+      "by": []
+    },
+    {
+      "op": "proposal#days",
+      "change": "range",
+      "kind": "proposal",
+      "owner": "R04",
+      "branch": "codex/20261227-test-local",
+      "head": "f5ea6346dc28be0f1cf5db0633678f7c0a133f11",
+      "local": false,
+      "baseline": "splitok#days",
+      "refs": [
+        "proposal#analysis"
+      ],
+      "before": {
+        "constraints": [
+          "仅网页"
+        ],
+        "criteria": [
+          "跨度",
+          "手动不改"
+        ],
+        "rules": [
+          "30 天"
+        ]
+      },
+      "after": {
+        "constraints": [
+          "仅网页"
+        ],
+        "criteria": [
+          "跨度",
+          "手动不改"
+        ],
+        "rules": [
+          "一年"
+        ]
+      },
+      "status": "proposed",
+      "boundary": null,
+      "target": "period",
+      "scope": "web",
+      "reason": "direct",
+      "overlap": [
+        "period"
+      ],
+      "by": []
+    }
+  ],
+  "plan": false,
+  "review": {
+    "initial": {
+      "red": {
+        "task": "M3-04",
+        "phase": "red",
+        "revision": "e0afe3507a0075f9b11f96bca5fa59814cefa0edc5f0f2cc4c308c986edfcecc",
+        "at": "2026-12-27T14:27:16+08:00",
+        "command": "python3 -B -S docs/m3/tdd/M3-04.py",
+        "test_file": "c9b0171c9a72a7c7fe050d272916c325be37b302468cb2ad70ac99e00e5a8600",
+        "exit": 1,
+        "results": {
+          "T01": [
+            [
+              "test_T01_pin_and_except",
+              "FAIL"
+            ]
+          ],
+          "T02": [
+            [
+              "test_T02_correct_retire",
+              "FAIL"
+            ]
+          ],
+          "T03": [
+            [
+              "test_T03_structural_review",
+              "FAIL"
+            ]
+          ],
+          "T04": [
+            [
+              "test_T04_atomic_and_stale",
+              "FAIL"
+            ]
+          ]
+        }
+      },
+      "green": {
+        "task": "M3-04",
+        "phase": "green",
+        "revision": "c5716794336a1daa477c060f793e7e24b10869c4e4d8fe97643947a4541e9d5c",
+        "at": "2026-12-27T14:28:45+08:00",
+        "command": "python3 -B -S docs/m3/tdd/M3-04.py",
+        "test_file": "c9b0171c9a72a7c7fe050d272916c325be37b302468cb2ad70ac99e00e5a8600",
+        "exit": 0,
+        "results": {
+          "T01": [
+            [
+              "test_T01_pin_and_except",
+              "ok"
+            ]
+          ],
+          "T02": [
+            [
+              "test_T02_correct_retire",
+              "ok"
+            ]
+          ],
+          "T03": [
+            [
+              "test_T03_structural_review",
+              "ok"
+            ]
+          ],
+          "T04": [
+            [
+              "test_T04_atomic_and_stale",
+              "ok"
+            ]
+          ]
+        }
+      }
+    },
+    "original": [
+      "half PARTIAL_GROUP",
+      "whole {'all': 'whole#all', 'web': 'whole#web'}",
+      "R web [] [('competing', ['whole#all', 'whole#web'])] False",
+      "R ios [('whole#all', None)] [] True",
+      "seed {'n': 'seed#n'}",
+      "stale BASE_CHANGED",
+      "ret {'n': 'ret#n'}",
+      "X web [] [] False",
+      "stale2 {'n': 'stale2#n'}",
+      "X web [] [('competing', ['ret#n', 'stale2#n'])] False",
+      "fresh {}",
+      "Y web [] [] False",
+      "real {'y': 'real#y'}",
+      "Y web [('real#y', None)] [] True",
+      "approveA {'a': 'approveA#a', 'i': 'approveA#i'}",
+      "nosplit STRUCTURE_REVIEW_REQUIRED",
+      "websplit {'a': 'websplit#a', 'b': 'websplit#b'}",
+      "B web [('websplit#b', ['A'])] [] True",
+      "retireA {'a': 'retireA#a'}",
+      "A web [] [] False",
+      "B web [('websplit#b', ['A'])] [] True",
+      "Y web [('real#y', None)] [] True",
+      "baseQ {'j': 'baseQ#j'}",
+      "qbroad {'j': 'qbroad#j'}",
+      "Q ios [] [('broken_lineage', ['qbroad#j'])] False",
+      "Q web [('qbroad#j', None)] [] True",
+      "scopeunknown {'u': 'scopeunknown#u'}",
+      "U 待确认 [('scopeunknown#u', None)] [] True",
+      "rootsok {'d': 'rootsok#d', 'ci': 'rootsok#ci', 'di': 'rootsok#di'}",
+      "D2C {'d': 'D2C#d', 'c': 'D2C#c'}",
+      "same CONTAINMENT_CYCLE",
+      "cross CONTAINMENT_CYCLE",
+      "C web [('D2C#c', ['D'])] [] True",
+      "D web [('D2C#d', None)] [] True",
+      "iosapproved {'ei': 'iosapproved#ei'}",
+      "C2E {'c': 'C2E#c', 'e': 'C2E#e'}",
+      "rightscope CONTAINMENT_CYCLE",
+      "wrongscope {'e': 'wrongscope#e', 'd': 'wrongscope#d'}",
+      "C web [('C2E#c', ['D'])] [] True",
+      "D web [('wrongscope#d', ['E'])] [] True",
+      "E web [('wrongscope#e', ['C'])] [] True",
+      "baseFH {'f': 'baseFH#f', 'h': 'baseFH#h'}",
+      "closed ALREADY_DECIDED",
+      "joinok {'f': 'joinok#f', 'h': 'joinok#h', 'm': 'joinok#m'}",
+      "F web [] [] False",
+      "H web [] [] False",
+      "M web [('joinok#m', None)] [] True",
+      "Y web [('real#y', None)] [] True"
+    ],
+    "fixed": [
+      "half PARTIAL_GROUP",
+      "whole MULTIPLE_VALUES",
+      "R web [] [] False",
+      "R ios [] [] False",
+      "seed {'n': 'seed#n'}",
+      "stale BASE_CHANGED",
+      "ret {'n': 'ret#n'}",
+      "X web [] [] False",
+      "stale2 BASE_CHANGED",
+      "X web [] [] False",
+      "fresh {}",
+      "Y web [] [] False",
+      "real {'y': 'real#y'}",
+      "Y web [('real#y', None)] [] True",
+      "approveA {'a': 'approveA#a', 'i': 'approveA#i'}",
+      "nosplit STRUCTURE_REVIEW_REQUIRED",
+      "websplit CLARIFICATION_REQUIRED",
+      "B web [] [] False",
+      "retireA {'a': 'retireA#a'}",
+      "A web [] [] False",
+      "B web [] [] False",
+      "Y web [('real#y', None)] [] True",
+      "baseQ {'j': 'baseQ#j'}",
+      "qbroad SPLIT_SCOPES",
+      "Q ios [] [] False",
+      "Q web [('baseQ#j', None)] [] True",
+      "scopeunknown UNKNOWN_SCOPE",
+      "U 待确认 [] [] False",
+      "rootsok {'d': 'rootsok#d', 'ci': 'rootsok#ci', 'di': 'rootsok#di'}",
+      "D2C {'d': 'D2C#d', 'c': 'D2C#c'}",
+      "same CONTAINMENT_CYCLE",
+      "cross CLARIFICATION_REQUIRED",
+      "C web [('D2C#c', ['D'])] [] True",
+      "D web [('D2C#d', None)] [] True",
+      "iosapproved {'ei': 'iosapproved#ei'}",
+      "C2E {'c': 'C2E#c', 'e': 'C2E#e'}",
+      "rightscope CONTAINMENT_CYCLE",
+      "wrongscope CLARIFICATION_REQUIRED",
+      "C web [('C2E#c', ['D'])] [] True",
+      "D web [('D2C#d', None)] [] True",
+      "E web [('C2E#e', ['C'])] [] True",
+      "baseFH {'f': 'baseFH#f', 'h': 'baseFH#h'}",
+      "closed ALREADY_DECIDED",
+      "joinok {'f': 'joinok#f', 'h': 'joinok#h', 'm': 'joinok#m'}",
+      "F web [] [] False",
+      "H web [] [] False",
+      "M web [('joinok#m', None)] [] True",
+      "Y web [('real#y', None)] [] True"
+    ],
+    "command": "export evidence.review.script to an isolated temporary directory as check.py, then PYTHONPATH=. python3 -B -S -P /path/to/check.py from tool root",
+    "script": [
+      "import json,subprocess,tempfile,pathlib",
+      "from loreactor.workspace import Workspace,save,resume",
+      "from loreactor.revision import decide",
+      "from loreactor.proposal import propose,clarify,change",
+      "from loreactor.errors import LoreactorError",
+      "from loreactor.effective import effective",
+      "D=pathlib.Path(__file__).resolve().parent",
+      "R=pathlib.Path(tempfile.mkdtemp(dir=D))",
+      "log=(D/'observations.jsonl').open('w')",
+      "def record(**kw):",
+      " print(json.dumps(kw,ensure_ascii=False),file=log,flush=True)",
+      "def git(*a):",
+      " subprocess.run(['git','-C',str(R),*a],check=True)",
+      "git('init','-qb','codex/20261227-test-scopes')",
+      "git('-c','user.name=Reviewer','-c','user.email=review@example.invalid','commit','-qm','test-pin empty fixture','-m','- Isolate review','--allow-empty')",
+      "print(R,flush=True)",
+      "def call(fn,**kw):",
+      " w=Workspace(R)",
+      " data=dict(expect=w.frame()['version'],**kw)",
+      " try:",
+      "  out=fn(w,data)",
+      " except LoreactorError as e:",
+      "  out=e.as_dict()",
+      " record(api=fn.__name__,args=data,result=out)",
+      " return out",
+      "def item(k,r,scope='web',target='period',**after):",
+      " return dict(key=k,id=r,scope=scope,target=target,impact='default',reason='review',keep=[],after=after or dict(rules=['30 days']))",
+      "def proposal(op,*items,**extra):",
+      " return call(propose,op=op,change='C1',goal='retention',summary='retention periods',sources=['src'],constraints=[],questions=[],ideas=[],items=list(items),**extra)",
+      "def confirm(op,page,actions=None,kind='requirement',**extra):",
+      " choices=[dict(key=x['key'],version=x['version'],action=(actions or {}).get(x['key'],'confirm'),exceptions=[]) for x in page['items'] if not actions or x['key'] in actions]",
+      " out=call(decide,op=op,proposal=page['op'],proposal_version=page['proposal_version'],kind=kind,actor='Lin',reply=str(actions or 'confirmed'),at='2026-12-27T06:25:00Z',choices=choices,**extra)",
+      " print(op,out.get('code',out.get('revisions')),flush=True)",
+      " return out",
+      "def see(r,scope='web'):",
+      " w=Workspace(R)",
+      " e=effective(w.frame(),r,scope)",
+      " gate=resume(w,dict(id=r,scope=scope))",
+      " record(api='effective+resume',id=r,scope=scope,result=e,allowed=gate['allowed'],reasons=gate['reasons'])",
+      " print(r,scope,[(x['ref'],x.get('parents')) for x in e['effective']],[(d['reason'],d['heads']) for d in e['disputes']],gate['allowed']['implement'],flush=True)",
+      "call(save,op='src',id='R',scope='web',target='period',body='review periods')",
+      "page=proposal('wide',dict(item('all','R','project',rules=['7 days']),group='g'),dict(item('web','R'),group='g'))",
+      "confirm('half',page,dict(web='confirm'))",
+      "confirm('whole',page)",
+      "see('R')",
+      "see('R','ios')",
+      "p=proposal('old',item('n','X'))",
+      "confirm('seed',proposal('new',item('n','X',rules=['5 days'])))",
+      "confirm('stale',p)",
+      "confirm('ret',proposal('retp',item('n','X')),dict(n='retire'))",
+      "see('X')",
+      "confirm('stale2',p)",
+      "see('X')",
+      "confirm('fresh',proposal('freshp',item('z','Y')),kind='interpretation')",
+      "see('Y')",
+      "confirm('real',proposal('realy',item('y','Y')))",
+      "see('Y')",
+      "initial=proposal('ia',item('a','A',criteria=['period'],constraints=['hardware']),item('i','A','ios',criteria=['offline']))",
+      "confirm('approveA',initial)",
+      "call(clarify,op='clarifyios',proposal='ia',key='i',reason='split iOS offline only',source='src')",
+      "shape=dict(kind='split',trigger='requested',clarification='clarifyios',origins=['a'],destinations=['b'],routes=dict(a={'period':['b']}))",
+      "child=item('b','B',criteria=['period'],parents=['A'])",
+      "parent=item('a','A',rules=['read'])",
+      "web=proposal('webonly',parent,child,structure=shape)",
+      "confirm('nosplit',web)",
+      "confirm('websplit',web,approve_structure=True)",
+      "see('B')",
+      "confirm('retireA',proposal('dropA',parent),dict(a='retire'))",
+      "see('A')",
+      "see('B')",
+      "see('Y')",
+      "confirm('baseQ',proposal('q',item('j','Q')))",
+      "confirm('qbroad',proposal('q2',item('j','Q','project',rules=['14 days'])))",
+      "see('Q','ios')",
+      "see('Q','web')",
+      "confirm('scopeunknown',proposal('uncertain',item('u','U','待确认')))",
+      "see('U','待确认')",
+      "orig=proposal('roots',item('d','D',criteria=['first']),item('ci','C','ios',criteria=['mobile']),item('di','D','ios',criteria=['mobile']))",
+      "confirm('rootsok',orig)",
+      "call(clarify,op='dweb',proposal='roots',key='d',reason='split web D',source='src')",
+      "s1=dict(kind='split',trigger='requested',clarification='dweb',origins=['d'],destinations=['c'],routes=dict(d={'first':['c']}))",
+      "confirm('D2C',proposal('forward',item('d','D'),item('c','C',criteria=['first'],parents=['D']),structure=s1),approve_structure=True)",
+      "call(clarify,op='cios',proposal='roots',key='ci',reason='split ios C',source='src')",
+      "def reverse(op,clar):",
+      " s2=dict(kind='split',trigger='requested',clarification=clar,origins=['c'],destinations=['d'],routes=dict(c={'first':['d']}))",
+      " return confirm(op,proposal(op+'p',item('c','C'),item('d','D',criteria=['first'],parents=['C']),structure=s2),approve_structure=True)",
+      "call(clarify,op='cweb',proposal='forward',key='c',reason='split web C',source='src')",
+      "reverse('same','cweb')",
+      "reverse('cross','cios')",
+      "see('C')",
+      "see('D')",
+      "eios=proposal('eios',item('ei','E','ios',criteria=['mobile']))",
+      "confirm('iosapproved',eios)",
+      "call(clarify,op='eiorder',proposal='eios',key='ei',reason='split ios E',source='src')",
+      "s3=dict(kind='split',trigger='requested',clarification='cweb',origins=['c'],destinations=['e'],routes=dict(c={'first':['e']}))",
+      "confirm('C2E',proposal('forward2',item('c','C'),item('e','E',criteria=['first'],parents=['C']),structure=s3),approve_structure=True)",
+      "call(clarify,op='eworder',proposal='forward2',key='e',reason='split web E',source='src')",
+      "def loop(op,clar):",
+      " s4=dict(kind='split',trigger='requested',clarification=clar,origins=['e'],destinations=['d'],routes=dict(e={'first':['d']}))",
+      " return confirm(op,proposal(op+'p',item('e','E'),item('d','D',criteria=['first'],parents=['E']),structure=s4),approve_structure=True)",
+      "loop('rightscope','eworder')",
+      "loop('wrongscope','eiorder')",
+      "see('C')",
+      "see('D')",
+      "see('E')",
+      "mp=proposal('mergebase',item('f','F',criteria=['basic']),item('h','H',criteria=['extra']))",
+      "confirm('baseFH',mp)",
+      "confirm('closed',mp)",
+      "call(clarify,op='fweb',proposal='mergebase',key='f',reason='merge F H',source='src')",
+      "s5=dict(kind='merge',trigger='requested',clarification='fweb',origins=['f','h'],destinations=['m'],routes=dict(f={'basic':['m']},h={'extra':['m']}))",
+      "merge=proposal('join',item('f','F'),item('h','H'),item('m','M',criteria=['basic','extra']),structure=s5)",
+      "confirm('joinok',merge,dict(f='retire',h='retire',m='confirm'),approve_structure=True)",
+      "for key in ('F','H','M','Y'):",
+      " see(key)"
+    ],
+    "note": "独立初审使用空提交测试库。复查只调整临时库分支与提交说明，固定加载修复后的工具。测试定义逐项保留。"
+  }
+}
