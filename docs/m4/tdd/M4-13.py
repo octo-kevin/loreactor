@@ -126,6 +126,64 @@ class Contract(RepoCase):
             self.assertNotIn("product_accepted",release)
         self.assertEqual(before,self.git("show-ref",repo=ROOT))
 
+    def test_T02_require_the_actual_receiver_and_job_for_the_checked_document(self):
+        from unittest.mock import patch
+        from tools import m4_trial
+        other={}
+        compute=m4_trial.ci.check_commit
+
+        def compare(repo,**options):
+            result=compute(repo,**options)
+            if result["status"]=="passed":
+                for key,alternate in (("repository","unrelated/project"),("name","unrelated-check")):
+                    other[key]=compute(repo,**{**options,key:alternate})
+            return result
+
+        with patch.object(m4_trial.ci,"check_commit",side_effect=compare):
+            run=self.api.trial()
+        self.assertFalse(self.api.differences(run))
+        self.assertEqual(set(other),{"name","repository"})
+        for key,report in other.items():
+            with self.subTest(field=key):
+                self.assertTrue(m4_trial.ci.valid(report))
+                case=deepcopy(run)
+                case["ci"][1]=report
+                self.assertTrue(self.api.differences(case))
+        for key,value in (("commit",""),("commit",run["legacy"][-1]["commit"]),("path","other.md")):
+            with self.subTest(captured=key):
+                case=deepcopy(run)
+                case["legacy"][1][key]=value
+                self.assertTrue(self.api.differences(case))
+
+    def test_T03_read_publications_back_before_claiming_recovery(self):
+        from unittest.mock import patch
+        from tools import m4_trial
+        publish=m4_trial.team_view._publish
+        attempts=[]
+
+        def omit_or_corrupt(repo,receiver,path,record):
+            attempts.append(path.name)
+            if len(attempts)==1:
+                return
+            publish(repo,receiver,path,record)
+            if len(attempts)==4:
+                path.write_bytes(b"{}")
+
+        with patch.object(m4_trial.team_view,"_publish",side_effect=omit_or_corrupt):
+            run=self.api.trial()
+        self.assertEqual(len(attempts),4)
+        gaps=self.api.differences(run)
+        self.assertIn("publication."+run["managed"][0]["commit"],gaps)
+        self.assertIn("recovery",gaps)
+
+    def test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history(self):
+        data=json.loads((ROOT/"docs/m4/evidence/M4-11.json").read_bytes())
+        for field,replacement in (("observations",[]),("adapter","other"),("commit","old")):
+            with self.subTest(field=field):
+                case=deepcopy(data)
+                case["platform"][1][field]=replacement
+                self.assertTrue(self.api.platform(case)["gaps"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
