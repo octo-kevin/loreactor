@@ -1,0 +1,54 @@
+[
+  {
+    "sample": "ready",
+    "head": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "first": "bc88c270cb42d4cda2968e72e15f858bf5a567fa6223a17ee65ab33019f23a8b",
+    "final": "28ad0a07d6bfa95664c40ba89d015915c1e4ea223375ffaf6422a2f25d866690",
+    "pending": [
+      "retake"
+    ],
+    "reserved": "0ab684c6f2ac433ca23ec711ba559df7",
+    "seal": [
+      "0ab684c6f2ac433ca23ec711ba559df7"
+    ],
+    "local": [
+      "retake"
+    ],
+    "unchanged": "e0a3d33ffeb6658d189247c8d144e70e247ee174f6a3ef14d07cf6bb5084783c",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": true,
+      "accept": true,
+      "publish": true
+    },
+    "index_changed": false
+  },
+  {
+    "sample": "review",
+    "head": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "first": "c1ead4135c56ae294e39c6d0cb02929ba252ca2860d7a7f0fcd2486456ee407d",
+    "final": "3326775278cccdfda62fc9454eee6d31e8b92ebb868030ae59807c7e78b560b2",
+    "pending": [
+      "retake"
+    ],
+    "reserved": "466fa658f5d04bee98c1adf311b69535",
+    "seal": [
+      "466fa658f5d04bee98c1adf311b69535"
+    ],
+    "local": [
+      "retake"
+    ],
+    "unchanged": "e0a3d33ffeb6658d189247c8d144e70e247ee174f6a3ef14d07cf6bb5084783c",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "index_changed": false
+  }
+]

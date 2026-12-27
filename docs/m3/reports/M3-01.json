@@ -1,0 +1,88 @@
+{
+  "task": "M3-01",
+  "spec": "7ff27fac93fa0a10f9b433fd242eddc58df1c6d3a37876d458d6315797999a7d",
+  "inputs": {
+    "M2-10": "c9a27c0778610c7dd62ebf10cdab597632d6afde55000e068dc06c76d0f5cb2c"
+  },
+  "revision": "cc07b109cad59fe9161b4171ff33874fe51df79f7e5d40c2bfaa68bea73ccdef",
+  "command": "python3 -B -S docs/m3/tdd/M3-01.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_retry — 原请求幂等，内容冲突返回操作和差异字段，版本、分支、HEAD 保留。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_reserved_batch — 模拟导出中断后明确 pending_export，按原保留批次补写，复试不重复。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_local — CLI 重启可查原文，另一工作树未见本地项。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_stale_or_unknown — 换版拒绝覆盖，必需状态未知时仍能补证。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "从 M2 固定输入重建两个隔离副本，分别采用本地与缺 CI 策略。故障后新实例只查到一条待导出记录，补导出批次与保留身份相同。规则摘要和动作许可分别保持允许与受阻。两份 Git HEAD、暂存区和跟踪原件均不变。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "单树操作可重试并保留导出和执行状态。",
+    "outputs": {
+      "workspace": "docs/m3/work.md。loreactor.workspace.Workspace(repo).frame(expect)、event、get、append、status、seal，以及 work resume/save/get/seal。只写本地记录及显式封存，M2 的事实、限制与原件接口仍可调用。"
+    },
+    "limits": [
+      "原始事件供已验证的生产者调用。资料笔记不授予决定或验收权。封存与暂存分开。"
+    ]
+  },
+  "red": {
+    "task": "M3-01",
+    "phase": "red",
+    "revision": "56353f49443e521e5b06ad6f75dcb19435991167d51cffce69cf49ea341f50d6",
+    "at": "2026-12-27T14:16:46+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-01.py",
+    "test_file": "d51cb74ad58243215a8a435704ffa9bf59c7051f50721fcccaa1011d7f608e6f",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_retry",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_reserved_batch",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_local",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_stale_or_unknown",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "56353f4 无单树工作会话，四项缺少实际读写接口。"
+  },
+  "prepared_at": "2026-12-27T14:15:55+08:00",
+  "tested_at": "2026-12-27T14:17:56+08:00",
+  "test_file": "d51cb74ad58243215a8a435704ffa9bf59c7051f50721fcccaa1011d7f608e6f",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m3/evidence/M3-01.json"
+  ]
+}
