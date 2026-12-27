@@ -1,0 +1,1 @@
+{"baseline":"two","branch":"codex/20261227-test-loreactor-ci","change_id":"agreed","content":{"id":"S1","rules":["9"],"scope":"web","status":"confirmed","supersedes":["two","three"],"target":"limit"},"head":"ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c","kind":"revision","op_id":"agreed","refs":[],"sources":[]}
