@@ -79,6 +79,17 @@ class Contract(RepoCase):
         self.assertFalse(self.api.valid(answer,dict(answer,delivery="completed")))
         self.assertTrue(self.api.valid(answer,answer))
 
+    def test_T01_separate_tool_version(self):
+        import re
+        import subprocess
+        self.put("loreactor/__main__.py", "raise SystemExit(23)\n")
+        guide = (ROOT / "skills/loreactor-query/SKILL.md").read_text()
+        cmd = re.search(r"`(python3 [^`]+-m loreactor query)`", guide).group(1)
+        check = subprocess.run([*cmd.split(), "snapshot"],cwd=self.repo,env=self.env,
+                               capture_output=True,text=True)
+        self.assertEqual(check.returncode,0,check.stderr)
+        self.assertIn('"version"',check.stdout)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
