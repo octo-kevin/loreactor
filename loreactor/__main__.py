@@ -12,7 +12,7 @@ from .extract import extract
 from .snapshot import Snapshot
 from .fragments import inventory
 from .analysis import analyze
-from . import findings, semantic
+from . import coverage_gate, findings, semantic
 from .coverage_history import command as track_history
 from .lineage import history as fragment_history
 from .timeline import timeline
@@ -134,12 +134,17 @@ def main():
     review.add_argument("--id")
     review.set_defaults(run=lambda args: select_review(read_local(), args.id))
 
+    seal_review = commands.add_parser("coverage-attach", help="record scoped coverage and conflicts")
+    seal_review.set_defaults(run=lambda args: coverage_gate.command(Journal(), sys.stdin.buffer.read()))
+
     gate = commands.add_parser("check", help="verify a proposed or committed intake without writing")
     target = gate.add_mutually_exclusive_group(required=True)
     target.add_argument("--staged", action="store_true")
     target.add_argument("--ref")
     gate.add_argument("--batch", action="append", help="select a sealed local batch for staging")
-    gate.set_defaults(run=lambda args: check_intake(ref=args.ref, staged=args.staged, batches=args.batch))
+    gate.add_argument("--legacy", action="store_true", help="reproduce historical check/2 only")
+    gate.set_defaults(run=lambda args: check_intake(ref=args.ref, staged=args.staged,
+                                                    batches=args.batch, legacy=args.legacy))
 
     view = commands.add_parser("render", help="write checked Markdown to a dedicated output directory")
     source = view.add_mutually_exclusive_group(required=True)

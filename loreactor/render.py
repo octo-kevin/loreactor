@@ -96,6 +96,17 @@ def requirement(name, records, cases, assets, state):
         body.extend(["", *rules(record["value"]["rules"]), ""])
         for source in record.get("bases", [record["source"]]):
             body.extend(["依据　" + source_label(source), ""])
+    links = [row for row in state.get("coverage", {}).get("links", []) if row["owner"] == name]
+    if links:
+        body.extend(["## 关联知识与效力", ""])
+        for row in links:
+            status = {"approved": "已核准", "pending": "待核准", "excluded": "未采纳"}[row["status"]]
+            point = row["knowledge"]
+            body.append(f"- {status} · {literal(row['point'])} · {literal(point['claim'])}")
+            body.append(f"  - {literal(point['scope'])} · {literal(point['conditions'])}")
+            body.extend("  - 例外　" + literal(v) for v in point["exceptions"])
+            body.extend("  - 原件　" + source_label(v) for v in row["sources"])
+        body.append("")
     body.extend(["## 验收条件与证据", ""])
     if not cases:
         body.append("待验证。尚未关联验收场景。")
@@ -181,7 +192,10 @@ def documents(state):
         else:
             waiting.append(f"- {literal(gap['field'])} · {literal(gap['target'])} · "
                            f"{literal(source.get('path', ''))} · 待验证")
-    if not state["advisories"]:
+    warnings = state.get("coverage", {}).get("warnings", [])
+    for issue in warnings:
+        waiting.append(f"- 参考待核 · {literal(issue['target'])} · {literal(issue['reason'])}")
+    if not state["advisories"] and not warnings:
         waiting.append("本次检查没有附加提示。")
     files[pending_path] = page("待确认与证据缺口", waiting)
     files["index.md"] = page("项目需求对照", index)

@@ -7,13 +7,15 @@ import sqlite3
 
 from .codec import canonical, digest, loads
 from .errors import LoreactorError
+from . import coverage_gate
 from .journal import local_path
 from .restore import DIRECTORY, files_at, inspect
 from .review import select_review
 from .snapshot import Entry, git, pin
 
 
-RULE = "check/2"
+LEGACY = "check/2"
+RULE = "check/3"
 
 
 def tree_oid(entries, algorithm):
@@ -151,7 +153,7 @@ def final_relationships(approved):
     return problems
 
 
-def unbound(records, review):
+def unbound(records, review, *, coverage=False):
     """Check the review closure, including decisions and rechecks pointing back into it."""
     connected, queue = set(), [review]
     while queue:
@@ -163,10 +165,13 @@ def unbound(records, review):
         connected.update(uid for uid, row in records.items() if row["kind"] == kind
                          and row["content"].get(field) in connected)
     required = {"history.step", "history.document", "conflict", "decision", "recheck"}
+    if coverage:
+        required.update(row["kind"] for row in records.values() if row["kind"].startswith("coverage."))
     return sorted(k for k, row in records.items() if k not in connected and row["kind"] in required)
 
 
-def check(repo=".", *, ref=None, staged=False, batches=None):
+def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False):
+    rule = LEGACY if legacy else RULE
     if (ref is not None) == bool(staged) or (batches and not staged):
         raise LoreactorError("INVALID_CHECK_INPUT")
     snapshot = {"kind": "index" if staged else "commit", "commit": None, "tree": None}
@@ -195,8 +200,18 @@ def check(repo=".", *, ref=None, staged=False, batches=None):
         records = inspect(files)
         if staged:
             problems.extend(check_selection(repo, records, files, batches))
-        result = select_review(list(records.values()))
-        missing = unbound(records, result["review"])
+        root = coverage_gate.active(records)
+        if legacy and root:
+            raise LoreactorError("NEW_COVERAGE_PRESENT")
+        if root is None and not legacy:
+            problems.append({"code": "COVERAGE_REQUIRED", "rule": rule,
+                             "remedy": "attach verified analysis and export the receipt"})
+        uid = coverage_gate._load(records, root)["review"] if root else None
+        result = select_review(list(records.values()), uid)
+        if root:
+            result["coverage"], issues = coverage_gate.verify(records, repo, root, result)
+            problems.extend(issues)
+        missing = unbound(records, root or result["review"], coverage=bool(root))
         if missing:
             problems.append({"code": "UNBOUND_RECORD", "op_ids": missing})
         receipt = records[result["review"]]["content"]
@@ -209,9 +224,9 @@ def check(repo=".", *, ref=None, staged=False, batches=None):
                               "reason", "affects")}})
     except LoreactorError as exc:
         problems.append(exc.as_dict())
-    except (sqlite3.Error, OSError, ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
+    except (sqlite3.Error, OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError) as exc:
         problems.append({"code": "CHECK_INDETERMINATE", "reason": type(exc).__name__})
     if problems:
-        raise LoreactorError("CHECK_FAILED", snapshot=snapshot, rule=RULE, problems=problems)
-    binding = digest([RULE, snapshot["tree"], result])
-    return {"channel": "checked", "snapshot": snapshot, "rule": RULE, "binding": binding, **result}
+        raise LoreactorError("CHECK_FAILED", snapshot=snapshot, rule=rule, problems=problems)
+    binding = digest([rule, snapshot["tree"], result])
+    return {"channel": "checked", "snapshot": snapshot, "rule": rule, "binding": binding, **result}
