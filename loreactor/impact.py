@@ -96,7 +96,10 @@ def impact(frame, before, after=None, *, scope="*", repo=None):
                 continue
             for target in sorted(targets(data) & shared.keys()):
                 for parent, area in sorted(shared[target]):
-                    for sub in intersect({area}, domains(data.get("scope"))):
+                    if parent in node["links"]:
+                        # Co-location is only a fallback for an otherwise undeclared connection.
+                        continue
+                    for sub in sorted(intersect({area}, domains(data.get("scope")))):
                         if (ref, sub) in seen or (ref, "*") in seen:
                             continue
                         key = (ref, sub)
@@ -113,6 +116,6 @@ def impact(frame, before, after=None, *, scope="*", repo=None):
         redraw.pop(pair, None)
     return dict(version=frame["version"], before=before, after=after, scope=scope,
                 review=list(review.values()), relocate=list(relocate.values()), redraw=list(redraw.values()),
-                possible=list(possible.values()), gaps=findings, visited=len(seen), stops=stops,
+                possible=[possible[key] for key in sorted(possible)], gaps=findings, visited=len(seen), stops=stops,
                 equivalent=same, certain=not (possible or findings or after and not same),
                 inspected=len(nodes), fields=sorted(change["fields"]) if change else [])
