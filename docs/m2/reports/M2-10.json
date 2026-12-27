@@ -1,0 +1,106 @@
+{
+  "task": "M2-10",
+  "spec": "3674fc79e038d09e0b6f18234bbe02ef8be0f8ab5e2add900ea1cbbeb864d002",
+  "inputs": {
+    "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+    "M2-08": "03f788308b1dcb039b3203826c26b2fdd96a7d3319822490677cc0d8d3a0a774",
+    "M2-09": "7791cefb437485b5ed27cc6c69e43f95785a45fb07ce5d209e67dba047b64cb5"
+  },
+  "revision": "98e07fbaeda8cc3d953e883f28907b4095a794a62b7c104004dbb59c9a58afde",
+  "command": "python3 -B -S docs/m2/tdd/M2-10.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_rebuild — 从仅有 Git 记录的克隆找回 R04 原始句子，重复恢复无新增。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_noise_and_dependency — 过期噪声不影响现行结论，旧测试准确加入待核清单。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_missing_results — 检查不可见时拒实施、验收与发布，保留复查。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_handoff_contract — 缺规则、来源、Skill、前驱报告、调用或任一检查样例均无法通过移交。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立无历史会话只读移交说明和 Skill，执行 18 次查询，正确引用 3e1a87f 的 R04、R07 及 b6d6890 历史版。ready 无未结工作，review 仅 work-17 与 test-17 复查路径并缺 gate/1，未把未知当失败。标记证实两个工作树未被写入。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "独立 Git 克隆恢复 424 条，重复恢复 0。五组样本含 120 份旧稿、两条有效复查路径、缺 CI 单独及叠加控制，误报漏报均 0。三份直接报告与清单匹配，研发树 HEAD、索引和文件未改变。无阻塞接手的未解项。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "M2 技术移交合格。M3 按受验版本复用封存、索引、当前查询和受限动作入口。",
+    "outputs": {
+      "query_handoff": "docs/m2/handoff.md、query-handoff.json。用 loreactor.query_handoff.verify(packet, tool_root) 校核 snapshot/1 与 check/3，复用 Journal、export、restore_ref 以及 query snapshot / context / trace / diff / activity / impact / eligibility 和 skills/loreactor-query。工具路径与项目隔离。",
+      "query_examples": "docs/m2/evidence/M2-10.json 固定 0ae46bd 的 R04、R07 原件和历史对照，含两类策略、五组控制、18 次实际接手查询。可执行 docs/m2/acceptance/query_trial.py --archive /root/projects/loreactor-audits/20261227-m16/fixed。"
+    },
+    "limits": [
+      "M2-I01 临时索引仍需全量扫描，独立接手 snapshot 输出 144283 / 169796 字节，应提取所需字段。",
+      "M2-I02 已定向修正并复验。M2-I03 后续固定工具路径。M2-I04 文本关系要在日常写入时显式记录，动作许可不能代替验收。",
+      "M2 未接入真实跨树检查，CI 策略及记录由调用者提供。最终验收及合并待用户。"
+    ]
+  },
+  "red": {
+    "task": "M2-10",
+    "phase": "red",
+    "revision": "2935e30d9115465f4986fccaba82aa950efa84dcad9c701991ef6dc33f6012ae",
+    "at": "2026-12-27T14:10:26+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-10.py",
+    "test_file": "7e4589c8fe1a60e7f625ba6a993fe134896b1a1b3715caf7e35110b606d4569a",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_rebuild",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_noise_and_dependency",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_missing_results",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_handoff_contract",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "2935e30 无查询移交校验及重建对照接口，四项失败。"
+  },
+  "prepared_at": "2026-12-27T14:09:49+08:00",
+  "tested_at": "2026-12-27T14:13:01+08:00",
+  "test_file": "7e4589c8fe1a60e7f625ba6a993fe134896b1a1b3715caf7e35110b606d4569a",
+  "final": "pending_user",
+  "issues": [
+    "M2-I01",
+    "M2-I02",
+    "M2-I03",
+    "M2-I04"
+  ],
+  "evidence_files": [
+    "docs/m2/handoff.md",
+    "docs/m2/query-handoff.json",
+    "docs/m2/acceptance/query_trial.py",
+    "docs/m2/evidence/M2-10.json"
+  ]
+}

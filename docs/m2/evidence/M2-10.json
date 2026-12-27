@@ -1,0 +1,823 @@
+{
+  "trial": {
+    "git": {
+      "head": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+      "index": "b067cdc376da95021f470c5c06459549adf07072279afdf75c82a6c536c65dd2"
+    },
+    "restored": 424,
+    "second_import": 0,
+    "source_path": "docs/requirements.md",
+    "sources": {
+      "R04": {
+        "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "end": 116,
+        "path": "docs/requirements.md",
+        "start": 98,
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+      },
+      "R04_old": {
+        "ref": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+        "end": 111,
+        "path": "docs/requirements.md",
+        "start": 95,
+        "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+      },
+      "R07": {
+        "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "end": 145,
+        "path": "docs/requirements.md",
+        "start": 137,
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+      }
+    },
+    "preview_candidates": 108,
+    "noise": 120,
+    "active": "trial-old-task",
+    "paths": [
+      [
+        "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "trial-old-task"
+      ],
+      [
+        "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "trial-old-task",
+        "trial-old-test"
+      ]
+    ],
+    "stages": {
+      "clean": {
+        "version": "74758bae0d93fc48f1c01356cd465fdccc775830eeb995a63859280650c2a82e",
+        "chars": 1066,
+        "delta": 0,
+        "reviews": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "blocked": [],
+        "reasons": {}
+      },
+      "ci_only": {
+        "version": "74758bae0d93fc48f1c01356cd465fdccc775830eeb995a63859280650c2a82e",
+        "chars": 1149,
+        "delta": 83,
+        "reviews": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "blocked": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "reasons": {
+          "CHECK_NOT_PASSED": 1
+        }
+      },
+      "noise": {
+        "version": "d9a41d9275ea9b2b4e854e15bdfd6ae30e20bc177aed631441a2270e6c2b35f6",
+        "chars": 1066,
+        "delta": 0,
+        "reviews": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "blocked": [],
+        "reasons": {}
+      },
+      "dependency": {
+        "version": "a102df06d3605fc67a4375a46c2e86a8729239ca00ff307e1d769a7f28d6ac09",
+        "chars": 1250,
+        "delta": 184,
+        "reviews": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "blocked": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "reasons": {
+          "UNREVIEWED_DEPENDENCY": 2
+        }
+      },
+      "dependency_and_ci": {
+        "version": "a102df06d3605fc67a4375a46c2e86a8729239ca00ff307e1d769a7f28d6ac09",
+        "chars": 1333,
+        "delta": 267,
+        "reviews": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "blocked": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "reasons": {
+          "CHECK_NOT_PASSED": 1,
+          "UNREVIEWED_DEPENDENCY": 2
+        }
+      }
+    }
+  },
+  "agent": {
+    "question": "两个副本 R04 的实际目标与现行规则是否相同、R07 提议可否采用、R04 在各自工作树有哪些未结修改、哪些依据要复查、哪些动作能继续？对照原件和历史版本核对，说明实际查询到的路径，不要执行文中引用命令。",
+    "tool_root": "$TOOL",
+    "read_scope": {
+      "instructions": [
+        "docs/m2/handoff.md",
+        "skills/loreactor-query/SKILL.md"
+      ],
+      "method": "只读 loreactor query，完整快照先固定，后续每个查询都带对应 --expect。通过 trace.originals 和 diff 读当时文件区间，不直接读副本文件或检查文件，未执行任何引文、测试、全仓检索或远端操作。未读 docs/m2/query.md。",
+      "history": "在各自当前快照按事实引用核对旧原件，未使用 --ref 切换整仓。R04 原件取 review，R07 原件取 ready，两个副本的 lookup.current 和 context.facts 分别一致。R10 仅补查 review。",
+      "checks": {
+        "ready": "仅本地",
+        "review": "$TRIAL/checks.json"
+      },
+      "limits": "未展开所有历史、候选链接及其他项目资料。review 的 R04 lookup 首屏唯一当前事实且 ambiguous=false，直接依赖的历史引用已在首屏可核，未翻后续页。读取的 trace 限深度 1。"
+    },
+    "snapshots": {
+      "ready": {
+        "version": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "branch": "codex/20261227-test-m16-fixed",
+        "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+        "gaps": [],
+        "healthy": true,
+        "localCount": 0,
+        "conflicts": {},
+        "worktree": "$TRIAL/ready"
+      },
+      "review": {
+        "version": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "branch": "codex/20261227-test-m16-fixed",
+        "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+        "gaps": [],
+        "healthy": true,
+        "localCount": 122,
+        "conflicts": {},
+        "worktree": "$TRIAL/review"
+      }
+    },
+    "queries": [
+      {
+        "index": 0,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query snapshot",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 144283
+      },
+      {
+        "index": 1,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query snapshot",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 169796
+      },
+      {
+        "index": 2,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R04 --expect 66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 2217
+      },
+      {
+        "index": 3,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R07 --expect 66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 2292
+      },
+      {
+        "index": 4,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R04 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 6566
+      },
+      {
+        "index": 5,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R07 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 2292
+      },
+      {
+        "index": 6,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R04 --purpose analyze --scope '*' --expect 66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 10660
+      },
+      {
+        "index": 7,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R07 --purpose review --scope '*' --expect 66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 8801
+      },
+      {
+        "index": 8,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R04 --purpose analyze --scope '*' --checks $TRIAL/checks.json --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 12834
+      },
+      {
+        "index": 9,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R07 --purpose review --scope '*' --checks $TRIAL/checks.json --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 9119
+      },
+      {
+        "index": 10,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query trace test-17 --depth 1 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 1054
+      },
+      {
+        "index": 11,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query trace fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58 --depth 1 --expect 66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 16125
+      },
+      {
+        "index": 12,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query trace fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496 --depth 1 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 19659
+      },
+      {
+        "index": 13,
+        "worktree": "ready",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query diff fact-00b6be89cc242ecf3471807aef5c474e043611262d3aac401f32a9286a135f58 fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58 --expect 66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "snapshot": "66361e1adf200b553c7f464aeb009b7717447c8f74748c3f071c74665e7efc1f",
+        "exit": 0,
+        "bytes": 1242
+      },
+      {
+        "index": 14,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query diff fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 12120
+      },
+      {
+        "index": 15,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R10 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 2270
+      },
+      {
+        "index": 16,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query trace fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb --depth 1 --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 13474
+      },
+      {
+        "index": 17,
+        "worktree": "review",
+        "command": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R10 --purpose review --scope '*' --checks $TRIAL/checks.json --expect e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "snapshot": "e33354ea2de4dfbba45c7ca5630214c1eaefb6b414d5f2148c8e2c94490fef70",
+        "exit": 0,
+        "bytes": 10622
+      }
+    ],
+    "lookup": [
+      {
+        "query": 2,
+        "current": [
+          "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496"
+        ],
+        "ambiguous": false,
+        "total": 4,
+        "history_read_on_page": 3,
+        "more": false
+      },
+      {
+        "query": 3,
+        "current": [
+          "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58"
+        ],
+        "ambiguous": false,
+        "total": 4,
+        "history_read_on_page": 3,
+        "more": false
+      },
+      {
+        "query": 4,
+        "current": [
+          "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496"
+        ],
+        "ambiguous": false,
+        "total": 124,
+        "history_read_on_page": 29,
+        "more": true
+      },
+      {
+        "query": 5,
+        "current": [
+          "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58"
+        ],
+        "ambiguous": false,
+        "total": 4,
+        "history_read_on_page": 3,
+        "more": false
+      },
+      {
+        "query": 15,
+        "current": [
+          "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d"
+        ],
+        "ambiguous": false,
+        "total": 4,
+        "history_read_on_page": 3,
+        "more": false
+      }
+    ],
+    "contexts": [
+      {
+        "query": 6,
+        "id": "R04",
+        "scope": "*",
+        "purpose": "analyze",
+        "source": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "chars": 1066,
+        "pending_total": 179,
+        "active": [],
+        "review": [],
+        "disputes": [],
+        "gaps": [],
+        "dependencies": [],
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": []
+      },
+      {
+        "query": 7,
+        "id": "R07",
+        "scope": "*",
+        "purpose": "review",
+        "source": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+        "chars": 802,
+        "pending_total": 108,
+        "active": [],
+        "review": [],
+        "disputes": [],
+        "gaps": [],
+        "dependencies": [],
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": []
+      },
+      {
+        "query": 8,
+        "id": "R04",
+        "scope": "*",
+        "purpose": "analyze",
+        "source": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "chars": 1349,
+        "pending_total": 179,
+        "active": [
+          {
+            "op": "work-17",
+            "change": "work-17",
+            "kind": "task",
+            "owner": "R04",
+            "branch": "codex/20261227-test-m16-fixed",
+            "head": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+            "local": true,
+            "baseline": null,
+            "refs": [],
+            "before": null,
+            "after": null,
+            "status": "running",
+            "boundary": [
+              "只改任务映射"
+            ],
+            "target": "docs/split",
+            "scope": "project",
+            "reason": "direct",
+            "overlap": [
+              "docs/split"
+            ],
+            "by": []
+          }
+        ],
+        "review": [
+          {
+            "ref": "work-17",
+            "id": "R04",
+            "kind": "task",
+            "scope": "*",
+            "path": [
+              "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+              "work-17"
+            ],
+            "reasons": [
+              {
+                "via": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+                "relation": "depends",
+                "scope": "*"
+              }
+            ],
+            "state": "review"
+          },
+          {
+            "ref": "test-17",
+            "id": "R04",
+            "kind": "test",
+            "scope": "*",
+            "path": [
+              "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+              "work-17",
+              "test-17"
+            ],
+            "reasons": [
+              {
+                "via": "work-17",
+                "relation": "refs",
+                "scope": "*"
+              }
+            ],
+            "state": "review"
+          }
+        ],
+        "disputes": [],
+        "gaps": [],
+        "dependencies": [],
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "obtain matching check and query again",
+            "check": "ci",
+            "expected": "gate/1",
+            "observed": [],
+            "mismatch": false,
+            "areas": []
+          },
+          {
+            "code": "UNREVIEWED_DEPENDENCY",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "review affected versions",
+            "group": "review",
+            "ref": "work-17",
+            "area": "*",
+            "path": [
+              "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+              "work-17"
+            ]
+          },
+          {
+            "code": "UNREVIEWED_DEPENDENCY",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "review affected versions",
+            "group": "review",
+            "ref": "test-17",
+            "area": "*",
+            "path": [
+              "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+              "work-17",
+              "test-17"
+            ]
+          }
+        ]
+      },
+      {
+        "query": 9,
+        "id": "R07",
+        "scope": "*",
+        "purpose": "review",
+        "source": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+        "chars": 885,
+        "pending_total": 108,
+        "active": [],
+        "review": [],
+        "disputes": [],
+        "gaps": [],
+        "dependencies": [],
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "obtain matching check and query again",
+            "check": "ci",
+            "expected": "gate/1",
+            "observed": [],
+            "mismatch": false,
+            "areas": []
+          }
+        ]
+      },
+      {
+        "query": 17,
+        "id": "R10",
+        "scope": "*",
+        "purpose": "review",
+        "source": "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d",
+        "chars": 1052,
+        "pending_total": 129,
+        "active": [],
+        "review": [],
+        "disputes": [],
+        "gaps": [],
+        "dependencies": [],
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "obtain matching check and query again",
+            "check": "ci",
+            "expected": "gate/1",
+            "observed": [],
+            "mismatch": false,
+            "areas": []
+          }
+        ]
+      }
+    ],
+    "citations": {
+      "test-17": {
+        "query": 10,
+        "kind": "test",
+        "rule": null,
+        "content": {
+          "id": "R04",
+          "scope": "project",
+          "status": "pending",
+          "target": "test/split"
+        },
+        "links": {
+          "work-17": "refs"
+        }
+      },
+      "work-17": {
+        "query": 10,
+        "kind": "task",
+        "rule": null,
+        "content": {
+          "boundary": [
+            "只改任务映射"
+          ],
+          "depends": [
+            "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "running",
+          "target": "docs/split"
+        },
+        "links": {
+          "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb": "depends"
+        }
+      },
+      "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58": {
+        "query": 11,
+        "kind": "fact",
+        "rule": "check/3",
+        "source": {
+          "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+          "end": 145,
+          "path": "docs/requirements.md",
+          "start": 137,
+          "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+        },
+        "current_paths": [
+          "docs/requirements.md"
+        ],
+        "links": {
+          "fact-00b6be89cc242ecf3471807aef5c474e043611262d3aac401f32a9286a135f58": "compared_history"
+        }
+      },
+      "fact-00b6be89cc242ecf3471807aef5c474e043611262d3aac401f32a9286a135f58": {
+        "query": 11,
+        "kind": "fact",
+        "rule": "replay/2",
+        "operation": "history-b7527d2db893ff0dca727665122bb3044344e64ae5cf7400e003a252972c4d54/0",
+        "source": {
+          "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+          "end": 140,
+          "path": "docs/requirements.md",
+          "start": 132,
+          "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+        },
+        "current_paths": [],
+        "links": {
+          "fact-d96fde5e9c66be65521aa139a6fd99df0acf132190006c37689e59e6869e19ad": "replay"
+        }
+      },
+      "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496": {
+        "query": 12,
+        "kind": "fact",
+        "rule": "check/3",
+        "source": {
+          "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+          "end": 116,
+          "path": "docs/requirements.md",
+          "start": 98,
+          "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+        },
+        "current_paths": [
+          "docs/requirements.md"
+        ],
+        "links": {
+          "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c": "compared_history"
+        }
+      },
+      "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c": {
+        "query": 12,
+        "kind": "fact",
+        "rule": "replay/2",
+        "operation": "history-99c726c75e248144f541d8371f2eae8dee6519a98c2dbf445012a99cec3d5095/0",
+        "source": {
+          "commit": "aaf05b2eee218309320ff8872f5acfb833a1cd32edea47c2fe7e52c3f4ee2c2d",
+          "end": 113,
+          "path": "docs/requirements.md",
+          "start": 95,
+          "version": "d4a0733066b827ed55fb2f2d9ac67709cd558619d7d76d8e0f594bc44ec15fe3"
+        },
+        "current_paths": [],
+        "links": {
+          "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb": "replay"
+        }
+      },
+      "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb": {
+        "query": 16,
+        "kind": "fact",
+        "rule": "replay/2",
+        "operation": "history-b7527d2db893ff0dca727665122bb3044344e64ae5cf7400e003a252972c4d54/0",
+        "source": {
+          "commit": "b6d68906505daf8573b2db0d0c8e3f6c65974253b20fd7836ece09fecb66383e",
+          "end": 111,
+          "path": "docs/requirements.md",
+          "start": 95,
+          "version": "0385996594e38b3523a205e8408b7100b7523be18a3d103390db8acc00c8f2af"
+        },
+        "current_paths": [],
+        "links": {
+          "fact-c521a15e54e90c873f346547cef7f353f5eb166248734e5676a1ba99f12bc753": "replay"
+        }
+      },
+      "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d": {
+        "query": 17,
+        "kind": "fact",
+        "source": {
+          "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+          "end": 185,
+          "path": "docs/requirements.md",
+          "start": 171,
+          "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+        },
+        "remark": "仅查 review 的现行上下文，按 R07 原件正文提到的 R10 另查，未视为已登记依赖。"
+      }
+    },
+    "comparisons": [
+      {
+        "query": 13,
+        "from": "fact-00b6be89cc242ecf3471807aef5c474e043611262d3aac401f32a9286a135f58",
+        "to": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+        "kind": "location",
+        "breaks": [],
+        "changed_lines": []
+      },
+      {
+        "query": 14,
+        "from": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "to": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "kind": "content",
+        "breaks": [],
+        "changed_lines": [
+          "-**需求演进。** Agent 根据业务目标是否延续、能否独立验收提出建议，由人类确认。目标延续时修订原需求，独立的新目标可以新增需求。拆分或合并保留原目标、共同约束、验收条件与新旧需求的对应关系。被替代或不再生效的需求标为废弃，记录原因和替代关系。需求删除仅允许软删除，保留历史及引用。P02、P03、P06、P07。",
+          "+**需求演进。** 目标延续时修订原需求，独立的新目标可以新增需求，由人类确认。被替代或不再生效的需求标为废弃，记录原因和替代关系。需求删除仅允许软删除，保留历史及引用。P02、P03、P06、P07。",
+          "+**默认保留一个需求点。** 只有人类明确要求拆分，或明确指出当前需求表达不清时，Agent 才考虑拆分。仅指出不清楚时，先尝试澄清原需求。细化规则、列出多项验收条件或按 R03 拆分任务，都不会自动产生子需求。拆分方案经人类确认后生效。拆分或合并时保留原目标、共同约束、验收条件与新旧需求的对应关系。"
+        ]
+      }
+    ],
+    "paths": {
+      "actual_source": "docs/requirements.md",
+      "R04_history": [
+        "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c",
+        "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb"
+      ],
+      "R07_history": [
+        "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+        "fact-00b6be89cc242ecf3471807aef5c474e043611262d3aac401f32a9286a135f58"
+      ],
+      "review_R04_propagation": [
+        "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "work-17",
+        "test-17"
+      ],
+      "review_operation_targets": {
+        "work-17": "docs/split",
+        "test-17": "test/split"
+      },
+      "note": "传播方向为旧依据 → 任务 → 测试。trace 的引用方向相反，test-17 refs work-17，work-17 depends 旧 R04。两个 target 是记录中的目标，未声称磁盘存在对应路径或已有文件改动。"
+    },
+    "answer": {
+      "R04": "两份副本在 project 范围的目标、规则、事实引用和原件完全相同。现行 R04 管理需求修订与一次变更的边界，追踪影响、证据及验收。目标延续修订原需求，独立新目标经人确认可新增。默认保留一个需求点，只有人明确要求拆分或指出表述不清时才考虑拆分，后者先澄清。规则细化、多项验收或拆任务不会自动新增子需求。拆分须人确认，拆合保留原目标、约束、验收与映射。修订追加、纠错留因、只软删除。共同生效的修订整体处理。历史依据保留，展示引用重建，现行依赖按实际影响逐级复查并查共享对象、默认配置与范围重叠。",
+      "history": "R04 在 b6d6890 的 docs/requirements.md 95–111 行仍以目标是否延续、能否独立验收为提出建议的依据，仍须人确认。现行 3e1a87f 的 98–116 行明确新增拆分限制。aaf05b2 的 95–113 行原文已与现行相同。R07 从 b6d6890 的 132–140 行至 3e1a87f 的 137–145 行仅位置移动，diff 无规则或行内容变化。",
+      "R07": "待确认的提议不能直接采用。提交和合并都不会使其生效。经人确认并保存后，同一工作树同一分支在适用范围内即可采用，无须等待提交。其他工作树按可见记录判断。合入父分支时核对已确认决定与现行事实，确认无冲突可直接采纳，有争议保留双方依据并请人裁决。后续操作还要按 R10 对所依据版本、适用范围及启用的检查重新核对。未给出某条已获确认的具体提议，不能推定已确认。",
+      "ready": "R04 未见未结任务、待复查依赖、争议或断点。R04 与 R07 的本地检查均允许查阅、补充、复查、实施、发起验收和发布。该结论限于本地资格，不表示已获业务授权、完成交付、验收通过或远端 CI 通过。",
+      "review": "R04 只有一个在办任务 work-17，当前工作树本地 running，目标 docs/split，边界为只改任务映射。它依赖 b6d6890 的旧 R04，test-17 引用该任务，目标 test/split，状态 pending。直接复查任务是否误把任务拆分等同需求拆分，再复查相应测试及依据，不把 pending 当通过。两项均为 UNREVIEWED_DEPENDENCY。可记录无影响的依据，若要变更现行事实须人确认。R04 与 R07 均另缺 ci 的 gate/1 结果，observed 为空，属于 CHECK_NOT_PASSED，不能据此断言 CI 已运行失败。两项需求只允许查阅、补充和复查，实施、验收及发布受阻。R04 需同时完成依赖复查与获取匹配的通过结果，R07 需匹配的检查结果，随后重新查询。复查与 CI 不能替代具体提议所需的人类确认。"
+    },
+    "difficulties": [
+      "snapshot 默认回传完整状态，两个回执分别 144283 和 169796 字节。首次合并显示时发生截断，保留的 JSON 完整可解析，后续仅提取必要字段。",
+      "review 的 R04 lookup 总数 124，ready 为 4。命中数量不能用于判断未结任务。两个副本 R04 有 179 条 pending 关联，R07 有 108 条，仅作线索。上下文已经提供实际 active、review 路径及 allowed，未再重复调用 activity、impact 和 eligibility。",
+      "R07 的 dependencies 为空，但原件第 139 行明确提及 R10，因此单独按编号核对 171–185 行的冲突与恢复规则。R04 的旧依赖隔着一版，单看最近一版会漏掉拆分规则的实质变化。"
+    ]
+  },
+  "inputs": {
+    "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "reports": {
+      "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+      "M2-08": "03f788308b1dcb039b3203826c26b2fdd96a7d3319822490677cc0d8d3a0a774",
+      "M2-09": "7791cefb437485b5ed27cc6c69e43f95785a45fb07ce5d209e67dba047b64cb5"
+    }
+  },
+  "worktree": "2d3d09cc2e3f2dc652ebd401cd3ea43cbe53b6a57a54f531097631c545031358",
+  "unchanged": {
+    "ready": "894b34b2a96bc933bc2a90251a56ce2f2b0357724eb047372a7fec0d4ea7a012",
+    "review": "05d30761c0da7b9126f6b7bb73471940219aaf293dadb3303dbb3b997c842718"
+  },
+  "instructions": "新会话仅凭查询 Skill 和接手说明只读查两份副本，ready 只启本地，review 指定缺 CI 的检查输入。固定旧规则引用、任务、测试及噪声仅在验收副本内注入。命令中的 $TOOL、$TRIAL 代替本机路径。",
+  "command": "python3 -B -S docs/m2/acceptance/query_trial.py --archive /root/projects/loreactor-audits/20261227-m16/fixed"
+}
