@@ -156,6 +156,28 @@ class Contract(RepoCase):
         self.assertEqual((self.repo/".loreactor/local/.gitignore").read_text(),"original\n")
         self.assertFalse((self.repo/".loreactor/local/journal.sqlite3").exists())
 
+    def test_T04_readable_old_backup_does_not_erase_later_pending_rows(self):
+        self.project("init")
+        self.commit()
+        db=self.repo/".loreactor/local/journal.sqlite3"
+        early=db.read_bytes()
+        self.collect()
+        latest=db.read_bytes()
+        db.write_bytes(early)
+        self.project("before-switch",error="LOCAL_INDEX_INCOMPLETE")
+        self.project(error="LOCAL_INDEX_INCOMPLETE")
+        self.assertEqual(db.read_bytes(),early)
+        db.write_bytes(latest)
+        self.assertIn("idea",self.project()["visible"])
+
+    def test_T04_unborn_missing_store_also_blocks(self):
+        self.project("init")
+        self.collect()
+        db=self.repo/".loreactor/local/journal.sqlite3"
+        db.rename(db.with_suffix(".saved"))
+        self.project("before-switch",error="LOCAL_INDEX_MISSING")
+        self.assertFalse(db.exists())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
