@@ -1,0 +1,1179 @@
+{
+  "product": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+  "task": "M4-12",
+  "scope": "A01 全部使用隔离项目，接收方第一父链、受信检查源和已提交操作。原始调查与复核分开保存。",
+  "how": [
+    "按 docs/m4/work.md 配置 cross/1。使用本任务的 tdd/M4-12.py 从空库重建合入、故障、废弃、按版查询及差异样本。",
+    "独立样本以 30 天父版产生网页 7 天、移动 14 天，保留两条提议并在两种父序都执行 resolution register。再次分叉为网页 3/5 和无共同值的自助机 10/15。比较 team-view --publish、--id、--ref 和 --read。",
+    "真实文档层沿用 M4-03 样例，接收前、旧分支合入、补录复查和无 SQLite 重建逐项核对。M4 在本次产品提交时仍带四个待复查问题，按编号核对受限范围。"
+  ],
+  "initial": {
+    "receipt": {
+      "expect": "4082c53053f182b057c5459e2e66ae1babc5eb8f210f52893e73cb0557ee0e78",
+      "op": "M4-12-red-ab76ab5544b1",
+      "preparation": "M4-12-prepare",
+      "phase": "red",
+      "revision": "ab76ab5544b1fb045fbbd0ad0c60dc82c7d5e0db520bf0be6cd2bb25f5ba2ff4",
+      "at": "2026-12-27T17:49:34+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-12-red-ab76ab5544b1-file",
+      "observed": "AssertionError: missing implementation: loreactor.team_view",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-12-red-ab76ab5544b1",
+      "task": "M4-12"
+    },
+    "fixture": "未指定接管基线时，CI 正确报告 spec.md 未收录。补上已存在 spec.md 的精确基线作为两次 CI 输入，保持检查范围，校验实际通过后再试失败状态。",
+    "performance": "初版 424 条记录试跑，载入固定快照 2.44 秒，每个需求又查询父提交约 2.5 秒。补充单次重建不反复读相同接收提交的断言。"
+  },
+  "screened_fixture": "3066cb5 的参考样本没有合法的 use 来源，触发 TEAM_RECORDS_INVALID。没有作为红灯入账。改用真实 collect 和 learn 后 1a5e592 发生 5 个预期断言失败。",
+  "previous": {
+    "red": {
+      "task": "M4-12",
+      "phase": "red",
+      "revision": "ca1340837a0c2a60e469bcf8ff8967ea9306032e1517007906e81de470e279d3",
+      "at": "2026-12-27T17:54:20+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "test_file": "0194c8e3072f04fb8dc2ec18bf3b624de7bfdafdb804ac66576b149a4e96baba",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_independent_changes_have_two_origins_in_both_parent_orders",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_abort_between_render_and_publication",
+            "FAIL"
+          ],
+          [
+            "test_T02_dispute_keep_common_and_publish_only_unaffected_scope",
+            "FAIL"
+          ],
+          [
+            "test_T02_failed_ci_cannot_replace_last_trusted_or_use_unrelated_commit",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_clean_clone_recreates_index_and_missing_proof_without_sources",
+            "FAIL"
+          ],
+          [
+            "test_T03_snapshot_is_shared_within_one_build_only",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_branch_local_and_reprocessing_do_not_rewrite_a_team_fact",
+            "FAIL"
+          ],
+          [
+            "test_T04_retire_and_read_history_without_reactivating_the_old_fact",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-12",
+      "phase": "green",
+      "revision": "b04dc0e0bac05c980c4d796daaa923da4027090cb5b10a3d858a554b09acdba1",
+      "at": "2026-12-27T17:55:55+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "test_file": "0194c8e3072f04fb8dc2ec18bf3b624de7bfdafdb804ac66576b149a4e96baba",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_independent_changes_have_two_origins_in_both_parent_orders",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_abort_between_render_and_publication",
+            "ok"
+          ],
+          [
+            "test_T02_dispute_keep_common_and_publish_only_unaffected_scope",
+            "ok"
+          ],
+          [
+            "test_T02_failed_ci_cannot_replace_last_trusted_or_use_unrelated_commit",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_clean_clone_recreates_index_and_missing_proof_without_sources",
+            "ok"
+          ],
+          [
+            "test_T03_snapshot_is_shared_within_one_build_only",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_branch_local_and_reprocessing_do_not_rewrite_a_team_fact",
+            "ok"
+          ],
+          [
+            "test_T04_retire_and_read_history_without_reactivating_the_old_fact",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "86b2894510ec957a4d2c99dc0cabcfcf1d7bbf50ff750b0e6f55ad1ece2715ef",
+      "op": "M4-12-red-ca1340837a0c",
+      "preparation": "M4-12-prepare",
+      "phase": "red",
+      "revision": "ca1340837a0c2a60e469bcf8ff8967ea9306032e1517007906e81de470e279d3",
+      "at": "2026-12-27T17:54:20+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-12-red-ca1340837a0c-file",
+      "observed": "AssertionError: missing implementation: loreactor.team_view",
+      "status": "RED",
+      "previous": "M4-12-red-ab76ab5544b1",
+      "red": "M4-12-red-ca1340837a0c",
+      "task": "M4-12"
+    },
+    "last-green": {
+      "expect": "d0e2f84ad57e7d054d020ef5b19919cb6c3b29e71e5ce0965047a42b66582500",
+      "op": "M4-12-green-b04dc0e0bac0",
+      "preparation": "M4-12-prepare",
+      "phase": "green",
+      "revision": "b04dc0e0bac05c980c4d796daaa923da4027090cb5b10a3d858a554b09acdba1",
+      "at": "2026-12-27T17:55:55+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-12-green-b04dc0e0bac0-file",
+      "observed": "Ran 8 tests in 8.283s  OK",
+      "status": "GREEN",
+      "previous": "M4-12-red-ca1340837a0c",
+      "red": "M4-12-red-ca1340837a0c",
+      "task": "M4-12"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:46:21+08:00",
+        "version": "d62d5db19d8ad9168845f9f889ec9211f0f13db66126a82c7adfd63aafb0d050",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:46:22+08:00",
+        "version": "d62d5db19d8ad9168845f9f889ec9211f0f13db66126a82c7adfd63aafb0d050",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:49:47+08:00",
+        "version": "031d436ed0f7f5275050fa99a7243e231c2ebb635b8088bd20768255e3dd1510",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:49:48+08:00",
+        "version": "031d436ed0f7f5275050fa99a7243e231c2ebb635b8088bd20768255e3dd1510",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:54:30+08:00",
+        "version": "ae878851b31095ec1b4c6eb6ecade8fa249339bc53d0b7ecf0496316e887ea7a",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:54:32+08:00",
+        "version": "ae878851b31095ec1b4c6eb6ecade8fa249339bc53d0b7ecf0496316e887ea7a",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:56:08+08:00",
+        "version": "25289c087c2b94d3b9d91498b87d35815f247f9147c186996edc4c3b5b1864d6",
+        "valid": true
+      }
+    ]
+  },
+  "native": {
+    "inputs": {
+      "bundle_sha256": "d0da6053b3e1c62cdeb1db5c352b3032ac4d6b2683e914a35388f1d828dd798a",
+      "commits": {
+        "ab": "f48350a42cd182d708fc2959c633a16a92c1d6c8",
+        "ab-merge": "c0bd06661b503bac28ea4a669a5eba92faad4e91",
+        "ba": "b4fa979298489de92483dee92c1af0af16175532",
+        "ba-merge": "2e60cf6fd96f86ea3fe001fa9f72a2c99010156d",
+        "base": "400f66a5a02165ab2df2116f5414e7c1db15e1ee",
+        "blocked": "6cdd18a3f5daf8075e35c7f2e9e876e55fd588b2",
+        "blocked-merge": "8acb295771974ce1ac5257e86fcda6a8567a0a5b",
+        "charter": "98cc1bafe2bdc413c70f9ad95d478ef1896d41e5",
+        "dry": "38ea23ae9ba4f389fe0a544c0927841c9824e40b",
+        "mobile": "6f029ce8f29077dc19074dfbcb9fa66f2be2832e",
+        "web": "1ddd00d37d70d8b81247d8215e3cb8ad4fb0abe7",
+        "web-approved": "20e6e819f100f397f510895dd620e7457654aa62",
+        "wet": "ed15cd5f7fbb4e6233c5dd100e551883b7f93c44"
+      },
+      "command_count": 277,
+      "branch_count": 8,
+      "operation_counts": {
+        "ab": 64,
+        "ba": 64,
+        "blocked": 86
+      },
+      "pending": [
+        "draft-pending#mobile",
+        "draft-skill-v2#web"
+      ],
+      "identical_business_operations": 62,
+      "originals": 8,
+      "isolated": [
+        "draft-local",
+        "draft-local#analysis",
+        "draft-local#web",
+        "original-78b74bac696aff80f8e4d8bd4fb4bbd5ddd6ed916ce649e348533d479ca2b162",
+        "source-local",
+        "yes-local#decision#web",
+        "yes-local#web"
+      ]
+    },
+    "initial": {
+      "task": "M4-12",
+      "criterion": "A01",
+      "product": "b04dc0e0bac05c980c4d796daaa923da4027090cb5b10a3d858a554b09acdba1",
+      "verdict": "rework",
+      "bundle_sha256": "d0da6053b3e1c62cdeb1db5c352b3032ac4d6b2683e914a35388f1d828dd798a",
+      "commits": {
+        "ab": "f48350a42cd182d708fc2959c633a16a92c1d6c8",
+        "ba": "b4fa979298489de92483dee92c1af0af16175532",
+        "blocked": "6cdd18a3f5daf8075e35c7f2e9e876e55fd588b2"
+      },
+      "statuses": {
+        "ab": {
+          "mobile": "held",
+          "web": "held"
+        },
+        "ba": {
+          "mobile": "held",
+          "web": "held"
+        },
+        "blocked": {
+          "kiosk": "gap",
+          "mobile": "held",
+          "web": "held"
+        }
+      },
+      "publication": {
+        "base": "ok",
+        "ab": "TEAM_VIEW_RESTRICTED",
+        "ba": "TEAM_VIEW_RESTRICTED",
+        "blocked": "TEAM_VIEW_RESTRICTED",
+        "mirror": "TEAM_VIEW_RESTRICTED"
+      },
+      "passed": [
+        "receiver_binding",
+        "index",
+        "scope",
+        "versions_and_evidence",
+        "same_content",
+        "skill",
+        "task_binding",
+        "held_gap",
+        "same_input",
+        "local_isolation",
+        "no_reingestion",
+        "history",
+        "old_pending_dependency",
+        "failed_write_protection",
+        "source_probe"
+      ],
+      "failed": [
+        "current",
+        "independent_publish",
+        "pending",
+        "partial_publish"
+      ],
+      "web_blockers": [
+        [
+          "yes-base#web",
+          "case-10ee06fb5687634fe5670309a10e548bdb04f5125fb1d8ed018f7f109551045f"
+        ]
+      ],
+      "kiosk_candidates": [
+        "read-base",
+        "read-mobile",
+        "read-skill-v1",
+        "read-skill-v2"
+      ],
+      "artifacts": "first-run/observed",
+      "evidence_sha256": "60241db39c3732848a472b46ee8494dbb323f415cf52b918c5559671e5c01762",
+      "cause": "已归并的独立 merge.case 引用前版，触发 UNREVIEWED_DEPENDENCY。两个方向及未涉冲突的移动端都不能发布。",
+      "candidate_issue": "已用作依据的 role=reference 解析跨范围列为待核。自助机也出现网页、移动端解析。"
+    },
+    "recheck": {
+      "task": "M4-12",
+      "criterion": "A01",
+      "product": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "verdict": "accepted",
+      "bundle_sha256": "d0da6053b3e1c62cdeb1db5c352b3032ac4d6b2683e914a35388f1d828dd798a",
+      "commits": {
+        "ab": "f48350a42cd182d708fc2959c633a16a92c1d6c8",
+        "ba": "b4fa979298489de92483dee92c1af0af16175532",
+        "blocked": "6cdd18a3f5daf8075e35c7f2e9e876e55fd588b2"
+      },
+      "statuses": {
+        "ab": {
+          "mobile": "current",
+          "web": "current"
+        },
+        "ba": {
+          "mobile": "current",
+          "web": "current"
+        },
+        "blocked": {
+          "kiosk": "gap",
+          "mobile": "current",
+          "web": "held"
+        }
+      },
+      "publication": {
+        "base": "ok",
+        "ab": "ok",
+        "ba": "ok",
+        "blocked": "ok",
+        "mirror": "ok"
+      },
+      "passed": [
+        "receiver_binding",
+        "index",
+        "scope",
+        "versions_and_evidence",
+        "same_content",
+        "current",
+        "independent_publish",
+        "pending",
+        "skill",
+        "task_binding",
+        "held_gap",
+        "partial_publish",
+        "same_input",
+        "local_isolation",
+        "no_reingestion",
+        "history",
+        "old_pending_dependency",
+        "failed_write_protection",
+        "source_probe"
+      ],
+      "failed": [],
+      "web_blockers": [],
+      "kiosk_candidates": [],
+      "artifacts": "second-run/observed",
+      "evidence_sha256": "b9e4803a88bb80f959cab45b398c1994123a02d2fbaab1e69b0eb2811ac53dca",
+      "observations": {
+        "T01": "两种合入顺序均可发布。网页 7 天、移动 14 天及各自来源、确认、任务和证据一致，只列自然周和 21 天两条提议。",
+        "T02": "网页保留共同前版 7 天，自助机无前版留空。两案均仍缺决定和复查，移动端可单独发布。128 字节写入限制及缺检查时旧文件和目录不变。",
+        "T03": "空索引关联树与含 7 条本地操作的工作树输出和摘要相同，路径独立、已提交操作仍为 64 条。网页两条缺证，移动端一条缺证。",
+        "T04": "两版解析复用同一聊天片段，主张、条件、例外、位置等八字段逐项匹配原始批次。v1 仍为确认依据，v2 仅为网页候选依据。",
+        "dependency": "真实未复查版本保留旧条件、观察和证据三条依赖，仍限制新版 7 天并展示前版 30 天。已归并记录不再误阻。"
+      },
+      "lineage": "second-run/lineage.json",
+      "lineage_sha256": "485a3cddb62b9627661a7fcf520aa607b4c3f94ddc699045f137694b49f77e9a"
+    },
+    "lineage": {
+      "ab": {
+        "read-mobile": {
+          "claim": "含今天的连续 14 个自然日",
+          "conditions": "首次打开移动端",
+          "exceptions": [],
+          "fragment": "209787bbf9dc22f28bde8bd774b4c3830928adb4914a53fc4c404db7c1f21975",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-mobile",
+          "version": "f01919ead9ab4f141cce94fd8c1194fee1e4f9ebe9ebb584a5034f93043d5dc9"
+        },
+        "read-skill-v1": {
+          "claim": "含今天的连续 7 个自然日",
+          "conditions": "模拟加工规则 week-window/1 · 仅首次打开网页",
+          "exceptions": [],
+          "fragment": "8a1403ad15dc5ed8446ba43a7763a37ce16a1b261ddb0a7c89aa8fdcab9d8003",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-web",
+          "version": "2a3fc8b45a8b78ffe9d26b52a3ca6bca718f9816b7abbb5f8c345c030569b645"
+        },
+        "read-skill-v2": {
+          "claim": "上一自然周的周一至周日",
+          "conditions": "模拟加工规则 week-window/2 · 仅首次打开网页",
+          "exceptions": [],
+          "fragment": "8a1403ad15dc5ed8446ba43a7763a37ce16a1b261ddb0a7c89aa8fdcab9d8003",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-web",
+          "version": "2a3fc8b45a8b78ffe9d26b52a3ca6bca718f9816b7abbb5f8c345c030569b645"
+        }
+      },
+      "ba": {
+        "read-mobile": {
+          "claim": "含今天的连续 14 个自然日",
+          "conditions": "首次打开移动端",
+          "exceptions": [],
+          "fragment": "209787bbf9dc22f28bde8bd774b4c3830928adb4914a53fc4c404db7c1f21975",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-mobile",
+          "version": "f01919ead9ab4f141cce94fd8c1194fee1e4f9ebe9ebb584a5034f93043d5dc9"
+        },
+        "read-skill-v1": {
+          "claim": "含今天的连续 7 个自然日",
+          "conditions": "模拟加工规则 week-window/1 · 仅首次打开网页",
+          "exceptions": [],
+          "fragment": "8a1403ad15dc5ed8446ba43a7763a37ce16a1b261ddb0a7c89aa8fdcab9d8003",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-web",
+          "version": "2a3fc8b45a8b78ffe9d26b52a3ca6bca718f9816b7abbb5f8c345c030569b645"
+        },
+        "read-skill-v2": {
+          "claim": "上一自然周的周一至周日",
+          "conditions": "模拟加工规则 week-window/2 · 仅首次打开网页",
+          "exceptions": [],
+          "fragment": "8a1403ad15dc5ed8446ba43a7763a37ce16a1b261ddb0a7c89aa8fdcab9d8003",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-web",
+          "version": "2a3fc8b45a8b78ffe9d26b52a3ca6bca718f9816b7abbb5f8c345c030569b645"
+        }
+      },
+      "base": {
+        "read-base": {
+          "claim": "含今天的连续 30 个自然日",
+          "conditions": "网页和移动端首次打开",
+          "exceptions": [],
+          "fragment": "e5c91a1dd3f622faa804dfd20fdc5407ea35052e60b6a7ecef2a0fbc5cf38349",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-base",
+          "version": "ce162dbd78a956adf6be54c1be79e2f8ac6cfb81"
+        }
+      },
+      "blocked": {
+        "read-mobile": {
+          "claim": "含今天的连续 14 个自然日",
+          "conditions": "首次打开移动端",
+          "exceptions": [],
+          "fragment": "209787bbf9dc22f28bde8bd774b4c3830928adb4914a53fc4c404db7c1f21975",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-mobile",
+          "version": "f01919ead9ab4f141cce94fd8c1194fee1e4f9ebe9ebb584a5034f93043d5dc9"
+        },
+        "read-skill-v1": {
+          "claim": "含今天的连续 7 个自然日",
+          "conditions": "模拟加工规则 week-window/1 · 仅首次打开网页",
+          "exceptions": [],
+          "fragment": "8a1403ad15dc5ed8446ba43a7763a37ce16a1b261ddb0a7c89aa8fdcab9d8003",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-web",
+          "version": "2a3fc8b45a8b78ffe9d26b52a3ca6bca718f9816b7abbb5f8c345c030569b645"
+        },
+        "read-skill-v2": {
+          "claim": "上一自然周的周一至周日",
+          "conditions": "模拟加工规则 week-window/2 · 仅首次打开网页",
+          "exceptions": [],
+          "fragment": "8a1403ad15dc5ed8446ba43a7763a37ce16a1b261ddb0a7c89aa8fdcab9d8003",
+          "position": "第 1 行",
+          "role": "reference",
+          "use": "source-web",
+          "version": "2a3fc8b45a8b78ffe9d26b52a3ca6bca718f9816b7abbb5f8c345c030569b645"
+        }
+      },
+      "cli_records": 27,
+      "direct_probes": 3,
+      "input_hash": "d0da6053b3e1c62cdeb1db5c352b3032ac4d6b2683e914a35388f1d828dd798a",
+      "live_dependencies": [
+        [
+          "yes-base#web",
+          "criterion-base-web"
+        ],
+        [
+          "yes-base#web",
+          "sample-base-web"
+        ],
+        [
+          "yes-base#web",
+          "sample-base-web#evidence"
+        ]
+      ],
+      "unresolved": {
+        "kiosk": "case-82d6330955644e883440b984b57f530c3ec46ef9bae3207d6776f1939bb224a2",
+        "web": "case-94081cdcd3e96e7ac1e3b1f7518849935808cf1807aee05029df617ed4384b56"
+      }
+    }
+  },
+  "faults": {
+    "initial": {
+      "task": "M4-12",
+      "commit": "b04dc0e0bac05c980c4d796daaa923da4027090cb5b10a3d858a554b09acdba1",
+      "result": "fail",
+      "counts": {
+        "total": 19,
+        "passed": 15,
+        "failed": 4,
+        "errors": 0
+      },
+      "command": "python3 -I -B -S verify.py b04dc0e0bac05c980c4d796daaa923da4027090cb5b10a3d858a554b09acdba1",
+      "script_sha256": "c4fa003e94165e42f85fc7efc56215455a87c5c3991f11711abb1b93c2ec3bd9",
+      "raw": "b04dc0e0ba-8gohe44j.json",
+      "raw_sha256": "b86a877cc307fe058d8e806ab5887c0511ef14d2979c9faeb670d0729b1b9d9f",
+      "log": "first-complete.log",
+      "environment": "仅导出指定版本 loreactor/*.py，在临时 Git 仓库和本地 CI 观察中运行。无联网、无前驱测试、未改研发树。",
+      "findings": [
+        {
+          "case": "test_unapproved_retirement_preserves_last_checked",
+          "contract": "T02 / R10",
+          "input": "web=30、mobile=30 已发布。CI 限 web。下一提交废弃 web 并改 mobile=14，web CI failed，旧版仍 passed。",
+          "observed": "published=true，移动端 current，网页 gap、selected=null、facts=[]。发布文件与响应一致。",
+          "impact": "无关范围成功发布时，受阻范围的已核准 30 从新文件消失。应保留受限旧值。",
+          "location": "loreactor/team_view.py:24",
+          "observed_commit": "b33e3cf429a3280a9a9a869a4153b2dd543cbecd"
+        },
+        {
+          "case": "test_unapproved_prior_retirement_does_not_mask_verified_value",
+          "contract": "T02 / R10",
+          "input": "web=30 passed → 废弃 failed → 恢复 7 pending。三版观察同时存在。",
+          "observed": "gap、selected=null、facts=[]。",
+          "impact": "未通过的中间废弃截断回查。应跳过该版并受限展示 30。已核准废弃仍应阻断旧值复活。",
+          "location": "loreactor/team_inputs.py:169-179",
+          "observed_commit": "940f17cde84364765747a3579a4a40969891455c"
+        },
+        {
+          "case": "test_old_unrelated_tombstone_does_not_hide_another_target",
+          "contract": "T02 / R10",
+          "input": "R/web 同时有 period=30 和 title。只废弃 title 后通过并发布。再改 period=7，CI pending，旧版仍 passed。",
+          "observed": "gap、selected=null、facts=[]。",
+          "impact": "先前对 title 的废弃导致同页 period=30 也丢失。应保留原范围中仍生效的目标。",
+          "location": "loreactor/team_view.py:24",
+          "observed_commit": "115087f6f55be5a93332976d6f547bb06fcb6372"
+        },
+        {
+          "case": "test_historical_ref_can_read_the_held_commit",
+          "contract": "T02 / T04 / A01",
+          "input": "checks=[]。A 已发布 web=30，B 同时有 7 和 10 两条均替代 A 的修订。先 team-view 再 team-view --ref A --id R --scope web。",
+          "observed": "默认视图 held 30、selected=A。按 A 回查却为 gap、selected=null、facts=[]、PARENT_RESTRICTION。",
+          "impact": "可核实的共同版本按自身提交号无法回查。应可在动作继续受限时展示该历史版本。",
+          "location": "loreactor/team_inputs.py:115-132 + loreactor/team_view.py:20-31",
+          "observed_commit": "89be5783752d5214a1a147ba898af445e3a3d3b6"
+        }
+      ],
+      "verified": [
+        "10 种观察错配、双必检跨版混用、第二父提交借用均阻断。网页限定策略覆盖显式跨范围依赖，独立目标保持可用。",
+        "渲染期间 7 种输入漂移、仅时间推移过期、局部发布期间旧版撤绿、4 种渲染或落盘中断均保护旧文件。",
+        "派生文件丢失或被改写、工作树分歧、损坏 SQLite、暂存和未暂存改动不影响按 Git 重建。已核准的废弃未复活。"
+      ],
+      "calibration": "正式统计只取完整复跑。早期样本经校正，固定原件基线，隔离样本对当版证据做断言，多方争议按工作指南取共同前版。未实测远端或断电。"
+    },
+    "recheck": {
+      "task": "M4-12",
+      "acceptance": "A01",
+      "commit": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "previous": "b04dc0e0bac05c980c4d796daaa923da4027090cb5b10a3d858a554b09acdba1",
+      "result": "pass",
+      "counts": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "extra_cli_rechecks": 4,
+        "extra_cli_passed": 4
+      },
+      "method": "首版完整脚本及断言逐字一致。新目录记录 16 次 CLI、65 次 API 调用。另将 4 个旧失败样本通过 CLI 执行 9 次调用，不计入 19 组。仅临时 Git 与本地 CI 观察，未测远端或断电。",
+      "evidence_directory": "second-6076538474",
+      "script_sha256": "c4fa003e94165e42f85fc7efc56215455a87c5c3991f11711abb1b93c2ec3bd9",
+      "raw": "6076538474-794pff9n.json",
+      "raw_sha256": "ac092099d748c6a0baba686613ec0094243cb8e01a1ca6a1897a6874edc9755c",
+      "evidence_sha256": {
+        "cli.json": "c356adda114d7c7834cf0f245e0b54070e8f5f9830d95612a7b5aa7301fca0b4",
+        "build.json": "6e12f8ad5e8beb3e8b7ade3c04fd45d25ba4a622248cb8a0ce866bdd2c634f75",
+        "cli-only.json": "c8e3257251182815b09ea143c5fcf56e56222ebb5341a90a67af7bed2d535d8e",
+        "stderr.log": "5486896ea498b2ad4ada997fec46ef29619297218d9e40b656d39117e6973393",
+        "cli-only-stderr.log": "8ec73731b2ed85e04c746a244e383ec9deac39e3ac12dfaa1eaac013a730acb8",
+        "SHA256SUMS": "841158dc6086ce128235b349c606343e1010edc0986c9c272893973a2c25891d"
+      },
+      "resolved": [
+        {
+          "case": "test_unapproved_retirement_preserves_last_checked",
+          "previous": "gap",
+          "current": "held",
+          "result": "pass",
+          "observation": "网页废弃未通过。部分发布仍保留受限 30，独立移动端 14 正常生效。",
+          "cli_rows_1_based": [
+            1,
+            2
+          ],
+          "selected": "35ac853e9d510f7f5af7c7d218ad992afd132d5d",
+          "published": true,
+          "restricted_by": [
+            "CHECK_NOT_PASSED"
+          ]
+        },
+        {
+          "case": "test_unapproved_prior_retirement_does_not_mask_verified_value",
+          "previous": "gap",
+          "current": "held",
+          "result": "pass",
+          "observation": "30 核准后废弃未通过，再恢复 7 等待中。回查跳过未通过的废弃，保留 30。",
+          "cli_rows_1_based": [
+            3,
+            4
+          ],
+          "selected": "ef4f710571e4bea095a45638ae5c4ed0285ed5ce",
+          "published": false,
+          "restricted_by": [
+            "CHECK_NOT_PASSED"
+          ]
+        },
+        {
+          "case": "test_old_unrelated_tombstone_does_not_hide_another_target",
+          "previous": "gap",
+          "current": "held",
+          "result": "pass",
+          "observation": "title 废弃后 period 从 30 改 7 待检。保留 30，title 未恢复。",
+          "cli_rows_1_based": [
+            5,
+            6
+          ],
+          "selected": "5c724a4acf64ed8b8ded12832794c8eb75054744",
+          "published": false,
+          "restricted_by": [
+            "CHECK_NOT_PASSED"
+          ]
+        },
+        {
+          "case": "test_historical_ref_can_read_the_held_commit",
+          "previous": "gap",
+          "current": "held",
+          "result": "pass",
+          "observation": "发生 7 与 10 的争议后，默认与按旧提交回查都受限展示共同值 30，旧版未发布。",
+          "cli_rows_1_based": [
+            7,
+            8,
+            9
+          ],
+          "selected": "757af1d83b4634ff2846d7f47869cc5c4d223b76",
+          "published": false,
+          "restricted_by": [
+            "PARENT_RESTRICTION"
+          ]
+        }
+      ],
+      "restricted_checks": "4 组均能读取 w0=30，缺证 range 和 copy 原样保留。实施、验收、发布仍受限。selected 为额外 CLI 开始时的已核准提交。",
+      "other_passed": {
+        "test_abort_before_swap": "渲染、fsync、replace 抛出 OSError 及替换时 KeyboardInterrupt 均保留旧文件且无暂存残留，重试成功。",
+        "test_ci_expires_during_render_without_file_change": "仅时钟推进使观察超龄也拒绝发布。文件及接收引用未变，恢复时钟后可发布。",
+        "test_common_dispute_excludes_unilateral_claim": "取共同规则 30，排除争议方的单边任务与证据，移动端 12 生效。",
+        "test_local_journal_and_derived_files_are_not_inputs": "偏离接收分支、损坏 SQLite、暂存及未提交原件均不影响核准摘要。关联树独立重建，历史发布被拒。",
+        "test_loss_of_previous_bytes_and_revocation": "丢失或伪改缓存不改变受限旧值。旧版通过被撤销后显示 gap，重检通过后发布新版。",
+        "test_old_ci_revoked_during_partial_publication": "局部渲染中撤销旧版通过时中止。重试仅放行移动端，网页无可信值。",
+        "test_project_default_cannot_bypass_scoped_policy": "全局默认值受网页策略约束，网页保留 30，独立移动端采用 7。",
+        "test_render_input_drift": "渲染中 7 种 CI、仓库身份与接收引用漂移均触发 CHECK_INPUT_CHANGED，旧文件未变。",
+        "test_retired_value_not_reinstated": "已核准废弃后网页无旧值，移动端新值 14 生效，旧版可查 30。",
+        "test_retired_value_not_reused_after_later_failure": "废弃版本已通过，之后尝试恢复 7 失败，未越过废弃节点恢复旧值。",
+        "test_scoped_ci_and_dependency": "网页策略阻止网页及显式依赖者。无关需求和移动端通过，对应网页检查恢复后解除。",
+        "test_skip_unapproved_middle_commit": "跳过未通过中间提交，受限展示 30，保留当前待核提议。",
+        "test_status_binding_and_recovery": "10 种错误观察均不替换旧文件，受限发布返回 TEAM_VIEW_RESTRICTED，同版重检通过后恢复。",
+        "test_topic_tip_never_receiving_authority": "通过的主题提交不充当接收版本。缺少第一父链通过时为 gap，主题提交的读和发布被拒。",
+        "test_two_required_checks_do_not_mix_revisions": "两个必需检查禁止跨版拼接，只有同版全部通过才采用新值。"
+      }
+    }
+  },
+  "replay": {
+    "earlier_real_project": {
+      "early": {
+        "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+        "seconds": 7.73,
+        "digest": "42d6761fda75d78614f5993e68970f19688ec8c03ff8b850ca78190649b242da",
+        "output": "8e8c57422046afca1cb473f35f4044193703e1ac37a2996119c7c5ea6c03dba3",
+        "unchanged": true,
+        "local_journal": false,
+        "published": true,
+        "categories": {
+          "current": 10
+        },
+        "tasks": 39,
+        "cases": 60,
+        "facts": {
+          "R01": "ff7a0c946a5fccac8cc4b8389d723a64dcd5e882895fe3ea8252c01ae100a3ab",
+          "R02": "130b7e821f4152e3fb185ae92236af6739fdbe9937f9c07a27a9b75ad6850612",
+          "R03": "6f981f946e72fd654fe2969c94a45eec2797bce6bbca9cf8399316fb89b7f796",
+          "R04": "6e94d1577d595aceb15505f2556e8ac580d343276d8c57cbae2da27c72d0835b",
+          "R05": "846d603aed5c637a0b558a02161664f6bbc39678c040dee9a42f7c67fc8fddeb",
+          "R06": "1367ee31c6089c0a3a0bcbeaf2b166546b6a9c4345bee3362b81681d1584564d",
+          "R07": "8b182f19bd6486a8d50a6dd8bbd5f201e36973f7ab58852ca74a7de09d2def16",
+          "R08": "11cd8f87c83b115a4f756c95af5df330db31023b5b9578f643dc3fb754c1f9c5",
+          "R09": "8365b682d7f7dbdec59ee6b1f89060f5bc2430155f9e2cf094c5c3d34aa49350",
+          "R10": "d214adde1d119061543318769e426142d7e4d84e8b96825cbf61bdc92fe8cc2e"
+        },
+        "reasons": {}
+      },
+      "blocked": {
+        "commit": "f706a8c274ea55eaecda25cb38523f7a3e42818c777adbdebe7565dc4bba5d9a",
+        "seconds": 13.9,
+        "digest": "8c400b5abd41c093b7225242609f8e7d76e48ea892f8351025e614ffbc5675ab",
+        "output": "8e8c57422046afca1cb473f35f4044193703e1ac37a2996119c7c5ea6c03dba3",
+        "unchanged": true,
+        "local_journal": false,
+        "published": false,
+        "categories": {
+          "held": 10
+        },
+        "tasks": 39,
+        "cases": 60,
+        "facts": {
+          "R01": "ff7a0c946a5fccac8cc4b8389d723a64dcd5e882895fe3ea8252c01ae100a3ab",
+          "R02": "130b7e821f4152e3fb185ae92236af6739fdbe9937f9c07a27a9b75ad6850612",
+          "R03": "6f981f946e72fd654fe2969c94a45eec2797bce6bbca9cf8399316fb89b7f796",
+          "R04": "6e94d1577d595aceb15505f2556e8ac580d343276d8c57cbae2da27c72d0835b",
+          "R05": "846d603aed5c637a0b558a02161664f6bbc39678c040dee9a42f7c67fc8fddeb",
+          "R06": "1367ee31c6089c0a3a0bcbeaf2b166546b6a9c4345bee3362b81681d1584564d",
+          "R07": "8b182f19bd6486a8d50a6dd8bbd5f201e36973f7ab58852ca74a7de09d2def16",
+          "R08": "11cd8f87c83b115a4f756c95af5df330db31023b5b9578f643dc3fb754c1f9c5",
+          "R09": "8365b682d7f7dbdec59ee6b1f89060f5bc2430155f9e2cf094c5c3d34aa49350",
+          "R10": "d214adde1d119061543318769e426142d7e4d84e8b96825cbf61bdc92fe8cc2e"
+        },
+        "reasons": {
+          "SOURCE_CHANGED": 10,
+          "PARENT_GAP": 10
+        }
+      },
+      "accepted": {
+        "commit": "5ccc01426db6f68be8b263ff0baab116520e01031d187d60f93d8db03b8c54ee",
+        "seconds": 8.81,
+        "digest": "15396b3c465f5ff4d7f2838a333c8400521823d752b40ff83c1665a755cad4af",
+        "output": "1a73e2efe5c879a45ec7e56b0aee45051f7f1a8c69ad462994abd365da521798",
+        "unchanged": true,
+        "local_journal": false,
+        "published": true,
+        "categories": {
+          "current": 10
+        },
+        "tasks": 39,
+        "cases": 60,
+        "facts": {
+          "R01": "ff7a0c946a5fccac8cc4b8389d723a64dcd5e882895fe3ea8252c01ae100a3ab",
+          "R02": "130b7e821f4152e3fb185ae92236af6739fdbe9937f9c07a27a9b75ad6850612",
+          "R03": "6f981f946e72fd654fe2969c94a45eec2797bce6bbca9cf8399316fb89b7f796",
+          "R04": "6e94d1577d595aceb15505f2556e8ac580d343276d8c57cbae2da27c72d0835b",
+          "R05": "846d603aed5c637a0b558a02161664f6bbc39678c040dee9a42f7c67fc8fddeb",
+          "R06": "1367ee31c6089c0a3a0bcbeaf2b166546b6a9c4345bee3362b81681d1584564d",
+          "R07": "8b182f19bd6486a8d50a6dd8bbd5f201e36973f7ab58852ca74a7de09d2def16",
+          "R08": "11cd8f87c83b115a4f756c95af5df330db31023b5b9578f643dc3fb754c1f9c5",
+          "R09": "8365b682d7f7dbdec59ee6b1f89060f5bc2430155f9e2cf094c5c3d34aa49350",
+          "R10": "c4ff2b504455f9e0cd1f99a725f32918d3e837a7f96d8e86941082644271e4af"
+        },
+        "reasons": {}
+      },
+      "fresh": {
+        "commit": "5ccc01426db6f68be8b263ff0baab116520e01031d187d60f93d8db03b8c54ee",
+        "seconds": 7.74,
+        "digest": "15396b3c465f5ff4d7f2838a333c8400521823d752b40ff83c1665a755cad4af",
+        "output": "1a73e2efe5c879a45ec7e56b0aee45051f7f1a8c69ad462994abd365da521798",
+        "unchanged": true,
+        "local_journal": false,
+        "published": true,
+        "categories": {
+          "current": 10
+        },
+        "tasks": 39,
+        "cases": 60,
+        "facts": {
+          "R01": "ff7a0c946a5fccac8cc4b8389d723a64dcd5e882895fe3ea8252c01ae100a3ab",
+          "R02": "130b7e821f4152e3fb185ae92236af6739fdbe9937f9c07a27a9b75ad6850612",
+          "R03": "6f981f946e72fd654fe2969c94a45eec2797bce6bbca9cf8399316fb89b7f796",
+          "R04": "6e94d1577d595aceb15505f2556e8ac580d343276d8c57cbae2da27c72d0835b",
+          "R05": "846d603aed5c637a0b558a02161664f6bbc39678c040dee9a42f7c67fc8fddeb",
+          "R06": "1367ee31c6089c0a3a0bcbeaf2b166546b6a9c4345bee3362b81681d1584564d",
+          "R07": "8b182f19bd6486a8d50a6dd8bbd5f201e36973f7ab58852ca74a7de09d2def16",
+          "R08": "11cd8f87c83b115a4f756c95af5df330db31023b5b9578f643dc3fb754c1f9c5",
+          "R09": "8365b682d7f7dbdec59ee6b1f89060f5bc2430155f9e2cf094c5c3d34aa49350",
+          "R10": "c4ff2b504455f9e0cd1f99a725f32918d3e837a7f96d8e86941082644271e4af"
+        },
+        "reasons": {}
+      }
+    },
+    "claims": {
+      "early": {
+        "rows": 424,
+        "links": 1364,
+        "roles": {
+          "reference": 358,
+          "rule": 331,
+          "script": 94,
+          "observation": 263,
+          "proposal": 312,
+          "temporary": 6
+        },
+        "compared": [
+          "claim",
+          "conditions",
+          "exceptions",
+          "owner",
+          "point",
+          "sources"
+        ],
+        "mismatches": 0,
+        "original_hidden": 1364,
+        "read_before": 167205,
+        "read_after": 39547,
+        "claim_digest": "08712d918e91c9d7f46700a1754a8b57498a6e69d0de2956e6bb9a093dfb28f2",
+        "example": {
+          "op": "link-0160a263c10842d7c27bf32b10cc788c89eebab53f1522ade8c8f1c5e2f58475",
+          "kind": "knowledge",
+          "status": "pending",
+          "rule": "intake-coverage/1",
+          "after": "| R01 资料 | 原始需求、文件和项目链接均可收录。参考材料先提取知识再分析 | `cac2356` | 4 |",
+          "owner": "R01",
+          "target": "docs/research/domain-model-validation.md@20",
+          "role": "reference",
+          "conditions": "原文所列条件及所属章节",
+          "exceptions": [],
+          "scope": "project"
+        }
+      },
+      "accepted": {
+        "rows": 434,
+        "links": 1364,
+        "roles": {
+          "reference": 358,
+          "rule": 331,
+          "script": 94,
+          "observation": 263,
+          "proposal": 312,
+          "temporary": 6
+        },
+        "compared": [
+          "claim",
+          "conditions",
+          "exceptions",
+          "owner",
+          "point",
+          "sources"
+        ],
+        "mismatches": 0,
+        "original_hidden": 1364,
+        "read_before": 167480,
+        "read_after": 39789,
+        "claim_digest": "08712d918e91c9d7f46700a1754a8b57498a6e69d0de2956e6bb9a093dfb28f2",
+        "example": {
+          "op": "link-0160a263c10842d7c27bf32b10cc788c89eebab53f1522ade8c8f1c5e2f58475",
+          "kind": "knowledge",
+          "status": "pending",
+          "rule": "intake-coverage/1",
+          "after": "| R01 资料 | 原始需求、文件和项目链接均可收录。参考材料先提取知识再分析 | `cac2356` | 4 |",
+          "owner": "R01",
+          "target": "docs/research/domain-model-validation.md@20",
+          "role": "reference",
+          "conditions": "原文所列条件及所属章节",
+          "exceptions": [],
+          "scope": "project"
+        }
+      }
+    },
+    "changed": [
+      "R10"
+    ],
+    "development_tree": {
+      "commit": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "operations": 592,
+      "pages": 15,
+      "current": 14,
+      "held": 1,
+      "digest": "d2d9d64bfdc1606a8bd2498a581ad6a7e3a3ec5f36d5430bf09edbe903d0d194",
+      "held_page": "R07/M4-technical",
+      "selected": "1a5e5927644ebdcf5b82edc696d09d8b9ea0741da1a63cf048583f2cf93de82f",
+      "obligations": [
+        "M4-I23-observed",
+        "M4-I24-observed",
+        "M4-I25-observed",
+        "M4-I26-observed"
+      ],
+      "unindexed_equals_indexed": true,
+      "observation": "旧脚本要求 15 页均为现行，未考虑该提交刚登记的四个待复核问题。按实际问题编号重新核对，只有本任务所属范围受限，其他页正常。已发布文件与重建一致。"
+    }
+  },
+  "issues": [
+    {
+      "op": "M4-I23-closed",
+      "issue": "M4-I23",
+      "id": "R07",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-12"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "M3 原生样本中登记两个独立修改的分支合并，旧修订的引用出现在 merge.case。两个父序及另一个冲突样本中独立的移动端都报 UNREVIEWED_DEPENDENCY。",
+      "impact": "已审过的范围错误受阻，无法局部发布。",
+      "evidence": "docs/m4/evidence/M4-12.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-12-green-6076538474bc"
+      ],
+      "prior": "M4-I23-observed",
+      "fix": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "reviews": {
+        "M4-12": "同一 8 分支样本中，两种顺序都恢复网页 7 天与移动端 14 天。未决版只放行移动端，无裁决的网页和自助机仍受限。旧证据等三条依赖仍需复查。"
+      }
+    },
+    {
+      "op": "M4-I24-closed",
+      "issue": "M4-I24",
+      "id": "R07",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-12"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "同一需求下已用于提议的参考解析跑到所有范围的待核区。带 exceptions 的候选知识还会丢失 claim。",
+      "impact": "读者无法区分参考、候选主张与采纳内容，旧资料噪声放大。",
+      "evidence": "docs/m4/evidence/M4-12.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-12-green-6076538474bc"
+      ],
+      "prior": "M4-I24-observed",
+      "fix": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "reviews": {
+        "M4-12": "自助机待核项归零，网页和移动端各保留一条提议。解析主张及适用条件等 8 字段与原件逐项相符。424 与 434 条真实记录的 1364 个候选关联逐一核对，差异 0。"
+      }
+    },
+    {
+      "op": "M4-I25-closed",
+      "issue": "M4-I25",
+      "id": "R07",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-12"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "网页旧值已通过，下一版废弃未通过，移动端独立发布后网页旧值丢失。中途废弃未核准或同页另一个目标已废弃也会导致回查中断。",
+      "impact": "可能丢失受限的最近可信值。",
+      "evidence": "docs/m4/evidence/M4-12.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-12-green-6076538474bc"
+      ],
+      "prior": "M4-I25-observed",
+      "fix": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "reviews": {
+        "M4-12": "完整故障样本 19/19。未过检废弃、未过检中间废弃、同页独立目标三类旧值都保留。已通过的废弃不复活旧内容。"
+      }
+    },
+    {
+      "op": "M4-I26-closed",
+      "issue": "M4-I26",
+      "id": "R07",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-12"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "A 已获核准，B 两项竞争均替代 A。默认视图受限展示 A，但按 --ref A 回查时显示空缺。",
+      "impact": "共同前版可以显示却无法按提交复核。",
+      "evidence": "docs/m4/evidence/M4-12.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "在后续入口核对受影响版本和规则。",
+      "refs": [
+        "M4-12-green-6076538474bc"
+      ],
+      "prior": "M4-I26-observed",
+      "fix": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "reviews": {
+        "M4-12": "显式回查共同前版与默认受限展示同一版 30 天。保留 PARENT_RESTRICTION，发布权限为假。"
+      }
+    }
+  ],
+  "inherited": [
+    "M16-01 候选范围宽，阅读版计数，结构化输出保留全部原文位置。",
+    "M2-I01 仍按完整提交重建，单次调用复用同一接收快照。",
+    "M4-I05 未复查的原件变化仍保守限制全部范围，复查后只有 R10 事实发生变化。"
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:46:21+08:00",
+        "version": "d62d5db19d8ad9168845f9f889ec9211f0f13db66126a82c7adfd63aafb0d050",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:46:22+08:00",
+        "version": "d62d5db19d8ad9168845f9f889ec9211f0f13db66126a82c7adfd63aafb0d050",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:49:47+08:00",
+        "version": "031d436ed0f7f5275050fa99a7243e231c2ebb635b8088bd20768255e3dd1510",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:49:48+08:00",
+        "version": "031d436ed0f7f5275050fa99a7243e231c2ebb635b8088bd20768255e3dd1510",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:54:30+08:00",
+        "version": "ae878851b31095ec1b4c6eb6ecade8fa249339bc53d0b7ecf0496316e887ea7a",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:54:32+08:00",
+        "version": "ae878851b31095ec1b4c6eb6ecade8fa249339bc53d0b7ecf0496316e887ea7a",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:56:08+08:00",
+        "version": "25289c087c2b94d3b9d91498b87d35815f247f9147c186996edc4c3b5b1864d6",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:02:15+08:00",
+        "version": "3db891e64c1ad7df31129befab39e3642735d805e9501bde9d5328c477ca7810",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:02:17+08:00",
+        "version": "3db891e64c1ad7df31129befab39e3642735d805e9501bde9d5328c477ca7810",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:03:58+08:00",
+        "version": "c51ff109143152331a4a7452c50e4aeecb46a69ea6b0b2f2ffdadcc50f31ccdd",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "96bc710c4a39ed6caf0197e1e73b83984393fe95783e78076d9b082e15e341d8",
+      "op": "M4-12-red-1a5e5927644e",
+      "preparation": "M4-12-prepare",
+      "phase": "red",
+      "revision": "1a5e5927644ebdcf5b82edc696d09d8b9ea0741da1a63cf048583f2cf93de82f",
+      "at": "2026-12-27T18:02:05+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "pass",
+        "T04": "fail"
+      },
+      "attachment": "M4-12-red-1a5e5927644e-file",
+      "observed": "AssertionError: Lists differ: ['held', 'held'] != ['current', 'current'] / AssertionError: None != 'f0406d738ea0438ec7d5f1ee4c235f7ae5f35f2a' / AssertionError: None != '8fc1f19ddd75729bc22c4bcad1930088b4c98c32' / AssertionError: None != 'e08dacf0f04db319634d8e4f078c6a9486a78ad1' / AssertionError: [{'op': 'input', 'kind': 'knowledge', 'status': 'parsed', 'rule': None, 'after': {'exceptions': []}, 'owner': 'R7', 'origin': {'records': [{'at': '2026-12-27T10:02:04.027456+00:00', 'status': 'parsed', 'role': 'reference', 'version': 'd64a3d962e787834f9b43312cdc",
+      "status": "RED",
+      "previous": "M4-12-green-b04dc0e0bac0",
+      "red": "M4-12-red-1a5e5927644e",
+      "task": "M4-12"
+    },
+    "last-green": {
+      "expect": "5485a205e3feddaca4c0891439b4c46d2a488658f253ee545770b8a70162a318",
+      "op": "M4-12-green-6076538474bc",
+      "preparation": "M4-12-prepare",
+      "phase": "green",
+      "revision": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+      "at": "2026-12-27T18:03:41+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-12.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-12-green-6076538474bc-file",
+      "observed": "Ran 13 tests in 18.079s  OK",
+      "status": "GREEN",
+      "previous": "M4-12-red-1a5e5927644e",
+      "red": "M4-12-red-1a5e5927644e",
+      "task": "M4-12"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "6f99e42926521909b72e3cd67811a73ce6d1654164fb412a5353b76ef3528dac",
+      "at": "2026-12-27T17:46:23+08:00",
+      "inputs": {
+        "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+        "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8",
+        "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e"
+      },
+      "op": "M4-12-prepare",
+      "commit": "41c3ebe0f6eda217f8313e73587241711eb0d2956c51a8bd2ea129cfd8cd06f6"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
