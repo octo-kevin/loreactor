@@ -106,6 +106,56 @@ class Contract(RepoCase):
         self.commit()
         self.project(error="MISSING_PART")
 
+    def test_T04_reused_name_cannot_reclaim_pending_operations(self):
+        self.project("init")
+        self.commit()
+        self.collect()
+        self.git("branch","-m",self.branch2)
+        self.git("checkout","-qb",self.branch)
+        self.assertNotIn("idea",self.project()["visible"])
+        self.assertNotIn("idea",self.cli("work","resume")["local"])
+        self.assertFalse(self.project("before-switch")["safe"])
+        self.git("checkout","-q",self.branch2)
+        self.git("branch","-d",self.branch)
+        self.git("branch","-m",self.branch)
+        self.assertIn("idea",self.project()["visible"])
+
+    def test_T04_another_project_marker_is_not_a_local_identity(self):
+        self.project("init")
+        self.commit()
+        self.collect()
+        self.cli("work","seal")
+        marker=self.repo/".loreactor/project.json"
+        old=marker.read_text()
+        import json
+        marker.write_text(json.dumps(dict(json.loads(old),id="1"*32)))
+        self.git("add","--",".loreactor/project.json")
+        self.git("commit","-qm","test-change only project marker")
+        state=self.project()
+        self.assertNotIn("idea",state["local"])
+        self.assertFalse(state["safe"])
+        self.assertNotIn("idea",self.cli("work","resume")["local"])
+
+    def test_T04_missing_index_with_unsealed_rows_is_not_clean(self):
+        self.project("init")
+        self.commit()
+        self.collect()
+        db=self.repo/".loreactor/local/journal.sqlite3"
+        backup=db.with_suffix(".saved")
+        db.rename(backup)
+        self.project("before-switch",error="LOCAL_INDEX_MISSING")
+        self.project(error="LOCAL_INDEX_MISSING")
+        self.cli("work","resume",error="LOCAL_INDEX_MISSING")
+        self.assertFalse(db.exists())
+        db.write_bytes(backup.read_bytes())
+        self.assertIn("idea",self.project()["visible"])
+
+    def test_T02_preserve_explicit_ignore_rules_and_reject_exposed_index(self):
+        self.put(".loreactor/local/.gitignore","original\n")
+        self.project("init",error="LOCAL_NOT_IGNORED")
+        self.assertEqual((self.repo/".loreactor/local/.gitignore").read_text(),"original\n")
+        self.assertFalse((self.repo/".loreactor/local/journal.sqlite3").exists())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
