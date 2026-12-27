@@ -1,5 +1,5 @@
 """Search visible evidence without choosing between competing claims."""
-from .analysis import require
+from .analysis import names, require
 from .projection import attachments, requirements
 from .codec import digest, text
 
@@ -21,6 +21,40 @@ def _located(src, source, fragment, line):
                             and src["start"] <= line <= src["end"])
 
 
+def _candidates(frame):
+    records = requirements(frame)
+    replaced = {}
+    for row in records.values():
+        if row.get("status") not in ("confirmed", "retired"):
+            continue
+        parents = row.get("supersedes", [])
+        if not isinstance(parents, list):
+            continue
+        for ref in parents:
+            prev = records.get(ref) if text(ref) else None
+            if (prev and row["id"] == prev["id"]
+                    and (row.get("target") or row["id"]) == (prev.get("target") or prev["id"])):
+                value = row.get("scope")
+                if text(value) or names(value):
+                    replaced.setdefault(ref, set()).update([value] if text(value) else value)
+    for key, row in records.items():
+        areas = replaced.get(key)
+        scope = row.get("scope")
+        if row["history"] or not areas or not (text(scope) or names(scope)):
+            yield row
+            continue
+        domain = set(scope) if names(scope) else {scope}
+        if areas & {"project", "*"} or domain <= areas:
+            yield dict(row, history=True)
+            continue
+        hidden = areas if domain & {"project", "*"} else areas & domain
+        if hidden:
+            yield dict(row, history=True, scope=sorted(hidden))
+            yield dict(row, scope=sorted(domain-hidden), except_scopes=sorted(hidden))
+        else:
+            yield row
+
+
 def lookup(frame, *, identifier=None, query=None, tags=(), source=None, fragment=None,
            line=None, limit=30, cursor=None):
     require(all(x is None or text(x) for x in (identifier, query, source, fragment))
@@ -37,7 +71,7 @@ def lookup(frame, *, identifier=None, query=None, tags=(), source=None, fragment
         require(number.isascii() and number.isdecimal() and digest([key, number]) == check,
                 "STALE_CURSOR")
         offset = int(number)
-    rows = list(requirements(frame).values())
+    rows = list(_candidates(frame))
     if query or tags or source or fragment:
         rows.extend(attachments(frame))
     hits, linked = [], False
@@ -62,7 +96,8 @@ def lookup(frame, *, identifier=None, query=None, tags=(), source=None, fragment
                                           ("fragment", fragment), ("line", line)) if value and key not in matched]
         hits.append(dict(id=row["id"], ref=row["ref"], scope=row.get("scope"),
                          title=row.get("title"), status=row.get("status", "unknown"),
-                         sources=located, matched=matched, history=row["history"]))
+                         sources=located, matched=matched, history=row["history"],
+                         except_scopes=row.get("except_scopes", [])))
     hits.sort(key=lambda x: (x["history"], x["id"], x["ref"]))
     require(not offset or offset < len(hits), "STALE_CURSOR")
     known = source and any(
