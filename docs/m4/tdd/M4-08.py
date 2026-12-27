@@ -194,6 +194,22 @@ class Contract(RepoCase):
         self.command(self.commit())
         self.command(pending,1)
 
+    def test_T03_registered_source_must_exist_even_when_unchanged(self):
+        import shutil
+        from loreactor.materials import collect
+        collect(self.work,dict(op="known",origin="repo",expect=self.work.frame()["version"],
+                at="2026-12-27T07:00:00Z",purpose="reference",locator="spec.md",context="offline"))
+        self.work.seal()
+        tip=self.commit()
+        self.command(tip)
+        oid=self.git("rev-parse",tip+":spec.md")
+        loose=self.repo/".git/objects"/oid[:2]/oid[2:]
+        self.assertTrue(loose.is_file())
+        copy=self.base/"copy"
+        shutil.copytree(self.repo/".git",copy/".git",ignore=lambda folder,names:
+                        [loose.name] if Path(folder)==loose.parent else [])
+        self.assertEqual(self.command(tip,2,copy)["status"],"unavailable")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
