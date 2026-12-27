@@ -7,6 +7,7 @@ from .materials import collect, learn, materials
 from .proposal import propose, change, clarify
 from .revision import decide
 from .recheck import assess, resolve, rechecks
+from .planning import plan, review_plan, plan_query
 from .workspace import Workspace, get, save, resume
 
 
@@ -29,6 +30,8 @@ ACTIONS.update({"propose": propose, "change": change, "clarify": clarify})
 ACTIONS.update({"decide": decide})
 
 ACTIONS.update({"assess": assess, "resolve": resolve, "rechecks": rechecks})
+
+ACTIONS.update({"plan": plan, "plan-review": review_plan, "plan-status": plan_query})
 
 
 def command(args):

@@ -48,3 +48,13 @@
 2. 仅当结构化知识和适用条件不变且 Agent 已核对原文，才增加 `"mode":"relocate","location":"新版第 9 页"`，登记位置和复用依据。只有显示信息变化才允许该捷径。
 3. `work rechecks` 按 id、scope 查待核与已处理项。共享证据可按 `uses` 数组里的 id、scope、criterion 分别登记。`work resolve` 示例为 `{"op":"reviewed-1","expect":"<version>","check":"<ref>","scope":"web","version":"<check.version>","actor":"复核者","decision":"invalidate","proof":"旧测试只覆盖 7 天"}`。每条关闭只适用于指定版本、范围、条件。
 4. 复核可记录 reuse 或 invalidate。propagate 需另给 next 下游待核编号数组。改事实先走提案确认，change 必须带替代被复查需求的已采纳 revision。所有复查都不把旧凭证转写为新验收。
+
+## 任务图与计划审阅
+
+按 [规划 Skill](../../skills/loreactor-plan/SKILL.md) 处理。`work plan` 输入示例中的 r7 必须是实际现行修订。导入已确认但没有单列 criteria 的历史要求时，任务的 criterion 是供审阅的操作化条件，不回写需求。
+
+```json
+{"op":"draft","batch":"preview","expect":"<version>","milestones":[{"id":"M3","goal":"预览","excludes":["合并"],"outputs":["view"],"entry":["P1"],"exit":["P1"]}],"tasks":[{"id":"P1","stage":"M3","goal":"显示未提交","allow":["preview.py"],"keep":["不发布"],"criteria":[{"id":"R07","revision":"r7","scope":"web","criterion":"展示"}],"inputs":{},"outputs":["view"],"human":false}]}
+```
+
+`work plan-review` 示例为 `{"op":"reply","expect":"<version>","plan":"draft","plan_version":"<plan_version>","actor":"项目负责人","reply":"计划按本版执行","at":"2026-12-27T15:09:00+08:00","approve":["P1"],"rework":[]}`。限定批次的复核委托另行登记。`work plan-status` 用 `{"op":"draft"}` 查看局部退回、依赖、审阅原件编号和缺口。ready 只供编制规格，不等于允许开发。

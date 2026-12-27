@@ -79,7 +79,7 @@ class Contract(RepoCase):
         self.assertEqual(len([r for r in self.work.book.all() if r["kind"]=="revision"]),1)
         self.assertTrue((ROOT/"skills/loreactor-plan/SKILL.md").is_file())
         invalid=self.unit("x",criterion="合并")
-        self.plan("other",[invalid],error="UNKNOWN_CRITERION")
+        self.plan("other",[invalid],prior="p",error="UNKNOWN_CRITERION")
 
     def test_T03_paths_and_resources(self):
         a,b=self.unit("a"),self.unit("b",inputs={"a":["bad"]})
