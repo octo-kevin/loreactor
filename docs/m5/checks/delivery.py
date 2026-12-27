@@ -1,5 +1,6 @@
 """Additional acceptance checks for the TDD runner and the negative controls."""
 from copy import deepcopy
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from tempfile import TemporaryDirectory
@@ -83,6 +84,18 @@ class ControlChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             verification.controls("M5-07", [dict(sample,case="M5-02")])
 
+    def test_handoff_replays_cannot_be_omitted_from_the_review(self):
+        data = []
+        for key,sample in probe_tdd.PROBES.items():
+            method = sample.test.split(".")[-1]
+            data.append(dict(protocol="behavior/1",case=key,rule=sample.rule,violation=sample.violation,
+                             baseline="passed",result="detected",signal="assertion",
+                             command="python3 -B -S -m tools.probe_tdd --task "+key,
+                             expected=method,observed=method,evidence=sample.module,
+                             original_log="a"*64,changed_log="b"*64))
+        with self.assertRaisesRegex(ValueError,"missing probe"):
+            verification.controls("M5-07",data)
+
     def test_consistently_renamed_observation_still_needs_a_real_method(self):
         # Supply a consistent parsed result after reading the file. The next
         # independent witness is the corresponding blob in the tested revision.
@@ -98,6 +111,29 @@ class ControlChecks(unittest.TestCase):
         with patch.object(verification, "verify", return_value=data):
             with self.assertRaisesRegex(ValueError,"methods"):
                 verification.check_task(task)
+
+    def test_reworded_task_outputs_or_reviewer_need_a_new_registered_delivery(self):
+        # M5-02 has an obsolete and a renewed receipt. Only the latter is current.
+        task = "M5-02"
+        with TemporaryDirectory() as tmp:
+            repo = Path(tmp)/"isolated"
+            tdd.seed(repo,tdd.git(tdd.ROOT,"rev-parse","HEAD"))
+            self.assertEqual(verification.check_task(task,repo)["technical"], "DONE")
+            path = repo/"docs/m5/reports/M5-02.json"
+            raw = path.read_bytes()
+            for field in ("outputs", "reviewer", "opinion"):
+                with self.subTest(field=field):
+                    data = json.loads(raw)
+                    if field=="outputs":
+                        output = data["handoff"]["outputs"]
+                        output[next(iter(output))] = "different instructions"
+                    elif field=="reviewer":
+                        data["reviewer_type"] = "human"
+                    else:
+                        data["acceptance"]["A02"]["evidence"] = "changed after approval"
+                    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+                    with self.assertRaisesRegex(ValueError,"receipt"):
+                        verification.check_task(task,repo)
 
 
 if __name__=="__main__":

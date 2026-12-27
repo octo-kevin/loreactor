@@ -47,10 +47,11 @@ def controls(task, values):
                  and signal not in {"OK","PASS","PASSED","ERROR","EXCEPTION","FAIL","FAILED"}),
              name+" unrelated signal")
     if task=="M5-07":
-        from tools.probe_tdd import PROBES
-        need(cases==PROBES.keys(),"missing probe")
+        from tools.probe_tdd import HANDOFF, PROBES
+        probes = {**PROBES, **HANDOFF}
+        need(cases==probes.keys(),"missing probe")
         for item in values:
-            sample = PROBES[item["case"]]
+            sample = probes[item["case"]]
             need(item["observed"]==sample.test.split(".")[-1] and item["evidence"]==sample.module
                  and item["rule"]==sample.rule and item["violation"]==sample.violation
                  and item["command"]=="python3 -B -S -m tools.probe_tdd --task "+item["case"]
@@ -120,7 +121,43 @@ def verify(report, root):
         raise ValueError("verification: "+str(error)) from error
 
 
-def check_task(key, root=ROOT):
+def registered(root):
+    """Read only committed receipts. Local work in progress cannot authorize a handoff."""
+    from loreactor.query_snapshot import snapshot
+    from loreactor.snapshot import Snapshot
+    frame = snapshot(root,ref="HEAD")
+    need(frame["healthy"],"receipt history")
+    tree = Snapshot.scan(frame["commit"],root)
+    return frame,{row.path:row.oid for row in tree.files if row.mode in ("100644","100755")}
+
+
+def _receipt(key, raw, report, result, witness):
+    from loreactor.receipts import _last, check_import
+    from loreactor.workspace import get
+    frame,files = witness
+    check = _last(frame,"M5-execution",key)
+    need(check and check["digest"]==gate.digest(raw),key+" receipt digest")
+    entry = get(frame,check["report"],"task.report")["content"]
+    need(entry["body"]==report and entry["preparation"]==report["preparation"]
+         and entry["observation"]==check["observation"],key+" receipt")
+    check_import(frame,files,key,report)
+    review = get(frame,entry["review"],"mandate.review")["content"]
+    opinions = {k:row["evidence"] for area in ("tdd","acceptance") for k,row in report[area].items()}
+    need(review["opinions"]==opinions and review["revision"]==report["revision"]
+         and review["actor"]==report["reviewer"],key+" receipt review")
+    op = entry["observation"]
+    for phase in ("green","red"):
+        observed = get(frame,op,"task.observation")["content"]
+        run = result[phase]
+        tests = {k:"fail" if failed else "pass" for k,failed in run["failed_methods"].items()}
+        attachment = get(frame,observed["attachment"],"attachment")["content"]
+        need(all(observed[k]==run[k] for k in ("phase","task","at","revision","command","exit"))
+             and observed["tests"]==tests and attachment["version_id"]==run["test_file"]
+             and observed["preparation"]==entry["preparation"],key+" receipt "+phase)
+        op = observed.get("red")
+
+
+def check_task(key, root=ROOT, *, witness=None):
     """Read exact direct input digests and the Git objects cited by one technical report."""
     from loreactor.specification import parse_spec
     from tools.tdd import declared
@@ -132,7 +169,8 @@ def check_task(key, root=ROOT):
                      [row["id"] for row in data["acceptance"]],data["version"])
     upstream = {k:gate.digest((root/"docs"/k.split("-")[0].lower()/"reports"/(k+".json")).read_bytes())
                 for k in spec.needs}
-    report = read((docs/"reports"/(key+".json")).read_bytes())
+    raw = (docs/"reports"/(key+".json")).read_bytes()
+    report = read(raw)
     status, _ = gate.evaluate(spec,key,upstream,report,docs)
     need(status=="DONE",key+" report")
     result = verify(report,docs)
@@ -154,6 +192,9 @@ def check_task(key, root=ROOT):
         need(sorted(recorded)==sorted(method for method,_ in entries),key+" methods in "+group)
     git("merge-base","--is-ancestor",result["red"]["revision"],result["green"]["revision"])
     git("merge-base","--is-ancestor",result["green"]["revision"],"HEAD")
+    witness = witness or registered(root)
+    _receipt(key,raw,report,result,witness)
+    need(git("rev-parse","HEAD")==witness[0]["commit"],key+" receipt changed during verification")
     return dict(task=key,red=result["red"]["failures"],green=result["green"]["methods"],
                 controls=len(result["controls"]),technical=status,final=report["final"])
 
@@ -185,8 +226,9 @@ def main():
         return
     keys = args.task or sorted(p.stem for p in (ROOT/"docs/m5/specs").glob("M5-*.md"))
     need(keys,"empty plan")
+    witness = registered(ROOT)
     for k in keys:
-        print(json.dumps(check_task(k)))
+        print(json.dumps(check_task(k,witness=witness)))
 
 
 if __name__ == "__main__":

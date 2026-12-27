@@ -47,6 +47,35 @@ PROBES = {
 }
 
 
+# Six previously surviving handoff errors. M4-13.2 now compares both affected sets.
+HANDOFF = {
+    "M2-10.2": Probe("loreactor/query_handoff.py", "Handoff.test_blocked_examples_cannot_grant_the_same_access",
+                     'examples["blocked"] == dict(required={"ci": "gate/1"}, results=[])',
+                     'isinstance(examples["blocked"], dict)',
+                     "阻塞示例须保留所缺 CI 凭证", "正反例采用相同放行策略仍能移交"),
+    "M2-10.3": Probe("loreactor/query_handoff.py", "Handoff.test_eligibility_command_must_be_present",
+                     'and all(any(c.split()[:2] == ["query", key] for c in commands)',
+                     'and any(any(c.split()[:2] == ["query", key] for c in commands)',
+                     "移交示例覆盖所有查询入口", "有任一查询示例即视为移交完整"),
+    "M3-14.1": Probe("loreactor/release.py", "Handoff.test_an_issue_stays_with_its_owner",
+                     'and item["owner"] == ("M2" if index == 8 else "M3")',
+                     'and text(item["owner"])',
+                     "问题归属按原移交核对", "问题归属只检查非空"),
+    "M3-14.2": Probe("loreactor/release.py", "Handoff.test_a_command_name_alone_is_not_enough",
+                     '"commands": lambda value: value == _COMMANDS',
+                     '"commands": lambda value: isinstance(value, dict) and value.keys() == _COMMANDS.keys()',
+                     "发布命令核对具体用法", "入口名存在即允许错误命令"),
+    "M4-13.1": Probe("tools/m4_handoff.py", "Handoff.test_technical_review_is_for_the_tested_revision",
+                     'and review["revision"] == body["revision"] and review["verdict"] == "accepted"',
+                     'and review["verdict"] == "accepted"',
+                     "技术复核绑定受验提交", "移交认可错版技术复核"),
+    "M4-13.2": Probe("tools/m4_handoff.py", "Handoff.test_each_affected_task_requires_an_opinion",
+                     'set(item["reviews"]) >= set(first["affected"]) | set(item["affected"])',
+                     'bool(set(item["reviews"]) & set(first["affected"]))',
+                     "问题结案须覆盖全部受影响任务", "影响多个任务只复查一项便结案"),
+}
+
+
 def detected(name, original, changed):
     """Reject an unrelated test failure, a skipped control or a module error."""
     log = changed.stdout.decode(errors="replace")
@@ -59,6 +88,7 @@ def detected(name, original, changed):
 
 
 def probe(base, key, attempt, output=None):
+    script = "docs/m5/checks/handoff.py" if key in HANDOFF else str(source(key))
     def run(change):
         with TemporaryDirectory(dir=base.parent) as tmp:
             repo = Path(tmp)/"sample"
@@ -68,7 +98,7 @@ def probe(base, key, attempt, output=None):
                 body = path.read_text()
                 need(body.count(attempt.before)==1, key+" stale mutation anchor")
                 path.write_text(body.replace(attempt.before,attempt.after))
-            result = subprocess.run([sys.executable,"-B","-S",str(source(key)),attempt.test],
+            result = subprocess.run([sys.executable,"-B","-S",script,attempt.test],
                                     cwd=repo,env=environment(tmp),stdin=subprocess.DEVNULL,
                                     stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180)
             if output:
@@ -88,7 +118,10 @@ def probe(base, key, attempt, output=None):
 def main():
     import argparse
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--task",action="append",choices=sorted(PROBES))
+    choose = cli.add_mutually_exclusive_group()
+    probes = {**PROBES, **HANDOFF}
+    choose.add_argument("--task",action="append",choices=sorted(probes))
+    choose.add_argument("--handoff",action="store_true",help="replay six historical handoff errors")
     cli.add_argument("--output",type=Path,help="new directory outside the source for raw logs")
     args = cli.parse_args()
     if args.output:
@@ -100,8 +133,8 @@ def main():
     with TemporaryDirectory() as tmp:
         base = Path(tmp)/"base"
         seed(base,tip)
-        for key in args.task or PROBES:
-            control = probe(base,key,PROBES[key],args.output)
+        for key in args.task or (HANDOFF if args.handoff else PROBES):
+            control = probe(base,key,probes[key],args.output)
             controls.append(control)
             print(key,control["observed"],"detected",flush=True)
     need(git(ROOT,"rev-parse","HEAD")==tip,"source changed during verification")
