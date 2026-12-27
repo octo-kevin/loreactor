@@ -1,0 +1,97 @@
+{
+  "previous": {
+    "reportDigest": "508504b84e70b90d4852b34badc039a5f9bdc2530a4c5acd456950fae43ce3c5",
+    "tested": "7dd9176aca7def6f15f981129b90180c31ad77d231659ad98e7d51fb7154367f",
+    "inputs": {
+      "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
+    }
+  },
+  "issue": "M2-I02",
+  "observation": "10725ed 旧行被网页替代后仍同时返回网页、移动两端。",
+  "impact": "R04 基线一当前三历史不变，同名样本跨页共六条。额外确认只替代一端不影响另一端，完整替代仅查得历史。",
+  "trial": {
+    "ids": [
+      [
+        "R04",
+        "R040"
+      ],
+      [
+        "R04",
+        "R04",
+        "R04",
+        "R05a"
+      ]
+    ],
+    "partial": {
+      "version": "1635e7cb99992bd4a3ab6bfba830b176e535476fd56e5531ee6ba0d19b74f54a",
+      "gaps": [],
+      "status": "matched",
+      "total": 2,
+      "ambiguous": false,
+      "current": [
+        {
+          "id": "R04",
+          "ref": "first",
+          "scope": [
+            "mobile"
+          ],
+          "title": null,
+          "status": "confirmed",
+          "sources": [],
+          "matched": [
+            "rules"
+          ],
+          "history": false,
+          "except_scopes": [
+            "web"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "id": "R04",
+          "ref": "first",
+          "scope": [
+            "web"
+          ],
+          "title": null,
+          "status": "confirmed",
+          "sources": [],
+          "matched": [
+            "rules"
+          ],
+          "history": true,
+          "except_scopes": []
+        }
+      ],
+      "next": null
+    },
+    "complete": {
+      "version": "eb75e93c6cd826741f54db21614f53e11a65e01e3e28dfa5f33278f91721423c",
+      "gaps": [],
+      "status": "matched",
+      "total": 1,
+      "ambiguous": false,
+      "current": [],
+      "history": [
+        {
+          "id": "R04",
+          "ref": "first",
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "title": null,
+          "status": "confirmed",
+          "sources": [],
+          "matched": [
+            "rules"
+          ],
+          "history": true,
+          "except_scopes": []
+        }
+      ],
+      "next": null
+    }
+  }
+}
