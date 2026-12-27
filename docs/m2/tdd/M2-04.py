@@ -65,6 +65,21 @@ class Contract(RepoCase):
         self.assertEqual(page["nodes"]["p2"]["content"]["conditions"],["2"])
         self.assertEqual(len(page["edges"]),3)
 
+        save(self.book,"p3",kind="knowledge")
+        save(self.book,"work",kind="task",refs=["p2","p3"],
+             depends=["p1"],display=["p1","p2"],historical=["p3"])
+        frame = snapshot(self.repo)
+        links = self.api.catalog(frame)["work"]["links"]
+        self.assertEqual(links,{"p1":"depends","p2":"display","p3":"historical"})
+        page = self.api.trace(frame,"work")
+        self.assertCountEqual(page["edges"],[
+            dict(ref="work",target="p1",relation="depends"),
+            dict(ref="work",target="p1",relation="display"),
+            dict(ref="work",target="p2",relation="display"),
+            dict(ref="work",target="p3",relation="historical"),
+        ])
+        self.assertEqual(page["revisited"],[])
+
     def test_T04_branch_failure(self):
         save(self.book,"good",sources=[self.source()])
         save(self.book,"bad",sources=[dict(self.source(),version="0"*40)])
