@@ -1,0 +1,122 @@
+{
+  "task": "M4-08",
+  "spec": "0356cfdf41ed44e461aa85dc06d45f167e21598d08d5a9c5d071423af8baaab8",
+  "inputs": {
+    "M4-07": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917"
+  },
+  "revision": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+  "command": "python3 -B -S docs/m4/tdd/M4-08.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_pinned_commit_survives_branch_movement_and_binds_policy — 旧提交不受移动 HEAD 影响。固定仓库与规则，同名换起点或监控范围使规则失配。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_report_dispute_and_document_and_both_origins — 同次列出游离文档、R07 网页周期、两个修改及各自批次行号。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_incomplete_evidence_and_unmanaged_repository, test_T03_invalid_report_with_new_digest_and_interrupted_checker, test_T03_missing_history_corrupt_result_and_execution_error_fail_closed, test_T03_pending_assessment_requires_the_matching_clearance, test_T03_project_marker_loss_cannot_be_hidden_by_a_later_commit, test_T03_registered_source_must_exist_even_when_unchanged — 缺历史对象及执行异常返回不可用，漏片、身份丢失和缺复查均阻止，自相矛盾报告不获准。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_immediate_recovery_requires_the_exact_original, test_T04_only_recorded_correction_clears_failure — 本地修复和只暂存均不改变原报告。原样补片及已提交的资料修正仅在新版放行。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "5 个去写权限仓库共 36 次调用无任何文件变化。12 组状态为 4 通过、7 阻止、1 不可用，11 份完整树结果与本地一致，12 份报告可逐字节重放。另 48 次独立历史观察及 27 份报告校验均符合预期。旧项目 424 项通过、缺复查阻断、434 项通过，旧失败可复现。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "提供固定提交的只读 CI 检查与按版本重放的报告，恢复检查同时核对历史身份、原件和待办复查。",
+    "outputs": {
+      "ci_check": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor.ci --repository KEY --commit SHA --name CHECK [--base SHA] [--watch PATH]。按 docs/m4/work.md 退出 0/1/2。",
+      "status_record": "loreactor.ci 的 policy、check_commit、valid 和 EXIT。ci/1 绑定 tree-check/2、check/3、仓库、项目、提交及监控范围。见 evidence/M4-08.json 的 examples。"
+    },
+    "limits": [
+      "报告校验只验证内部一致性。平台运行与身份由项目接入层核实。",
+      "只读样本通过文件权限和实际写入拒绝验证。没有独立非特权 UID，未使用只读挂载。",
+      "固定原件在 squash 后可能无法随单分支获取。必须提供证据对象，检查不负责下载。"
+    ]
+  },
+  "red": {
+    "task": "M4-08",
+    "phase": "red",
+    "revision": "fdab8770d87e1c4dbd11a813b4e0cd425efdd2108a39d3b9208d90b2d88de7f2",
+    "at": "2026-12-27T16:47:51+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-08.py",
+    "test_file": "5094c0934f8dcd4998ca821791330ec7203897d71d373601b0f6d6a1ab0805e2",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_pinned_commit_survives_branch_movement_and_binds_policy",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_report_dispute_and_document_and_both_origins",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_incomplete_evidence_and_unmanaged_repository",
+          "ok"
+        ],
+        [
+          "test_T03_invalid_report_with_new_digest_and_interrupted_checker",
+          "FAIL"
+        ],
+        [
+          "test_T03_missing_history_corrupt_result_and_execution_error_fail_closed",
+          "ok"
+        ],
+        [
+          "test_T03_pending_assessment_requires_the_matching_clearance",
+          "FAIL"
+        ],
+        [
+          "test_T03_project_marker_loss_cannot_be_hidden_by_a_later_commit",
+          "FAIL"
+        ],
+        [
+          "test_T03_registered_source_must_exist_even_when_unchanged",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_immediate_recovery_requires_the_exact_original",
+          "FAIL"
+        ],
+        [
+          "test_T04_only_recorded_correction_clears_failure",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "初始缺 CI 入口。独立复查后增加四个历史和报告反例，另在旧版原件缺失样本补测，fdab877 共 5 条行为断言失败。"
+  },
+  "prepared_at": "2026-12-27T16:41:10+08:00",
+  "tested_at": "2026-12-27T16:49:41+08:00",
+  "test_file": "5094c0934f8dcd4998ca821791330ec7203897d71d373601b0f6d6a1ab0805e2",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T16:41:03+08:00",
+  "preparation": "M4-08-prepare",
+  "issues": [
+    "M4-I13",
+    "M4-I14",
+    "M4-I15"
+  ],
+  "evidence_files": [
+    "docs/m4/evidence/M4-08.json"
+  ]
+}
