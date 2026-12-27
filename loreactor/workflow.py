@@ -5,7 +5,8 @@ from pathlib import Path
 from .analysis import require
 from .codec import fields, text, loads
 from .errors import LoreactorError
-from .gate import _attachment_pins, _last, gate
+from .gate import gate
+from .receipts import _attachment_pins, _last
 from .issue_state import heads
 from .mandate import check_mandate, review_status
 from .planning import plan_status

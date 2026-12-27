@@ -1,5 +1,6 @@
 """Judge a stated criterion, preserving all older observations and their own evidence."""
 from collections import defaultdict
+import posixpath
 from graphlib import TopologicalSorter, CycleError
 
 from .analysis import require
@@ -41,6 +42,33 @@ def criterion(work, data):
     return work.append([row], expect=data["expect"])
 
 
+def _proof(value):
+    """Compare references lexically. Never resolve arbitrary files or URLs on a reader's host."""
+    if not text(value) or "://" in value:
+        return value
+    path, marker, anchor = value.partition("#")
+    return posixpath.normpath(path) + marker + anchor
+
+
+def _prior_reports(frame, data, rule):
+    for op,row in frame["operations"].items():
+        if row["kind"] != "task.report":
+            continue
+        report = row["content"]
+        body = report["body"]
+        if body.get("revision") != data["product"]:
+            continue
+        prep = get(frame, report["preparation"], "task.prepare")["content"]
+        task = get(frame, prep["plan"], "plan")["content"]["tasks"][prep["task"]]
+        if not any(c["revision"] != rule["revision"] and
+                   all(c[k] == rule[k] for k in ("id","scope","criterion")) for c in task["criteria"]):
+            continue
+        claims = [v.get("evidence") for group in ("tdd","acceptance")
+                  if isinstance(body.get(group), dict) for v in body[group].values() if isinstance(v, dict)]
+        if any(_proof(v) == _proof(data["proof"]) for v in claims):
+            yield op
+
+
 def _reuse(frame, data, rule):
     require(text(data.get("clearance")) and text(data.get("reuse")), "RECHECK_REQUIRED")
     old = get(frame,data["reuse"],"evidence")["content"]
@@ -50,7 +78,7 @@ def _reuse(frame, data, rule):
             and check["subject"] == data["reuse"] and check["before"] == old["revision"]
             and check["after"] == rule["revision"] and old["status"] == "verified"
             and all(check[k] == old[k] == rule[k] for k in ("id","criterion","scope"))
-            and old["proof"] == data["proof"] and old.get("product") == data["product"],
+            and _proof(old["proof"]) == _proof(data["proof"]) and old.get("product") == data["product"],
             "RECHECK_REQUIRED")
     return [data["reuse"],data["clearance"]]
 
@@ -95,9 +123,11 @@ def outcome(work, data):
     repeated = {k for k,r in frame["operations"].items() if r["kind"] == "evidence"
                 and r["content"].get("revision") != rule["revision"]
                 and all(r["content"].get(f) == rule[f] for f in ("id","scope","criterion"))
-                and all(r["content"].get(f) == data[f] for f in ("product","proof"))}
-    require(not repeated or (text(data.get("reuse")) and data["reuse"] in repeated),
-            "RECHECK_REQUIRED", matches=sorted(repeated))
+                and r["content"].get("product") == data["product"]
+                and _proof(r["content"].get("proof")) == _proof(data["proof"])}
+    reports = set(_prior_reports(frame, data, rule))
+    require(not (repeated or reports) or (text(data.get("reuse")) and data["reuse"] in repeated),
+            "RECHECK_REQUIRED", matches=sorted(repeated | reports))
     if "reuse" in data or "clearance" in data:
         refs.extend(_reuse(frame,data,rule))
     prior = data.get("prior")

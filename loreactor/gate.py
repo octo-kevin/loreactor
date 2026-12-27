@@ -12,6 +12,8 @@ from .mandate import review_status
 from .issue_state import blockers
 from .materials import instant
 from .planning import plan_status
+from .receipts import (_head, _last, _verify_materials, attempts, check_import,
+                       current_observation)
 from .snapshot import Snapshot, git
 from .specification import parse_spec
 from .workspace import event, get
@@ -21,19 +23,6 @@ def _read(tree, path):
     entry = next((f for f in tree.files if f.path == path), None)
     require(entry, "FILE_MISSING", path=path)
     return tree.read(path, entry.oid)
-
-
-def _head(frame, kind, **filters):
-    rows = {key: row["content"] for key, row in frame["operations"].items() if row["kind"] == kind
-            and all(row["content"].get(k) == v for k,v in filters.items())}
-    tips = rows.keys() - {r.get("previous") for r in rows.values()}
-    require(len(tips) == int(bool(rows)), "COMPETING_RECORDS", records=sorted(tips))
-    return next(iter(tips), None)
-
-
-def _last(frame, batch, key):
-    op = _head(frame, "task.check", batch=batch, task=key)
-    return get(frame, op, "task.check")["content"] if op else None
 
 
 def _basis(frame, tree, plan, key, *, policy=None, action="implement", previous=None):
@@ -51,42 +40,6 @@ def _basis(frame, tree, plan, key, *, policy=None, action="implement", previous=
     return dict(task,controls=controls)
 
 
-def _attachment_pins(frame, bindings):
-    """Read the recorded object IDs, including receipts predating explicit attachment pins."""
-    targets = {}
-    tests = {}
-    for row in frame["operations"].values():
-        if row["kind"] != "task.check":
-            continue
-        check = row["content"]
-        task = check.get("task")
-        if task not in bindings or check["digest"] != bindings[task]["digest"]:
-            continue
-        prep = get(frame, check["preparation"], "task.prepare")["content"]
-        binding = prep["plan"]+"#"+task
-        targets[binding, check["task_version"], row["head"]] = task
-        obs = get(frame, check["observation"], "task.observation")["content"]
-        if obs.get("attachment"):
-            tests[obs["attachment"]] = task
-    for op, row in frame["operations"].items():
-        if row["kind"] != "attachment":
-            continue
-        link = row["content"]
-        if op in tests:
-            yield tests[op], link
-        elif link["purpose"] in ("review", "report", "result", "mandate"):
-            for key, version in link["bindings"].items():
-                task = targets.get((key, version, row["head"]))
-                if task:
-                    yield task, link
-
-
-def _verify_materials(frame, files, bindings):
-    for task, link in _attachment_pins(frame, bindings):
-        require(files.get(link["path"]) == link["version_id"], "STALE_EVIDENCE",
-                task=task, path=link["path"], commit=link["commit"])
-
-
 def _fresh(frame, tree, plan, bindings):
     """Propagate invalidation through small version pins, not ancestor reports or tests."""
     files = {f.path:f.oid for f in tree.files if f.mode in ("100644","100755")}
@@ -97,13 +50,13 @@ def _fresh(frame, tree, plan, bindings):
             require(files.get(name) == version, "STALE_EVIDENCE", task=key, path=name)
         if key in plan["external"]:
             require(plan["external"][key]["report"] == pin["digest"], "STALE_REPORT", task=key)
+            check_import(frame, files, key, loads(_read(tree, pin["report_path"])))
         else:
             issues = blockers(frame,plan["batch"],key)
             require(not issues, "ISSUE_PENDING", issues=issues)
             current = _last(frame, plan["batch"], key)
             require(current and current["status"] == "DONE"
-                    and _head(frame, "task.observation", preparation=current["preparation"])
-                    == current["observation"] and current["digest"] == pin["digest"]
+                    and current_observation(frame, current) and current["digest"] == pin["digest"]
                     and current["task_version"] == plan["tasks"][key]["task_version"],
                     "STALE_REPORT", task=key)
 
@@ -115,7 +68,7 @@ def _source(frame, tree, plan, task, key, path, override):
         result = legacy(tree, path, report_path=file, expected=plan["external"][key]["report"], pins=files)
         require(result["task"] == key, "INVALID_HANDOFF", task=key)
         pins = {key:dict(path=path, report_path=file, spec=result["spec"], digest=result["digest"], files=files)}
-        _verify_materials(frame, {f.path:f.oid for f in tree.files if f.mode in ("100644","100755")}, pins)
+        _fresh(frame, tree, plan, pins)
         return result, pins
     check = _last(frame, plan["batch"], key)
     require(check and check["status"] == "DONE", "PREDECESSOR_NOT_DONE", task=key,
@@ -199,6 +152,9 @@ def observe(work, data):
             "INVALID_OBSERVATION")
     git(work.repo,"merge-base","--is-ancestor",data["revision"],tree.commit,error="UNKNOWN_REVISION")
     git(work.repo,"merge-base","--is-ancestor",prep["commit"],data["revision"],error="STALE_OBSERVATION")
+    tested = tree if data["revision"] == tree.commit else Snapshot.scan(data["revision"], work.repo)
+    require(sha256(_read(tested, prep["path"])).hexdigest() == prep["spec"], "STALE_SPEC")
+    active = attempts(frame, prep)
     if prior:
         require(instant(data["at"]) >= instant(prior["at"]), "TIME_ORDER")
     red = prior.get("red") if prior else None
@@ -208,6 +164,7 @@ def observe(work, data):
     elif phase == "green":
         require(red and data["exit"] == 0 and tests.keys() == expected
                 and set(tests.values()) == {"pass"}, "NOT_GREEN")
+        require(active == {previous}, "STALE_OBSERVATION", attempts=sorted(active))
         git(work.repo,"merge-base","--is-ancestor",get(frame,red)["content"]["revision"],
             data["revision"],error="STALE_OBSERVATION")
     else:
@@ -220,6 +177,10 @@ def observe(work, data):
                 "OBSERVATION_MISMATCH")
         refs.append(data["attachment"])
     body = dict(data, status=phase.upper(), previous=previous, red=red, task=prep["task"])
+    others = active - {previous}
+    if others:
+        body["prior_attempts"] = sorted(others)
+        refs.extend(body["prior_attempts"])
     work.append([event(data["op"],"task.observation",body,refs=refs)],expect=data["expect"])
     return body
 
@@ -247,8 +208,8 @@ def submit(work, data):
     frame, tree, prep = _prepared(work,data,"accept")
     key, op = prep["task"], data["op"]
     obs = get(frame, data["observation"], "task.observation")["content"]
-    require(obs["preparation"] == prep["op"] and _head(frame,"task.observation",preparation=prep["op"])
-            == data["observation"], "OBSERVATION_MISMATCH")
+    require(obs["preparation"] == prep["op"] and attempts(frame, prep) == {data["observation"]},
+            "OBSERVATION_MISMATCH")
     require(instant(data["at"]) >= instant(obs["at"]), "TIME_ORDER")
     if "path" in data:
         raw = _read(tree,data["path"])

@@ -8,6 +8,7 @@ from .codec import fields, loads, text
 from .errors import LoreactorError
 from .materials import instant
 from .snapshot import Snapshot
+from .receipts import check_import
 from .specification import parse_spec
 
 
@@ -157,4 +158,12 @@ def handoff(work, data):
     require(fields(data, ("path",), ("report_path", "inputs", "expected", "expect")), "INVALID_REQUEST")
     frame = work.frame(data.get("expect"))
     args = {k: v for k, v in data.items() if k != "expect"}
-    return dict(version=frame["version"], **legacy(Snapshot.scan(frame["commit"], work.repo), **args))
+    tree = Snapshot.scan(frame["commit"], work.repo)
+    result = legacy(tree, **args)
+    key = result["task"]
+    root = PurePosixPath(args["path"]).parent.parent
+    path = args.get("report_path") or str(root / "reports" / (key+".json"))
+    files = {entry.path:entry.oid for entry in tree.files if entry.mode in ("100644","100755")}
+    require(path in files, "INVALID_HANDOFF", source=path)
+    check_import(frame, files, key, loads(tree.read(path, files[path])))
+    return dict(version=frame["version"], **result)
