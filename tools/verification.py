@@ -46,6 +46,16 @@ def controls(task, values):
              or (item["signal"]=="refusal" and re.fullmatch(r"[A-Z][A-Z0-9_]+",signal)
                  and signal not in {"OK","PASS","PASSED","ERROR","EXCEPTION","FAIL","FAILED"}),
              name+" unrelated signal")
+    if task=="M5-07":
+        from tools.probe_tdd import PROBES
+        need(cases==PROBES.keys(),"missing probe")
+        for item in values:
+            sample = PROBES[item["case"]]
+            need(item["observed"]==sample.test.split(".")[-1] and item["evidence"]==sample.module
+                 and item["rule"]==sample.rule and item["violation"]==sample.violation
+                 and item["command"]=="python3 -B -S -m tools.probe_tdd --task "+item["case"]
+                 and all(re.fullmatch(r"[a-f0-9]{64}",item[k]) for k in ("original_log","changed_log"))
+                 and item["original_log"]!=item["changed_log"], item["case"]+" mismatched probe")
 
 
 def _run(row, report, ids, phase):
@@ -113,6 +123,7 @@ def verify(report, root):
 def check_task(key, root=ROOT):
     """Read exact direct input digests and the Git objects cited by one technical report."""
     from loreactor.specification import parse_spec
+    from tools.tdd import declared
     root = Path(root)
     docs = root/"docs"/key.split("-")[0].lower()
     spec_path = docs/"specs"/(key+".md")
@@ -135,17 +146,43 @@ def check_task(key, root=ROOT):
              key+" "+phase+" test")
         need(git("rev-parse",commit+":docs/m5/specs/"+key+".md")==git("hash-object",str(spec_path)),
              key+" "+phase+" spec")
+    tests = declared(git("cat-file","blob",result["green"]["test_file"]))
+    observed = {method for entries in result["green"]["results"].values() for method,_ in entries}
+    need(tests==dict.fromkeys(observed,1),key+" methods in test file")
+    for group,entries in result["green"]["results"].items():
+        recorded = re.findall(r"\btest_\w+\b",report["tdd"][group]["evidence"])
+        need(sorted(recorded)==sorted(method for method,_ in entries),key+" methods in "+group)
     git("merge-base","--is-ancestor",result["red"]["revision"],result["green"]["revision"])
     git("merge-base","--is-ancestor",result["green"]["revision"],"HEAD")
     return dict(task=key,red=result["red"]["failures"],green=result["green"]["methods"],
                 controls=len(result["controls"]),technical=status,final=report["final"])
 
 
+def archived_m4():
+    """Do not let the current product masquerade as the original M4 delivery."""
+    from tempfile import TemporaryDirectory
+    from tools import m4_handoff, tdd
+    revision = "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce"
+    with TemporaryDirectory() as tmp:
+        source = Path(tmp)/"archive"
+        tdd.seed(source,revision)
+        report = m4_handoff.verify(13,root=source)
+    need(report["commit"]==revision and report["technical"]=="verified" and not report["gaps"]
+         and report["final"]=="pending_user" and len(report["audits"])==13,str(report["gaps"] or "M4"))
+    return report
+
+
 def main():
     import argparse
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--task", action="append", choices=[p.stem for p in (ROOT/"docs/m5/specs").glob("M5-*.md")])
+    selection = cli.add_mutually_exclusive_group()
+    selection.add_argument("--task",action="append",
+                           choices=[p.stem for p in (ROOT/"docs/m5/specs").glob("M5-*.md")])
+    selection.add_argument("--m4",action="store_true",help="recheck the original M4 handoff offline")
     args = cli.parse_args()
+    if args.m4:
+        print(json.dumps(archived_m4(),ensure_ascii=False))
+        return
     keys = args.task or sorted(p.stem for p in (ROOT/"docs/m5/specs").glob("M5-*.md"))
     need(keys,"empty plan")
     for k in keys:

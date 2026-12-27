@@ -41,7 +41,7 @@ def _need(ok, name):
         raise ValueError(name)
 
 
-def _task(records, key, plan, grant):
+def _task(records, key, plan, grant, repo):
     task = plan["tasks"][key]
     slot = grant["tasks"][key]
     prep = records[key+"-prepare"]
@@ -77,7 +77,7 @@ def _task(records, key, plan, grant):
           and text(body["handoff"]["result"]), key+"-outputs")
     # The reader and the archived file independently attest the report body.
     try:
-        raw = m4_batch._git(ROOT,"cat-file","blob",original["version_id"])
+        raw = m4_batch._git(repo,"cat-file","blob",original["version_id"])
         _need(sha256(raw).hexdigest()==report["digest"] and loads(raw)==body, key+"-report-body")
     except (subprocess.CalledProcessError, LoreactorError) as exc:
         raise ValueError(key+"-report-original") from exc
@@ -159,7 +159,7 @@ def _issues(records, tasks, gaps, later):
     return issues
 
 
-def lineage(data, through=13):
+def lineage(data, through=13, *, repo=ROOT):
     records = data["records"]
     tasks, gaps = {}, list(data["gaps"])
     for key in m4_batch.KEYS:
@@ -169,7 +169,7 @@ def lineage(data, through=13):
         gaps.extend(m4_batch.assess(data["entry"], "M4-01")["gaps"])
         for key in m4_batch.TASKS[:through]:
             try:
-                tasks[key] = _task(records, key, records["M4-plan"], records["M4-delegation"])
+                tasks[key] = _task(records, key, records["M4-plan"], records["M4-delegation"], repo)
             except (KeyError, ValueError, TypeError, AttributeError) as error:
                 gaps.append(key+" "+str(error))
         issues = _issues(records, tasks, gaps, m4_batch.TASKS[through:])
@@ -258,18 +258,18 @@ print(json.dumps(checks))
 """, tasks)
 
 
-def verify(through):
+def verify(through, *, root=ROOT):
     """Verify a clean checkout and repeat the synthetic trial away from the caller."""
     git = m4_batch._git
-    tip = git(ROOT, "rev-parse", "HEAD").decode().strip()
+    tip = git(root, "rev-parse", "HEAD").decode().strip()
     paths = ("loreactor", "tools", "skills", "docs/m4", ".loreactor/records")
-    _need(not git(ROOT, "status", "--porcelain", "--", *paths), "unclean release inputs")
+    _need(not git(root, "status", "--porcelain", "--", *paths), "unclean release inputs")
     with TemporaryDirectory() as tmp:
         tool, repo = Path(tmp)/"manager", Path(tmp)/"review"
-        git(ROOT, "clone", "--quiet", "--no-local", "--no-checkout", str(ROOT), str(repo))
+        git(root, "clone", "--quiet", "--no-local", "--no-checkout", str(root), str(repo))
         git(repo, "-c", "core.hooksPath=/dev/null", "checkout", "--quiet", "--detach", tip)
         m4_batch.install(repo, tool)
-        chain = lineage(history(repo, tool, tip), through)
+        chain = lineage(history(repo, tool, tip), through, repo=repo)
         audits = _audits(repo, tool, m4_batch.TASKS[:through])
         gaps = list(chain["gaps"])
         for key, row in audits.items():
@@ -291,7 +291,7 @@ def verify(through):
             product = chain["tasks"]["M4-13"]["revision"]
             if git(repo, "diff", "--name-only", product, tip, "--", "loreactor", "skills", "tools", "docs/m4/ci"):
                 gaps.append("changed product")
-        _need(git(ROOT, "rev-parse", "HEAD").decode().strip() == tip, "changed checkout")
+        _need(git(root, "rev-parse", "HEAD").decode().strip() == tip, "changed checkout")
         return dict(result(tip, through, gaps), lineage=chain, audits=audits, platform=platform_log, trial=run)
 
 

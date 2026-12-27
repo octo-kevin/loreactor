@@ -71,15 +71,19 @@ def plan():
         yield dict(task=key,lane="current",runtime="HEAD",command=command)
 
 
+def declared(raw):
+    return Counter(node.name for node in ast.walk(ast.parse(raw))
+                   if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))
+                   and node.name.startswith("test_"))
+
+
 def expected(repo, key):
     script = repo/source(key)
-    raw = script.read_bytes()
-    tests = [node.name for node in ast.walk(ast.parse(raw)) if isinstance(node,ast.FunctionDef)
-             and node.name.startswith("test_")]
+    tests = declared(script.read_bytes())
     spec = (script.parents[1]/"specs"/(key+".md")).read_text()
     groups = set(re.findall(r"^\| (T\d+) \|",spec,re.M))
     need(tests and groups and groups=={name.split("_")[1] for name in tests},key+" TDD groups")
-    return Counter(tests)
+    return tests
 
 
 def verdict(stdout, required):
@@ -91,6 +95,16 @@ def verdict(stdout, required):
             and output.strip().endswith("\nOK") and not re.search(r"^(FAIL|ERROR): ",output,re.M))
 
 
+def capture(cmd, repo, home):
+    """The unittest runner is on stderr. Fixture output on stdout is evidence only."""
+    try:
+        proc = subprocess.run(cmd,cwd=repo,env=environment(home),stdin=subprocess.DEVNULL,
+                              capture_output=True,timeout=600)
+        return proc.returncode, proc.stdout, proc.stderr
+    except subprocess.TimeoutExpired as error:
+        return 124, error.stdout or b"", (error.stderr or b"")+b"\nTIMEOUT\n"
+
+
 def execute(repo, home, row, revision, output):
     task = row["task"]
     required = expected(repo,task)
@@ -98,20 +112,17 @@ def execute(repo, home, row, revision, output):
     need(script.is_file() and script.resolve()==script, task+" missing current fixture")
     inputs = [sha256((repo/source(task)).read_bytes()).hexdigest(),sha256(script.read_bytes()).hexdigest()]
     cmd = [sys.executable,"-B","-S",*row["command"]]
-    try:
-        proc = subprocess.run(cmd,cwd=repo,env=environment(home),stdin=subprocess.DEVNULL,
-                              stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=600)
-        raw, status = proc.stdout, proc.returncode
-    except subprocess.TimeoutExpired as error:
-        raw, status = (error.stdout or b"")+b"\nTIMEOUT\n",124
+    status, messages, raw = capture(cmd, repo, home)
     ok = (status==0 and verdict(raw,required) and git(repo,"rev-parse","HEAD")==revision
           and not git(repo,"status","--porcelain","--untracked-files=no"))
     if output:
         (output/(row["lane"]+"-"+task+".log")).write_bytes(raw)
+        (output/(row["lane"]+"-"+task+".stdout")).write_bytes(messages)
     if not ok:
         print(raw.decode(errors="replace")[-2800:],file=sys.stderr,flush=True)
     return dict(row,revision=revision,exit=status,passed=ok,expected_methods=sum(required.values()),
-                source_sha256=inputs[0],script_sha256=inputs[1],log_sha256=sha256(raw).hexdigest())
+                source_sha256=inputs[0],script_sha256=inputs[1],log_sha256=sha256(raw).hexdigest(),
+                stdout_sha256=sha256(messages).hexdigest())
 
 
 def main():
