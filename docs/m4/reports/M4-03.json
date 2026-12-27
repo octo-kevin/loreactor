@@ -1,0 +1,112 @@
+{
+  "task": "M4-03",
+  "spec": "bf3e18fe7a263f7026af2f49c8bc74cd52ed14558696efbcb90ae627d31216a8",
+  "inputs": {
+    "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3"
+  },
+  "revision": "288857ddd0373034283d7857819588b5fb7c458920cd3b0f5d5bdd9dc7b6d2d7",
+  "command": "python3 -B -S docs/m4/tdd/M4-03.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_duplicate_headers_move_but_an_added_exception_affects_its_section, test_T01_unnumbered_exception_identifies_exact_version_and_fragment — 定位旧分支新增例外的 Git 版本、行号和本节依据，重复表头按唯一章节继承，纯扫描不改本地。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_changed_original_with_an_older_registration_is_still_reported, test_T02_move_preserves_origin_and_delete_expands_to_dependants — 同内容移动保留依据；删除沿反向引用找到受影响的需求和任务。原件版本漂移，即使把起点移到 HEAD 仍有提示。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_idempotent_capture_requires_each_new_fragment, test_T03_reuse_existing_exact_registration_without_duplicate_uses, test_T03_unfinished_intake_survives_a_records_only_commit — 同一用途复用收录，缺一段不能结束。跨提交保留待复核项，换版拒用旧差异键。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_interpretation_cannot_replace_a_rule_or_skip_recheck — R10 只确认解析仍保留原值。修改须有相对应的需求决定和逐项复查。R04 的原版不变。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立隔离副本从 0ae46bd 接收接管前的第二父 6c4739e，原记录 424 条。第 179 行一处新增，147 处沿用，无误删除。首扫、补录、重扫和完整复查分别留证。重复收录写 0 条，模拟决定且复查后才替换 R10，R04/R07 整份有效值不变。后续提交只读回查与本树一致。独立终轮 22 次 CLI、17 项检查，新增 10 条，5ccc014 只读复原 434 条且无本地记录。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "新增、修改、移动、删除及错版登记可按来源追查。原接管依据单列，补录、解析、确认与复查分开。",
+    "outputs": {
+      "legacy": "loreactor.legacy.scan(repo,before,after=None) 或 legacy scan BASE [--after COMMIT]。compare_entries(repo, old_entries,new_entries,frame,before=...,after=...) 供已验证的树复用。items、blocking、carried、mismatches 和 gaps 需分别核对。legacy capture 与 review 以及 work learn/propose/decide 见 docs/m4/work.md。"
+    },
+    "limits": [
+      "起点取合入前的固定提交。同内容和同上下文才能自动沿用，无法区分的多处移动须补查，改名且重写按删除和新增处理。",
+      "M4-I03、I04 已修。M4-I05 未复查前保留严格限制。业务含义、是否复用及接受修改由协作审阅者判断，未确认的提议不能当作事实。"
+    ]
+  },
+  "red": {
+    "task": "M4-03",
+    "phase": "red",
+    "revision": "c8a6b06bafdd94b7be755f028a4445df24573bd13acab707d05607350c821471",
+    "at": "2026-12-27T15:50:16+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-03.py",
+    "test_file": "fdae3a3a7bb7c5f227f9e4dccc39a4bae85ef228c5c708352c42d576c04ad673",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_duplicate_headers_move_but_an_added_exception_affects_its_section",
+          "FAIL"
+        ],
+        [
+          "test_T01_unnumbered_exception_identifies_exact_version_and_fragment",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_changed_original_with_an_older_registration_is_still_reported",
+          "FAIL"
+        ],
+        [
+          "test_T02_move_preserves_origin_and_delete_expands_to_dependants",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_idempotent_capture_requires_each_new_fragment",
+          "ok"
+        ],
+        [
+          "test_T03_reuse_existing_exact_registration_without_duplicate_uses",
+          "FAIL"
+        ],
+        [
+          "test_T03_unfinished_intake_survives_a_records_only_commit",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_interpretation_cannot_replace_a_rule_or_skip_recheck",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "903776f 四组缺入口。85cc553 实测重复表头误报、漏判新增例外及旧登记问题，c8a6b06 四个补充方法复现。详见首轮和复验观察。"
+  },
+  "prepared_at": "2026-12-27T15:42:51+08:00",
+  "tested_at": "2026-12-27T15:51:41+08:00",
+  "test_file": "fdae3a3a7bb7c5f227f9e4dccc39a4bae85ef228c5c708352c42d576c04ad673",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T15:42:46+08:00",
+  "preparation": "M4-03-prepare",
+  "issues": [
+    "M4-I03",
+    "M4-I04",
+    "M4-I05"
+  ],
+  "evidence_files": [
+    "docs/m4/evidence/M4-03.json"
+  ]
+}
