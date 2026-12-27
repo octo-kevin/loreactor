@@ -74,3 +74,21 @@
 ```
 
 关联 SDD 时还会在本次提交中逐个核对直接前驱的相对路径、任务编号与所引用输出，跨目录链接必须在同一快照中可解析。只读规格，不运行前驱测试。
+
+## 批次委托与技术复核
+
+1. 先核对 Git 协作中的人类原文及实际受托主体。仅有将来授权的意向时，用 `mode=intent`。已明确委托才用 `grant`。下例假设计划含 P1、P2 两项。版本取自同一份 `plan-status`，任务逐项列出，exclude 中的排除项优先。
+
+```json
+{"expect":"<version>","op":"g1","mode":"grant","grantor":"负责人","delegate":"agent-7","quote":"委托 agent-7 在本时段实现、测试并技术复核 preview 的 P1，排除 P2。","at":"2026-12-27T15:30:00+08:00","start":"2026-12-27T16:00:00+08:00","end":"2026-12-27T17:00:00+08:00","batch":"preview","plan":"draft","plan_version":"<plan_version>","tasks":{"P1":{"task_version":"<task_version>","path":"specs/P1.md","spec":"<sha256>"}},"actions":["implement","test","technical_review"],"exclude":["P2"]}
+```
+
+2. 用 `work mandate` 登记。spec 是指定 Git 普通文件原始字节的 SHA-256 小写十六进制值。规格尚未生成时填 null。生效范围内任一任务缺文件、摘要或已审计划依据，整条记录按 intent 保存。补齐后重新核对并另记授权，原意向不会自动生效。已有文件与所给摘要不同会拒绝。工具不从原文推断权限，也不凭字符串认证身份。
+3. 每次行动前用 `work mandate-check` 核对下例中除 op、revision、inputs、verdict、opinions 外的字段，action 限上述三种且必须明列。复核时用 `work mandate-review` 交完整对象。revision 是受验版本，inputs 的键须恰为计划所列直接前驱，值为实际报告版本，opinions 逐项写明判断。verdict 可为 accepted 或 rework。执行或测试权限不能代签技术意见。业务裁决、实质性需求变化、最终验收、合并均保留给人。
+
+```json
+{"expect":"<version>","op":"tech-1","mandate":"g1","batch":"preview","plan":"draft","plan_version":"<plan_version>","task":"P1","task_version":"<task_version>","spec":"<sha256>","actor":"agent-7","role":"delegated_agent","action":"technical_review","at":"2026-12-27T16:10:00+08:00","revision":"<受验版本>","inputs":{},"verdict":"accepted","opinions":{"T01":"可见未提交预览","A01":"独立工作树复核通过"}}
+```
+
+4. 时间须带时区，采用记录的发生时刻。早于授权、早于开始、到达结束时间均拒绝。上例在 17:00 报 OUTSIDE_MANDATE，改为 P2 报 MANDATE_SCOPE。授权人用 `work mandate-revoke` 追加 `{"expect":"<version>","op":"stop","mandate":"g1","actor":"负责人","quote":"立即撤回","at":"2026-12-27T16:20:00+08:00"}`。此后补填 16:10 也不能新增复核。换版需重新核对并另记授权。
+5. `work mandate-status` 用 `{"op":"g1"}` 查看原授权、固定 Git 来源和撤回，用 `{"op":"tech-1"}` 还原复核当时的依据。上述 16:10 的原复核仍有效。Python 接口 `mandate.review_status(frame, op, expected={...})` 可按字段核对受验版本、前驱、主体和意见。valid 只表示该意见当时有授权，退改也可以是有效意见。时间或范围不明时按 reasons 回查。规格条款、逐项证据覆盖和前驱实际结果由后续检查核实。
