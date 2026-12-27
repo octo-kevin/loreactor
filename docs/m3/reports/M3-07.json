@@ -1,0 +1,88 @@
+{
+  "task": "M3-07",
+  "spec": "b7c7c1812968501b38e916b3e78e95450a73b262755eca013b1f49c97bd4cbed",
+  "inputs": {
+    "M3-06": "9241f04d859bac9d25549f603f03cea9aaa0cb9603125912e6e2d3d6249ce995"
+  },
+  "revision": "4a4d2d13c1ae1dd9e56ff71cf94e7733404616f5e2d21c9882ac83a851d00aef",
+  "command": "python3 -B -S docs/m3/tdd/M3-07.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_intent_and_basis — 未生成规格时仅留意向，错批次、无原文、伪摘要均拒绝。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_interval_revocation_and_spec — 授权开始可用，到期、换版及撤回后的回填均被拒，历史有效复核保留。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_explicit_scope_and_role — 核对受托身份、权限排除、输入和意见，不能冒称人类、合并或终验。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_history_keeps_its_own_mandate — 两次授权互不覆盖。历史主体或时间缺失不通过核查。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立模拟批次，13 次拒绝均未写入。3 份合格技术意见从 Git 固定提交 c4355a4 恢复，覆盖两个重叠授权、撤回、规格换版重授和时区边界。M1 原始委托不能直接用于此批。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "委托与技术意见逐次保存，核对发生时刻和具体任务、规格、范围。",
+    "outputs": {
+      "mandate": "work mandate / mandate-check / mandate-revoke / mandate-review / mandate-status。mandate.review_status(frame, op, expected={...}) 校验对应技术意见的授权，另须检查 verdict、受验版本、inputs 和各项证据。"
+    },
+    "limits": [
+      "沿用 Git 协作和授权人的原话，不凭文本认证操作人。开始时间包含，结束时刻不包含。意见有权做出与意见判为通过分开核对。"
+    ]
+  },
+  "red": {
+    "task": "M3-07",
+    "phase": "red",
+    "revision": "7b6660d9fb83ef86aef464beaa72abd195ceb9105cbcba8f5a8752f9041b80e2",
+    "at": "2026-12-27T14:44:15+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-07.py",
+    "test_file": "a64b63af505083b39f2feeab1745f88dbc3c3f795001d8450a59c74557765416",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_intent_and_basis",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_interval_revocation_and_spec",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_explicit_scope_and_role",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_history_keeps_its_own_mandate",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "7b6660d 第一次执行时缺少 loreactor.mandate，四组均失败。"
+  },
+  "prepared_at": "2026-12-27T14:42:09+08:00",
+  "tested_at": "2026-12-27T14:48:52+08:00",
+  "test_file": "a64b63af505083b39f2feeab1745f88dbc3c3f795001d8450a59c74557765416",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m3/evidence/M3-07.json"
+  ]
+}

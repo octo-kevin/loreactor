@@ -1,0 +1,123 @@
+{
+  "plan": {
+    "plan": "p",
+    "batch": "preview-307",
+    "plan_version": "040d40cfd449569ce123d174f125aa2437f00b40c35d9a232303b9a259ae5a16"
+  },
+  "denied": {
+    "legacy_M1": "MISSING_GRANT_TEXT",
+    "intent_after_creation": "INTENT_ONLY",
+    "before": "OUTSIDE_MANDATE",
+    "expires": "OUTSIDE_MANDATE",
+    "excluded_c": "MANDATE_SCOPE",
+    "human_role": "INVALID_DELEGATE",
+    "wrong_actor": "INVALID_DELEGATE",
+    "merge": "NON_DELEGABLE",
+    "not_granted": "MANDATE_SCOPE",
+    "withdrawn": "MANDATE_REVOKED",
+    "backdating": "MANDATE_REVOKED",
+    "old_digest_after_edit": "SPEC_MISMATCH",
+    "new_digest_old_grant": "SPEC_MISMATCH"
+  },
+  "accepted": [
+    {
+      "review": {
+        "plan": "p",
+        "batch": "preview-307",
+        "plan_version": "040d40cfd449569ce123d174f125aa2437f00b40c35d9a232303b9a259ae5a16",
+        "expect": "834a846e8f19a957cde1a03e4bf5f1f6a8f6efcce18a4537c78e670dbc0ca5f4",
+        "mandate": "grant1",
+        "actor": "robot-307",
+        "role": "delegated_agent",
+        "task": "b",
+        "task_version": "29d889e55d5948581cd565b31f16fd8432e762571a29866a07d9a5ad3eb900a8",
+        "spec": "084ed847ae3c5798452028a28c941d95d41f7355d845152c6200dea936ca8801",
+        "action": "technical_review",
+        "at": "2026-12-27T10:00:00Z",
+        "op": "at-start",
+        "revision": "75443fb915d82229b8e33e4d24e92f128e820c93",
+        "inputs": {
+          "a": "59f3473596659cb20f3620fbbe8aceaa11ce381b909aa2e19a65990aa288a1c8"
+        },
+        "opinions": {
+          "T01": "逐条对照通过",
+          "A01": "只读副本演练成功"
+        },
+        "verdict": "accepted"
+      },
+      "revocations": [
+        "withdraw"
+      ]
+    },
+    {
+      "review": {
+        "plan": "p",
+        "batch": "preview-307",
+        "plan_version": "040d40cfd449569ce123d174f125aa2437f00b40c35d9a232303b9a259ae5a16",
+        "expect": "61c921aa595d51bb87245101dc413b72964e71adf71aad84e2d4a38ef097bbaa",
+        "mandate": "grant2",
+        "actor": "robot-307",
+        "role": "delegated_agent",
+        "task": "b",
+        "task_version": "29d889e55d5948581cd565b31f16fd8432e762571a29866a07d9a5ad3eb900a8",
+        "spec": "084ed847ae3c5798452028a28c941d95d41f7355d845152c6200dea936ca8801",
+        "action": "technical_review",
+        "at": "2026-12-27T10:21:00Z",
+        "op": "independent",
+        "revision": "75443fb915d82229b8e33e4d24e92f128e820c93",
+        "inputs": {
+          "a": "59f3473596659cb20f3620fbbe8aceaa11ce381b909aa2e19a65990aa288a1c8"
+        },
+        "opinions": {
+          "T01": "逐条对照通过",
+          "A01": "只读副本演练成功"
+        },
+        "verdict": "accepted"
+      },
+      "revocations": []
+    },
+    {
+      "review": {
+        "plan": "p",
+        "batch": "preview-307",
+        "plan_version": "040d40cfd449569ce123d174f125aa2437f00b40c35d9a232303b9a259ae5a16",
+        "expect": "320bc08de63d8ebecb37687250350370f17df6b41dad7e2897b7278ca326b1c7",
+        "mandate": "grant3",
+        "actor": "robot-307",
+        "role": "delegated_agent",
+        "task": "b",
+        "task_version": "29d889e55d5948581cd565b31f16fd8432e762571a29866a07d9a5ad3eb900a8",
+        "spec": "b6afcc14566bc5d3a63bf26bfb300b82c5722d474d6ed6447ef40ee958f9d7e1",
+        "action": "technical_review",
+        "at": "2026-12-27T10:30:00Z",
+        "op": "rebound",
+        "revision": "48f22d7d67d869b7d7fa1ead438fbc3332f07d7c",
+        "inputs": {
+          "a": "59f3473596659cb20f3620fbbe8aceaa11ce381b909aa2e19a65990aa288a1c8"
+        },
+        "opinions": {
+          "T01": "逐条对照通过",
+          "A01": "只读副本演练成功"
+        },
+        "verdict": "accepted"
+      },
+      "revocations": []
+    }
+  ],
+  "legacy": "docs/m1/reviews/mandate.json",
+  "intent": [
+    {
+      "task": "a",
+      "code": "MISSING_SPEC"
+    },
+    {
+      "task": "b",
+      "code": "MISSING_SPEC"
+    },
+    {
+      "task": "d",
+      "code": "MISSING_SPEC"
+    }
+  ],
+  "commit": "c4355a4be99aae35192d11ab0068e545f6431297"
+}
