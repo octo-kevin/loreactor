@@ -73,6 +73,17 @@ class Contract(RepoCase):
         save(self.book,"c",title="same")
         self.cli(*argv,"--cursor",cursor,error="STALE_CURSOR")
 
+    def test_T01_replaced_revision_moves_to_history(self):
+        save(self.book,"old",rules=["obsolete"],scope=["web","mobile"])
+        save(self.book,"web",rules=["current"],scope="web",supersedes=["old"])
+        page = self.cli("query","lookup","--text","obsolete")
+        self.assertEqual([x["scope"] for x in page["current"]],[["mobile"]])
+        self.assertEqual([x["scope"] for x in page["history"]],[["web"]])
+        save(self.book,"mobile",scope="mobile",supersedes=["old"])
+        page = self.cli("query","lookup","--text","obsolete")
+        self.assertEqual(page["current"],[])
+        self.assertEqual(page["history"][0]["ref"],"old")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
