@@ -1,0 +1,52 @@
+{
+  "schema": "ci-input/1",
+  "repository": "sample/manual",
+  "branch": "develop",
+  "parent": "refs/remotes/central/develop",
+  "name": "documentation",
+  "event": {
+    "kind": "push",
+    "branch": "ref",
+    "commit": "after",
+    "meaning": "received"
+  },
+  "runtime": {
+    "runner": "unix-small",
+    "python": "3.11",
+    "git": true,
+    "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+  },
+  "history": {
+    "full": true,
+    "originals": true
+  },
+  "workflow": {
+    "site": "pipeline",
+    "branches": [
+      "develop",
+      "staging"
+    ],
+    "jobs": {
+      "lint": {
+        "branches": [
+          "staging"
+        ]
+      },
+      "compile": {
+        "command": "make"
+      }
+    }
+  },
+  "reader": {
+    "source": "checks-by-commit",
+    "report": "logs/ci.json",
+    "max_age": 300
+  },
+  "permissions": {
+    "contents": "read",
+    "status": "read"
+  },
+  "watch": [
+    "docs"
+  ]
+}

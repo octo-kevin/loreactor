@@ -1,0 +1,47 @@
+{
+  "schema": "ci-input/1",
+  "repository": "sample/server",
+  "branch": "release/ready",
+  "parent": "refs/heads/release/ready",
+  "name": "proof",
+  "event": {
+    "kind": "integration-completed",
+    "branch": "target.name",
+    "commit": "target.result",
+    "meaning": "received"
+  },
+  "runtime": {
+    "runner": "internal-executor",
+    "python": "3.12",
+    "git": true,
+    "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+  },
+  "history": {
+    "full": true,
+    "originals": true
+  },
+  "workflow": {
+    "site": "jobs.rules",
+    "branches": [
+      "release/ready"
+    ],
+    "jobs": {
+      "smoke": {
+        "tag": "linux"
+      }
+    }
+  },
+  "reader": {
+    "source": "internal-ledger",
+    "report": "artifacts/report",
+    "max_age": 120
+  },
+  "permissions": {
+    "contents": "read",
+    "status": "read"
+  },
+  "watch": [
+    "guides",
+    "design"
+  ]
+}
