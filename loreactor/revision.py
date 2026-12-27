@@ -3,7 +3,8 @@ from graphlib import CycleError, TopologicalSorter
 
 from .analysis import names, require
 from .codec import fields, text
-from .effective import effective
+from .effective import effective, overlaps, scopes
+from .projection import requirements
 from .materials import instant
 from .proposal import change, current, value
 from .workspace import event, get
@@ -26,7 +27,7 @@ def _review(data, page):
         item = options[key]
         require(item["version"] == vote["version"], "VERSION_MISMATCH", key=key)
         require(not item["decided_by"], "ALREADY_DECIDED", key=key, by=item["decided_by"])
-        require(item["scope"].strip().lower() not in ("?", "unknown", "待定"), "UNKNOWN_SCOPE")
+        require(item["scope"].strip().lower() not in ("?", "unknown", "待定", "待确认", "未知", "tbd"), "UNKNOWN_SCOPE")
         chosen[key] = (item, vote)
     for group, members in page["groups"].items():
         actions = [chosen[k][1]["action"] for k in members if k in chosen]
@@ -80,7 +81,8 @@ def _structure(frame, page, chosen, approved):
     reason = clarification["content"]
     original = get(frame, reason["proposal"]+"#"+reason["key"], "proposal")["content"]
     require(clarification["change_id"] == page["change"] and reason["source"] in page["sources"]
-            and original["id"] in {rows[k]["id"] for k in origins}, "CLARIFICATION_REQUIRED")
+            and any(all(rows[k][f] == original[f] for f in ("id", "scope", "target"))
+                    for k in origins), "CLARIFICATION_REQUIRED")
     split = shape["kind"] == "split"
     retired = {k for k in rows if chosen[k][1]["action"] == "retire"}
     require(retired == (set() if split else origins), "INCOMPLETE_STRUCTURE")
@@ -101,8 +103,25 @@ def _structure(frame, page, chosen, approved):
         parents = {rows[k]["id"] for k in origins}
         require(all(parents <= set(rows[k]["after"].get("parents", [])) for k in dest),
                 "LOST_PARENT")
-    _graph(frame, original["scope"], [i for k, i in rows.items() if k not in retired],
-           {rows[k]["id"] for k in retired})
+    _graph(frame, next(iter(rows.values()))["scope"],
+           [i for k, i in rows.items() if k not in retired], {rows[k]["id"] for k in retired})
+
+
+def _retirement(frame, rows):
+    retiring = [r["content"] for r in rows if r["kind"] == "revision"
+                and r["content"]["status"] == "retired"]
+    if not retiring:
+        return
+    projected = dict(frame, operations=frame["operations"] | {r["op_id"]: r for r in rows})
+    for prior in retiring:
+        parent, area = prior["id"], prior["scope"]
+        children = {r["id"] for r in requirements(projected).values()
+                    if parent in r.get("parents", []) and overlaps(r["scope"], area)}
+        for child in children:
+            for rule in effective(projected, child, area)["effective"]:
+                if parent in rule.get("parents", []):
+                    require(effective(projected, parent, rule["area"])["effective"],
+                            "LIVE_CHILD", parent=parent, child=child)
 
 
 def decide(work, data):
@@ -122,7 +141,8 @@ def decide(work, data):
     for key, (item, vote) in choices.items():
         rid, scope, target = item["id"], item["scope"], item["target"]
         location = (rid, scope, target)
-        require(location not in locations, "MULTIPLE_VALUES", key=key)
+        require(not any(rid == other and target == t and overlaps(scope, area)
+                        for other, area, t in locations), "MULTIPLE_VALUES", key=key)
         locations.add(location)
         live = current(frame, *location)
         base = item["base"]
@@ -139,11 +159,16 @@ def decide(work, data):
                           refs=[item["op"], page["op"]], change=page["change"]))
         if status in ("confirmed", "retired"):
             require(base or action == "confirm", "NO_PREVIOUS_VALUE", key=key)
+            if live:
+                require(scope not in ("project", "*") or scopes(live["scope"]) & {"project", "*"},
+                        "SPLIT_SCOPES", target=target)
+                require(live.get("status") != "retired" or action == "correct", "REOPEN_BY_CORRECTION")
             revision = data["op"]+"#"+key
             revisions[key] = revision
             content = dict(item["after"], id=rid, scope=scope, target=target, status=status,
                            decision=decision, supersedes=[base] if base else [])
             rows.append(event(revision, "revision", content, refs=[decision],
                               baseline=base or page["baseline"], change=page["change"]))
+    _retirement(frame, rows)
     result = work.append(rows, expect=frame["version"])
     return dict(result, decisions=decisions, revisions=revisions)

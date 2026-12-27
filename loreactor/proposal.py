@@ -18,6 +18,10 @@ def current(frame, rid, area, target):
     state = effective(frame, rid, area)
     require(not any(r["target"] == target for r in state["disputes"]), "DISPUTED_TARGET")
     rows = [r for r in state["effective"] if (r.get("target") or rid) == target]
+    # A tombstone is a real version, even though there is no active rule.
+    past = [r for r in state["inactive"] if r.get("area") and (r.get("target") or rid) == target]
+    replaced = {k for r in rows + past for k in r.get("supersedes", [])}
+    rows += [r for r in past if r.get("status") == "retired" and r["ref"] not in replaced]
     require(len({r["ref"] for r in rows}) <= 1, "SPLIT_SCOPES", target=target)
     return rows[0] if rows else None
 
@@ -45,6 +49,8 @@ def _item(frame, item, proposal):
     after = {**old, **item["after"]}
     require(all(text(v) if k == "title" else names(v) for k,v in after.items()),
             "INVALID_VALUE", key=item["key"])
+    if before and before.get("status") == "retired":
+        old["status"] = "retired"
     record = dict(item, before=old, after=after, base=before["ref"] if before else None,
                   proposal=proposal, status="proposed", op=proposal+"#"+item["key"])
     return dict(record, version=digest(record))

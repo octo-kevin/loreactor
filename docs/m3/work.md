@@ -40,3 +40,4 @@
 - `interpretation` 只记录解析复核。`requirement` 的 confirm、correct、retire 分别追加采纳、纠错或废弃版本，reject 和 withdraw 仅关闭候选。决策与修订同事务。计划须另审。禁止用“其他同意”批准未展示的版本。
 - 每次只交一组或明确列出的独立决定。任何错误都会回滚本次事务。按报错的组、原值和当前值重新展示，未受影响的组可单独再交。写出失败从 `resume` 与 `seal` 恢复，勿重复创建决定。
 - 需要拆合时先以 `clarify` 保存原需求的澄清及来源，再展示带 structure 的独立候选。示例 `{"kind":"split","trigger":"requested","clarification":"reply-1","origins":["parent"],"destinations":["child"],"routes":{"parent":{"周期":["child"]}}}`。trigger 可取 requested 或 ambiguous。各 key 属于 items，一起提交，答复另带 approve_structure=true。拆分保留父级，合并用 merge 并废弃原项。每条旧验收条件须出现在对应新项，目标、父链和约束去向由人复核。
+- 同一目标的全局与局部范围不能在同一决定内重叠，也不能把局部旧值直接扩展为全局基础。拆合须与澄清的目标、范围一致。废弃仍有有效子项的父级前先整理父级关系。恢复已废弃目标时先读到废弃版本，再明确用 correct 追加纠正。
