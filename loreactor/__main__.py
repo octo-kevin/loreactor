@@ -9,6 +9,7 @@ import sys
 from .codec import loads
 from .query_cli import install as install_queries
 from .work_cli import install as install_work
+from .three_way import install as install_three_way
 from .legacy import install as install_legacy
 from .project import install as install_project
 from .errors import LoreactorError
@@ -36,6 +37,7 @@ def main():
     commands = cli.add_subparsers(required=True)
     install_queries(commands)
     install_work(commands)
+    install_three_way(commands)
     install_legacy(commands)
     install_project(commands)
     scan = commands.add_parser("scan", help="list files in a committed snapshot")
