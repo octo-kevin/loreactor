@@ -234,6 +234,108 @@ class Contract(RepoCase):
         self.assertFalse(current["allowed"]["implement"])
         self.assertEqual(self.page(self.build(ref=old))["facts"][0]["rules"],["30"])
 
+    def test_T01_merge_inputs_are_traceable_but_do_not_replace_true_dependencies(self):
+        from loreactor.merge_candidates import compare
+        from loreactor.resolution import register
+        from loreactor.trace import trace
+        self.append(self.rev("w0","30"),self.rev("m0","20","mobile"))
+        self.git("switch","-qc",self.branch_name("second"))
+        other=self.append(self.rev("m1","14","mobile","m0"))
+        self.git("switch","-q",self.branch)
+        self.append(self.rev("w1","7",prior="w0"))
+        self.git("merge","-q","--no-ff","-m","test-join isolated case inputs",other)
+        merge=self.git("rev-parse","HEAD")
+        found=register(self.work,dict(expect=self.work.frame()["version"],merge=merge,
+                       actor="sample",at=datetime.now(timezone.utc).isoformat(),
+                       version=compare(self.repo,merge)["version"],analysis="two scopes"))
+        self.work.seal()
+        self.commit()
+        self.assertEqual(len(found["cases"]),2)
+        self.assertEqual([p["status"] for p in self.build()["view"]["pages"]],["current","current"])
+        for ref in found["cases"]:
+            provenance=trace(snapshot(self.repo),ref,repo=self.repo)
+            self.assertTrue(any(e["target"] in {"w0","m0"} and e["relation"]=="historical"
+                                for e in provenance["edges"]))
+        self.append(event("old-task","task",dict(id="R7",scope="web",target="badge",
+                          depends=["w0"]),refs=["w0"]))
+        result=self.build()
+        self.assertTrue(any(p.get("ref")=="old-task" and p["code"]=="UNREVIEWED_DEPENDENCY"
+                            for p in self.page(result)["reasons"]))
+        self.assertEqual(self.page(result,"mobile")["status"],"current")
+
+    def test_T04_material_is_not_a_proposal_and_new_extraction_keeps_its_own_claim(self):
+        self.append(self.rev("w0","30"),self.rev("m0","14","mobile"),
+                    event("input","knowledge",dict(role="reference",status="parsed",claim="source",
+                          requirements=["R7"],use="manual",position="guide",conditions="test",exceptions=[])),
+                    event("use","interpretation",dict(sources=["input"]),refs=["input"]),
+                    event("suggestion","proposal",dict(id="R7",target="period",scope="web",
+                          status="proposed",after={"rules":["9"]}),refs=["use"]),
+                    event("new","analysis",dict(role="proposal",scope="web",requirements=["R7"],
+                          status="draft",claim="use nine",rule="skill/2",conditions="test",exceptions=["demo"])))
+        view=self.build()
+        self.assertFalse(self.page(view,"mobile")["candidates"])
+        web={v["op"]:v for v in self.page(view)["candidates"]}
+        self.assertEqual(set(web),{"suggestion","new"})
+        self.assertEqual((web["new"]["after"],web["new"]["exceptions"]),("use nine",["demo"]))
+        origin=web["suggestion"]["origin"]
+        self.assertTrue(any(r["op"]=="input" and r["claim"]=="source" for r in origin["records"]))
+        self.assertEqual(self.page(view)["facts"][0]["rules"],["30"])
+
+    def track(self,base,*accepted):
+        rows=[]
+        for mark in accepted:
+            report=check_commit(self.repo,repository=self.config["repository"],name="knowledge",
+                                commit=mark,base=base)
+            self.assertEqual(report["status"],"passed")
+            rows.append(dict({k:report[k] for k in ("project","rule","name","commit","repository")},
+                        status="passed",observed_at=datetime.now(timezone.utc).isoformat(),
+                        run=mark[:12],report=report))
+        self.config.update(checks=[dict(name="knowledge",rule=rows[0]["rule"],max_age=300,
+                                       targets=[dict(id="R7",scope="web")])])
+        self.set_policy()
+        (self.policy/"status.json").write_bytes(canonical(dict(schema="observations/1",runs=rows)))
+
+    def test_T02_retirement_must_be_approved_before_it_can_cut_off_history(self):
+        base=self.git("rev-parse","HEAD")
+        old=self.append(self.rev("w0","30"),self.rev("m0","20","mobile"))
+        self.track(base,old)
+        self.build(publish=True)
+        ended=self.append(self.rev("end","30",prior="w0",status="retired"),
+                          self.rev("m1","14","mobile","m0"))
+        view=self.build(publish=True)
+        self.assertTrue(view["published"])
+        self.assertEqual(self.page(view,"mobile")["status"],"current")
+        self.assertEqual(self.page(view)["selected"],old)
+        self.append(self.rev("retry","7",prior="end"))
+        self.assertEqual(self.page(self.build())["selected"],old)
+        self.track(base,old,ended)
+        self.assertEqual(self.page(self.build())["facts"],[])
+
+    def test_T02_unrelated_retirement_does_not_hide_a_valid_rule_in_the_same_area(self):
+        base=self.git("rev-parse","HEAD")
+        title=self.rev("t0","caption")
+        title["content"]["target"]="title"
+        self.append(self.rev("w0","30"),title)
+        gone=self.rev("t1","caption",prior="t0",status="retired")
+        gone["content"]["target"]="title"
+        old=self.append(gone)
+        self.track(base,old)
+        self.append(self.rev("w1","7",prior="w0"))
+        item=self.page(self.build())
+        self.assertEqual(item["selected"],old)
+        self.assertEqual([r["ref"] for r in item["facts"]],["w0"])
+
+    def test_T02_common_commit_is_readable_under_later_parent_restriction(self):
+        old=self.append(self.rev("base","30"))
+        self.append(self.rev("one","7",prior="base"),self.rev("two","10",prior="base"))
+        before=self.page(self.build())
+        prior=self.page(self.build(ref=old))
+        self.assertEqual(prior["selected"],old)
+        self.assertEqual(prior["facts"],before["facts"])
+        self.assertEqual(prior["status"],"held")
+        self.assertFalse(prior["allowed"]["publish"])
+        self.assertTrue(any(r["code"]=="PARENT_RESTRICTION" for r in prior["reasons"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
