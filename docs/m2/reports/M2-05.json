@@ -3,9 +3,9 @@
   "spec": "ad5fe909b945441b827b51759bd31af0c8acfefb6e03af95da46a5505fbf0750",
   "inputs": {
     "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
-    "M2-03": "066b814f0dc4b0c7e1f62eb32ef69ff3f1d89d417fba891addabaa446ed8251c"
+    "M2-03": "19c85b1465ad0ade668cd468845add80d21233edf7e40d9fb2e38353408fb537"
   },
-  "revision": "c748698dd6cf8d9958bd3477c35fc914a89ef695ff3b77e1cfad0ee24613aafe",
+  "revision": "f2f79e650c3eb85fb8831c018b10afc124a5ca484a275904ae123432632c4d74",
   "command": "python3 -B -S docs/m2/tdd/M2-05.py",
   "tdd": {
     "T01": {
@@ -14,7 +14,7 @@
     },
     "T02": {
       "status": "green",
-      "evidence": "test_T02_shared — 仅带入共享配置和引用它的任务及边界。"
+      "evidence": "test_T02_shared, test_T02_shared_scopes, test_T02_shared_work_scopes — 仅带入共享配置和引用它的任务及边界。按端比较及合并查询均截断无交集的共享和多跳关联。"
     },
     "T03": {
       "status": "green",
@@ -28,7 +28,7 @@
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "R04 的 split 和 retire 仅采纳网页 split。web 活跃 policy、retire、test，mobile 活跃 policy、retire、split。查询全部保留 split 剩余范围和已结网页记录。R09 的 other 未进入。"
+      "evidence": "R04 的 split 和 retire 仅采纳网页 split。web 活跃 policy、retire、test，mobile 活跃 policy、retire、split。查询全部保留 split 剩余范围和已结网页记录。R09 的 other 未进入。 本次复验：实测 R04 三组结果保持。R11 只在 web 使用 area 时，R22 同目标的 mobile 操作未进入，双端操作仅 web 部分进入。"
     }
   },
   "verdict": "accepted",
@@ -46,44 +46,68 @@
   "red": {
     "task": "M2-05",
     "phase": "red",
-    "revision": "94358c5dd5267907c5779ba95a9caed0b6903bce11a1eb8d446e28781702cf0d",
-    "at": "2026-12-27T13:40:48+08:00",
+    "revision": "60548959db20c9b540e715a80868f95ffc8d998c0510524f83efb4363a2d1a24",
+    "at": "2026-12-27T13:55:53+08:00",
     "command": "python3 -B -S docs/m2/tdd/M2-05.py",
-    "test_file": "3179dc21f7eb3dc5c4530607aa6cb4675891c9e0cf39f5a82a7f08550527acad",
+    "test_file": "5478da6b048a629b51f7fa7d62210af58b3510c0b98ebcc8dcbafa518545f0d6",
     "exit": 1,
     "results": {
       "T01": [
         [
           "test_T01_partial",
-          "FAIL"
+          "ok"
         ]
       ],
       "T02": [
         [
           "test_T02_shared",
+          "ok"
+        ],
+        [
+          "test_T02_shared_scopes",
+          "FAIL"
+        ],
+        [
+          "test_T02_shared_scopes",
+          "FAIL"
+        ],
+        [
+          "test_T02_shared_scopes",
+          "FAIL"
+        ],
+        [
+          "test_T02_shared_scopes",
+          "FAIL"
+        ],
+        [
+          "test_T02_shared_work_scopes",
           "FAIL"
         ]
       ],
       "T03": [
         [
           "test_T03_same_head",
-          "FAIL"
+          "ok"
         ]
       ],
       "T04": [
         [
           "test_T04_archive",
-          "FAIL"
+          "ok"
         ]
       ]
     },
-    "observed": "活跃聚合器尚不存在，四项均失败。"
+    "observed": "6054895 通查把不相交的同名对象列为共享，还把网页活动带到移动端。"
   },
-  "prepared_at": "2026-12-27T13:40:22+08:00",
-  "tested_at": "2026-12-27T13:41:52+08:00",
-  "test_file": "3179dc21f7eb3dc5c4530607aa6cb4675891c9e0cf39f5a82a7f08550527acad",
+  "prepared_at": "2026-12-27T13:55:30+08:00",
+  "tested_at": "2026-12-27T13:57:55+08:00",
+  "test_file": "5478da6b048a629b51f7fa7d62210af58b3510c0b98ebcc8dcbafa518545f0d6",
   "final": "pending_user",
+  "issues": [
+    "M2-I02"
+  ],
   "evidence_files": [
-    "docs/m2/evidence/M2-05.json"
+    "docs/m2/evidence/M2-05.json",
+    "docs/m2/evidence/M2-05-review.json"
   ]
 }

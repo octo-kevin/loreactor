@@ -1,0 +1,84 @@
+{
+  "previous": {
+    "reportDigest": "34ff1af5b5f8df3e25924cfb86916c28e5c8f820d830732622b6ec53c7662ae6",
+    "tested": "c748698dd6cf8d9958bd3477c35fc914a89ef695ff3b77e1cfad0ee24613aafe",
+    "inputs": {
+      "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+      "M2-03": "066b814f0dc4b0c7e1f62eb32ef69ff3f1d89d417fba891addabaa446ed8251c"
+    }
+  },
+  "issue": "M2-I02",
+  "observation": "6054895 通查把不相交的同名对象列为共享，还把网页活动带到移动端。",
+  "impact": "实测 R04 三组结果保持。R11 只在 web 使用 area 时，R22 同目标的 mobile 操作未进入，双端操作仅 web 部分进入。",
+  "trial": {
+    "observed": {
+      "web": [
+        "policy",
+        "retire",
+        "test"
+      ],
+      "mobile": [
+        "policy",
+        "retire",
+        "split"
+      ],
+      "*": [
+        "policy",
+        "retire",
+        "split",
+        "test"
+      ]
+    },
+    "disjoint": {
+      "version": "b24a8ffbcf4caf35ee63ecfa0dd2916fd6e763c8be0786c4dabf51a9b41e554c",
+      "id": "R11",
+      "scope": "*",
+      "active": [],
+      "closed": [],
+      "uncertain": [],
+      "gaps": [],
+      "rules": [
+        "phone",
+        "site"
+      ],
+      "evidence_gaps": []
+    },
+    "shared": {
+      "version": "aeb299dccdc4b41677481f3dc8d71168bd52fbfab64d8a0eef8585294f4e25f5",
+      "id": "R11",
+      "scope": "*",
+      "active": [
+        {
+          "op": "hit",
+          "change": "hit",
+          "kind": "proposal",
+          "owner": "R22",
+          "branch": "codex/20261227-test-local",
+          "head": "4691a5ba7fc9421d5a3033b28be975fed889c282",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "area",
+          "scope": "web",
+          "reason": "shared",
+          "overlap": [
+            "area"
+          ],
+          "by": []
+        }
+      ],
+      "closed": [],
+      "uncertain": [],
+      "gaps": [],
+      "rules": [
+        "phone",
+        "site"
+      ],
+      "evidence_gaps": []
+    }
+  }
+}
