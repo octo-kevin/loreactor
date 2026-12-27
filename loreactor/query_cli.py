@@ -1,6 +1,7 @@
 """One version boundary shared by the read-only query commands."""
 from .lookup import lookup
 from .effective import effective
+from .trace import trace, diff
 from .query_snapshot import snapshot, describe
 
 
@@ -34,3 +35,11 @@ def install(commands):
                      lambda data, a: effective(data, a.id, a.scope))
     current.add_argument("id")
     current.add_argument("--scope", default="*")
+    walk = option(actions, "trace", "expand pinned sources",
+                  lambda data, a: trace(data, a.start, depth=a.depth))
+    walk.add_argument("start")
+    walk.add_argument("--depth", type=int, default=12)
+    compare = option(actions, "diff", "compare file, fact and processing basis",
+                     lambda data, a: diff(data, a.before, a.after))
+    compare.add_argument("before")
+    compare.add_argument("after")
