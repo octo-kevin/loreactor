@@ -1,0 +1,105 @@
+{
+  "task": "M4-10",
+  "spec": "eb2a27f4412bb84f74af4fbc42602132a4d046c3e29a7e3bcde002f5cc68f514",
+  "inputs": {
+    "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+    "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e"
+  },
+  "revision": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+  "command": "python3 -B -S docs/m4/tdd/M4-10.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_project_selects_event_receiving_commit_and_runtime — 推送与集成事件分别选择 after 和 target.result，固定各自的分支、运行器和工具版本。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_only_add_to_an_existing_entry_once_even_under_another_job_key — 只新增一项，既有作业不动，重复生成没有差异。换键仍识别相同作业，冲突不覆盖，撤销前核对摘要。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_refuse_incomplete_or_unsafe_input_without_a_job — 输入缺失、权限扩大、可用历史不足及来源错误均列具体字段。目标分支不在原条件内也不放宽限制。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_same_read_only_report_and_status_contract_for_both_projects — 两份提案使用相同只读命令约定及 ci/1、cross/1、observations/1，作业只读内容，接入层只读状态。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "两项目分别移除 24 个必需字段，均被指出。共 26 次补充对照。实跑正常、游离资料、补录、旧失败重放，均为 0、1、0、1，报告老版可重复，Git 文件不变。生成的两套策略均对缺失、错版与匹配结果分别拒绝、拒绝和恢复。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "第三个项目先固定原配置、10 个事件与 6 个故障。原队列试跑无法冒充接收结果。独立落地对照保留两项原作业，按 35641bc 定位 atlas/ice.md 第 1、2 行，另一干净副本逐字节复现。核对同版读取和错版限制，修改过的作业不删除，未修改的可原样撤销。独立材料 107 份校验相符。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "交付可随项目生成接入建议、对照配置和审阅差异的平台无关规范。",
+    "outputs": {
+      "ci_guide": "docs/m4/ci/README.md 及 push.json、integration.json。游离片段与撤销核对见 docs/m4/ci/review.md。ci-guide 从标准输入读取 ci-input/1，按 status 审核 patch、checks、reader 与 remove。loreactor.ci_guide.suggest 返回相同的 JSON。仅描述候选，不写入或触发。"
+    },
+    "limits": [
+      "项目负责核对事件语义和已有流水线的等价作业。合并队列试跑不能代替接收版本，见 M4-I19。",
+      "独立审阅由授权 Agent 操作，环境标签是项目描述，命令在本地固定运行时复查。实际 GitHub Actions 由 M4-11 验证，最终验收留给用户。"
+    ]
+  },
+  "red": {
+    "task": "M4-10",
+    "phase": "red",
+    "revision": "5e3abf0b13d14f6897877e8438d5392a6803d90fbf796bdf36ffdeb822de5d25",
+    "at": "2026-12-27T17:11:25+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-10.py",
+    "test_file": "ce1cafe7129ab80d795b1f8df6c9e092c97544853ec613fa1b4f8612f3837b6b",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_project_selects_event_receiving_commit_and_runtime",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_only_add_to_an_existing_entry_once_even_under_another_job_key",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_refuse_incomplete_or_unsafe_input_without_a_job",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_same_read_only_report_and_status_contract_for_both_projects",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "5e3abf0 的四组样本均缺少平台无关的接入建议入口，无法生成、去重或列出待补项。"
+  },
+  "prepared_at": "2026-12-27T17:10:27+08:00",
+  "tested_at": "2026-12-27T17:14:46+08:00",
+  "test_file": "ce1cafe7129ab80d795b1f8df6c9e092c97544853ec613fa1b4f8612f3837b6b",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T17:10:21+08:00",
+  "preparation": "M4-10-prepare",
+  "issues": [
+    "M4-I19"
+  ],
+  "evidence_files": [
+    "docs/m4/ci/review.md",
+    "docs/m4/ci/README.md",
+    "docs/m4/ci/push.json",
+    "docs/m4/ci/integration.json",
+    "docs/m4/evidence/M4-10.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "5c81241c9aafc45f4506d7f1cd5724be0b37fc614f5771c5998beaf642866281"
+}

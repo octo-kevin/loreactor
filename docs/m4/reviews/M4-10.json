@@ -1,0 +1,25 @@
+{
+  "task": "M4-10",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+  "inputs": {
+    "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+    "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e"
+  },
+  "spec": "eb2a27f4412bb84f74af4fbc42602132a4d046c3e29a7e3bcde002f5cc68f514",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T17:18:42+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "两项目分别移除 24 个必需字段，均被指出。共 26 次补充对照。实跑正常、游离资料、补录、旧失败重放，均为 0、1、0、1，报告老版可重复，Git 文件不变。生成的两套策略均对缺失、错版与匹配结果分别拒绝、拒绝和恢复。",
+    "A02": "第三个项目先固定原配置、10 个事件与 6 个故障。原队列试跑无法冒充接收结果。独立落地对照保留两项原作业，按 35641bc 定位 atlas/ice.md 第 1、2 行，另一干净副本逐字节复现。核对同版读取和错版限制，修改过的作业不删除，未修改的可原样撤销。独立材料 107 份校验相符。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m4/ci/review.md",
+    "docs/m4/ci/README.md",
+    "docs/m4/ci/push.json",
+    "docs/m4/ci/integration.json",
+    "docs/m4/evidence/M4-10.json"
+  ]
+}

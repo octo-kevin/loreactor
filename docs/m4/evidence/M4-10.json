@@ -1,0 +1,2409 @@
+{
+  "product": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+  "cases": [
+    {
+      "input": {
+        "schema": "ci-input/1",
+        "repository": "sample/manual",
+        "branch": "develop",
+        "parent": "refs/remotes/central/develop",
+        "name": "documentation",
+        "event": {
+          "kind": "push",
+          "branch": "ref",
+          "commit": "after",
+          "meaning": "received"
+        },
+        "runtime": {
+          "runner": "unix-small",
+          "python": "3.11",
+          "git": true,
+          "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+        },
+        "history": {
+          "full": true,
+          "originals": true
+        },
+        "workflow": {
+          "site": "pipeline",
+          "branches": [
+            "develop",
+            "staging"
+          ],
+          "jobs": {
+            "lint": {
+              "branches": [
+                "staging"
+              ]
+            },
+            "compile": {
+              "command": "make"
+            }
+          }
+        },
+        "reader": {
+          "source": "checks-by-commit",
+          "report": "logs/ci.json",
+          "max_age": 300
+        },
+        "permissions": {
+          "contents": "read",
+          "status": "read"
+        },
+        "watch": [
+          "docs"
+        ]
+      },
+      "plan": {
+        "status": "proposed",
+        "site": "pipeline",
+        "patch": [
+          {
+            "add": "documentation",
+            "job": {
+              "schema": "ci/1",
+              "repository": "sample/manual",
+              "name": "documentation",
+              "when": {
+                "kind": "push",
+                "branch": "ref",
+                "commit": "after",
+                "meaning": "received",
+                "target": "develop"
+              },
+              "runtime": {
+                "runner": "unix-small",
+                "python": "3.11",
+                "git": true,
+                "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+              },
+              "history": {
+                "full": true,
+                "originals": true
+              },
+              "permissions": {
+                "contents": "read"
+              },
+              "command": [
+                "python3",
+                "-P",
+                "-B",
+                "-S",
+                "-m",
+                "loreactor.ci",
+                "--repository",
+                "sample/manual",
+                "--commit",
+                "{received}",
+                "--name",
+                "documentation",
+                "--watch=docs"
+              ],
+              "report": "logs/ci.json"
+            }
+          }
+        ],
+        "remove": [
+          {
+            "remove": "documentation",
+            "expect": "eb0878d535f41d57218b2e7397bb5381aaf62e4a6818b8d85ef7a1d3215588f7"
+          }
+        ],
+        "reader": {
+          "source": "checks-by-commit",
+          "report": "logs/ci.json",
+          "max_age": 300,
+          "schema": "observations/1",
+          "identity": [
+            "repository",
+            "project",
+            "commit",
+            "name",
+            "rule"
+          ],
+          "permissions": {
+            "status": "read"
+          }
+        },
+        "checks": {
+          "schema": "cross/1",
+          "repository": "sample/manual",
+          "parent": "refs/remotes/central/develop",
+          "checks": [
+            {
+              "name": "documentation",
+              "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+              "max_age": 300
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "unchanged",
+        "site": "pipeline",
+        "patch": [],
+        "remove": [],
+        "reader": {
+          "source": "checks-by-commit",
+          "report": "logs/ci.json",
+          "max_age": 300,
+          "schema": "observations/1",
+          "identity": [
+            "repository",
+            "project",
+            "commit",
+            "name",
+            "rule"
+          ],
+          "permissions": {
+            "status": "read"
+          }
+        },
+        "checks": {
+          "schema": "cross/1",
+          "repository": "sample/manual",
+          "parent": "refs/remotes/central/develop",
+          "checks": [
+            {
+              "name": "documentation",
+              "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+              "max_age": 300
+            }
+          ]
+        }
+      },
+      "removed": true,
+      "both_missing": {
+        "status": "incomplete",
+        "missing": [
+          "event.commit",
+          "permissions.status",
+          "reader.source"
+        ],
+        "patch": [],
+        "remove": []
+      },
+      "drift": {
+        "status": "conflict",
+        "patch": [],
+        "remove": []
+      },
+      "omissions": {
+        "schema": [
+          "schema"
+        ],
+        "repository": [
+          "repository"
+        ],
+        "branch": [
+          "branch",
+          "parent",
+          "workflow.branches"
+        ],
+        "parent": [
+          "parent"
+        ],
+        "name": [
+          "name"
+        ],
+        "event.kind": [
+          "event.kind"
+        ],
+        "event.branch": [
+          "event.branch"
+        ],
+        "event.commit": [
+          "event.commit"
+        ],
+        "event.meaning": [
+          "event.meaning"
+        ],
+        "runtime.runner": [
+          "runtime.runner"
+        ],
+        "runtime.python": [
+          "runtime.python"
+        ],
+        "runtime.git": [
+          "runtime.git"
+        ],
+        "runtime.tool": [
+          "runtime.tool"
+        ],
+        "history.full": [
+          "history.full"
+        ],
+        "history.originals": [
+          "history.originals"
+        ],
+        "workflow.site": [
+          "workflow.site"
+        ],
+        "workflow.branches": [
+          "workflow.branches"
+        ],
+        "workflow.jobs": [
+          "workflow.jobs"
+        ],
+        "reader.source": [
+          "reader.source"
+        ],
+        "reader.report": [
+          "reader.report"
+        ],
+        "reader.max_age": [
+          "reader.max_age"
+        ],
+        "permissions.contents": [
+          "permissions.contents"
+        ],
+        "permissions.status": [
+          "permissions.status"
+        ],
+        "watch": [
+          "watch"
+        ]
+      },
+      "runs": [
+        {
+          "exit": 0,
+          "report": {
+            "commit": "8ceb9d42f9f7a98675336f5b898bae95fbfa985b",
+            "digest": "49d1446c4b46c8f90143da25fe11d6cc7da0d06dc68057cd252935f0489b2444",
+            "name": "documentation",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "docs"
+              ]
+            },
+            "problems": [],
+            "project": "f4e2623b8f164d409dec056f727a4fc4",
+            "repository": "sample/manual",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/manual",
+              "--commit",
+              "8ceb9d42f9f7a98675336f5b898bae95fbfa985b",
+              "--name",
+              "documentation",
+              "--watch=docs"
+            ],
+            "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "passed",
+            "tree_check": {
+              "base": null,
+              "operations": 0,
+              "parents": [],
+              "passed": true,
+              "problems": [],
+              "project": "f4e2623b8f164d409dec056f727a4fc4",
+              "rule": "tree-check/2",
+              "tree": "110843a9a218050a02b8a32beb49ebf0079ef729",
+              "watch": [
+                "docs"
+              ]
+            }
+          },
+          "read": {
+            "status": "passed",
+            "reason": "CHECK_PASSED",
+            "run": "sample-8ceb9d42f",
+            "verified": true,
+            "problems": []
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        },
+        {
+          "exit": 1,
+          "report": {
+            "commit": "ce55a477029a26398f3c5c7177be21b96d00b818",
+            "digest": "2a1186296ba8ed9cab611ad8077b35dcf89e2c4910c62215dc62af2990f5c3ef",
+            "name": "documentation",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "docs"
+              ]
+            },
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "fragments": [
+                  "ecd08e54a6cbb7faa852205ec6dd95e96c2cc5c9c69bcfac6ed14ce4e80cb51e"
+                ],
+                "key": "0edead13d2c852c1fecb6163b923d064e276393b3f2a0c2906e7a1ef8d04e734",
+                "locations": [],
+                "missing": [
+                  "capture",
+                  "analysis",
+                  "review"
+                ],
+                "ops": [],
+                "path": "docs/orphan.md",
+                "scope": "*"
+              }
+            ],
+            "project": "f4e2623b8f164d409dec056f727a4fc4",
+            "repository": "sample/manual",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/manual",
+              "--commit",
+              "ce55a477029a26398f3c5c7177be21b96d00b818",
+              "--name",
+              "documentation",
+              "--watch=docs"
+            ],
+            "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "failed",
+            "tree_check": {
+              "base": null,
+              "operations": 0,
+              "parents": [
+                "8ceb9d42f9f7a98675336f5b898bae95fbfa985b"
+              ],
+              "passed": false,
+              "problems": [
+                {
+                  "code": "UNREVIEWED_MATERIAL",
+                  "fragments": [
+                    "ecd08e54a6cbb7faa852205ec6dd95e96c2cc5c9c69bcfac6ed14ce4e80cb51e"
+                  ],
+                  "key": "0edead13d2c852c1fecb6163b923d064e276393b3f2a0c2906e7a1ef8d04e734",
+                  "locations": [],
+                  "missing": [
+                    "capture",
+                    "analysis",
+                    "review"
+                  ],
+                  "ops": [],
+                  "path": "docs/orphan.md",
+                  "scope": "*"
+                }
+              ],
+              "project": "f4e2623b8f164d409dec056f727a4fc4",
+              "rule": "tree-check/2",
+              "tree": "cac8dc8e56045fe3ea1ebbd18a9538019b4e7c74",
+              "watch": [
+                "docs"
+              ]
+            }
+          },
+          "read": {
+            "status": "failed",
+            "reason": "CHECK_FAILED",
+            "run": "sample-ce55a4770",
+            "verified": true,
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "scope": "*"
+              }
+            ]
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        },
+        {
+          "exit": 0,
+          "report": {
+            "commit": "6160a1e7955f5e105625fd65dd9a4e254944a8a4",
+            "digest": "e890f62a8cf892ca87256f9c464202ab54119d224d2a290bd682e4736d8cce00",
+            "name": "documentation",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "docs"
+              ]
+            },
+            "problems": [],
+            "project": "f4e2623b8f164d409dec056f727a4fc4",
+            "repository": "sample/manual",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/manual",
+              "--commit",
+              "6160a1e7955f5e105625fd65dd9a4e254944a8a4",
+              "--name",
+              "documentation",
+              "--watch=docs"
+            ],
+            "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "passed",
+            "tree_check": {
+              "base": null,
+              "operations": 2,
+              "parents": [
+                "ce55a477029a26398f3c5c7177be21b96d00b818"
+              ],
+              "passed": true,
+              "problems": [],
+              "project": "f4e2623b8f164d409dec056f727a4fc4",
+              "rule": "tree-check/2",
+              "tree": "cc20b9b62576261b0a0eeb3234687847e1e37475",
+              "watch": [
+                "docs"
+              ]
+            }
+          },
+          "read": {
+            "status": "passed",
+            "reason": "CHECK_PASSED",
+            "run": "sample-6160a1e79",
+            "verified": true,
+            "problems": []
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        },
+        {
+          "exit": 1,
+          "report": {
+            "commit": "ce55a477029a26398f3c5c7177be21b96d00b818",
+            "digest": "2a1186296ba8ed9cab611ad8077b35dcf89e2c4910c62215dc62af2990f5c3ef",
+            "name": "documentation",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "docs"
+              ]
+            },
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "fragments": [
+                  "ecd08e54a6cbb7faa852205ec6dd95e96c2cc5c9c69bcfac6ed14ce4e80cb51e"
+                ],
+                "key": "0edead13d2c852c1fecb6163b923d064e276393b3f2a0c2906e7a1ef8d04e734",
+                "locations": [],
+                "missing": [
+                  "capture",
+                  "analysis",
+                  "review"
+                ],
+                "ops": [],
+                "path": "docs/orphan.md",
+                "scope": "*"
+              }
+            ],
+            "project": "f4e2623b8f164d409dec056f727a4fc4",
+            "repository": "sample/manual",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/manual",
+              "--commit",
+              "ce55a477029a26398f3c5c7177be21b96d00b818",
+              "--name",
+              "documentation",
+              "--watch=docs"
+            ],
+            "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "failed",
+            "tree_check": {
+              "base": null,
+              "operations": 0,
+              "parents": [
+                "8ceb9d42f9f7a98675336f5b898bae95fbfa985b"
+              ],
+              "passed": false,
+              "problems": [
+                {
+                  "code": "UNREVIEWED_MATERIAL",
+                  "fragments": [
+                    "ecd08e54a6cbb7faa852205ec6dd95e96c2cc5c9c69bcfac6ed14ce4e80cb51e"
+                  ],
+                  "key": "0edead13d2c852c1fecb6163b923d064e276393b3f2a0c2906e7a1ef8d04e734",
+                  "locations": [],
+                  "missing": [
+                    "capture",
+                    "analysis",
+                    "review"
+                  ],
+                  "ops": [],
+                  "path": "docs/orphan.md",
+                  "scope": "*"
+                }
+              ],
+              "project": "f4e2623b8f164d409dec056f727a4fc4",
+              "rule": "tree-check/2",
+              "tree": "cac8dc8e56045fe3ea1ebbd18a9538019b4e7c74",
+              "watch": [
+                "docs"
+              ]
+            }
+          },
+          "read": {
+            "status": "failed",
+            "reason": "CHECK_FAILED",
+            "run": "sample-ce55a4770",
+            "verified": true,
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "scope": "*"
+              }
+            ]
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        }
+      ],
+      "head": "6160a1e7955f5e105625fd65dd9a4e254944a8a4",
+      "files": "704f7591941637b1bbc9d032b2c8a30ae40c03f5ea6675f201e47af3dcfd2e89",
+      "unchanged": true
+    },
+    {
+      "input": {
+        "schema": "ci-input/1",
+        "repository": "sample/server",
+        "branch": "release/ready",
+        "parent": "refs/heads/release/ready",
+        "name": "proof",
+        "event": {
+          "kind": "integration-completed",
+          "branch": "target.name",
+          "commit": "target.result",
+          "meaning": "received"
+        },
+        "runtime": {
+          "runner": "internal-executor",
+          "python": "3.12",
+          "git": true,
+          "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+        },
+        "history": {
+          "full": true,
+          "originals": true
+        },
+        "workflow": {
+          "site": "jobs.rules",
+          "branches": [
+            "release/ready"
+          ],
+          "jobs": {
+            "smoke": {
+              "tag": "linux"
+            }
+          }
+        },
+        "reader": {
+          "source": "internal-ledger",
+          "report": "artifacts/report",
+          "max_age": 120
+        },
+        "permissions": {
+          "contents": "read",
+          "status": "read"
+        },
+        "watch": [
+          "guides",
+          "design"
+        ]
+      },
+      "plan": {
+        "status": "proposed",
+        "site": "jobs.rules",
+        "patch": [
+          {
+            "add": "proof",
+            "job": {
+              "schema": "ci/1",
+              "repository": "sample/server",
+              "name": "proof",
+              "when": {
+                "kind": "integration-completed",
+                "branch": "target.name",
+                "commit": "target.result",
+                "meaning": "received",
+                "target": "release/ready"
+              },
+              "runtime": {
+                "runner": "internal-executor",
+                "python": "3.12",
+                "git": true,
+                "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+              },
+              "history": {
+                "full": true,
+                "originals": true
+              },
+              "permissions": {
+                "contents": "read"
+              },
+              "command": [
+                "python3",
+                "-P",
+                "-B",
+                "-S",
+                "-m",
+                "loreactor.ci",
+                "--repository",
+                "sample/server",
+                "--commit",
+                "{received}",
+                "--name",
+                "proof",
+                "--watch=design",
+                "--watch=guides"
+              ],
+              "report": "artifacts/report"
+            }
+          }
+        ],
+        "remove": [
+          {
+            "remove": "proof",
+            "expect": "aadf99adc3aafdfd996e47d505f76decbf89064ce1037d99d84a9a9879c051c9"
+          }
+        ],
+        "reader": {
+          "source": "internal-ledger",
+          "report": "artifacts/report",
+          "max_age": 120,
+          "schema": "observations/1",
+          "identity": [
+            "repository",
+            "project",
+            "commit",
+            "name",
+            "rule"
+          ],
+          "permissions": {
+            "status": "read"
+          }
+        },
+        "checks": {
+          "schema": "cross/1",
+          "repository": "sample/server",
+          "parent": "refs/heads/release/ready",
+          "checks": [
+            {
+              "name": "proof",
+              "rule": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+              "max_age": 120
+            }
+          ]
+        }
+      },
+      "after": {
+        "status": "unchanged",
+        "site": "jobs.rules",
+        "patch": [],
+        "remove": [],
+        "reader": {
+          "source": "internal-ledger",
+          "report": "artifacts/report",
+          "max_age": 120,
+          "schema": "observations/1",
+          "identity": [
+            "repository",
+            "project",
+            "commit",
+            "name",
+            "rule"
+          ],
+          "permissions": {
+            "status": "read"
+          }
+        },
+        "checks": {
+          "schema": "cross/1",
+          "repository": "sample/server",
+          "parent": "refs/heads/release/ready",
+          "checks": [
+            {
+              "name": "proof",
+              "rule": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+              "max_age": 120
+            }
+          ]
+        }
+      },
+      "removed": true,
+      "both_missing": {
+        "status": "incomplete",
+        "missing": [
+          "event.commit",
+          "permissions.status",
+          "reader.source"
+        ],
+        "patch": [],
+        "remove": []
+      },
+      "drift": {
+        "status": "conflict",
+        "patch": [],
+        "remove": []
+      },
+      "omissions": {
+        "schema": [
+          "schema"
+        ],
+        "repository": [
+          "repository"
+        ],
+        "branch": [
+          "branch",
+          "parent",
+          "workflow.branches"
+        ],
+        "parent": [
+          "parent"
+        ],
+        "name": [
+          "name"
+        ],
+        "event.kind": [
+          "event.kind"
+        ],
+        "event.branch": [
+          "event.branch"
+        ],
+        "event.commit": [
+          "event.commit"
+        ],
+        "event.meaning": [
+          "event.meaning"
+        ],
+        "runtime.runner": [
+          "runtime.runner"
+        ],
+        "runtime.python": [
+          "runtime.python"
+        ],
+        "runtime.git": [
+          "runtime.git"
+        ],
+        "runtime.tool": [
+          "runtime.tool"
+        ],
+        "history.full": [
+          "history.full"
+        ],
+        "history.originals": [
+          "history.originals"
+        ],
+        "workflow.site": [
+          "workflow.site"
+        ],
+        "workflow.branches": [
+          "workflow.branches"
+        ],
+        "workflow.jobs": [
+          "workflow.jobs"
+        ],
+        "reader.source": [
+          "reader.source"
+        ],
+        "reader.report": [
+          "reader.report"
+        ],
+        "reader.max_age": [
+          "reader.max_age"
+        ],
+        "permissions.contents": [
+          "permissions.contents"
+        ],
+        "permissions.status": [
+          "permissions.status"
+        ],
+        "watch": [
+          "watch"
+        ]
+      },
+      "runs": [
+        {
+          "exit": 0,
+          "report": {
+            "commit": "60b01ad44cb513824dee6b60cd8a8815630d0754",
+            "digest": "ad08405cf366dea38481fddfac0bf1797152b5143516e234d3f8af90b7dec5b1",
+            "name": "proof",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            },
+            "problems": [],
+            "project": "3855e09bf7474c6aa9be0d315f628cd5",
+            "repository": "sample/server",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/server",
+              "--commit",
+              "60b01ad44cb513824dee6b60cd8a8815630d0754",
+              "--name",
+              "proof",
+              "--watch=design",
+              "--watch=guides"
+            ],
+            "rule": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "passed",
+            "tree_check": {
+              "base": null,
+              "operations": 0,
+              "parents": [],
+              "passed": true,
+              "problems": [],
+              "project": "3855e09bf7474c6aa9be0d315f628cd5",
+              "rule": "tree-check/2",
+              "tree": "ac5e937595c386f416bd0d27220a6902e78c9d5d",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            }
+          },
+          "read": {
+            "status": "passed",
+            "reason": "CHECK_PASSED",
+            "run": "sample-60b01ad44",
+            "verified": true,
+            "problems": []
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        },
+        {
+          "exit": 1,
+          "report": {
+            "commit": "2aa0f1df743270ba71697672f07880f57a7233c5",
+            "digest": "d7cb4747943e3d234157fde332a6fce3e631def054d7c1517842d3c2100ecb6f",
+            "name": "proof",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            },
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "fragments": [
+                  "a6f29c12b51778d4d41a3c7088864952d6a6f8b1cf288475d2a0ce3daa70f0a2"
+                ],
+                "key": "ad9f8ea884e916007590dee017632b46560bd2e6678dd372956ef03c6805ca7a",
+                "locations": [],
+                "missing": [
+                  "capture",
+                  "analysis",
+                  "review"
+                ],
+                "ops": [],
+                "path": "guides/orphan.md",
+                "scope": "*"
+              }
+            ],
+            "project": "3855e09bf7474c6aa9be0d315f628cd5",
+            "repository": "sample/server",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/server",
+              "--commit",
+              "2aa0f1df743270ba71697672f07880f57a7233c5",
+              "--name",
+              "proof",
+              "--watch=design",
+              "--watch=guides"
+            ],
+            "rule": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "failed",
+            "tree_check": {
+              "base": null,
+              "operations": 0,
+              "parents": [
+                "60b01ad44cb513824dee6b60cd8a8815630d0754"
+              ],
+              "passed": false,
+              "problems": [
+                {
+                  "code": "UNREVIEWED_MATERIAL",
+                  "fragments": [
+                    "a6f29c12b51778d4d41a3c7088864952d6a6f8b1cf288475d2a0ce3daa70f0a2"
+                  ],
+                  "key": "ad9f8ea884e916007590dee017632b46560bd2e6678dd372956ef03c6805ca7a",
+                  "locations": [],
+                  "missing": [
+                    "capture",
+                    "analysis",
+                    "review"
+                  ],
+                  "ops": [],
+                  "path": "guides/orphan.md",
+                  "scope": "*"
+                }
+              ],
+              "project": "3855e09bf7474c6aa9be0d315f628cd5",
+              "rule": "tree-check/2",
+              "tree": "ed49bf1875bd39f476e2c713146e79b4421c1a3f",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            }
+          },
+          "read": {
+            "status": "failed",
+            "reason": "CHECK_FAILED",
+            "run": "sample-2aa0f1df7",
+            "verified": true,
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "scope": "*"
+              }
+            ]
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        },
+        {
+          "exit": 0,
+          "report": {
+            "commit": "e406efdd3f5e4be762f5f1bfea03833a2f0f64a0",
+            "digest": "902e25e24abcca2728b75469ca844de52166751d225ade7051e293f07a8de586",
+            "name": "proof",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            },
+            "problems": [],
+            "project": "3855e09bf7474c6aa9be0d315f628cd5",
+            "repository": "sample/server",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/server",
+              "--commit",
+              "e406efdd3f5e4be762f5f1bfea03833a2f0f64a0",
+              "--name",
+              "proof",
+              "--watch=design",
+              "--watch=guides"
+            ],
+            "rule": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "passed",
+            "tree_check": {
+              "base": null,
+              "operations": 2,
+              "parents": [
+                "2aa0f1df743270ba71697672f07880f57a7233c5"
+              ],
+              "passed": true,
+              "problems": [],
+              "project": "3855e09bf7474c6aa9be0d315f628cd5",
+              "rule": "tree-check/2",
+              "tree": "846ae3b216362cb27964678223d0c7f1a84e33e3",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            }
+          },
+          "read": {
+            "status": "passed",
+            "reason": "CHECK_PASSED",
+            "run": "sample-e406efdd3",
+            "verified": true,
+            "problems": []
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        },
+        {
+          "exit": 1,
+          "report": {
+            "commit": "2aa0f1df743270ba71697672f07880f57a7233c5",
+            "digest": "d7cb4747943e3d234157fde332a6fce3e631def054d7c1517842d3c2100ecb6f",
+            "name": "proof",
+            "policy": {
+              "base": null,
+              "intake": "check/3",
+              "schema": "ci/1",
+              "tree": "tree-check/2",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            },
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "fragments": [
+                  "a6f29c12b51778d4d41a3c7088864952d6a6f8b1cf288475d2a0ce3daa70f0a2"
+                ],
+                "key": "ad9f8ea884e916007590dee017632b46560bd2e6678dd372956ef03c6805ca7a",
+                "locations": [],
+                "missing": [
+                  "capture",
+                  "analysis",
+                  "review"
+                ],
+                "ops": [],
+                "path": "guides/orphan.md",
+                "scope": "*"
+              }
+            ],
+            "project": "3855e09bf7474c6aa9be0d315f628cd5",
+            "repository": "sample/server",
+            "reproduce": [
+              "python3",
+              "-P",
+              "-B",
+              "-S",
+              "-m",
+              "loreactor.ci",
+              "--repository",
+              "sample/server",
+              "--commit",
+              "2aa0f1df743270ba71697672f07880f57a7233c5",
+              "--name",
+              "proof",
+              "--watch=design",
+              "--watch=guides"
+            ],
+            "rule": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+            "schema": "ci/1",
+            "scope": "*",
+            "status": "failed",
+            "tree_check": {
+              "base": null,
+              "operations": 0,
+              "parents": [
+                "60b01ad44cb513824dee6b60cd8a8815630d0754"
+              ],
+              "passed": false,
+              "problems": [
+                {
+                  "code": "UNREVIEWED_MATERIAL",
+                  "fragments": [
+                    "a6f29c12b51778d4d41a3c7088864952d6a6f8b1cf288475d2a0ce3daa70f0a2"
+                  ],
+                  "key": "ad9f8ea884e916007590dee017632b46560bd2e6678dd372956ef03c6805ca7a",
+                  "locations": [],
+                  "missing": [
+                    "capture",
+                    "analysis",
+                    "review"
+                  ],
+                  "ops": [],
+                  "path": "guides/orphan.md",
+                  "scope": "*"
+                }
+              ],
+              "project": "3855e09bf7474c6aa9be0d315f628cd5",
+              "rule": "tree-check/2",
+              "tree": "ed49bf1875bd39f476e2c713146e79b4421c1a3f",
+              "watch": [
+                "design",
+                "guides"
+              ]
+            }
+          },
+          "read": {
+            "status": "failed",
+            "reason": "CHECK_FAILED",
+            "run": "sample-2aa0f1df7",
+            "verified": true,
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "scope": "*"
+              }
+            ]
+          },
+          "wrong": {
+            "status": "mismatch",
+            "reason": "CHECK_MISMATCH",
+            "run": null,
+            "verified": false,
+            "problems": []
+          }
+        }
+      ],
+      "head": "e406efdd3f5e4be762f5f1bfea03833a2f0f64a0",
+      "files": "928058efb53a3448ee1578e6119f97c1e0424acd09d7ed2f038863e91d53d119",
+      "unchanged": true
+    }
+  ],
+  "method": "按两份公开样本生成建议。把 job 仅加到拟议作业集，复算、撤销并核对输入。在新建 Git 项目中使用 e32b9e2 的真实固定检查模块，只按建议替入接收提交。正常、游离资料、以 work collect 收录并封存、复查原错误提交。受验工具和描述中的 runner 标签分开核对，未调用远端。另在既有双分支副本上使用生成的策略查询状态。",
+  "agents": {
+    "developer": "dev410 在临时副本交付 ci_guide.py。整合时逐字节比对 f8aff911d1e4d973e5e753396f7f3dba3c8e59a620d74061328c87b9d8809e6f。主会话负责规范、用例、整合和技术复核。",
+    "review": "ind410 未带聊天历史。事前只读该任务的规格，以第三个项目登记原有触发和故障卡，在受验提交发布给复核者后再按规范审阅。"
+  },
+  "setup": "首次演练辅助脚本向 work resume 传入了 JSON null，得到 INVALID_REQUEST。按文档改为 {} 后从空副本重试。另一次提交 issue 时传入 single 被拒绝，改用约定 once，不计入验收。",
+  "extras": {
+    "product": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+    "checks": [
+      {
+        "name": "documentation",
+        "input_bits": 160,
+        "accepted_by_reader": true,
+        "proposal": {
+          "status": "proposed",
+          "site": "pipeline",
+          "patch": [
+            {
+              "add": "documentation",
+              "job": {
+                "schema": "ci/1",
+                "repository": "sample/manual",
+                "name": "documentation",
+                "when": {
+                  "kind": "push",
+                  "branch": "ref",
+                  "commit": "after",
+                  "meaning": "received",
+                  "target": "docs/alpha+1"
+                },
+                "runtime": {
+                  "runner": "unix-small",
+                  "python": "3.11",
+                  "git": true,
+                  "tool": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "history": {
+                  "full": true,
+                  "originals": true
+                },
+                "permissions": {
+                  "contents": "read"
+                },
+                "command": [
+                  "python3",
+                  "-P",
+                  "-B",
+                  "-S",
+                  "-m",
+                  "loreactor.ci",
+                  "--repository",
+                  "sample/manual",
+                  "--commit",
+                  "{received}",
+                  "--name",
+                  "documentation",
+                  "--base",
+                  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "--watch=design/notes 2",
+                  "--watch=guides"
+                ],
+                "report": "logs/ci.json"
+              }
+            }
+          ],
+          "remove": [
+            {
+              "remove": "documentation",
+              "expect": "f21f5dbaf305ba9de5ddcc6779125f92ff27d70d65d527fd6fa4159e753c3010"
+            }
+          ],
+          "reader": {
+            "source": "checks-by-commit",
+            "report": "logs/ci.json",
+            "max_age": 300,
+            "schema": "observations/1",
+            "identity": [
+              "repository",
+              "project",
+              "commit",
+              "name",
+              "rule"
+            ],
+            "permissions": {
+              "status": "read"
+            }
+          },
+          "checks": {
+            "schema": "cross/1",
+            "repository": "sample/manual",
+            "parent": "refs/heads/docs/alpha+1",
+            "checks": [
+              {
+                "name": "documentation",
+                "rule": "2e0af84fc93b063d8a74cffbe4bffe7a27fbf904af12bc6258c1531bf050eaac",
+                "max_age": 300
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "documentation",
+        "input_bits": 256,
+        "accepted_by_reader": true,
+        "proposal": {
+          "status": "proposed",
+          "site": "pipeline",
+          "patch": [
+            {
+              "add": "documentation",
+              "job": {
+                "schema": "ci/1",
+                "repository": "sample/manual",
+                "name": "documentation",
+                "when": {
+                  "kind": "push",
+                  "branch": "ref",
+                  "commit": "after",
+                  "meaning": "received",
+                  "target": "docs/alpha+1"
+                },
+                "runtime": {
+                  "runner": "unix-small",
+                  "python": "3.11",
+                  "git": true,
+                  "tool": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "history": {
+                  "full": true,
+                  "originals": true
+                },
+                "permissions": {
+                  "contents": "read"
+                },
+                "command": [
+                  "python3",
+                  "-P",
+                  "-B",
+                  "-S",
+                  "-m",
+                  "loreactor.ci",
+                  "--repository",
+                  "sample/manual",
+                  "--commit",
+                  "{received}",
+                  "--name",
+                  "documentation",
+                  "--base",
+                  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "--watch=design/notes 2",
+                  "--watch=guides"
+                ],
+                "report": "logs/ci.json"
+              }
+            }
+          ],
+          "remove": [
+            {
+              "remove": "documentation",
+              "expect": "af8cb5b127450493645ca5b7e21f61eee919389e971ed480a9ed6fdc1db522b3"
+            }
+          ],
+          "reader": {
+            "source": "checks-by-commit",
+            "report": "logs/ci.json",
+            "max_age": 300,
+            "schema": "observations/1",
+            "identity": [
+              "repository",
+              "project",
+              "commit",
+              "name",
+              "rule"
+            ],
+            "permissions": {
+              "status": "read"
+            }
+          },
+          "checks": {
+            "schema": "cross/1",
+            "repository": "sample/manual",
+            "parent": "refs/heads/docs/alpha+1",
+            "checks": [
+              {
+                "name": "documentation",
+                "rule": "a89f36513462b9180e57b740e19b49d17cfa57f376c287ee65e8d97cddcac631",
+                "max_age": 300
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "documentation",
+        "existing": [
+          "left",
+          "right"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "documentation",
+        "existing": [
+          "documentation"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "documentation",
+        "existing": [
+          "other"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "documentation",
+        "existing": [
+          "x"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "documentation",
+        "unknown": "event",
+        "reported": [
+          "event"
+        ]
+      },
+      {
+        "name": "documentation",
+        "unknown": "reader",
+        "reported": [
+          "reader"
+        ]
+      },
+      {
+        "name": "documentation",
+        "unknown": "history",
+        "reported": [
+          "history"
+        ]
+      },
+      {
+        "name": "documentation",
+        "unknown": "workflow",
+        "reported": [
+          "workflow"
+        ]
+      },
+      {
+        "name": "documentation",
+        "unknown": "permissions",
+        "reported": [
+          "permissions"
+        ]
+      },
+      {
+        "name": "documentation",
+        "unknown": "runtime",
+        "reported": [
+          "runtime"
+        ]
+      },
+      {
+        "name": "documentation",
+        "combination": {
+          "status": "incomplete",
+          "missing": [
+            "base",
+            "event.commit",
+            "parent",
+            "reader.max_age",
+            "runtime.tool",
+            "watch"
+          ],
+          "patch": [],
+          "remove": []
+        }
+      },
+      {
+        "name": "proof",
+        "input_bits": 160,
+        "accepted_by_reader": true,
+        "proposal": {
+          "status": "proposed",
+          "site": "jobs.rules",
+          "patch": [
+            {
+              "add": "proof",
+              "job": {
+                "schema": "ci/1",
+                "repository": "sample/server",
+                "name": "proof",
+                "when": {
+                  "kind": "integration-completed",
+                  "branch": "target.name",
+                  "commit": "target.result",
+                  "meaning": "received",
+                  "target": "docs/alpha+1"
+                },
+                "runtime": {
+                  "runner": "internal-executor",
+                  "python": "3.12",
+                  "git": true,
+                  "tool": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "history": {
+                  "full": true,
+                  "originals": true
+                },
+                "permissions": {
+                  "contents": "read"
+                },
+                "command": [
+                  "python3",
+                  "-P",
+                  "-B",
+                  "-S",
+                  "-m",
+                  "loreactor.ci",
+                  "--repository",
+                  "sample/server",
+                  "--commit",
+                  "{received}",
+                  "--name",
+                  "proof",
+                  "--base",
+                  "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "--watch=design/notes 2",
+                  "--watch=guides"
+                ],
+                "report": "artifacts/report"
+              }
+            }
+          ],
+          "remove": [
+            {
+              "remove": "proof",
+              "expect": "10d75aff40953113c5de0b00fe956103c81a5e44d5fc9fdd9216ad2850d2ca77"
+            }
+          ],
+          "reader": {
+            "source": "internal-ledger",
+            "report": "artifacts/report",
+            "max_age": 120,
+            "schema": "observations/1",
+            "identity": [
+              "repository",
+              "project",
+              "commit",
+              "name",
+              "rule"
+            ],
+            "permissions": {
+              "status": "read"
+            }
+          },
+          "checks": {
+            "schema": "cross/1",
+            "repository": "sample/server",
+            "parent": "refs/heads/docs/alpha+1",
+            "checks": [
+              {
+                "name": "proof",
+                "rule": "2e0af84fc93b063d8a74cffbe4bffe7a27fbf904af12bc6258c1531bf050eaac",
+                "max_age": 120
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "proof",
+        "input_bits": 256,
+        "accepted_by_reader": true,
+        "proposal": {
+          "status": "proposed",
+          "site": "jobs.rules",
+          "patch": [
+            {
+              "add": "proof",
+              "job": {
+                "schema": "ci/1",
+                "repository": "sample/server",
+                "name": "proof",
+                "when": {
+                  "kind": "integration-completed",
+                  "branch": "target.name",
+                  "commit": "target.result",
+                  "meaning": "received",
+                  "target": "docs/alpha+1"
+                },
+                "runtime": {
+                  "runner": "internal-executor",
+                  "python": "3.12",
+                  "git": true,
+                  "tool": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "history": {
+                  "full": true,
+                  "originals": true
+                },
+                "permissions": {
+                  "contents": "read"
+                },
+                "command": [
+                  "python3",
+                  "-P",
+                  "-B",
+                  "-S",
+                  "-m",
+                  "loreactor.ci",
+                  "--repository",
+                  "sample/server",
+                  "--commit",
+                  "{received}",
+                  "--name",
+                  "proof",
+                  "--base",
+                  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "--watch=design/notes 2",
+                  "--watch=guides"
+                ],
+                "report": "artifacts/report"
+              }
+            }
+          ],
+          "remove": [
+            {
+              "remove": "proof",
+              "expect": "592bd512805e7bf934a60df15cdac18eb532b8d262462060b66823ed73fedd62"
+            }
+          ],
+          "reader": {
+            "source": "internal-ledger",
+            "report": "artifacts/report",
+            "max_age": 120,
+            "schema": "observations/1",
+            "identity": [
+              "repository",
+              "project",
+              "commit",
+              "name",
+              "rule"
+            ],
+            "permissions": {
+              "status": "read"
+            }
+          },
+          "checks": {
+            "schema": "cross/1",
+            "repository": "sample/server",
+            "parent": "refs/heads/docs/alpha+1",
+            "checks": [
+              {
+                "name": "proof",
+                "rule": "a89f36513462b9180e57b740e19b49d17cfa57f376c287ee65e8d97cddcac631",
+                "max_age": 120
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "proof",
+        "existing": [
+          "left",
+          "right"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "proof",
+        "existing": [
+          "proof"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "proof",
+        "existing": [
+          "other"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "proof",
+        "existing": [
+          "x"
+        ],
+        "result": "conflict"
+      },
+      {
+        "name": "proof",
+        "unknown": "event",
+        "reported": [
+          "event"
+        ]
+      },
+      {
+        "name": "proof",
+        "unknown": "reader",
+        "reported": [
+          "reader"
+        ]
+      },
+      {
+        "name": "proof",
+        "unknown": "history",
+        "reported": [
+          "history"
+        ]
+      },
+      {
+        "name": "proof",
+        "unknown": "workflow",
+        "reported": [
+          "workflow"
+        ]
+      },
+      {
+        "name": "proof",
+        "unknown": "permissions",
+        "reported": [
+          "permissions"
+        ]
+      },
+      {
+        "name": "proof",
+        "unknown": "runtime",
+        "reported": [
+          "runtime"
+        ]
+      },
+      {
+        "name": "proof",
+        "combination": {
+          "status": "incomplete",
+          "missing": [
+            "base",
+            "event.commit",
+            "parent",
+            "reader.max_age",
+            "runtime.tool",
+            "watch"
+          ],
+          "patch": [],
+          "remove": []
+        }
+      }
+    ]
+  },
+  "adapters": {
+    "version": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+    "observations": [
+      {
+        "input": "pipeline",
+        "status_source": "missing",
+        "version": "25222e6839935a370a882c5c29412144832c6493",
+        "observed": "missing",
+        "actions": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "refresh the exact check or review the affected version",
+            "check": "documentation",
+            "expected": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+            "observed": [
+              "missing"
+            ],
+            "mismatch": false,
+            "areas": [
+              "web"
+            ],
+            "source_reason": "CHECK_MISSING",
+            "checked_commit": "25222e6839935a370a882c5c29412144832c6493",
+            "parent_tip": "dc94a547e7a49f78310a4ffa04274217e1cf76ce"
+          }
+        ]
+      },
+      {
+        "input": "pipeline",
+        "status_source": "full",
+        "version": "25222e6839935a370a882c5c29412144832c6493",
+        "observed": "mismatch",
+        "actions": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "refresh the exact check or review the affected version",
+            "check": "documentation",
+            "expected": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+            "observed": [
+              "mismatch"
+            ],
+            "mismatch": true,
+            "areas": [
+              "web"
+            ],
+            "source_reason": "CHECK_MISMATCH",
+            "checked_commit": "25222e6839935a370a882c5c29412144832c6493",
+            "parent_tip": "dc94a547e7a49f78310a4ffa04274217e1cf76ce"
+          }
+        ]
+      },
+      {
+        "input": "pipeline",
+        "status_source": "early",
+        "version": "25222e6839935a370a882c5c29412144832c6493",
+        "observed": "passed",
+        "actions": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": []
+      },
+      {
+        "input": "jobs.rules",
+        "status_source": "missing",
+        "version": "25222e6839935a370a882c5c29412144832c6493",
+        "observed": "missing",
+        "actions": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "refresh the exact check or review the affected version",
+            "check": "proof",
+            "expected": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+            "observed": [
+              "missing"
+            ],
+            "mismatch": false,
+            "areas": [
+              "web"
+            ],
+            "source_reason": "CHECK_MISSING",
+            "checked_commit": "25222e6839935a370a882c5c29412144832c6493",
+            "parent_tip": "dc94a547e7a49f78310a4ffa04274217e1cf76ce"
+          }
+        ]
+      },
+      {
+        "input": "jobs.rules",
+        "status_source": "full",
+        "version": "25222e6839935a370a882c5c29412144832c6493",
+        "observed": "mismatch",
+        "actions": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "CHECK_NOT_PASSED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "refresh the exact check or review the affected version",
+            "check": "proof",
+            "expected": "1e7d9cf102a96844f4ee85927f9617cb92b8a64d87e83a1d5ce40b3aba6294c7",
+            "observed": [
+              "mismatch"
+            ],
+            "mismatch": true,
+            "areas": [
+              "web"
+            ],
+            "source_reason": "CHECK_MISMATCH",
+            "checked_commit": "25222e6839935a370a882c5c29412144832c6493",
+            "parent_tip": "dc94a547e7a49f78310a4ffa04274217e1cf76ce"
+          }
+        ]
+      },
+      {
+        "input": "jobs.rules",
+        "status_source": "early",
+        "version": "25222e6839935a370a882c5c29412144832c6493",
+        "observed": "passed",
+        "actions": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": []
+      }
+    ],
+    "source": {
+      "early": "25222e6839935a370a882c5c29412144832c6493",
+      "notices": "bd53b5b8d48dbe05cdaf64af049b5feef8a2eb4b",
+      "decided": "59a7c28e5c9eb48a56c92dd5bbeb183b64419826",
+      "partial": "53b23aefa203cddce5ea28c60ab4a4423e5c2014",
+      "full": "dc94a547e7a49f78310a4ffa04274217e1cf76ce"
+    }
+  },
+  "independent": {
+    "task": "M4-10",
+    "criterion": "A02",
+    "revision": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+    "role": "delegated_agent",
+    "action": "technical_review",
+    "verdict": "accepted",
+    "user_acceptance": "pending_user",
+    "judgment": "受托技术复核通过。能从第三个独立项目描述区分不可接入与可审阅的入口，在隔离副本定位同一接收提交并复现失败。原项目仅排队，仍不得启用本检查。人工终验及是否增加接收后入口均由用户决定。",
+    "input": {
+      "project": "潮汐图册。内网调度器按 JSON 中作业级条件精确匹配。旧作业 palette 覆盖两条列车，buoys 覆盖夜检和直推。无全局入口过滤。Linux 离线节点，Git 2.53.0，Python 3.14.4，工具为受验提交的独立归档。",
+      "pre_registered": "先只读 M4-10 规格，自拟原配置、10 个事件和 6 张故障卡并登记 SHA-256。固定版到位后才阅读接入文档和运行工具。未读产品实现、前驱测试或执行任务 TDD。",
+      "original": {
+        "kind": "queue.trial",
+        "target": "refs/heads/chart/ice+02",
+        "candidate": "trial",
+        "meaning": "candidate",
+        "supported": false
+      },
+      "separate_control": "另设隔离对照 chart.landed，目标全引用按协议规范化为短名。可信回执 receipt.result 指向已落地完整提交。对照只展示拟议接入，未把临时版本当作落地版本，未修改原项目契约。",
+      "normalized_control": {
+        "schema": "ci-input/1",
+        "repository": "coast/tide-atlas",
+        "branch": "chart/ice+02",
+        "parent": "refs/remotes/dock/chart/ice+02",
+        "name": "chart-proof",
+        "event": {
+          "kind": "chart.landed",
+          "branch": "target",
+          "commit": "receipt.result",
+          "meaning": "received"
+        },
+        "runtime": {
+          "runner": "linux-offline",
+          "python": "3.14",
+          "git": true,
+          "tool": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1"
+        },
+        "history": {
+          "full": true,
+          "originals": true
+        },
+        "workflow": {
+          "site": "jobs.json",
+          "branches": [],
+          "jobs": {
+            "palette": {
+              "when": [
+                {
+                  "kind": "queue.trial",
+                  "target": "refs/heads/chart/ice+02"
+                },
+                {
+                  "kind": "queue.trial",
+                  "target": "refs/heads/chart/open"
+                }
+              ],
+              "runner": "win-map"
+            },
+            "buoys": {
+              "when": [
+                {
+                  "kind": "clock.nightly"
+                },
+                {
+                  "kind": "ref.push",
+                  "target": "refs/heads/chart/ice+02"
+                }
+              ],
+              "runner": "linux-offline"
+            }
+          }
+        },
+        "reader": {
+          "source": "tide-ledger",
+          "report": "artifacts/chart-proof.json",
+          "max_age": 180
+        },
+        "permissions": {
+          "contents": "read",
+          "status": "read"
+        },
+        "watch": [
+          "soundings",
+          "atlas"
+        ]
+      },
+      "commits": {
+        "B": "323cb705d3f3e09b9f91dd0104af65ac2ae50928",
+        "S": "e38d09b4db440a1d0fc40f25c020a4ffe5ab7e24",
+        "M1": "819a4be9d9832753fd19a5729c0443216def174c",
+        "M2": "5d8de188249fd75bf0137ba0bbe16e9c37b4ce9f",
+        "L1": "35641bc50b2c83b2f191e5e2241014a1b39060cf",
+        "L2": "0d87e88914f77eef4cc868d8a0f527f6925e5a51"
+      },
+      "roles": "B 为起点，S 为来源，M1、M2 为未接收的临时合并，L1 为另一个双亲接收提交，L2 撤回未登记资料。L1、L2 各自检查，不移动规则起点。"
+    },
+    "steps": [
+      "以固定版工具目录为 PYTHONPATH，向 python3 -P -B -S -m loreactor ci-guide 传脱敏描述，先查原候选，再查单独的接收对照和缺件输入。",
+      "只转写 patch 新作业，原作业逐项对照。从配置副本反向还原作业，再次生成。模拟原事件和接收事件，核对移除摘要、冲突与恢复。",
+      "以 project init 建立临时样本并提交项目标记。比对仓库、目标分支、回执和第一父链，替换命令中的 {received}。保留各次运行和退出码。工作区 HEAD 为 S，临时引用已移至 M2，接收引用已移至 L2。",
+      "先用 ci.valid、受信 ci.policy 及任务参数核实报告，再在无本地 SQLite 的全新工作区、HEAD 已为 L2 时按原参数重放 L1。对照完整输出和 Git 状态。",
+      "将生成的 checks 放在隔离副本 Git 公共目录，按不同基线和最新尝试原子更新 observations/1。执行 cross-check R07 --scope chart --action implement，单独核对 cross.checks 和其他限制。"
+    ],
+    "observations": {
+      "guide": {
+        "candidate": {
+          "status": "incomplete",
+          "missing": [
+            "event.meaning"
+          ],
+          "adds": []
+        },
+        "received": {
+          "status": "proposed",
+          "missing": [],
+          "adds": [
+            "chart-proof"
+          ]
+        },
+        "second": {
+          "status": "unchanged",
+          "missing": [],
+          "adds": []
+        },
+        "collision": {
+          "status": "conflict",
+          "missing": [],
+          "adds": []
+        },
+        "missing": {
+          "status": "incomplete",
+          "missing": [
+            "event.commit",
+            "permissions.status",
+            "reader.source"
+          ],
+          "adds": []
+        },
+        "history": {
+          "status": "incomplete",
+          "missing": [
+            "history.full",
+            "history.originals"
+          ],
+          "adds": []
+        }
+      },
+      "config": "对照只增加 chart-proof。检查端 contents=read，查询端 status=read，不持久化凭据。原 10 个事件仍仅执行各自旧作业。额外两条落地事件各命中一次，近似分支不命中，7 条缺件或错配记录在本地适配核对时不能放行。",
+      "preflight_scope": "分支规范化、回执、第一父链、状态归档对应及原有调度行为由自拟项目适配层离线核对，非 ci-guide 自动验证平台字段。",
+      "check_command": [
+        "python3",
+        "-P",
+        "-B",
+        "-S",
+        "-m",
+        "loreactor.ci",
+        "--repository",
+        "coast/tide-atlas",
+        "--commit",
+        "35641bc50b2c83b2f191e5e2241014a1b39060cf",
+        "--name",
+        "chart-proof",
+        "--watch=atlas",
+        "--watch=soundings"
+      ],
+      "rule": "a0914f5d6a155df740b5544814a289db27522c098628feb0a7debec29c20b28b",
+      "report_locator": "tide-ledger → accepted-81.1 → artifacts/chart-proof.json。重试为 accepted-81.2，平台及权限以隔离文件和样本模拟。",
+      "failure": {
+        "path": "atlas/ice.md",
+        "key": "b2377deadffb7ee43f679313a12cfb48dd13edb011a262104c8ef53ba52ee417",
+        "missing": [
+          "capture",
+          "analysis",
+          "review"
+        ],
+        "locations_in_report": [],
+        "location_method": "报告给出路径及两个片段 ID。用 legacy scan B --after L1 对应同一 key 与片段 ID，回查第 1 行标题、第 2 行正文。"
+      },
+      "ci": [
+        {
+          "run": "accepted-81.1",
+          "submitted": "L1",
+          "exit": 1,
+          "status": "failed",
+          "digest": "c695c1d797321b6b250b2a4d3d158b8943cf3fd834d6b3fb3a2fdb29116dc129",
+          "problems": [
+            "UNREVIEWED_MATERIAL"
+          ]
+        },
+        {
+          "run": "accepted-81.2",
+          "submitted": "L1",
+          "exit": 1,
+          "status": "failed",
+          "digest": "c695c1d797321b6b250b2a4d3d158b8943cf3fd834d6b3fb3a2fdb29116dc129",
+          "problems": [
+            "UNREVIEWED_MATERIAL"
+          ]
+        },
+        {
+          "run": "accepted-82.1",
+          "submitted": "L2",
+          "exit": 0,
+          "status": "passed",
+          "digest": "1af2f24dc7d56dc7c6946982412b496cddc50063f0b592defcbdee105242338d",
+          "problems": []
+        },
+        {
+          "run": "accepted-82.3",
+          "submitted": "L2",
+          "exit": 0,
+          "status": "passed",
+          "digest": "1af2f24dc7d56dc7c6946982412b496cddc50063f0b592defcbdee105242338d",
+          "problems": []
+        },
+        {
+          "run": "missing-commit",
+          "submitted": "L1",
+          "exit": 2,
+          "status": "unavailable",
+          "digest": "482ab7c57dd04f930b49a85a76ecb0490bdf2ca258e92a02f06f6c1f9b9b8834",
+          "problems": [
+            "REF_NOT_FOUND"
+          ]
+        }
+      ],
+      "reproduction": "两次 L1 标准输出逐字节相同，退出码均 1。L2 单独通过。所有五次运行的 Git 引用、索引摘要、跟踪文件及未跟踪清单不变。L1、L2 报告均通过 ci.valid，替换提交未改摘要的报告被拒绝。",
+      "cross": {
+        "wrong-version": {
+          "ref": "L1",
+          "status": "mismatch",
+          "reason": "CHECK_MISMATCH",
+          "run": null,
+          "action_exit": 1
+        },
+        "failed": {
+          "ref": "L1",
+          "status": "failed",
+          "reason": "CHECK_FAILED",
+          "run": "accepted-81.2",
+          "action_exit": 1
+        },
+        "passed": {
+          "ref": "L2",
+          "status": "passed",
+          "reason": "CHECK_PASSED",
+          "run": "accepted-82.1",
+          "action_exit": 1
+        },
+        "read-denied": {
+          "ref": "L2",
+          "status": "unavailable",
+          "reason": "CHECK_UNAVAILABLE",
+          "run": "accepted-82.1",
+          "action_exit": 1
+        },
+        "unavailable": {
+          "ref": "L2",
+          "status": "unavailable",
+          "reason": "CHECK_UNAVAILABLE",
+          "run": "accepted-82.2",
+          "action_exit": 1
+        },
+        "recovered": {
+          "ref": "L2",
+          "status": "passed",
+          "reason": "CHECK_PASSED",
+          "run": "accepted-82.3",
+          "action_exit": 1
+        }
+      },
+      "state": "旧树只见新版通过时错版，拿到本版失败时仍受限。新版拒读或新尝试缺报告后不保留旧绿灯。重新实跑 82.3 并读取匹配报告后 CHECK_PASSED。样本无 R07 有效值，NO_EFFECTIVE_VALUE 独立限制始终保留，未判业务动作获准。",
+      "undo": {
+        "expected": "674dd8ff2747f8db4d59d6a0d832491c8555253fdf01baff55848ba4f6df80c0",
+        "changed": "58a89ee046d72184166085256f8c606978e514621cadb95f55bbf7251bca613f",
+        "removed_changed": false,
+        "original_bytes_restored": true
+      },
+      "undo_method": "从拟议配置反解作业，与最初 job 深比较，按键排序的紧凑 JSON 的 SHA-256 与 remove.expect 一致。改动报告路径后不撤销。原样作业移除后 jobs.json 字节和触发矩阵均恢复。撤下状态读取或必需检查需单独评审。",
+      "portability": "接入只依赖确切接收事件、固定版本、完整对象和原件、只读运行、可信状态与同次报告。事件字段、配置语法、运行器和归档检索由项目映射。真实平台接入另验。"
+    },
+    "limits": [
+      "这是离线受托技术复核。未启用服务、推送、执行真实旧作业或实测平台权限及事件认证。预登记的 e01/e02 不能在合并前成为本检查，故障按落地对照核对。",
+      "首轮未初始化样本即使撤回未登记资料仍返回 PROJECT_NOT_INITIALIZED。原件另存，正式对照从初始化后重新造样，未用缺件结果证明通过。",
+      "文档可进一步明确 remove.expect 的摘要计算和报告缺行号时的 legacy scan 回查方式。"
+    ],
+    "originals": [
+      "BASELINE.sha256",
+      "input/",
+      "review/",
+      "evidence/guide/",
+      "evidence/proposal/",
+      "evidence/bindings.json",
+      "evidence/runs/",
+      "evidence/source-locations/",
+      "evidence/validation.json",
+      "evidence/status/",
+      "evidence/uninitialized/"
+    ]
+  },
+  "issues": [
+    {
+      "op": "M4-I19-observed",
+      "issue": "M4-I19",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-10",
+        "M4-11"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+      "severity": "improvement",
+      "breach": false,
+      "status": "deferred",
+      "reproduce": "独立项目原来只有 queue.trial 队列试跑，既没有落地的接收版本也没有接收事件。描述会列出 event.meaning 待补。",
+      "impact": "只有合并前预检的项目需先提供实际落地事件。手工归一化原作业时也需检查同名异键与重叠过滤条件，工具不能从不同平台脚本自动推断。",
+      "evidence": "docs/m4/evidence/M4-10.json",
+      "frequency": "once",
+      "cost": "low",
+      "next": "保留接收检查的证据边界。若将来有需要，另行描述队列预检结果和落地结果的对应关系，不能用临时提交放行。",
+      "refs": [
+        "M4-10-prepare"
+      ]
+    }
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:10:25+08:00",
+        "version": "83f27fa3b24ac266d4a6fcf72cde0e888cb6fa148319afd92f73e1a07ad20887",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:10:26+08:00",
+        "version": "83f27fa3b24ac266d4a6fcf72cde0e888cb6fa148319afd92f73e1a07ad20887",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T17:11:34+08:00",
+        "version": "2b21ee26c239e49b14704b7b6e60bd1a0a4dddba94303b54a33619a065989303",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T17:11:35+08:00",
+        "version": "2b21ee26c239e49b14704b7b6e60bd1a0a4dddba94303b54a33619a065989303",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T17:14:55+08:00",
+        "version": "bb3e0ea6f2a98e8342b8fcbffcbd76af9bd3d7159940d798e1dd2f62416e2783",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "20efa7428aed3052923aef972c38acddcd1aea0cc147daeb767edb7d1bb3a387",
+      "op": "M4-10-red-5e3abf0b13d1",
+      "preparation": "M4-10-prepare",
+      "phase": "red",
+      "revision": "5e3abf0b13d14f6897877e8438d5392a6803d90fbf796bdf36ffdeb822de5d25",
+      "at": "2026-12-27T17:11:25+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-10.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-10-red-5e3abf0b13d1-file",
+      "observed": "AssertionError: missing implementation: loreactor.ci_guide",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-10-red-5e3abf0b13d1",
+      "task": "M4-10"
+    },
+    "last-green": {
+      "expect": "c1e0e56183682e868651e9845a0f0d95e6b83b02198c320970fd6399ba646ed8",
+      "op": "M4-10-green-ddaebf52eb86",
+      "preparation": "M4-10-prepare",
+      "phase": "green",
+      "revision": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+      "at": "2026-12-27T17:14:46+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-10.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-10-green-ddaebf52eb86-file",
+      "observed": "Ran 4 tests in 0.611s  OK",
+      "status": "GREEN",
+      "previous": "M4-10-red-5e3abf0b13d1",
+      "red": "M4-10-red-5e3abf0b13d1",
+      "task": "M4-10"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "bebfa3b685fc059c812e7f158365f169e5ce3fc43398e2a0e87aea1911d31aab",
+      "at": "2026-12-27T17:10:27+08:00",
+      "inputs": {
+        "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+        "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e"
+      },
+      "op": "M4-10-prepare",
+      "commit": "4197688044cf331f9ef0be04187e60fd1070acf67a78416c29593ba079fc7a15"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
