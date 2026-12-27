@@ -1,0 +1,290 @@
+{
+  "previous": {
+    "reportDigest": "ae5dfb57a4ee072c1968c7ee8bc7d9c95e2e30e40c4c0d7eb788f1ff09073fc3",
+    "tested": "3e0508a637079bb307b4af8583cf2aa89a6a8688a9ae033a6f441ad2077f2ff8",
+    "inputs": {
+      "M2-04": "0f3e2a496f78ba815f36c605c3cb51f05c2a619e9156ff912a7b5d398c4871f6",
+      "M2-05": "34ff1af5b5f8df3e25924cfb86916c28e5c8f820d830732622b6ec53c7662ae6"
+    }
+  },
+  "issue": "M2-I02",
+  "observation": "a09cb82 纯展示和历史引用因同名在 possible 中重复出现。",
+  "impact": "复测 120 条无关资料以及一条真实测试，扩展量仍是 2、2、3。显式展示与历史角色不重入，混合依赖穿透到测试。",
+  "trial": [
+    {
+      "expected": [
+        "work"
+      ],
+      "added": [],
+      "missing": [],
+      "page": {
+        "version": "1481052ced5b365fbee4453dc887bb5dafd857f1ad595c3c3b1e523dca98e878",
+        "before": "old",
+        "after": "now",
+        "scope": "web",
+        "review": [
+          {
+            "ref": "work",
+            "id": "R04",
+            "kind": "task",
+            "scope": "web",
+            "path": [
+              "old",
+              "work"
+            ],
+            "reasons": [
+              {
+                "via": "old",
+                "relation": "depends",
+                "scope": "web"
+              }
+            ],
+            "state": "review"
+          }
+        ],
+        "relocate": [],
+        "redraw": [
+          {
+            "ref": "view",
+            "id": "R04",
+            "kind": "render",
+            "scope": "web",
+            "path": [
+              "old",
+              "view"
+            ],
+            "reasons": [
+              {
+                "via": "old",
+                "relation": "display",
+                "scope": "web"
+              }
+            ]
+          }
+        ],
+        "possible": [],
+        "gaps": [],
+        "visited": 2,
+        "stops": [
+          {
+            "via": "old",
+            "relation": "historical",
+            "scope": "web",
+            "ref": "archive",
+            "reason": "historical"
+          },
+          {
+            "via": "old",
+            "relation": "supersedes",
+            "scope": "web",
+            "ref": "now",
+            "reason": "historical"
+          },
+          {
+            "via": "old",
+            "relation": "display",
+            "scope": "web",
+            "ref": "view",
+            "reason": "display"
+          }
+        ],
+        "equivalent": null,
+        "certain": false,
+        "inspected": 5,
+        "fields": [
+          "rules"
+        ]
+      }
+    },
+    {
+      "expected": [
+        "work"
+      ],
+      "added": [],
+      "missing": [],
+      "page": {
+        "version": "fd64b27e7626db2e499987d94b5302e1d9f766b93e0f80e68072e08008fecf5d",
+        "before": "old",
+        "after": "now",
+        "scope": "web",
+        "review": [
+          {
+            "ref": "work",
+            "id": "R04",
+            "kind": "task",
+            "scope": "web",
+            "path": [
+              "old",
+              "work"
+            ],
+            "reasons": [
+              {
+                "via": "old",
+                "relation": "depends",
+                "scope": "web"
+              }
+            ],
+            "state": "review"
+          }
+        ],
+        "relocate": [],
+        "redraw": [
+          {
+            "ref": "view",
+            "id": "R04",
+            "kind": "render",
+            "scope": "web",
+            "path": [
+              "old",
+              "view"
+            ],
+            "reasons": [
+              {
+                "via": "old",
+                "relation": "display",
+                "scope": "web"
+              }
+            ]
+          }
+        ],
+        "possible": [],
+        "gaps": [],
+        "visited": 2,
+        "stops": [
+          {
+            "via": "old",
+            "relation": "historical",
+            "scope": "web",
+            "ref": "archive",
+            "reason": "historical"
+          },
+          {
+            "via": "old",
+            "relation": "supersedes",
+            "scope": "web",
+            "ref": "now",
+            "reason": "historical"
+          },
+          {
+            "via": "old",
+            "relation": "display",
+            "scope": "web",
+            "ref": "view",
+            "reason": "display"
+          }
+        ],
+        "equivalent": null,
+        "certain": false,
+        "inspected": 125,
+        "fields": [
+          "rules"
+        ]
+      }
+    },
+    {
+      "expected": [
+        "test",
+        "work"
+      ],
+      "added": [],
+      "missing": [],
+      "page": {
+        "version": "b096d34cae98c616a0144ba7ae7a8b47f589375411670af22257c9810b6b26de",
+        "before": "old",
+        "after": "now",
+        "scope": "web",
+        "review": [
+          {
+            "ref": "work",
+            "id": "R04",
+            "kind": "task",
+            "scope": "web",
+            "path": [
+              "old",
+              "work"
+            ],
+            "reasons": [
+              {
+                "via": "old",
+                "relation": "depends",
+                "scope": "web"
+              }
+            ],
+            "state": "review"
+          },
+          {
+            "ref": "test",
+            "id": "R04",
+            "kind": "test",
+            "scope": "web",
+            "path": [
+              "old",
+              "work",
+              "test"
+            ],
+            "reasons": [
+              {
+                "via": "work",
+                "relation": "refs",
+                "scope": "web"
+              }
+            ],
+            "state": "review"
+          }
+        ],
+        "relocate": [],
+        "redraw": [
+          {
+            "ref": "view",
+            "id": "R04",
+            "kind": "render",
+            "scope": "web",
+            "path": [
+              "old",
+              "view"
+            ],
+            "reasons": [
+              {
+                "via": "old",
+                "relation": "display",
+                "scope": "web"
+              }
+            ]
+          }
+        ],
+        "possible": [],
+        "gaps": [],
+        "visited": 3,
+        "stops": [
+          {
+            "via": "old",
+            "relation": "historical",
+            "scope": "web",
+            "ref": "archive",
+            "reason": "historical"
+          },
+          {
+            "via": "old",
+            "relation": "supersedes",
+            "scope": "web",
+            "ref": "now",
+            "reason": "historical"
+          },
+          {
+            "via": "old",
+            "relation": "display",
+            "scope": "web",
+            "ref": "view",
+            "reason": "display"
+          }
+        ],
+        "equivalent": null,
+        "certain": false,
+        "inspected": 126,
+        "fields": [
+          "rules"
+        ]
+      }
+    }
+  ]
+}

@@ -2,10 +2,10 @@
   "task": "M2-06",
   "spec": "dcc260bddb6bdac60a72f92cb17de4a6f188ec36baab9dff568693582d3e4df3",
   "inputs": {
-    "M2-04": "0f3e2a496f78ba815f36c605c3cb51f05c2a619e9156ff912a7b5d398c4871f6",
-    "M2-05": "34ff1af5b5f8df3e25924cfb86916c28e5c8f820d830732622b6ec53c7662ae6"
+    "M2-04": "fdb81b59f97397cf095d0e2d8f5334d8c3b9cf8d94e04c81cd152c6555a26de4",
+    "M2-05": "7f3f51ad54ff549d1719fc40fbb699bf35bbfedac453ff2d39f8e571bc782972"
   },
-  "revision": "3e0508a637079bb307b4af8583cf2aa89a6a8688a9ae033a6f441ad2077f2ff8",
+  "revision": "311ead433964436ad2e18ce9425dc66b11b3fb9dc36925ad43691da8f283991d",
   "command": "python3 -B -S docs/m2/tdd/M2-06.py",
   "tdd": {
     "T01": {
@@ -22,13 +22,13 @@
     },
     "T04": {
       "status": "green",
-      "evidence": "test_T04_diamond — 菱形两条原因同存，循环有限停止，展示下游不重做。"
+      "evidence": "test_T04_diamond, test_T04_named_sections_must_not_resurrect_stopped_paths — 菱形两条原因同存，循环有限停止，展示下游不重做。显式停止不再因同名重入；兼有业务依赖时保留向下传播。范围排序稳定。"
     }
   },
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "人工预期 work → work → work、test。索引扫描 4、124、125 条，局部扩展 2、2、3 对。增加 120 条不相关资料无影响，新增规则测试恰好使清单增加一项。三轮误报漏报均为零。"
+      "evidence": "人工预期 work → work → work、test。索引扫描 4、124、125 条，局部扩展 2、2、3 对。增加 120 条不相关资料无影响，新增规则测试恰好使清单增加一项。三轮误报漏报均为零。 本次复验：复测 120 条无关资料以及一条真实测试，扩展量仍是 2、2、3。显式展示与历史角色不重入，混合依赖穿透到测试。"
     }
   },
   "verdict": "accepted",
@@ -46,47 +46,53 @@
   "red": {
     "task": "M2-06",
     "phase": "red",
-    "revision": "60e7880728a91bc90dfc446d03f519c19824773dcd2c6cb6feda5aaff3a92f52",
-    "at": "2026-12-27T13:43:38+08:00",
+    "revision": "a09cb82ae23e47b9acdbd218499e0c546aa3aa2ace59c900db9868bc3d6e6b11",
+    "at": "2026-12-27T13:58:37+08:00",
     "command": "python3 -B -S docs/m2/tdd/M2-06.py",
-    "test_file": "73101d5d62443caeafee820a13fa0c88dc6cb7c362e0a624040338b82c719eff",
+    "test_file": "2b2e0f2ad958e5d914aedf3c8ee981ad8a7f5555fc4e9cb6b44f4f4eff98c78a",
     "exit": 1,
     "results": {
       "T01": [
         [
           "test_T01_relocated",
-          "FAIL"
+          "ok"
         ]
       ],
       "T02": [
         [
           "test_T02_deep_evidence",
-          "FAIL"
+          "ok"
         ]
       ],
       "T03": [
         [
           "test_T03_unrecorded_shared_dependency",
-          "FAIL"
+          "ok"
         ]
       ],
       "T04": [
         [
           "test_T04_diamond",
+          "ok"
+        ],
+        [
+          "test_T04_named_sections_must_not_resurrect_stopped_paths",
           "FAIL"
         ]
       ]
     },
-    "observed": "传播模块缺失，等价、穿透、共享、环四项均失败。"
+    "observed": "a09cb82 纯展示和历史引用因同名在 possible 中重复出现。"
   },
-  "prepared_at": "2026-12-27T13:42:24+08:00",
-  "tested_at": "2026-12-27T13:44:29+08:00",
-  "test_file": "73101d5d62443caeafee820a13fa0c88dc6cb7c362e0a624040338b82c719eff",
+  "prepared_at": "2026-12-27T13:58:19+08:00",
+  "tested_at": "2026-12-27T13:59:12+08:00",
+  "test_file": "2b2e0f2ad958e5d914aedf3c8ee981ad8a7f5555fc4e9cb6b44f4f4eff98c78a",
   "final": "pending_user",
   "issues": [
-    "M2-I01"
+    "M2-I01",
+    "M2-I02"
   ],
   "evidence_files": [
-    "docs/m2/evidence/M2-06.json"
+    "docs/m2/evidence/M2-06.json",
+    "docs/m2/evidence/M2-06-review.json"
   ]
 }
