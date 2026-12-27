@@ -13,3 +13,10 @@
 - `lookup --id R04` 精确找编号。`lookup --text 滚动更新` 按连续文字查标题、别名、规则、条件和片段，忽略大小写。`--tag` 可多次传入，所有过滤条件取交集。
 - `lookup --source docs/requirements.md --line 99` 按原位置查用途。也可用 `--fragment` 指定片段。返回 matched 命中字段、scope、status、sources 和可追踪的 ref。资料已登记却未关联时返回 unlinked，无匹配返回 no_match。
 - current 是当前可查候选，包括待核关联。history 是复刻过程或已退出的版本。多义保留全部，不能据排序选用。`--limit 10` 后原样重复条件并加 `--cursor <next>`，直到 next 为空。版本或条件变动返回 STALE_CURSOR。
+
+## 当前依据
+
+`effective R04 --scope web` 按稳定需求 id 和目标 target 分组。scope 可记录单个端或端列表。project 或 * 表示通用，查询默认展开各已知范围。修订采用 kind=revision，确认状态 confirmed，supersedes 只列该目标同范围的直接旧 ref。未涵盖的范围继续使用原值。废弃用 retired 的后继。M1 原件只从核准投影进入，候选片段单列。
+
+- effective 每条保留 area、ref、来源、规则、共享约束、例外和 criteria 条件标识。pending 与 inactive 供复查。冲突时 disputes 返回双方，last 为可确定的最近共同依据，仅供核对。缺版、成环和空值均不能默认通过。
+- kind=outcome 只计入 claims 声明。kind=evidence 需要相同 id、revision 引用和适用范围，criterion 指向条件，有 verified 状态和 proof 引用才列入该项 evidence。missing 列出无证据条件。查询不签发验收。

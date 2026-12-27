@@ -1,5 +1,6 @@
 """One version boundary shared by the read-only query commands."""
 from .lookup import lookup
+from .effective import effective
 from .query_snapshot import snapshot, describe
 
 
@@ -29,3 +30,7 @@ def install(commands):
     find.add_argument("--tag", action="append", default=[])
     find.add_argument("--line", type=int)
     find.add_argument("--limit", type=int, default=30)
+    current = option(actions, "effective", "resolve confirmed rules and proof gaps",
+                     lambda data, a: effective(data, a.id, a.scope))
+    current.add_argument("id")
+    current.add_argument("--scope", default="*")
