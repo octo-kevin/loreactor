@@ -1,0 +1,161 @@
+{
+  "task": "M5-07",
+  "spec": "649114326071599e66a63ece800b661e7c1a3364a7b617d9dde040cfcf0682e1",
+  "inputs": {
+    "M5-03": "8ebab045be2cd7d7b27f533325738972503b8cdacf6b2afe7cda865c026a13d8",
+    "M5-05": "c9cf270b43c224d5166ce4c3fc047c921bb0f25cba6556ce11b2798298ed1a51",
+    "M5-06": "74d524b83bdd7ecf1b73ce56af61d24615ffcaad53c01cb06c40515bb1e79541"
+  },
+  "revision": "fa11b6e7e76ebd2f950eab96eda31f7c4e4fd3c0bf33f26d1a9ae3c2a72aae42",
+  "command": "python3 -B -S docs/m5/tdd/M5-07.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule — 逐个撤去或换掉复核对照、阶段、方法及摘要，检查空白、普通异常、无关错误和漏检不能作为行为证据。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_legacy_records_need_exact_review_command_and_outputs — 对照 M4 技术意见、问题复核、两轮命令和原件。M5 额外对照已提交的当前检查及记录，不能把代理复核改写为人工。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_legacy_transfer_commands_and_material_must_be_usable, test_T03_separate_current_assertions_from_historical_protocols — 移交验证完整示例、指南、命令和问题归属。按规格枚举全部测试，保留历史入口和当前前提。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "七项当前错误和六项原审计漏检均先通过基准，再击中预期业务断言。附日志摘要、独立输入和单项重放命令。M4-13.2 按新增的双范围核对调整替换位置。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "交付回归 7248bd5d4254 的 65 份当前脚本（395 方法）与 4 份历史脚本（27 方法）全部通过。M4 原归档 13 任务、30 问题无缺项。其后只加强离线核对和独立反例，在受验提交复测 8 个核对方法、6 份已交付报告、13 组错误和本任务。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "交付核对已区分红灯、绿灯、独立反例、技术复核和最终验收。历史原件与当前适配可分别重放。",
+    "outputs": {
+      "verified_delivery": "见 docs/m5/verification.md。python3 -B -S -m tools.verification --task M5-07 只读复核。交付回归另用 tools/tdd.py，七个定向错误与六个历史反例分别用 python3 -B -S -m tools.probe_tdd 和同命令的 --handoff。"
+    },
+    "limits": [
+      "人工挑选的 13 个对照不能代表全部变异。M4-13.2 保留错误意图，按当前实现调整注入位置。",
+      "原始接管资料和实机日志仅在本地保存。报告、记录和摘要可交叉核对，不能替代独立阅读原始语义。"
+    ]
+  },
+  "red": {
+    "task": "M5-07",
+    "phase": "red",
+    "revision": "35212eb9ec621967d77e52bdbf2ec88f924f45334f0b1aeffd60e1ce8c38a5dc",
+    "at": "2026-12-27T23:56:29+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-07.py",
+    "test_file": "5db12a04827fdaa7b33a9f0b98248af97e7985fb60bd4eed12944feebed71536",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_separate_current_assertions_from_historical_protocols",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "初次运行有 20 处断言失败，含证据或对照损坏仍被放行、移交记录不全和缺少分版运行入口。补测记录保留虚构方法、改写输出和漏掉历史对照时的错误放行。"
+  },
+  "prepared_at": "2026-12-27T23:54:39+08:00",
+  "tested_at": "2026-12-28T00:24:06+08:00",
+  "test_file": "5db12a04827fdaa7b33a9f0b98248af97e7985fb60bd4eed12944feebed71536",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:54:34+08:00",
+  "preparation": "M5-07-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-07.json",
+    "sha256": "ec92b0a04fa0baef914c815817fe6a3b6f2b68009b443077e06b1b200084873b"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-07.json"
+  ],
+  "mandate": "45a9684239f64c16863b13b96f1c7dcd0fa82f57fe1a78eb450dc9e47c558fd8",
+  "review": "c40cca11bf0fdba6c901663dd94542be6cb801897a6d0408f2835a19c8cd8cc8"
+}

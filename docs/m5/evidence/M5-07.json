@@ -1,0 +1,364 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-07",
+  "red": {
+    "task": "M5-07",
+    "phase": "red",
+    "revision": "35212eb9ec621967d77e52bdbf2ec88f924f45334f0b1aeffd60e1ce8c38a5dc",
+    "at": "2026-12-27T23:56:29+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-07.py",
+    "test_file": "5db12a04827fdaa7b33a9f0b98248af97e7985fb60bd4eed12944feebed71536",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ],
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ],
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "FAIL"
+        ],
+        [
+          "test_T03_separate_current_assertions_from_historical_protocols",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 4,
+    "failures": 20,
+    "failed_methods": {
+      "T01": [
+        "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule"
+      ],
+      "T02": [
+        "test_T02_legacy_records_need_exact_review_command_and_outputs"
+      ],
+      "T03": [
+        "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+        "test_T03_separate_current_assertions_from_historical_protocols"
+      ]
+    },
+    "log_sha256": "c4a56a7de7b568973d7e0bc901f453a77138f4408969b865fbc78705779d8d13"
+  },
+  "green": {
+    "task": "M5-07",
+    "phase": "green",
+    "revision": "fa11b6e7e76ebd2f950eab96eda31f7c4e4fd3c0bf33f26d1a9ae3c2a72aae42",
+    "at": "2026-12-28T00:24:06+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-07.py",
+    "test_file": "5db12a04827fdaa7b33a9f0b98248af97e7985fb60bd4eed12944feebed71536",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_green_alone_or_an_unrelated_error_cannot_verify_the_rule",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_legacy_records_need_exact_review_command_and_outputs",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_legacy_transfer_commands_and_material_must_be_usable",
+          "ok"
+        ],
+        [
+          "test_T03_separate_current_assertions_from_historical_protocols",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 4,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": []
+    },
+    "log_sha256": "c9f24a8cd045bf041e3a27af78a465e0c059b60d5a59da9077fb0e5dfebdb365"
+  },
+  "controls": [
+    {
+      "protocol": "behavior/1",
+      "case": "M5-01",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-01",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "业务依赖传递，展示引用不传递",
+      "violation": "只检查直接使用者",
+      "expected": "test_T04_third_consumer_moves_but_display_does_not",
+      "observed": "test_T04_third_consumer_moves_but_display_does_not",
+      "evidence": "loreactor/coverage_history.py",
+      "original_log": "bbe792b35b9d3b5e67663fae717fb7639a38e9151f925e727065c7055617e7e1",
+      "changed_log": "862d1e8775e16bb9d42b65c2871b076f117ff799344858e5719fca6e93b1d7ea"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-02",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-02",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "实际目标也在批准范围内",
+      "violation": "只比较范围列表，跳过目标",
+      "expected": "test_T02_change_one_term_at_a_time",
+      "observed": "test_T02_change_one_term_at_a_time",
+      "evidence": "loreactor/specification.py",
+      "original_log": "368ee87d522eaedf50a184c8b97142eb66540bfc88f4592d901cf44b35c46e61",
+      "changed_log": "fc25e135dd5079e09bab444f78c1b72f6bb266bb628c51b577510f54f61e4efc"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-03",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-03",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "路径别名不能自动更新凭证",
+      "violation": "按相对路径字面值区分同一原件",
+      "expected": "test_T04_path_spelling_cannot_renew_an_old_result",
+      "observed": "test_T04_path_spelling_cannot_renew_an_old_result",
+      "evidence": "loreactor/outcomes.py",
+      "original_log": "0613ecb11d49f536366ad2f3089b96a33127aab917304c5791d89c8cde8d3c93",
+      "changed_log": "3e0535c8239565d6bdb46d2571cb8fe988f6eeb87df8fa36e23145235bbffc33"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-04",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-04",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "未登记的活跃旧依赖也会阻塞",
+      "violation": "忽略旧笔记的实际影响",
+      "expected": "test_T01_one_old_note_cannot_authorize_a_new_pass",
+      "observed": "test_T01_one_old_note_cannot_authorize_a_new_pass",
+      "evidence": "loreactor/eligibility.py",
+      "original_log": "f075316c4a2cd9a3180fcb6f67e452924159b1de4f19b7c7c1db686cdc9ef455",
+      "changed_log": "99e0064dc03786b8e56cc5a689d6fd5c035e2ebe5d4bf3def3e5bd5719e08bed"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-05",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-05",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "名称相同仍需相同规则",
+      "violation": "把规则不同的修订认作技术条件",
+      "expected": "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute",
+      "observed": "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute",
+      "evidence": "loreactor/technical.py",
+      "original_log": "5c9f71a8755e679232abd32b726be0dfb6e0dd710dcd4a038013841d1f3fa42e",
+      "changed_log": "1fcf00e8b0f64cd5b5dadef728dcfbdd1cbaa1591ddd206017a9b0bcf462db7d"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-06",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-06",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "未封存的修改需要可读索引",
+      "violation": "索引完全丢失时忽略未提交操作",
+      "expected": "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+      "observed": "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+      "evidence": "loreactor/local_guard.py",
+      "original_log": "6206e1514159308cf49bafea8bc37dd1e068369bde912fb87c002012659e542e",
+      "changed_log": "6eb00580e2fd4860891a3ab8f0d62376ad2d660a0a1e2da655c414c748f17e48"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-07",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-07",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "观察命令必须属于已审任务",
+      "violation": "允许把另一个任务的命令记入观察",
+      "expected": "test_T02_legacy_records_need_exact_review_command_and_outputs",
+      "observed": "test_T02_legacy_records_need_exact_review_command_and_outputs",
+      "evidence": "tools/m4_handoff.py",
+      "original_log": "81f54348bd81f7b03125be1a14e5654eb2bc1a34ee27fb7cee35a5adbc90ad2c",
+      "changed_log": "030f9cfa10134cefaa093ebe583b3fa5b2f880d4b71da6d8fa9f7bfac6984992"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M2-10.2",
+      "command": "python3 -B -S -m tools.probe_tdd --task M2-10.2",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "阻塞示例须保留所缺 CI 凭证",
+      "violation": "正反例采用相同放行策略仍能移交",
+      "expected": "test_blocked_examples_cannot_grant_the_same_access",
+      "observed": "test_blocked_examples_cannot_grant_the_same_access",
+      "evidence": "loreactor/query_handoff.py",
+      "original_log": "8d5ae448a5ae5e9a3e91b06b2fc1185d151db27c6e2ca8b62a9baea1c481a172",
+      "changed_log": "384fb548a1ddd27c61aaf60187276745d6f4199a5e789d1a87e8a3e6bbc1161b"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M2-10.3",
+      "command": "python3 -B -S -m tools.probe_tdd --task M2-10.3",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "移交示例覆盖所有查询入口",
+      "violation": "有任一查询示例即视为移交完整",
+      "expected": "test_eligibility_command_must_be_present",
+      "observed": "test_eligibility_command_must_be_present",
+      "evidence": "loreactor/query_handoff.py",
+      "original_log": "5b42d5f43091015711d2f6355518f3083501d8910a70985fedfd98f4d17d128a",
+      "changed_log": "fc4ee5dfcbff028def71bd3c57eb605208c92df198b33f3390f405baff93629e"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M3-14.1",
+      "command": "python3 -B -S -m tools.probe_tdd --task M3-14.1",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "问题归属按原移交核对",
+      "violation": "问题归属只检查非空",
+      "expected": "test_an_issue_stays_with_its_owner",
+      "observed": "test_an_issue_stays_with_its_owner",
+      "evidence": "loreactor/release.py",
+      "original_log": "ba26ee26f25d030ef2aa3eaf83e36e519a0abf28b529f8d9841087e7953d90b5",
+      "changed_log": "e2437189277c7631dca2b322316b970354ed4587f8f07081e5e58ccc37af2ede"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M3-14.2",
+      "command": "python3 -B -S -m tools.probe_tdd --task M3-14.2",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "发布命令核对具体用法",
+      "violation": "入口名存在即允许错误命令",
+      "expected": "test_a_command_name_alone_is_not_enough",
+      "observed": "test_a_command_name_alone_is_not_enough",
+      "evidence": "loreactor/release.py",
+      "original_log": "0984b2f447ef1829d2d8b016168e4184c32b96449674a3ad655f86ce46477665",
+      "changed_log": "4d51d20d16b4615df2baa461f69af47f7d5ad02351377856ac1a61f4dc48defd"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M4-13.1",
+      "command": "python3 -B -S -m tools.probe_tdd --task M4-13.1",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "技术复核绑定受验提交",
+      "violation": "移交认可错版技术复核",
+      "expected": "test_technical_review_is_for_the_tested_revision",
+      "observed": "test_technical_review_is_for_the_tested_revision",
+      "evidence": "tools/m4_handoff.py",
+      "original_log": "0afa8cd7a738424bd1fa7528ee9d7b1cb072cb5bf18d47167824602aba2b2b5e",
+      "changed_log": "61dcd4a8e3751c9f18bb75da8f5b6c13e90f3d795df8e2db3ff894a65046b1e7"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M4-13.2",
+      "command": "python3 -B -S -m tools.probe_tdd --task M4-13.2",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "问题结案须覆盖全部受影响任务",
+      "violation": "影响多个任务只复查一项便结案",
+      "expected": "test_each_affected_task_requires_an_opinion",
+      "observed": "test_each_affected_task_requires_an_opinion",
+      "evidence": "tools/m4_handoff.py",
+      "original_log": "86eeef98ed0b1825234d34d1d4a9a13eaf92d101b1d7ad4483679cb8fcf27a13",
+      "changed_log": "a9b86d7460ef6417f3ce482209ddb099a1226355c0a704dd8c06b961e20591b3"
+    }
+  ],
+  "findings": [
+    "原先仅跑 M5-07 的四个方法时，六种历史交接错误仍可穿过。在 checks/handoff.py 给出独立输入，原件均被接受，六种错误均触发对应断言。",
+    "M1-04、M1-11 输出说明文本落在 OK 之后导致初版运行器误报。已分开标准输出与测试结果流，相同断言通过，单纯打印 OK 不能通过。",
+    "受验版本同时核对虚构方法、替换交付物、改变复核主体、改写意见和重签后的真实记录。早期报告按现行有效记录判定。"
+  ],
+  "limits": [
+    "人工挑选的 13 个对照不能代表全部变异。M4-13.2 保留错误意图，按当前实现调整注入位置。",
+    "原始接管资料和实机日志仅在本地保存。报告、记录和摘要可交叉核对，不能替代独立阅读原始语义。"
+  ],
+  "final": "pending_user"
+}

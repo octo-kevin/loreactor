@@ -1,0 +1,22 @@
+{
+  "task": "M5-07",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "fa11b6e7e76ebd2f950eab96eda31f7c4e4fd3c0bf33f26d1a9ae3c2a72aae42",
+  "inputs": {
+    "M5-03": "8ebab045be2cd7d7b27f533325738972503b8cdacf6b2afe7cda865c026a13d8",
+    "M5-05": "c9cf270b43c224d5166ce4c3fc047c921bb0f25cba6556ce11b2798298ed1a51",
+    "M5-06": "74d524b83bdd7ecf1b73ce56af61d24615ffcaad53c01cb06c40515bb1e79541"
+  },
+  "spec": "649114326071599e66a63ece800b661e7c1a3364a7b617d9dde040cfcf0682e1",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-28T00:24:21+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "七项当前错误和六项原审计漏检均先通过基准，再击中预期业务断言。附日志摘要、独立输入和单项重放命令。M4-13.2 按新增的双范围核对调整替换位置。",
+    "A02": "交付回归 7248bd5d4254 的 65 份当前脚本（395 方法）与 4 份历史脚本（27 方法）全部通过。M4 原归档 13 任务、30 问题无缺项。其后只加强离线核对和独立反例，在受验提交复测 8 个核对方法、6 份已交付报告、13 组错误和本任务。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-07.json"
+  ]
+}
