@@ -1,0 +1,88 @@
+{
+  "task": "M3-02",
+  "spec": "a01ac5584ad667422f26954c2d888a496a6e3a568d8c82de19c65c8e94fadf86",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b"
+  },
+  "revision": "7aa95aa89f9e55c3d0061071a68ddf5772a0b5fd5aea4ce5e974dcf0f50d41f7",
+  "command": "python3 -B -S docs/m3/tdd/M3-02.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_unread — 未读附件与链接重启仍可查，后续版本独立解析。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_many_uses — 同源项目共用原件，各自保留位置及用途。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_reference_only — 论文与交互样例为条件性参考，实测另列，不影响已采纳内容。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_privacy_and_deduplication — 同文多源去重，未执行材料命令，受限原文没有进入 JSONL。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立 Git 仓保存 7 项用途、5 份原件，补充 4 条解析与 1 次针对原文的 git show 实测。Git-only 新克隆逐条核对用途、原话、知识、版本和片段，与初始 R07 有效值完全一致。Skill 格式已检。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "能阶段性保存资料，并在新会话接续片段级解析。",
+    "outputs": {
+      "materials": "skills/loreactor-collect/SKILL.md、docs/m3/work.md。work collect/learn/materials/get 或 loreactor.materials 同名函数。用 use 操作、original、version 和 fragment 还原来源，prior 表示补录。"
+    },
+    "limits": [
+      "附件与项目链接使用离线样本，未联网。私有输入只登记受控引用，链接的敏感参数须移除或另存受控引用。"
+    ]
+  },
+  "red": {
+    "task": "M3-02",
+    "phase": "red",
+    "revision": "8a30a0a367b11d628cf00160edeb1481b7cf2da4124bc812908965abe40b3bf6",
+    "at": "2026-12-27T14:19:35+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-02.py",
+    "test_file": "8c197f347ab17d37f43c741e030f8a175323754d30c95dc447d01ae6448346df",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_unread",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_many_uses",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_reference_only",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_privacy_and_deduplication",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "8a30a0a 缺用途、原件和解析接续接口。"
+  },
+  "prepared_at": "2026-12-27T14:18:53+08:00",
+  "tested_at": "2026-12-27T14:21:22+08:00",
+  "test_file": "8c197f347ab17d37f43c741e030f8a175323754d30c95dc447d01ae6448346df",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m3/evidence/M3-02.json"
+  ]
+}

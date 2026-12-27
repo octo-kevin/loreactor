@@ -1,0 +1,403 @@
+{
+  "source": {
+    "path": "doc.md",
+    "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a",
+    "commit": "9fc766ad267a70ba0fd50d898a38d3d9f82bfd60",
+    "start": 1,
+    "end": 1
+  },
+  "committed": "531b99c337a3417f0ad7eaf45704ed91a0113c71",
+  "initial": [
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": "分支预览调研",
+      "fragments": [
+        {
+          "content": "fba9c1d35165f73715bf2704e7b9799f2a4448ed15a10bfb8510f36b84a97edf",
+          "context": [],
+          "end": 1,
+          "id": "36912ea20185cc7d19f93c2ffbc339930d80bf2869cec1d17fb53464c26dc4e7",
+          "kind": "whole",
+          "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "start": 1
+        }
+      ],
+      "gap": null,
+      "origin": "chat",
+      "original": "original-caa05948d0992c04b8c4cd0e873de6e6207ffebd7d3db302f72f29a808bb947a",
+      "path": "message/3",
+      "prior": null,
+      "purpose": "核对转发内容",
+      "requirements": [
+        "R07"
+      ],
+      "status": "captured",
+      "version": "6b205dcf99a87f2056658e2c52948d5ec69684fc9c91b8eb471ae68eb5fa3a1d",
+      "op": "forwarded",
+      "sources": [
+        {
+          "path": "message/3",
+          "version": "6b205dcf99a87f2056658e2c52948d5ec69684fc9c91b8eb471ae68eb5fa3a1d"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": null,
+      "fragments": [],
+      "gap": "restricted",
+      "origin": "chat",
+      "original": "original-662d91aae636eb6ea44875378be1c58b0b139a52985dddea83580a9a17e4d1bf",
+      "path": "vault:opaque",
+      "prior": null,
+      "purpose": "restricted",
+      "requirements": [
+        "R07"
+      ],
+      "status": "unread",
+      "version": null,
+      "op": "private",
+      "sources": [
+        {
+          "path": "vault:opaque",
+          "version": null
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": "分支预览调研",
+      "fragments": [
+        {
+          "content": "1563a12b421d7d5ea5e0d326eeb0a4ce45f914b8ddc6c826169e47322ec54925",
+          "context": [],
+          "end": 1,
+          "id": "4e8fb7471517353126895a008e248894b367a9dbec1d21d0d7afde721fe7a467",
+          "kind": "whole",
+          "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "start": 1
+        }
+      ],
+      "gap": null,
+      "origin": "chat",
+      "original": "original-012e9a5ab0e4c13008093dfb85e6665a8deca0784cf83c4a89a6c15f46e8782d",
+      "path": "message/4",
+      "prior": null,
+      "purpose": "保留用户原话",
+      "requirements": [
+        "R07"
+      ],
+      "status": "captured",
+      "version": "8c060fcece734091635aeeffff124a6416aab2db853b2291ee175486cf36502d",
+      "op": "question",
+      "sources": [
+        {
+          "path": "message/4",
+          "version": "8c060fcece734091635aeeffff124a6416aab2db853b2291ee175486cf36502d"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": "分支预览调研",
+      "fragments": [],
+      "gap": "unread",
+      "origin": "chat",
+      "original": "original-0d717e0c2c798a669ebef054be4a1eeb6ac204923c85cc8059840189e7e8e9df",
+      "path": "message/4/slides.txt",
+      "prior": null,
+      "purpose": "补查状态说明",
+      "requirements": [
+        "R07"
+      ],
+      "status": "unread",
+      "version": null,
+      "op": "slides",
+      "sources": [
+        {
+          "path": "message/4/slides.txt",
+          "version": null
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": "分支预览调研",
+      "fragments": [
+        {
+          "content": "fba9c1d35165f73715bf2704e7b9799f2a4448ed15a10bfb8510f36b84a97edf",
+          "context": [],
+          "end": 1,
+          "id": "2dafea43593778ae004e0275ffa8758f0b28ec5390804323d887d0268a5ba6f7",
+          "kind": "paragraph",
+          "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "start": 1
+        }
+      ],
+      "gap": null,
+      "origin": "repo",
+      "original": "original-caa05948d0992c04b8c4cd0e873de6e6207ffebd7d3db302f72f29a808bb947a",
+      "path": "doc.md",
+      "prior": null,
+      "purpose": "核对已确认的边界",
+      "requirements": [
+        "R07"
+      ],
+      "status": "captured",
+      "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a",
+      "op": "spec",
+      "sources": [
+        {
+          "commit": "9fc766ad267a70ba0fd50d898a38d3d9f82bfd60",
+          "path": "doc.md",
+          "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": "分支预览调研",
+      "fragments": [],
+      "gap": "unread",
+      "origin": "external",
+      "original": "original-afdcb90c493ec1eff5406089bba3a8c3dcde94ccc6485d334ff9fa20a9c5b8eb",
+      "path": "https://example.invalid/branch-reader",
+      "prior": null,
+      "purpose": "目录结构",
+      "requirements": [
+        "R07"
+      ],
+      "status": "unread",
+      "version": null,
+      "op": "tree",
+      "sources": [
+        {
+          "path": "https://example.invalid/branch-reader",
+          "version": null
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:00:00+08:00",
+      "context": "分支预览调研",
+      "fragments": [],
+      "gap": "unread",
+      "origin": "external",
+      "original": "original-afdcb90c493ec1eff5406089bba3a8c3dcde94ccc6485d334ff9fa20a9c5b8eb",
+      "path": "https://example.invalid/branch-reader",
+      "prior": null,
+      "purpose": "预览交互",
+      "requirements": [
+        "R07"
+      ],
+      "status": "unread",
+      "version": null,
+      "op": "view",
+      "sources": [
+        {
+          "path": "https://example.invalid/branch-reader",
+          "version": null
+        }
+      ]
+    }
+  ],
+  "initial_knowledge": [],
+  "recovered": [
+    {
+      "at": "2026-12-27T10:15:00+08:00",
+      "claim": "预览仅展示所选分支的已提交内容。",
+      "conditions": "仅限已确认原件",
+      "exceptions": [],
+      "fragment": "2dafea43593778ae004e0275ffa8758f0b28ec5390804323d887d0268a5ba6f7",
+      "position": "doc.md:1",
+      "proof": null,
+      "requirements": [
+        "R07"
+      ],
+      "role": "reference",
+      "status": "parsed",
+      "use": "spec",
+      "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a",
+      "op": "parse-doc",
+      "sources": [
+        {
+          "commit": "9fc766ad267a70ba0fd50d898a38d3d9f82bfd60",
+          "end": 1,
+          "fragment": "2dafea43593778ae004e0275ffa8758f0b28ec5390804323d887d0268a5ba6f7",
+          "path": "doc.md",
+          "start": 1,
+          "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:15:00+08:00",
+      "claim": "未提交内容仅作可选讨论。",
+      "conditions": "仅供讨论",
+      "exceptions": [],
+      "fragment": null,
+      "position": "slides.txt:1",
+      "proof": null,
+      "requirements": [
+        "R07"
+      ],
+      "role": "reference",
+      "status": "parsed",
+      "use": "slides",
+      "version": "70dbe07a7e95034b21da0bb39e59878b8a329c4dfae061d51e677358c3f71eb1",
+      "op": "parse-slide",
+      "sources": [
+        {
+          "path": "message/4/slides.txt",
+          "version": "70dbe07a7e95034b21da0bb39e59878b8a329c4dfae061d51e677358c3f71eb1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:15:00+08:00",
+      "claim": "目录以分支名称分组。",
+      "conditions": "仅适用于离线样例",
+      "exceptions": [],
+      "fragment": null,
+      "position": "docs/tree.md",
+      "proof": null,
+      "requirements": [
+        "R07"
+      ],
+      "role": "reference",
+      "status": "parsed",
+      "use": "tree",
+      "version": "d8b36ede69b73ff792ba9531fc2f714cd9a1aa234637c22b214ccfc8463834d3",
+      "op": "parse-tree",
+      "sources": [
+        {
+          "path": "https://example.invalid/branch-reader",
+          "version": "d8b36ede69b73ff792ba9531fc2f714cd9a1aa234637c22b214ccfc8463834d3"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:15:00+08:00",
+      "claim": "切换分支后更新预览。",
+      "conditions": "仅适用于离线样例",
+      "exceptions": [],
+      "fragment": null,
+      "position": "docs/view.md",
+      "proof": null,
+      "requirements": [
+        "R07"
+      ],
+      "role": "reference",
+      "status": "parsed",
+      "use": "view",
+      "version": "d8b36ede69b73ff792ba9531fc2f714cd9a1aa234637c22b214ccfc8463834d3",
+      "op": "parse-view",
+      "sources": [
+        {
+          "path": "https://example.invalid/branch-reader",
+          "version": "d8b36ede69b73ff792ba9531fc2f714cd9a1aa234637c22b214ccfc8463834d3"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-27T10:15:00+08:00",
+      "claim": "固定提交可读出该条原文。",
+      "conditions": "仅验证原件可读取",
+      "exceptions": [],
+      "fragment": "2dafea43593778ae004e0275ffa8758f0b28ec5390804323d887d0268a5ba6f7",
+      "position": "doc.md:1",
+      "proof": "git show 9fc766ad267a70ba0fd50d898a38d3d9f82bfd60:doc.md => 预览仅展示所选分支的已提交内容。",
+      "requirements": [
+        "R07"
+      ],
+      "role": "reference",
+      "status": "tested",
+      "use": "spec",
+      "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a",
+      "op": "verify-doc",
+      "sources": [
+        {
+          "commit": "9fc766ad267a70ba0fd50d898a38d3d9f82bfd60",
+          "end": 1,
+          "fragment": "2dafea43593778ae004e0275ffa8758f0b28ec5390804323d887d0268a5ba6f7",
+          "path": "doc.md",
+          "start": 1,
+          "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a"
+        }
+      ]
+    }
+  ],
+  "unchanged_uses": [
+    "forwarded",
+    "private",
+    "question",
+    "slides",
+    "spec",
+    "tree",
+    "view"
+  ],
+  "originals": [
+    "original-012e9a5ab0e4c13008093dfb85e6665a8deca0784cf83c4a89a6c15f46e8782d",
+    "original-0d717e0c2c798a669ebef054be4a1eeb6ac204923c85cc8059840189e7e8e9df",
+    "original-662d91aae636eb6ea44875378be1c58b0b139a52985dddea83580a9a17e4d1bf",
+    "original-afdcb90c493ec1eff5406089bba3a8c3dcde94ccc6485d334ff9fa20a9c5b8eb",
+    "original-caa05948d0992c04b8c4cd0e873de6e6207ffebd7d3db302f72f29a808bb947a"
+  ],
+  "proof": "git show 9fc766ad267a70ba0fd50d898a38d3d9f82bfd60:doc.md => 预览仅展示所选分支的已提交内容。",
+  "fragment": "2dafea43593778ae004e0275ffa8758f0b28ec5390804323d887d0268a5ba6f7",
+  "before": [
+    {
+      "id": "R07",
+      "rules": [
+        "预览仅展示所选分支的已提交内容。"
+      ],
+      "scope": "project",
+      "status": "confirmed",
+      "target": "R07",
+      "ref": "confirmed-7",
+      "sources": [
+        {
+          "commit": "9fc766ad267a70ba0fd50d898a38d3d9f82bfd60",
+          "end": 1,
+          "path": "doc.md",
+          "start": 1,
+          "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a"
+        }
+      ],
+      "baseline": false,
+      "history": false,
+      "area": "project",
+      "evidence": {},
+      "claims": [],
+      "missing": []
+    }
+  ],
+  "after": [
+    {
+      "id": "R07",
+      "rules": [
+        "预览仅展示所选分支的已提交内容。"
+      ],
+      "scope": "project",
+      "status": "confirmed",
+      "target": "R07",
+      "ref": "confirmed-7",
+      "sources": [
+        {
+          "commit": "9fc766ad267a70ba0fd50d898a38d3d9f82bfd60",
+          "end": 1,
+          "path": "doc.md",
+          "start": 1,
+          "version": "c36c9a8019db56d955d4b9f2f9db2fced97fc39a"
+        }
+      ],
+      "baseline": false,
+      "history": false,
+      "area": "project",
+      "evidence": {},
+      "claims": [],
+      "missing": []
+    }
+  ],
+  "local": []
+}
