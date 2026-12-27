@@ -84,6 +84,8 @@ class Contract(RepoCase):
         second=self.assess("k1","k3","review")
         self.assertEqual({x["subject"] for x in second["checks"]},{"basis","job","proof"})
         self.assertIn(["k1","basis","job","proof"],[x["path"] for x in second["checks"]])
+        chained=self.assess("k2","k3","from-new-position")
+        self.assertIn(["k2","k1","basis","job","proof"],[x["path"] for x in chained["checks"]])
 
     def test_T02_implementation_pinned(self):
         self.add("v7","revision",id="R07",target="days",scope="web",status="confirmed",rules=["7"],criteria=["跨度"])
@@ -100,6 +102,8 @@ class Contract(RepoCase):
         current=context(self.work.frame(),"R07",scope="web")
         self.assertEqual(current["facts"][0]["missing"],["跨度"])
         self.assertTrue(current["allowed"]["implement"],current["reasons"])
+        self.assertNotIn("recheck",[x["kind"] for x in current["active"]])
+        self.assertIn("followup",[x["kind"] for x in current["active"]])
         self.assertEqual(self.work.frame()["operations"]["old-result"]["content"]["revision"],"v7")
 
     def test_T03_exact_clearance(self):
