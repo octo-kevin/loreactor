@@ -11,6 +11,7 @@ from .errors import LoreactorError
 from .extract import extract
 from .snapshot import Snapshot
 from .fragments import inventory
+from .lineage import history as fragment_history
 from .timeline import timeline
 from .journal import Journal
 from .batches import export
@@ -33,6 +34,14 @@ def main():
     pieces = commands.add_parser("fragments", help="partition an immutable source snapshot")
     pieces.add_argument("--ref", required=True)
     pieces.set_defaults(run=lambda args: inventory(args.ref))
+
+    ancestry = commands.add_parser("lineage", help="query first-parent fragment changes")
+    ancestry.add_argument("--ref", required=True)
+    ancestry.add_argument("--path")
+    ancestry.set_defaults(run=lambda args: {"steps": [
+        {**frame, **{key: [p for p in frame[key] if not args.path or p["path"] == args.path]
+                     for key in ("fragments", "removed")}}
+        for frame in fragment_history(args.ref)]})
 
     check = commands.add_parser("extract", help="validate one Agent extraction from stdin")
     check.set_defaults(run=lambda args: extract(loads(sys.stdin.buffer.read())))
