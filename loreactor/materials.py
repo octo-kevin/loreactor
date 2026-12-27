@@ -52,7 +52,8 @@ def _capture(root, frame, data):
     return raw, version, commit, "unread" if raw is None else None
 
 
-def collect(work, data):
+def collection(work, data):
+    """Build the typed records so a caller can append related evidence atomically."""
     keys = ("op", "expect", "origin", "locator", "purpose", "context", "at")
     require(fields(data, keys, ("requirements", "text", "version", "private", "prior"))
             and all(text(data[k]) for k in keys) and data["origin"] in ("repo", "chat", "external")
@@ -88,6 +89,11 @@ def collect(work, data):
                context=None if protected else data["context"], requirements=data.get("requirements", []),
                fragments=fragments, prior=data.get("prior"))
     incoming.append(event(data["op"], "source", use, refs=refs, sources=[source]))
+    return incoming, original, fragments, gap
+
+
+def collect(work, data):
+    incoming, original, fragments, gap = collection(work, data)
     result = work.append(incoming, expect=data["expect"])
     return dict(result, original=original, fragments=fragments, gap=gap)
 

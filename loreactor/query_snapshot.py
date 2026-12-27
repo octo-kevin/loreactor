@@ -12,6 +12,7 @@ from .journal import local_path, validate
 from .restore import files_at, inspect
 from .snapshot import git, pin
 from .identity import head, repository_id
+from .legacy_links import unresolved
 
 RULE = "snapshot/1"
 
@@ -59,11 +60,12 @@ def snapshot(repo=".", *, ref=None, expect=None):
     repository=repository_id(root,commit)
     gaps, conflicts, local, files, records = [], {}, [], {}, {}
     state=None
+    drift=[]
     try:
         files=files_at(commit,root) if commit else {}
         records=inspect(files)
         if any(r["kind"] in ("review","coverage.receipt") for r in records.values()):
-            state=check(root,ref=commit)
+            state=check(root,ref=commit,_changes=drift)
     except LoreactorError as exc:
         if exc.code=="CHECK_FAILED":
             for problem in exc.details["problems"]:
@@ -100,6 +102,8 @@ def snapshot(repo=".", *, ref=None, expect=None):
             records[uid]=row
         if branch!=_branch(root) or commit!=head(root):
             raise LoreactorError("SNAPSHOT_CHANGED",commit=commit)
+    if state and drift:
+        gaps.extend({"scope":"*",**g} for g in unresolved(records,drift))
     for op in records.values():
         for target in op["refs"]:
             if target not in records:

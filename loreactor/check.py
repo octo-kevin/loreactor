@@ -170,7 +170,11 @@ def unbound(records, review, *, coverage=False):
     return sorted(k for k, row in records.items() if k not in connected and row["kind"] in required)
 
 
-def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False):
+def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False, _changes=None):
+    """Queries may separately inspect source drift on an otherwise valid intake.
+
+    The original check and render commands always require all sources to match.
+    """
     rule = LEGACY if legacy else RULE
     if (ref is not None) == bool(staged) or (batches and not staged):
         raise LoreactorError("INVALID_CHECK_INPUT")
@@ -212,10 +216,24 @@ def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False):
             result["coverage"], issues = coverage_gate.verify(records, repo, root, result)
             problems.extend(issues)
         missing = unbound(records, root or result["review"], coverage=bool(root))
+        if _changes is not None:
+            # M3 uses the same kind names for scoped proposals and impact checks.
+            def incremental(key):
+                row = records[key]
+                body = row["content"]
+                if row["kind"] == "decision" and "conflict" not in body:
+                    proposal = body.get("proposal")
+                    return (proposal in row["refs"] and records[proposal]["kind"] == "proposal.set"
+                            and body.get("proposal_version") == records[proposal]["content"]["proposal_version"])
+                return (row["kind"] == "recheck" and "decision" not in body and
+                        any(records[k]["kind"] == "assessment" and key in records[k]["content"]["checks"]
+                            for k in row["refs"]))
+            missing = [key for key in missing if not incremental(key)]
         if missing:
             problems.append({"code": "UNBOUND_RECORD", "op_ids": missing})
         receipt = records[result["review"]]["content"]
-        problems.extend(source_problems(repo, entries, receipt["baseline"]))
+        drift = source_problems(repo, entries, receipt["baseline"])
+        (problems if _changes is None else _changes).extend(drift)
         if not result["unresolved"]:
             problems.extend(final_relationships(result["approved"]))
         for conflict in result["unresolved"]:
@@ -229,4 +247,5 @@ def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False):
     if problems:
         raise LoreactorError("CHECK_FAILED", snapshot=snapshot, rule=rule, problems=problems)
     binding = digest([rule, snapshot["tree"], result])
-    return {"channel": "checked", "snapshot": snapshot, "rule": rule, "binding": binding, **result}
+    channel = "prior" if _changes else "checked"
+    return {"channel": channel, "snapshot": snapshot, "rule": rule, "binding": binding, **result}
