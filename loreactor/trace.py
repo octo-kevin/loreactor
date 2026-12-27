@@ -30,7 +30,10 @@ def catalog(frame):
     nodes = {}
     for uid, row in frame["operations"].items():
         body = row["content"]
-        links = {ref: "refs" for ref in row["refs"]}
+        # Merge inputs pin the originals, including replaced claims. They do not
+        # consume a live value. The resolution gate checks every unresolved case.
+        role = "historical" if row["kind"] == "merge.case" else "refs"
+        links = {ref: role for ref in row["refs"]}
         # A generic reference is the fallback when no explicit role is present.
         links.update((ref, labels[0]) for ref, labels in _relations(body).items())
         nodes[uid] = dict(kind=row["kind"], content=body, links=links,

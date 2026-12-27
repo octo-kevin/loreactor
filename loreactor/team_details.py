@@ -67,6 +67,8 @@ def _origin(frame, ref, sources, *, item=None, link=None):
         info.update(op=key, kind=kind, head=row["head"], branch=row["branch"])
         if key == ref and "rule" in body:
             result["rule"] = body["rule"]
+        if kind == "knowledge":
+            info.update(_pick(body, "claim", "conditions", "exceptions", "position", "fragment", "use"))
         if kind == "decision" and "confirmation" in body:
             info["actor"] = body["confirmation"]["by"]
         group = "decisions" if kind in ("decision", "merge.decision", "merge.review", "recheck") else "records"
@@ -177,11 +179,12 @@ def candidates(frame, identifier, area):
     pending = {}
 
     def add(op, kind, data, sources, *, link=None, **extra):
-        after = data.get("after", value(data) or data.get("claim"))
+        after = data.get("after", data.get("claim", value(data)))
         pending[op] = dict(op=op, kind=kind, status=data.get("status", "pending"),
                            rule=data.get("rule"), after=after, owner=data.get("id", identifier),
                            origin=_origin(frame, op, sources, link=link),
-                           **_pick(data, "target", "before", "base", "role", "conditions", "provisional"),
+                           **_pick(data, "target", "before", "base", "role", "conditions",
+                                   "exceptions", "position", "provisional"),
                            **extra)
 
     work = activity(frame, identifier, area)
@@ -206,6 +209,9 @@ def candidates(frame, identifier, area):
     for op, row in rows.items():
         data, kind = row["content"], row["kind"]
         if (kind not in ("knowledge", "analysis", "reference", "extraction", "extract")
+                # A parsed source is a premise, not a competing interpretation.
+                # Its scoped proposals and decisions carry the full reference above.
+                or (kind == "knowledge" and data.get("role") == "reference" and "use" in data)
                 or op in cleaned or data.get("status") in CLOSED | {"approved", "excluded"}
                 or not _belongs(data, identifier, area)
                 or not any(k in data for k in ("after", "claim", "rules"))

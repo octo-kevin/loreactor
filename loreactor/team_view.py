@@ -21,8 +21,8 @@ def _page(receiver, owner, area):
     choice = frame if permitted else None
     facts = state["effective"] if permitted else []
     prior_checks = []
-    if not permitted and not retired:
-        old = receiver.previous(state)
+    if not permitted:
+        old = receiver.previous(state,gate)
         if old:
             choice,facts,prior_checks = old
     if permitted:
@@ -72,12 +72,23 @@ def reading(view):
             lines.append("任务 "+_literal(op["op"])+" "+_literal(op.get("boundary")))
         for item in page["scenarios"]:
             lines.append("待核场景 "+_literal(item))
+        intake = 0
         for item in page["candidates"]:
+            if item["origin"].get("coverage"):
+                intake += 1
+                continue
             lines.append("待核 "+_literal(item["op"])+" "+_literal(item.get("after")))
+            if item.get("conditions"):
+                lines.append("适用条件 "+_literal(item["conditions"]))
+            if item.get("exceptions"):
+                lines.append("候选例外 "+_literal(item["exceptions"]))
+        if intake:
+            lines.append(f"接管时尚待核对的关联 {intake} 条。详见本页 JSON 的 candidates 和 origin.point。")
         for dispute in page["disputes"]:
             lines.append("争议 "+_literal([dict(ref=r["ref"],rules=r.get("rules")) for r in dispute["candidates"]]))
         if page["retired"]:
-            lines.append("废弃记录 "+_literal(page["retired"]))
+            label = "废弃记录 " if page["allowed"]["publish"] else "受限版本中的废弃记录 "
+            lines.append(label+_literal(page["retired"]))
         for reason in page["reasons"]:
             lines.append("限制 "+_literal(reason))
     return "\n".join(lines)

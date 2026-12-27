@@ -139,8 +139,8 @@ class Receiver:
                 self.cache[sha] = None
         return self.cache[sha]
 
-    def previous(self,state):
-        """Only an earlier, independently valid receiving value can be displayed as held.
+    def previous(self,state,gate):
+        """Only an independently verified receiving value can be displayed as held.
 
         Its own policy is checked under today's rules. A current veto still prevents use.
         A first-parent winner in a dispute is not necessarily the common version.
@@ -156,26 +156,35 @@ class Receiver:
         if blocked and None in blocked:
             return None
         past = self.earlier
+        # A later restriction can prevent acting on a historical commit. Its
+        # own, still valid contents remain readable under that restriction.
+        if (self.commit!=self.tip and gate["reasons"]
+                and all(r["code"]=="PARENT_RESTRICTION" for r in gate["reasons"])):
+            past = [self.commit,*past]
         if blocked:
             # Do not take an already affected merge as the last good version.
             cut = max((i for i,key in enumerate(past) if key in blocked),default=-1)
             past = past[cut+1:]
         for sha in past:
-            old = self._prior(sha)
+            old = self.frame if sha==self.commit else self._prior(sha)
             if not old or old["repository"]!=self.frame["repository"] or old["gaps"]:
                 continue
             if not old["operations"]:
                 break
             prev,retired = _state(old,owner,area)
-            if retired and not prev["effective"]:
-                break
-            if not prev["effective"] or not common <= {r["ref"] for r in prev["effective"]}:
+            if not (retired or prev["effective"]):
                 continue
             _,impacts = _related(old,prev,catalog(old))
             stamp = eligibility(old,owner,area,state=prev,impacts=impacts)
             if not stamp["allowed"]["publish"]:
                 continue
             checks = self._checks(old,prev)
-            if all(c["accepted"] for c in checks):
+            if not all(c["accepted"] for c in checks):
+                continue
+            # Only a checked retirement can cut off history. A different
+            # target on the same page may still have an approved value.
+            if retired and not prev["effective"]:
+                break
+            if common <= {r["ref"] for r in prev["effective"]}:
                 return old,prev["effective"],checks
         return None
