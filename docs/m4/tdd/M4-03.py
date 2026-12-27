@@ -160,6 +160,64 @@ class Contract(RepoCase):
         self.assertEqual(self.one()["status"],"reviewed")
         self.assertEqual(effective(self.work.frame(),"R04","web")["effective"][0]["ref"],"other")
 
+    def test_T01_duplicate_headers_move_but_an_added_exception_affects_its_section(self):
+        table="| role | check |\n|---|---|\n"
+        old="# Scope\n## R10\nrequire checks\n\n## Sales\n"+table+"| A | paid |\n\n## Docs\n"+table+"| B | review |\n"
+        self.put("spec.md",old)
+        start=self.commit()
+        src=dict(self.source,commit=start,version=self.git("rev-parse","HEAD:spec.md"))
+        rows=[event("policy","revision",dict(id="R10",scope="project",status="confirmed"),
+                    sources=[dict(src,start=2,end=3)]),
+              event("payment","revision",dict(id="R07",scope="project",status="confirmed"),
+                    sources=[dict(src,start=5,end=8)])]
+        self.work.append(rows,expect=self.work.frame()["version"])
+        self.work.seal()
+        self.base_commit=self.commit()
+        self.put("spec.md",old.replace("## Sales","local exception\n\n## Sales"))
+        self.commit()
+        result=self.one()
+        self.assertEqual([(p["kind"],p["start"]) for p in result["fragments"]],[("paragraph",5)])
+        self.assertFalse(result["removed"])
+        self.assertEqual(result["affected"],["policy"])
+
+    def test_T03_unfinished_intake_survives_a_records_only_commit(self):
+        self.change()
+        item=self.one()
+        self.capture(item)
+        before=self.git("rev-parse","HEAD")
+        self.work.seal()
+        self.commit()
+        view=self.api.scan(self.repo,before)
+        self.assertIn(item["key"],view["blocking"])
+        self.assertEqual(view["carried"][0]["before"],self.base_commit)
+        self.assertFalse(view["items"])
+
+    def test_T02_changed_original_with_an_older_registration_is_still_reported(self):
+        from loreactor.materials import collect
+        collect(self.work,dict(op="old-use",expect=self.work.frame()["version"],origin="repo",
+                purpose="rules",context="before",locator="spec.md",requirements=["R10"],at=self.at))
+        self.work.seal()
+        self.base_commit=self.commit()
+        self.change()
+        later=self.api.scan(self.repo,"HEAD")
+        self.assertTrue(later["blocking"])
+        drift,=later["mismatches"]
+        self.assertEqual((drift["use"],drift["version"],drift["observed"]),
+                         ("old-use",self.source["version"],self.git("rev-parse","HEAD:spec.md")))
+        self.capture(self.one())
+        self.assertFalse(self.api.scan(self.repo,self.base_commit)["mismatches"])
+
+    def test_T03_reuse_existing_exact_registration_without_duplicate_uses(self):
+        from loreactor.materials import collect
+        self.change()
+        collect(self.work,dict(op="shared",expect=self.work.frame()["version"],origin="repo",
+                purpose="restore branch intent",context="once",locator="spec.md",
+                requirements=["R10"],at=self.at))
+        result=self.capture(self.one())
+        self.assertEqual(result["use"],"shared")
+        self.assertEqual(result["written"],1)
+        self.assertEqual(self.capture(self.one())["written"],0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
