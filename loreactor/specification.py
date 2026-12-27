@@ -41,7 +41,42 @@ def _acceptance(rows):
     require(names([r["id"] for r in rows]), "SPEC_ACCEPTANCE", detail="duplicate")
 
 
-def parse_spec(raw, key, task=None):
+def _boundary(task):
+    lines = ["- 可改 " + item for item in task["allow"]]
+    lines.extend("- 保持 " + item for item in task["keep"])
+    lines.extend("- {id} [{scope}] `{revision}` {criterion}".format(**c) for c in task["criteria"])
+    require(all(map(_single, lines)) and _single(task["goal"]), "INVALID_TASK", task=task["id"])
+    return lines
+
+
+def _previously_bound(frame, plan, task, sha, path):
+    """Older handwritten specs kept the common restrictions in the signed-off plan.
+
+    Require the identical reviewed task, attachment and prior preparation. A new
+    attachment or the shape of a document alone cannot establish this exception.
+    """
+    if not frame or not plan or not task.get("review"):
+        return False
+    label = plan + "#" + task["id"]
+    attached, prepared = set(), set()
+    for row in frame["operations"].values():
+        data = row["content"]
+        if row["kind"] not in ("attachment", "task.prepare") or not {label, task["review"]} <= set(row["refs"]):
+            continue
+        if path is not None and data.get("path") != path:
+            continue
+        if row["kind"] == "attachment" and data.get("purpose") == "sdd" and data["sha256"] == sha:
+            uses = [dict(c, plan=plan, task=task["id"]) for c in task["criteria"]]
+            if (data["bindings"].get(label) == task["task_version"]
+                    and all(use in data["uses"] for use in uses)):
+                attached.add(data["path"])
+        if (row["kind"] == "task.prepare" and data["plan"] == plan and data["task"] == task["id"]
+                and data["task_version"] == task["task_version"] and data["spec"] == sha):
+            prepared.add(data["path"])
+    return bool(attached & prepared)
+
+
+def parse_spec(raw, key, task=None, *, frame=None, plan=None, path=None):
     """Validate structure and, when supplied, the plan's explicit resource contract."""
     require(isinstance(raw, bytes) and text(key), "SPEC_TASK")
     try:
@@ -60,10 +95,10 @@ def parse_spec(raw, key, task=None):
             and type(meta.get("human",False)) is bool, "SPEC_TASK", task=key)
     upstream, boundary, table, accepts, handoff = parts[2::2]
     inputs = {}
-    for name, path in re.findall(r"\[([^\]\n]+)\]\(([^)\n]+)\)", upstream):
+    for name, link in re.findall(r"\[([^\]\n]+)\]\(([^)\n]+)\)", upstream):
         if name in meta["needs"] or re.fullmatch(r"M\d+(?:\.\d+)?-\d+", name):
-            require(_link(name,path) and name not in inputs, "SPEC_INPUT", source=name, path=path)
-            inputs[name] = path
+            require(_link(name,link) and name not in inputs, "SPEC_INPUT", source=name, link=path)
+            inputs[name] = link
     require(set(inputs) == set(meta["needs"]), "SPEC_INPUT", task=key, found=sorted(inputs))
     declared = re.findall(r"^- `([^`]+)` \S", handoff, re.M)
     require(declared == meta["outputs"], "SPEC_OUTPUT", task=key, declared=declared)
@@ -76,6 +111,14 @@ def parse_spec(raw, key, task=None):
             clause = re.split(r"\[[^\]\n]+\]\(", upstream.split(marker, 1)[1], maxsplit=1)[0]
             for item in wanted:
                 require("`"+item+"`" in clause, "SPEC_INPUT", source=source, output=item)
+        expected = _boundary(task)
+        actual = [line.strip() for line in boundary.splitlines() if line.strip()]
+        goal = body.splitlines()[0][len(key)+3:]
+        if actual != expected and actual == ["- " + item for item in task["allow"]]:
+            if _previously_bound(frame, plan, task, hashlib.sha256(raw).hexdigest(), path):
+                expected = actual
+        require(actual == expected and goal == task["goal"], "SPEC_BOUNDARY", task=key,
+                expected=[task["goal"], *expected], actual=[goal, *actual])
     lines = [l.strip() for l in table.splitlines() if l.strip()]
     require(len(lines) >= 3 and lines[0].startswith("|") and lines[1].startswith("|"), "SPEC_TDD")
     tests = []
@@ -126,10 +169,7 @@ def spec(work, data):
     if not links:
         lines.append("起点无前驱，依据已审计划和下列需求版本。")
     lines.extend(["", "## 任务边界", ""])
-    lines.extend("- 可改 "+item for item in task["allow"])
-    lines.extend("- 保持 "+item for item in task["keep"])
-    for c in task["criteria"]:
-        lines.append("- {id} [{scope}] `{revision}` {criterion}".format(**c))
+    lines.extend(_boundary(task))
     lines.extend(["", "## TDD", "", "| 用例 | 输入与红灯判据 | 绿灯断言 |", "| --- | --- | --- |"])
     lines.extend("| {id} | {red} | {green} |".format(**t) for t in data["red_green"])
     lines.extend(["", "## 验收", ""])
@@ -143,8 +183,9 @@ def spec(work, data):
 def lint_spec(work, data):
     require(fields(data, ("plan","task","markdown"), ("expect",)) and text(data["markdown"]),
             "INVALID_REQUEST")
-    task = _approved(work.frame(data.get("expect")), data["plan"], data["task"])
-    return parse_spec(data["markdown"].encode(), data["task"], task)
+    frame = work.frame(data.get("expect"))
+    task = _approved(frame, data["plan"], data["task"])
+    return parse_spec(data["markdown"].encode(), data["task"], task, frame=frame, plan=data["plan"])
 
 
 def artifact_bytes(repo, frame, path, ref):
@@ -188,7 +229,7 @@ def attach(work, data):
         if data["purpose"] == "sdd":
             require(task["ready"] and PurePosixPath(source["path"]).name == key+".md",
                     "SPEC_TASK", task=key)
-            parsed = parse_spec(raw, key, task)
+            parsed = parse_spec(raw, key, task, frame=frame, plan=op, path=source["path"])
             tree = Snapshot.scan(source["commit"], work.repo)
             files = {f.path: f.oid for f in tree.files if f.mode in ("100644","100755")}
             for parent, link in parsed["links"].items():

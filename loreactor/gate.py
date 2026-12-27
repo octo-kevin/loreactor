@@ -141,7 +141,7 @@ def prepare(work, data):
     tree = Snapshot.scan(frame["commit"], work.repo)
     task = _basis(frame, tree, plan, key, policy=data.get("policy"))
     require(posixpath.basename(data["path"]) == key+".md", "SPEC_TASK", task=key)
-    decl = parse_spec(_read(tree, data["path"]), key, task)
+    decl = parse_spec(_read(tree, data["path"]), key, task, frame=frame, plan=data["plan"], path=data["path"])
     refs = [data["plan"]+"#"+key, task["review"]]
     upstream, pins, problems = {}, {}, []
     for parent, resources in task["inputs"].items():
