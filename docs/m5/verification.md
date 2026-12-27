@@ -25,14 +25,15 @@ python3 -B -S tools/tdd.py --list
 python3 -B -S tools/tdd.py
 python3 -B -S -m tools.probe_tdd
 python3 -B -S -m tools.probe_tdd --handoff
+python3 -B -S -m tools.probe_tdd --bootstrap
 python3 -B -S -m unittest tools.test_m1_gate
-for name in delivery intake impact technical
+for name in delivery intake impact technical recovery
 do
     python3 -B -S "docs/m5/checks/$name.py" || exit 1
 done
 ```
 
-`--list` 显示任务、运行版本和脚本。可重复传 `--milestone M1` 等限制范围。用 `--lane current` 或 `--lane historical` 分开查看。全套默认跑两组。回归与定向变异可以各传 `--output` 指向仓库外不同且尚不存在的目录，保存命令结果、原始日志和摘要。默认对照七个本批风险点。另用 `--handoff` 回放原审计中漏检的六个错误，分别针对查询示例、发布清单和归档复核。M4-13.2 已按现行的两份影响范围调整替换位置，保留“只复核一项即结案”的错误。变异只覆盖[登记的错误](../../tools/probe_tdd.py)，不可推算正确率。
+`--list` 显示任务、运行版本和脚本。可重复传 `--milestone M1` 等限制范围。用 `--lane current` 或 `--lane historical` 分开查看。全套默认跑两组。回归与定向变异可以各传 `--output` 指向仓库外不同且尚不存在的目录，保存命令结果、原始日志和摘要。默认对照七个本批风险点。另用 `--handoff` 回放原审计中漏检的六个错误，分别针对查询示例、发布清单和归档复核。M4-13.2 已按现行的两份影响范围调整替换位置，保留“只复核一项即结案”的错误。`--bootstrap` 独立测试自举验收器能否发现缺少计划审阅、通过改写路径复用证据以及两端都遗漏争议。变异只覆盖[登记的错误](../../tools/probe_tdd.py)，不可推算正确率。
 
 | 原始任务 | 历史复现 | 当前版本怎样保持同一业务断言 |
 | --- | --- | --- |

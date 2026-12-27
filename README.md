@@ -4,19 +4,27 @@ Cultivate knowledge. Engineer consistency.
 
 Loreactor 是一套以需求点为中心的轻量级项目知识管理规范与工具，帮助团队和 AI 追溯需求、界定任务，并用实际成果核对验收条件。
 
-## 试用 M1
+## 从这里开始
 
-M1.1–M1.5 已完成两份隔离样本的接管演练，等待用户最终验收。[M1.6 资料分析覆盖](docs/m1/coverage.md)已列入计划，待实现。正式入口保持不变。在仓库根目录使用 Python 标准库和 Git 即可运行。以下命令只读。
+使用 Git 和带 SQLite 的 Python 标准库。项目中的原件与分批记录随 Git 传递，工作树上的 SQLite 索引可重新建立。需要复查历史版本时请使用完整克隆。在本仓库根目录运行以下只读命令。
 
 ```sh
-python3 -B -m loreactor --help
-python3 -B -m loreactor scan --ref HEAD
-python3 -B tools/m1_gate.py status
+python3 -B -S -m loreactor --help
+python3 -B -S -m loreactor query context R05 --ref HEAD --scope M5-technical --purpose review --read
+python3 -B -S -m tools.verification --task M5-07
 ```
 
-- [本地接管与恢复](docs/m1/cli.md)说明如何操作隔离副本、检查批次并重建视图。
-- [开发复核索引](docs/m1/review.md)列出每个任务的测试、修复提交、验收报告及待用户复核项。
-- [SDD 与 TDD 开发流程](docs/sdd-tdd.md)记录已确认的里程碑职责边界、单任务开发约束和需求附件建议。
+第二条读取 R05 的 M5 技术条件。第三条只查已登记的技术交付和原始凭证。两者都保留用户终验状态。团队页来自经核对的接收提交，手头的变更可用当前工作树查询。
+
+| 现在要做的事 | 阅读入口 |
+| --- | --- |
+| 接管已有资料、从 Git 恢复 | [首次接管](docs/m1/cli.md)及[资料覆盖与独立复查](docs/m1/coverage.md) |
+| 初始化空项目、处理晚合入的文档和分支冲突 | [协作操作](docs/m4/work.md)及[首份资料的提交与接续](docs/m5/intake.md) |
+| 让新会话找到当前有效要求 | [按范围查询、追溯、判断能否行动](docs/m2/query.md) |
+| 从讨论推进到交付 | [操作手册](docs/m3/work.md) · [单任务 SDD 与 TDD](docs/sdd-tdd.md) · [研发材料怎么管理](docs/m5/materials.md) |
+| 复核本次修正 | [M5 任务图](docs/m5/README.md) · [审计结论](docs/m5/review.md) · [复查命令](docs/m5/verification.md) |
+
+在其他项目使用时，在目标仓库根目录以 `PYTHONPATH=/工具仓库绝对路径 python3 -P -B -S -m loreactor --help` 指定受信工具。接管必须保留旧决定、来源和真实争议。工具不会自动替用户裁决业务冲突或执行最终验收。
 
 ## 设计文档
 
