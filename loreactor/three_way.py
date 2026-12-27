@@ -137,6 +137,44 @@ def _related(rows, start):
     return sorted(visited), [sources[key] for key in sorted(sources)]
 
 
+def _validated_parent(rows, key, available):
+    """Verify the declared edge, including the decision's independent account."""
+    row = rows[key]
+    body = row["content"]
+    parent = _prior(row,available)
+    decision = body.get("decision")
+    if decision is not None:
+        require(text(decision) and decision in row["refs"]
+                and rows.get(decision, {}).get("kind") == "decision", "INVALID_DECISION")
+        vote = rows[decision]["content"]
+        require(vote.get("status") == body.get("status")
+                and ("base" not in vote or vote["base"] == parent)
+                and all(vote[k] == body.get(k) for k in ("id","scope","target") if k in vote),
+                "DECISION_MISMATCH",decision=decision)
+    if parent:
+        prior = available.get(parent)
+        require(prior is not None, "MISSING_PREDECESSOR", missing=parent)
+        area, previous = _position(body), _position(prior)
+        domains, wanted = scopes(previous["scope"]), scopes(area["scope"])
+        require(previous["id"] == area["id"] and previous["target"] == area["target"]
+                and wanted and (domains & {"project","*"} or wanted <= domains),
+                "PREDECESSOR_MISMATCH",prior=parent)
+    return parent
+
+
+def _shared(rows, anchors):
+    """Being present in both histories does not validate an inherited chain."""
+    validated, invalid = {}, {}
+    for key in anchors:
+        if key not in rows or rows[key]["kind"] != "revision":
+            continue
+        try:
+            validated[key] = _validated_parent(rows,key,anchors)
+        except LoreactorError as exc:
+            invalid[key] = exc
+    return validated,invalid
+
+
 def _changes(commit, rows, new, anchors, gaps, *, git_base):
     revisions = {uid: row["content"] for uid, row in rows.items() if uid in new
                  and row["kind"] == "revision" and row["content"].get("status") in ("confirmed", "retired")}
@@ -146,14 +184,12 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
         revision = row["content"].get("revision")
         if row["kind"] in ("criterion", "outcome", "evidence") and text(revision):
             evidence[revision].append(key)
-    known = revisions.keys() | anchors.keys()
+    shared, disputed = _shared(rows, anchors)
+    known = {**anchors, **revisions}
     for key, item in revisions.items():
         try:
-            parent = parents[key] = _prior(rows[key], known)
+            parent = parents[key] = _validated_parent(rows,key,known)
             if parent in revisions:
-                old = _position(revisions[parent])
-                require(old["id"] == item.get("id") and old["target"] == _position(item)["target"],
-                        "PREDECESSOR_MISMATCH", prior=parent)
                 covered[parent].update(scopes(item.get("scope")))
         except LoreactorError as exc:
             invalid[key] = exc
@@ -167,29 +203,22 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
             chain.append(current)
             if current in invalid:
                 raise invalid[current]
-            decision = revisions[current].get("decision")
-            if decision is not None:
-                require(text(decision) and decision in rows[current]["refs"]
-                        and rows.get(decision, {}).get("kind") == "decision", "INVALID_DECISION")
-                vote = rows[decision]["content"]
-                require(vote.get("status") == revisions[current]["status"]
-                        and all(vote[k] == revisions[current].get(k) for k in ("id", "scope", "target")
-                                if k in vote), "DECISION_MISMATCH", decision=decision)
             parent = parents[current]
             if not parent:
                 break
-            prior = revisions.get(parent, anchors.get(parent))
-            require(prior is not None, "MISSING_PREDECESSOR", missing=parent)
-            subject = _position(prior)
-            domains = scopes(subject["scope"])
-            require((subject["id"], subject["target"]) == (area["id"], area["target"])
-                    and (domains & {"project", "*"} or scopes(area["scope"]) <= domains),
-                    "PREDECESSOR_MISMATCH", prior=parent)
             current = parent
         if parent:
             chain.append(parent)
-            replacements = [key for key, row in anchors.items() if names(row.get("supersedes"))
-                            and parent in row["supersedes"] and overlaps(area["scope"], row.get("scope"))]
+            # Retain a short net lineage, but verify the common endpoint back to its root.
+            link = parent
+            while link:
+                require(link not in visited,"CYCLIC_PREDECESSOR",missing=link)
+                visited.add(link)
+                if link in disputed:
+                    raise disputed[link]
+                link = shared.get(link)
+            replacements = [key for key, prior in shared.items() if prior == parent
+                            and overlaps(area["scope"], anchors[key].get("scope"))]
             require(not replacements, "STALE_PREDECESSOR", prior=parent, newer=sorted(replacements))
         else:
             require(git_base, "NO_COMMON_PREDECESSOR")
