@@ -1,0 +1,89 @@
+{
+  "task": "M2-04",
+  "spec": "e1a5ea626de9abb3448ae548a24b39f42d660fd7cd8cd8b260e11340698549c7",
+  "inputs": {
+    "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
+  },
+  "revision": "4e7e3c4c70b21f6231bcd989d08527a0b985d96ba69496551907b53241f13d3c",
+  "command": "python3 -B -S docs/m2/tdd/M2-04.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_reused_path — 路径重用仍按原哈希及行号取 second，另列 new.md。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_three_differences — 显示 -30/+7、字段及处理规则和旧任务引用。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_merge_split — 拆合四节点三边，两处条件保留。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_branch_failure — 循环重访计一次，坏对象标断点，同级可读。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "仅本地 Git。R04 查得四节点、三条前版和对照关系，零断点。b6d6890 到 aaf05b2 为 rules 变化。副本仅移动且换规则显示 location、1 到 2。错对象报 ENTRY_MISMATCH。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "取证以当时的提交、对象和范围为准。",
+    "outputs": {
+      "trace": "loreactor.trace.trace(frame, ref, repo=…, depth=…) 或 query trace，nodes/edges/originals、breaks、more 与 revisited。",
+      "diff": "query diff <旧ref> <新ref> 或 loreactor.trace.diff。files 显示定位、内容和缺件，fields 含旧/新值，basis.users 列旧引用。M2-04.json 含真实样本。"
+    },
+    "limits": [
+      "按记录次序比较多份原件。未转存外链不联网获取，二进制仅识别对象。"
+    ]
+  },
+  "red": {
+    "task": "M2-04",
+    "phase": "red",
+    "revision": "354d2dd37c4183bb5fdb68a05953b04df849f9651a0ba0ca16a2400bb1bac820",
+    "at": "2026-12-27T13:38:48+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-04.py",
+    "test_file": "480c62a588f1751daa2c9ae7ab693240c9660e1fb30ba569a0a9289dc1404acc",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_reused_path",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_three_differences",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_merge_split",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_branch_failure",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "trace 模块缺失，四组原件和比较契约均红。"
+  },
+  "prepared_at": "2026-12-27T13:38:03+08:00",
+  "tested_at": "2026-12-27T13:39:50+08:00",
+  "test_file": "480c62a588f1751daa2c9ae7ab693240c9660e1fb30ba569a0a9289dc1404acc",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m2/evidence/M2-04.json"
+  ]
+}
