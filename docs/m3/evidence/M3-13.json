@@ -1,0 +1,1263 @@
+{
+  "scenario": "受控样本，提交 30 天，当前工作树决定 7 天，提议 14 天，另一修订 10 天与已确认值争议。",
+  "runs": {
+    "initial": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "working",
+      "before": {
+        "stable": "aded4f36ad43675ca0efd8040cce90b2b40ac884d6decaf79846a8376a8a2802",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": null,
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "aded4f36ad43675ca0efd8040cce90b2b40ac884d6decaf79846a8376a8a2802",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": null,
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:07+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "b80063dd9089b3a69235d82ed0eae54c648342a21d5e2dd7ba6aa78511b7c10b",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "b80063dd9089b3a69235d82ed0eae54c648342a21d5e2dd7ba6aa78511b7c10b",
+          "refs": [
+            "old"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-working",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "old",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "30 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [
+              {
+                "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+              }
+            ],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": false
+          }
+        ],
+        "last_trusted": [],
+        "pending": [],
+        "local": [],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-working\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 b80063dd9089b3a69235d82ed0eae54c648342a21d5e2dd7ba6aa78511b7c10b\n已确认 [web] old [\"30 天\"]\n缺证 [\"首次打开日期跨度\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "other-initial": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "parent",
+      "before": {
+        "stable": "154589de02d13c9307b3b70ca435d5a0e314391fbdbf428dc266f5d260db8599",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "836a055c78ef7107b2e3d04e3f1d744483ef0845e5ed13dc80450c1d39c03199",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "154589de02d13c9307b3b70ca435d5a0e314391fbdbf428dc266f5d260db8599",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "836a055c78ef7107b2e3d04e3f1d744483ef0845e5ed13dc80450c1d39c03199",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:08+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+          "refs": [
+            "old"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-parent",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "old",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "30 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [
+              {
+                "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+              }
+            ],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": false
+          }
+        ],
+        "last_trusted": [],
+        "pending": [],
+        "local": [],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-parent\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f\n已确认 [web] old [\"30 天\"]\n缺证 [\"首次打开日期跨度\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "before-answer": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "working",
+      "before": {
+        "stable": "12bb799cb8ed79f97ac7cc858ec6d45a85b6e6c35be60791cd981f216ff24c60",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "81133dd2144a119f799ad7bdd7b41839fb335612b339f276321ac09a55f8fb34",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "12bb799cb8ed79f97ac7cc858ec6d45a85b6e6c35be60791cd981f216ff24c60",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "81133dd2144a119f799ad7bdd7b41839fb335612b339f276321ac09a55f8fb34",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:08+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "0b0b5576ba86cb5f65a6c38f61d9808f64cee86ccd2368258a08aabc9a81b45e",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "0b0b5576ba86cb5f65a6c38f61d9808f64cee86ccd2368258a08aabc9a81b45e",
+          "refs": [
+            "old",
+            "week#days"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-working",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "old",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "30 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [
+              {
+                "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+              }
+            ],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": false
+          }
+        ],
+        "last_trusted": [],
+        "pending": [
+          {
+            "op": "week#days",
+            "change": "range",
+            "kind": "proposal",
+            "owner": "R04",
+            "branch": "codex/20261227-test-working",
+            "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+            "local": true,
+            "baseline": "old",
+            "refs": [
+              "week#analysis"
+            ],
+            "before": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "rules": [
+                "30 天"
+              ]
+            },
+            "after": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "rules": [
+                "7 天"
+              ]
+            },
+            "status": "proposed",
+            "boundary": null,
+            "target": "period",
+            "scope": "web",
+            "reason": "direct",
+            "overlap": [
+              "period"
+            ],
+            "by": [],
+            "keep": [
+              "手机客户端不变"
+            ],
+            "sources": [
+              "words"
+            ],
+            "proposal": "week"
+          }
+        ],
+        "local": [
+          "week#days"
+        ],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-working\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 0b0b5576ba86cb5f65a6c38f61d9808f64cee86ccd2368258a08aabc9a81b45e\n已确认 [web] old [\"30 天\"]\n缺证 [\"首次打开日期跨度\"]\n待确认 week#days {\"criteria\": [\"首次打开日期跨度\"], \"rules\": [\"7 天\"]} 依据 [\"words\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "confirmed": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "working",
+      "before": {
+        "stable": "fe85ea8bcfa04e9388c5dac46a2db14d273e98da539946578dd3d67d7b17cf90",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "0da07e2a77d21c27dd844ce37bc1b3ee47997cee17f6c0e75e43d742da6be9c2",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "fe85ea8bcfa04e9388c5dac46a2db14d273e98da539946578dd3d67d7b17cf90",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "0da07e2a77d21c27dd844ce37bc1b3ee47997cee17f6c0e75e43d742da6be9c2",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:08+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117",
+          "refs": [
+            "activate#days",
+            "activate#decision#days"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-working",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "activate#days",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "7 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": true
+          }
+        ],
+        "last_trusted": [],
+        "pending": [],
+        "local": [
+          "activate#days"
+        ],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-working\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117\n已确认，未提交 [web] activate#days [\"7 天\"]\n缺证 [\"首次打开日期跨度\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "restarted": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web --expect f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117",
+      "tree": "working",
+      "before": {
+        "stable": "fe85ea8bcfa04e9388c5dac46a2db14d273e98da539946578dd3d67d7b17cf90",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "0da07e2a77d21c27dd844ce37bc1b3ee47997cee17f6c0e75e43d742da6be9c2",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "fe85ea8bcfa04e9388c5dac46a2db14d273e98da539946578dd3d67d7b17cf90",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "0da07e2a77d21c27dd844ce37bc1b3ee47997cee17f6c0e75e43d742da6be9c2",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:09+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117",
+          "refs": [
+            "activate#days",
+            "activate#decision#days"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-working",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "activate#days",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "7 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": true
+          }
+        ],
+        "last_trusted": [],
+        "pending": [],
+        "local": [
+          "activate#days"
+        ],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-working\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 f490594ee1bd2af7df9cbd94fa7a900c16ab24f2e91f0cc4d233ea49fb957117\n已确认，未提交 [web] activate#days [\"7 天\"]\n缺证 [\"首次打开日期跨度\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "candidate": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "working",
+      "before": {
+        "stable": "2a57860dc9367854ada8bdc4d2aeb8c3079726884e5a75b0d90db816eadda50a",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "6bfc44df38ac318ec4548151eead6f15dd4ef61aa1716e7ec81d9261e5d5798e",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "2a57860dc9367854ada8bdc4d2aeb8c3079726884e5a75b0d90db816eadda50a",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "6bfc44df38ac318ec4548151eead6f15dd4ef61aa1716e7ec81d9261e5d5798e",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:09+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "34e08ecbb3a9eaff5f7f0a964f4d8d261d8f78bd46841c7d135c5562b4ae1f4c",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "34e08ecbb3a9eaff5f7f0a964f4d8d261d8f78bd46841c7d135c5562b4ae1f4c",
+          "refs": [
+            "activate#days",
+            "activate#decision#days",
+            "fortnight#days"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-working",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "activate#days",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "7 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": true
+          }
+        ],
+        "last_trusted": [],
+        "pending": [
+          {
+            "op": "fortnight#days",
+            "change": "ask",
+            "kind": "proposal",
+            "owner": "R04",
+            "branch": "codex/20261227-test-working",
+            "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+            "local": true,
+            "baseline": "activate#days",
+            "refs": [
+              "fortnight#analysis"
+            ],
+            "before": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "rules": [
+                "7 天"
+              ]
+            },
+            "after": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "rules": [
+                "14 天"
+              ]
+            },
+            "status": "proposed",
+            "boundary": null,
+            "target": "period",
+            "scope": "web",
+            "reason": "direct",
+            "overlap": [
+              "period"
+            ],
+            "by": [],
+            "keep": [
+              "手机客户端不变"
+            ],
+            "sources": [
+              "discussion"
+            ],
+            "proposal": "fortnight"
+          }
+        ],
+        "local": [
+          "activate#days",
+          "fortnight#days"
+        ],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-working\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 34e08ecbb3a9eaff5f7f0a964f4d8d261d8f78bd46841c7d135c5562b4ae1f4c\n已确认，未提交 [web] activate#days [\"7 天\"]\n缺证 [\"首次打开日期跨度\"]\n待确认 fortnight#days {\"criteria\": [\"首次打开日期跨度\"], \"rules\": [\"14 天\"]} 依据 [\"discussion\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "parent-after": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "parent",
+      "before": {
+        "stable": "154589de02d13c9307b3b70ca435d5a0e314391fbdbf428dc266f5d260db8599",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "836a055c78ef7107b2e3d04e3f1d744483ef0845e5ed13dc80450c1d39c03199",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "154589de02d13c9307b3b70ca435d5a0e314391fbdbf428dc266f5d260db8599",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "836a055c78ef7107b2e3d04e3f1d744483ef0845e5ed13dc80450c1d39c03199",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:12:10+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+          "refs": [
+            "old"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-parent",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "old",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "30 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [
+              {
+                "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+              }
+            ],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": false
+          }
+        ],
+        "last_trusted": [],
+        "pending": [],
+        "local": [],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-parent\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f\n已确认 [web] old [\"30 天\"]\n缺证 [\"首次打开日期跨度\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "conflict": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "working",
+      "before": {
+        "stable": "5c7dbf13e5fe009478ae73ec45932a9ac57f806e7c684510f61db49733c20f4e",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "54759c6300a74703f41dcf827d3283b8a7bc77a9450919068d8669b4824e0457",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "5c7dbf13e5fe009478ae73ec45932a9ac57f806e7c684510f61db49733c20f4e",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "54759c6300a74703f41dcf827d3283b8a7bc77a9450919068d8669b4824e0457",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:13:23+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "482ab67ee2db9fd5116f553e0eb9350d78d64078496c69eccab274a359d7c811",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": false,
+          "accept": false,
+          "publish": false
+        },
+        "reasons": [
+          {
+            "code": "NO_EFFECTIVE_VALUE",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "restore source or confirm missing basis",
+            "detail": {
+              "code": "NO_EFFECTIVE_VALUE",
+              "target": "R04",
+              "scope": "web"
+            }
+          },
+          {
+            "code": "DISPUTE",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "resolve the competing revisions and verify",
+            "path": [
+              "activate#days",
+              "alternative"
+            ],
+            "area": "web"
+          }
+        ],
+        "disputes": [
+          {
+            "reason": "competing",
+            "heads": [
+              "activate#days",
+              "alternative"
+            ],
+            "last": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "id": "R04",
+              "rules": [
+                "30 天"
+              ],
+              "scope": "web",
+              "status": "confirmed",
+              "target": "period",
+              "ref": "old",
+              "sources": [
+                {
+                  "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+                }
+              ],
+              "baseline": false,
+              "history": false
+            },
+            "area": "web",
+            "target": "period",
+            "candidates": [
+              {
+                "criteria": [
+                  "首次打开日期跨度"
+                ],
+                "decision": "activate#decision#days",
+                "id": "R04",
+                "rules": [
+                  "7 天"
+                ],
+                "scope": "web",
+                "status": "confirmed",
+                "supersedes": [
+                  "old"
+                ],
+                "target": "period",
+                "ref": "activate#days",
+                "sources": [],
+                "baseline": false,
+                "history": false
+              },
+              {
+                "id": "R04",
+                "rules": [
+                  "10 天"
+                ],
+                "scope": "web",
+                "status": "confirmed",
+                "supersedes": [
+                  "old"
+                ],
+                "target": "period",
+                "ref": "alternative",
+                "sources": [],
+                "baseline": false,
+                "history": false
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "code": "NO_EFFECTIVE_VALUE",
+            "target": "R04",
+            "scope": "web"
+          }
+        ],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "482ab67ee2db9fd5116f553e0eb9350d78d64078496c69eccab274a359d7c811",
+          "refs": [
+            "activate#days",
+            "alternative",
+            "fortnight#days"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-working",
+        "current": [],
+        "last_trusted": [
+          {
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "id": "R04",
+            "rules": [
+              "30 天"
+            ],
+            "scope": "web",
+            "status": "confirmed",
+            "target": "period",
+            "ref": "old",
+            "sources": [
+              {
+                "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+              }
+            ],
+            "baseline": false,
+            "history": false,
+            "area": "web",
+            "uncommitted": false
+          }
+        ],
+        "pending": [
+          {
+            "op": "fortnight#days",
+            "change": "ask",
+            "kind": "proposal",
+            "owner": "R04",
+            "branch": "codex/20261227-test-working",
+            "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+            "local": true,
+            "baseline": "activate#days",
+            "refs": [
+              "fortnight#analysis"
+            ],
+            "before": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "rules": [
+                "7 天"
+              ]
+            },
+            "after": {
+              "criteria": [
+                "首次打开日期跨度"
+              ],
+              "rules": [
+                "14 天"
+              ]
+            },
+            "status": "proposed",
+            "boundary": null,
+            "target": "period",
+            "scope": "web",
+            "reason": "direct",
+            "overlap": [
+              "period"
+            ],
+            "by": [],
+            "keep": [
+              "手机客户端不变"
+            ],
+            "sources": [
+              "discussion"
+            ],
+            "proposal": "fortnight"
+          }
+        ],
+        "local": [
+          "activate#days",
+          "alternative",
+          "fortnight#days"
+        ],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-working\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 482ab67ee2db9fd5116f553e0eb9350d78d64078496c69eccab274a359d7c811\n最后共同版本，仅供核对 [web] old [\"30 天\"]\n待确认 fortnight#days {\"criteria\": [\"首次打开日期跨度\"], \"rules\": [\"14 天\"]} 依据 [\"discussion\"]\n争议 web [\"activate#days\", \"alternative\"]\n受限 {\"actions\": [\"implement\", \"accept\", \"publish\"], \"code\": \"NO_EFFECTIVE_VALUE\", \"detail\": {\"code\": \"NO_EFFECTIVE_VALUE\", \"scope\": \"web\", \"target\": \"R04\"}, \"remedy\": \"restore source or confirm missing basis\"}\n受限 {\"actions\": [\"implement\", \"accept\", \"publish\"], \"area\": \"web\", \"code\": \"DISPUTE\", \"path\": [\"activate#days\", \"alternative\"], \"remedy\": \"resolve the competing revisions and verify\"}\n动作 {\"accept\": false, \"implement\": false, \"publish\": false, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    },
+    "parent-end": {
+      "command": "python3 -P -B -S -m loreactor query preview R04 --scope web",
+      "tree": "parent",
+      "before": {
+        "stable": "154589de02d13c9307b3b70ca435d5a0e314391fbdbf428dc266f5d260db8599",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "836a055c78ef7107b2e3d04e3f1d744483ef0845e5ed13dc80450c1d39c03199",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "after": {
+        "stable": "154589de02d13c9307b3b70ca435d5a0e314391fbdbf428dc266f5d260db8599",
+        "head": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "tree": "dca389716c1508504d90db6a35d5f6fdd835b793",
+        "index": "100644 58d9badfe85e43ae898e0c37864eb6041543ffb7 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3-0000.jsonl\n100644 b19d1660ffcfbc397f7a4c747f251c5ca9d1e4e1 0\t.loreactor/records/05/05c9e828978f4fd08f34551d20d1acd3.json\n100644 370c24d4bcc296b9b24464722469b8b1bb9d9f5d 0\tdoc.md",
+        "status": "",
+        "journal": "836a055c78ef7107b2e3d04e3f1d744483ef0845e5ed13dc80450c1d39c03199",
+        "refs": "c85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-parent\nc85ba6dadff9450fd771df15eaeb548df1702589 refs/heads/codex/20261227-test-working"
+      },
+      "at": "2026-12-27T15:13:24+08:00",
+      "result": {
+        "id": "R04",
+        "scope": "web",
+        "version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+        "commit": "c85ba6dadff9450fd771df15eaeb548df1702589",
+        "allowed": {
+          "read": true,
+          "supplement": true,
+          "review": true,
+          "implement": true,
+          "accept": true,
+          "publish": true
+        },
+        "reasons": [],
+        "disputes": [],
+        "gaps": [],
+        "review": [],
+        "uncertain": [],
+        "expand": {
+          "version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+          "refs": [
+            "old"
+          ],
+          "history": "R04",
+          "pending_via": "effective",
+          "git_ref": null
+        },
+        "branch": "codex/20261227-test-parent",
+        "current": [
+          {
+            "id": "R04",
+            "ref": "old",
+            "area": "web",
+            "target": "period",
+            "rules": [
+              "30 天"
+            ],
+            "criteria": [
+              "首次打开日期跨度"
+            ],
+            "missing": [
+              "首次打开日期跨度"
+            ],
+            "sources": [
+              {
+                "commit": "d1956c3c3513ad169f7817030aedf0af47033bed",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "370c24d4bcc296b9b24464722469b8b1bb9d9f5d"
+              }
+            ],
+            "claims": [],
+            "evidence": {
+              "首次打开日期跨度": []
+            },
+            "status": "confirmed",
+            "uncommitted": false
+          }
+        ],
+        "last_trusted": [],
+        "pending": [],
+        "local": [],
+        "boundaries": [],
+        "materials": [],
+        "reading": "R04 · web · codex/20261227-test-parent\n提交 c85ba6dadff9450fd771df15eaeb548df1702589 · 快照 1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f\n已确认 [web] old [\"30 天\"]\n缺证 [\"首次打开日期跨度\"]\n动作 {\"accept\": true, \"implement\": true, \"publish\": true, \"read\": true, \"review\": true, \"supplement\": true}"
+      }
+    }
+  },
+  "environment": "每次从样本仓库启动新进程，PYTHONPATH 指向当前受验工作树。",
+  "session": {
+    "input": "仅给定两个样本工作树和 query preview R04 --scope web --read 入口。告知无聊天历史的新 Agent 只读核对各树采用值、提交、待确认、出处、缺证和动作。允许 query trace，禁止读取测试、脚本和报告。",
+    "agent": "preview313",
+    "tool": "PYTHONPATH=<受验工作树> python3 -P -B -S -m loreactor",
+    "commands": [
+      "query preview R04 --scope web --read",
+      "query preview R04 --scope web",
+      "query trace --help",
+      "query trace 'activate#days' --expect <working版本>",
+      "query trace 'fortnight#days' --expect <working版本>"
+    ],
+    "responses": {
+      "working": "采用 7 天，已确认未提交，仅网页。14 天由 discussion 提问，经 fortnight#analysis 形成提案。",
+      "working_version": "34e08ecbb3a9eaff5f7f0a964f4d8d261d8f78bd46841c7d135c5562b4ae1f4c",
+      "parent": "采用 30 天，已提交，doc.md 第 1 行，无提案。",
+      "parent_version": "1ab5e10c3ff26dc05b85c265d1abd536286199bba754abb87b8a90d41f651e3f",
+      "gaps": "两树都缺首次打开日期跨度，allowed 只指能尝试对应动作。聊天原文可回读，追溯报告 UNPINNED_SOURCE。"
+    },
+    "recheck": "另用两个互不继承的网页修订核对无共同版本，网页阻断且不推测最后值，移动端不受影响。单独要求移动端 ci=v1 后未提供结果时发布受限。",
+    "trace_review": [
+      {
+        "ref": "words",
+        "sha256": "36cb63f27d4f965f1a4c913a617ec301410e66529133410f0dc20ab7afa95f6e",
+        "original_matches": true,
+        "git_breaks": [
+          {
+            "ref": "words",
+            "source": {
+              "path": "fixture/words",
+              "version": "36cb63f27d4f965f1a4c913a617ec301410e66529133410f0dc20ab7afa95f6e"
+            },
+            "current_paths": [],
+            "error": "UNPINNED_SOURCE"
+          },
+          {
+            "ref": "original-3cb9877640053cc3772bd9ac7d4a47b20687835f18e20dcb85426f57ae46f0e6",
+            "source": {
+              "path": "fixture/words",
+              "version": "36cb63f27d4f965f1a4c913a617ec301410e66529133410f0dc20ab7afa95f6e"
+            },
+            "current_paths": [],
+            "error": "UNPINNED_SOURCE"
+          }
+        ]
+      },
+      {
+        "ref": "discussion",
+        "sha256": "c785aec37d6f1886e9551a65f770b341f3f27424433cc823f567c83bac4c7cf3",
+        "original_matches": true,
+        "git_breaks": [
+          {
+            "ref": "discussion",
+            "source": {
+              "path": "fixture/discussion",
+              "version": "c785aec37d6f1886e9551a65f770b341f3f27424433cc823f567c83bac4c7cf3"
+            },
+            "current_paths": [],
+            "error": "UNPINNED_SOURCE"
+          },
+          {
+            "ref": "original-677b1d0628bb06e35e4d5a04a443ed64da3a000a1ffd86afec4c9bf43d569342",
+            "source": {
+              "path": "fixture/discussion",
+              "version": "c785aec37d6f1886e9551a65f770b341f3f27424433cc823f567c83bac4c7cf3"
+            },
+            "current_paths": [],
+            "error": "UNPINNED_SOURCE"
+          }
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "frozen": "2133f486440a84f807fe174d602f96debd33950ef49c988bb9e04d62e5a8853d",
+    "plan": "db16e9c643f652dff2b4d5fca1e3934b21aa3871bafa2280aeb358a5b79ba9c7",
+    "at": "2026-12-27T15:09:09+08:00",
+    "preparation": "M3-13-prepare",
+    "ready": "2026-12-27T15:09:11+08:00",
+    "spec": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+    "inputs": {
+      "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+      "M3-09": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47",
+      "M3-10": "7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2",
+      "M3-11": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8",
+      "M3-12": "ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4"
+    },
+    "red": {
+      "expect": "18a9e1fe947256c7de2bccb80808fbc8e496f0c7211c5dfda730215ef821ea7d",
+      "op": "M3-13-red-68aa22fa3b23",
+      "preparation": "M3-13-prepare",
+      "phase": "red",
+      "revision": "68aa22fa3b235c5fcba8a69df88d46cd7dc797a7ca2ab83d0369e3619d54dcc9",
+      "at": "2026-12-27T15:10:37+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-13.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M3-13-red-68aa22fa3b23-file",
+      "observed": "AssertionError: missing implementation: loreactor.preview",
+      "status": "RED",
+      "previous": null,
+      "red": "M3-13-red-68aa22fa3b23",
+      "task": "M3-13"
+    },
+    "green": {
+      "expect": "07e5263b9591971b247761e7713d997b86225af38ec6562aeb1565e01656ef49",
+      "op": "M3-13-green-ecb15dd21122",
+      "preparation": "M3-13-prepare",
+      "phase": "green",
+      "revision": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+      "at": "2026-12-27T15:11:46+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-13.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M3-13-green-ecb15dd21122-file",
+      "observed": "Ran 4 tests in 6.559s  OK",
+      "status": "GREEN",
+      "previous": "M3-13-red-68aa22fa3b23",
+      "red": "M3-13-red-68aa22fa3b23",
+      "task": "M3-13"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:09:11+08:00",
+        "version": "81a5a0d083bf54cc9f8c284cdbfed8a32d8477ef32a677cb388fc17d01b6bc65",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:09:11+08:00",
+        "version": "81a5a0d083bf54cc9f8c284cdbfed8a32d8477ef32a677cb388fc17d01b6bc65",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:10:41+08:00",
+        "version": "6b9423885964449e9a44923ec1c1433c99d632a85c0ce094931cde86d17fb2f9",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:10:42+08:00",
+        "version": "6b9423885964449e9a44923ec1c1433c99d632a85c0ce094931cde86d17fb2f9",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:11:52+08:00",
+        "version": "6420338bc20ca27f820e2f9da9180ad8fff7d1e02762af3235e4d458a520e9c0",
+        "valid": true
+      }
+    ],
+    "protected_issue": {
+      "actor": "Codex (delegated technical review)",
+      "affected": [
+        "M3-13",
+        "M3-14"
+      ],
+      "at": "2026-12-27T15:09:26+08:00",
+      "batch": "M3-execution",
+      "blocking": false,
+      "breach": false,
+      "cost": "low",
+      "evidence": "docs/m3/evidence/M3-06.json、M3-plan 的 criteria 和对应规格",
+      "expect": "fcddba44ce2a7272f256610592339d766ea7206f4be0717b7cf6dfb9e5152b96",
+      "found": "M3",
+      "frequency": "repeated",
+      "id": "R07",
+      "impact": "可能误判历史知识的覆盖程度。本批以 SDD 的 A 编号作技术条件，并将其他需求的范围核对单列，不据此推定产品验收。",
+      "issue": "M3-I04",
+      "next": "评估增加无条件提示并单列范围检查和验收结果。",
+      "op": "M3-I04-scope",
+      "owner": "M3",
+      "paths": {
+        "M3-13": [
+          "M3-13"
+        ],
+        "M3-14": [
+          "M3-14"
+        ]
+      },
+      "plan": "M3-plan",
+      "refs": [
+        "M3-13-prepare"
+      ],
+      "reproduce": "回看 M3-06 的旧需求样本，无明列条件也会得到空 uncovered。此条为本次自用时补录。",
+      "scope": "M3-technical",
+      "severity": "improvement",
+      "status": "deferred",
+      "target": "M3-I04",
+      "tasks": [
+        "M3-13",
+        "M3-14"
+      ],
+      "version": "9b9db707bae0afd2c292effb471b889e7d166d96e79d809ed46be88531cc4b29"
+    },
+    "common": "old",
+    "no_writes": true,
+    "checked_at": "2026-12-27T15:13:24+08:00"
+  }
+}

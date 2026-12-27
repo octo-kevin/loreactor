@@ -1,0 +1,24 @@
+{
+  "task": "M3-13",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-09": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47",
+    "M3-10": "7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2",
+    "M3-11": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8",
+    "M3-12": "ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4"
+  },
+  "spec": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T15:13:39+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "独立两树 9 次调用前后逐项比对 HEAD、引用、暂存区、状态与 SQLite 摘要，父树始终不变。确认前后、重启、14 天提案和 7/10 天争议均符合要求。",
+    "A02": "受托复核已审边界、5 份输入、M3-13-prepare、68aa22f 红灯、ecb15dd 复验、独立观察及 M3-I04、M3-I08 均可定位。无历史接手人读对生效范围和缺证。报告和整件绑定交 M3-14 在副本核对。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m3/evidence/M3-13.json"
+  ]
+}

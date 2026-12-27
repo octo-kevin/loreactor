@@ -1,0 +1,103 @@
+{
+  "task": "M3-13",
+  "spec": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-09": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47",
+    "M3-10": "7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2",
+    "M3-11": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8",
+    "M3-12": "ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4"
+  },
+  "revision": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+  "command": "python3 -B -S docs/m3/tdd/M3-13.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_restart_keeps_local_values_isolated — 两树同提交，同树重启使用未提交 7 天，另一树继续 30 天且未新建索引。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_pending_has_origin_but_no_authority — 保留 7 天，14 天只在待确认区并标明来源，已采纳项不再列为候选。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_dispute_lists_common_basis_and_blocked_actions — 分歧时给出 30 天共同版本、争议两头、受限动作与边界，Git 引用和同伴树无改动。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_rehearsal_exposes_each_missing_link — 离线样本逐项检查计划、准备、红绿和隔离，拒绝缺项、错误任务、伪红及同树。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立两树 9 次调用前后逐项比对 HEAD、引用、暂存区、状态与 SQLite 摘要，父树始终不变。确认前后、重启、14 天提案和 7/10 天争议均符合要求。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "受托复核已审边界、5 份输入、M3-13-prepare、68aa22f 红灯、ecb15dd 复验、独立观察及 M3-I04、M3-I08 均可定位。无历史接手人读对生效范围和缺证。报告和整件绑定交 M3-14 在副本核对。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "当前树预览、双树隔离及受托技术审阅通过。",
+    "outputs": {
+      "preview": "query preview R04 --scope web [--read]；docs/m3/work.md。M3-plan、M3-13-prepare、M3-13-report 及 docs/m3/evidence/M3-13.json 对照计划、实测和双树快照。"
+    },
+    "limits": [
+      "仅预览当前树，未采集远端检查，未判定团队发布。共同版本只供核对。",
+      "M3-I08 非 Git 资料可能显示 UNPINNED_SOURCE，原话可沿 original 和摘要核对。M3-I04 技术条件与产品目标分开。"
+    ]
+  },
+  "red": {
+    "task": "M3-13",
+    "phase": "red",
+    "revision": "68aa22fa3b235c5fcba8a69df88d46cd7dc797a7ca2ab83d0369e3619d54dcc9",
+    "at": "2026-12-27T15:10:37+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-13.py",
+    "test_file": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_restart_keeps_local_values_isolated",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_pending_has_origin_but_no_authority",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_dispute_lists_common_basis_and_blocked_actions",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_rehearsal_exposes_each_missing_link",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "68aa22f 对 4 项均观察到缺少预览能力，先提交准备和测试再实现。"
+  },
+  "prepared_at": "2026-12-27T15:05:10+08:00",
+  "tested_at": "2026-12-27T15:11:46+08:00",
+  "test_file": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+  "final": "pending_user",
+  "issues": [
+    "M3-I04",
+    "M3-I08"
+  ],
+  "evidence_files": [
+    "docs/m3/evidence/M3-13.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "936bd5d5b5b0378a13363f1e85366c6a039b85d3c273714318154a12aa6891fa"
+}
