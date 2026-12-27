@@ -10,6 +10,8 @@ from .recheck import assess, resolve, rechecks
 from .planning import plan, review_plan, plan_query
 from .specification import spec, lint_spec, attach, artifacts
 from .mandate import grant, revoke, check_mandate, record_review, mandate_query
+from .delivery import handoff
+from .gate import prepare, observe, submit, gate
 from .workspace import Workspace, get, save, resume
 
 
@@ -38,6 +40,8 @@ ACTIONS.update({"plan": plan, "plan-review": review_plan, "plan-status": plan_qu
 ACTIONS.update({"spec": spec, "lint-spec": lint_spec, "attach": attach, "artifacts": artifacts})
 
 ACTIONS.update({"mandate": grant, "mandate-revoke": revoke, "mandate-check": check_mandate, "mandate-review": record_review, "mandate-status": mandate_query})
+
+ACTIONS.update({"handoff": handoff, "prepare": prepare, "observe": observe, "report": submit, "gate": gate})
 
 
 def command(args):

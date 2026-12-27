@@ -92,3 +92,12 @@
 
 4. 时间须带时区，采用记录的发生时刻。早于授权、早于开始、到达结束时间均拒绝。上例在 17:00 报 OUTSIDE_MANDATE，改为 P2 报 MANDATE_SCOPE。授权人用 `work mandate-revoke` 追加 `{"expect":"<version>","op":"stop","mandate":"g1","actor":"负责人","quote":"立即撤回","at":"2026-12-27T16:20:00+08:00"}`。此后补填 16:10 也不能新增复核。换版需重新核对并另记授权。
 5. `work mandate-status` 用 `{"op":"g1"}` 查看原授权、固定 Git 来源和撤回，用 `{"op":"tech-1"}` 还原复核当时的依据。上述 16:10 的原复核仍有效。Python 接口 `mandate.review_status(frame, op, expected={...})` 可按字段核对受验版本、前驱、主体和意见。valid 只表示该意见当时有授权，退改也可以是有效意见。时间或范围不明时按 reasons 回查。规格条款、逐项证据覆盖和前驱实际结果由后续检查核实。
+
+## 任务准备、实测和完成
+
+所有写请求使用新的 op、刚读取的 expect 和带时区的 at。各阶段均先审计划，再固定任务规格和引用。下例与前面的 P1 对应。受托操作还要在动作前单独核对 mandate-check。
+
+1. `work prepare` 输入 `{"op":"prep1","expect":"<version>","at":"2026-12-27T16:01:00+08:00","plan":"draft","task":"P1","path":"docs/preview/P1.md"}`。上文只含直接前驱的结果、所需资源、限制和受验版本。跨计划的 external 要有已核准的报告摘要，非标准路径用 reports 字典指定。存在必需检查时传 policy，后续按相同要求提供本版结果。失败只列原因，不写准备记录。
+2. 获准后编写自己的测试。运行并观察再执行 `work observe`。例如 `{"op":"red1","expect":"<version>","at":"2026-12-27T16:02:00+08:00","preparation":"prep1","phase":"red","revision":"<完整提交>","command":"python3 test_p1.py","exit":1,"observed":"未提交标记缺失","tests":{"T01":"fail"}}`。可使用 attachment 关联同提交的测试。环境问题用 environment，不能算红灯。实现后用同一 preparation、新 op 和 green 记录实测。退出码须为 0，各编号都须 pass。此入口只登记，不执行任何命令。
+3. `work report` 给出 preparation、最新 observation 和 Git 内报告 path，或直接给 report 对象。沿用 [M1 报告](../m1/README.md) 的 task、spec、inputs、revision、command、tdd、acceptance、verdict、reviewer_type、reviewer、handoff。受托人另传 review 操作编号，授权、输入、受验对象、时间和逐项意见必须吻合。拒绝、待核、环境错误和已绿待验都不得解锁。
+4. `work gate` 以 plan 和 task 查询。正常写入报告只表示已记录，以返回的 status 判定。DONE 仅可技术移交，最终验收保留 pending_user。修改上游后依赖它的记录可能变为 STALE。重新准备受影响任务，追加当次证据，不覆盖旧版。报告和检查结论分别保存在 task.report 和 task.check。
