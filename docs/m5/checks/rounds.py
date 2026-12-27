@@ -1,6 +1,7 @@
 """Read self-use receipts at their own commits. No command from a report is executed."""
 from hashlib import sha256
 from pathlib import Path
+import shlex
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -43,10 +44,16 @@ def fixed(repo, commit):
 
 
 def test_origin(phase, obs, att, prep, revision, command):
-    """Check the attachment and the observation at the same point in the approved plan."""
-    need(phase==att["purpose"]==obs["phase"] and att["commit"]==obs["revision"]
+    """A file may serve both phases. The observation must identify one particular execution."""
+    # Match gate.observe and also require this trial's command to name the attached script.
+    task,plan = prep["task"],prep["plan"]
+    need(phase==obs["phase"] and phase in ("red","green")
+         and att["purpose"] in ("test",phase,"observation")
+         and att["commit"]==obs["revision"] and obs["task"]==task
+         and att["bindings"].get(plan+"#"+task)==prep["task_version"]
          and obs["preparation"]==prep["op"] and obs["command"]==command
-         and any(u["revision"]==revision and u["task"]==prep["task"] and u["plan"]==prep["plan"]
+         and shlex.split(command)==["python3","-B","-S",att["path"]]
+         and any(u["revision"]==revision and u["task"]==task and u["plan"]==plan
                  for u in att["uses"]),"test provenance")
 
 
@@ -105,7 +112,8 @@ def delivery(repo, claim):
     def observation(op,phase):
         obs = raw(op,"task.observation")
         att = raw(obs["attachment"],"attachment")
-        need(prep["op"]==entry["preparation"] and prep["task"]==name,"bound preparation")
+        need(prep["op"]==entry["preparation"] and prep["task"]==name
+             and {entry["preparation"],obs["attachment"]}<=set(rows[op]["refs"]),"bound preparation")
         test_origin(phase,obs,att,prep,revision,body["command"])
         script = Snapshot.scan(obs["revision"],repo).read(att["path"],att["version_id"])
         need(sha256(script).hexdigest()==att["sha256"],"test blob")
