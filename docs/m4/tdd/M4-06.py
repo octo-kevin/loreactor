@@ -10,6 +10,7 @@ from loreactor.workspace import Workspace, event
 from loreactor.query_snapshot import snapshot
 from loreactor.errors import LoreactorError
 import json
+from copy import deepcopy
 from loreactor.effective import effective
 from loreactor.eligibility import eligibility
 from loreactor.merge_candidates import compare
@@ -177,6 +178,69 @@ class Contract(RepoCase):
         count=len(self.work.frame()["operations"])
         self.register(self.merged)
         self.assertEqual(len(self.work.frame()["operations"]),count)
+
+    def test_T04_old_participant_keeps_unrelated_decisions_and_reopens_its_own_tip(self):
+        self.participant("first")
+
+    def participant(self,branch):
+        rows=self.prepare()
+        old_parent=self.git("rev-parse",self.merged+("^1" if branch=="first" else "^2"))
+        for row in rows.values():
+            self.review(row,self.decide(row))
+        at=self.flush()
+        self.git("switch","-qc",self.branch_name("same-party"),old_parent)
+        value="b" if branch=="first" else "a"
+        old=self.add(self.rule("again","9",prior=value))
+        self.git("switch","-qc",self.branch_name("again"),at)
+        self.register(self.merge(old))
+        stage=self.state()
+        pending=[stage["cases"][k] for k in stage["blocking"]]
+        self.assertEqual([(r["type"],r["scope"]) for r in pending],[("conflict","web")])
+        self.assertEqual(pending[0]["last"]["rules"],["14" if branch=="first" else "7"])
+        self.review(pending[0],self.decide(pending[0],"again"))
+        self.assertTrue(self.gate("web")["publish"] and self.gate("mobile")["publish"])
+        self.assertEqual(effective(self.work.frame(),"R07","web")["effective"][0]["rules"],["9"])
+
+    def test_T04_unchanged_contributor_value_still_has_a_new_competing_head(self):
+        self.participant("second")
+
+    def test_T04_unrelated_intersection_is_not_registered_twice(self):
+        rows=self.prepare()
+        self.review(rows["web"],self.decide(rows["web"]))
+        prior=self.flush()
+        self.git("switch","-qc",self.branch_name("earlier"),self.base_rev)
+        late=self.add(self.rule("c","3"))
+        self.git("switch","-qc",self.branch_name("latest"),prior)
+        self.register(self.merge(late))
+        state=self.state()
+        mobile=[k for k in state["blocking"] if state["cases"][k]["scope"]=="mobile"]
+        self.assertEqual(mobile,[rows["mobile"]["ref"]])
+
+    def test_T02_bound_receipt_and_claim_lineage_are_not_substitutable(self):
+        web=self.prepare()["web"]
+        receipt=self.review(web,self.decide(web))["review"]
+        frame=self.work.frame()
+        for key,field,value in [(receipt,"change_id","another"),(receipt,"baseline","wrong"),
+                                (receipt,"proof","unrelated review"),("base","rules",["10"])]:
+            altered=deepcopy(frame)
+            row=altered["operations"][key]
+            (row if field in row else row["content"])[field]=value
+            with self.subTest(field=field):
+                self.assertFalse(eligibility(altered,"R07","web")["allowed"]["accept"])
+
+    def test_T01_both_reactivate_and_independent_fields_survive_resolution(self):
+        stop=self.rule("retired","30")
+        stop["content"]["status"]="retired"
+        stage=self.add(stop)
+        left=self.add(self.rule("a","7",prior="retired",constraints=["offline"]))
+        self.git("switch","-qc",self.branch_name("recover"),stage)
+        self.add(self.rule("b","14",prior="retired",title="Recovered rule"))
+        self.register(self.merge(left))
+        item,=self.state()["cases"].values()
+        self.review(item,self.decide(item))
+        new,=effective(self.work.frame(),"R07","web")["effective"]
+        self.assertEqual((new["rules"],new.get("title"),new.get("constraints")),
+                         (["7"],"Recovered rule",["offline"]))
 
 
 if __name__ == "__main__":
