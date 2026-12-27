@@ -109,10 +109,15 @@ def _task(records, key, plan, grant):
                 evidence=evidence["path"], issues=body.get("issues", []))
 
 
-def _issues(records, tasks, gaps):
+def _issues(records, tasks, gaps, later):
     issues = {}
     referenced = {i for row in tasks.values() for i in row["issues"]}
-    found = {r["issue"] for r in records.values() if r.get("batch") == "M4-execution" and "issue" in r}
+    # A partial handoff may exclude an issue only when all named tasks are later.
+    # Keep unknown impact and every issue explicitly referenced by a report.
+    found = {r["issue"] for r in records.values()
+             if r.get("batch") == "M4-execution" and "issue" in r
+             and not (isinstance(r.get("affected"), list) and r["affected"]
+                      and all(key in later for key in r["affected"]))}
     for issue in sorted(found | referenced):
         try:
             op = issue+"-observed"
@@ -145,7 +150,7 @@ def lineage(data, through=13):
                 tasks[key] = _task(records, key, records["M4-plan"], records["M4-delegation"])
             except (KeyError, ValueError, TypeError, AttributeError) as error:
                 gaps.append(key+" "+str(error))
-        issues = _issues(records, tasks, gaps)
+        issues = _issues(records, tasks, gaps, m4_batch.TASKS[through:])
     except (KeyError, ValueError, TypeError, AttributeError) as error:
         gaps.append("entry "+str(error))
         issues = {}
