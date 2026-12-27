@@ -97,6 +97,18 @@ class Contract(RepoCase):
         self.assertEqual([row["ref"] for row in web["review"]],["check-web"])
         self.assertNotIn("check-mobile",str(web))
 
+    def test_T03_candidate_budget(self):
+        rows=[self.book.operation("k"+str(i),"knowledge",dict(id=str(i),status="pending",
+                                 requirements=["R07"],claim="reference only")) for i in range(180)]
+        self.book.append(rows)
+        frame=snapshot(self.repo)
+        page=self.api.context(frame,"R07",budget=400)
+        self.assertLessEqual(len(page["pending"]),4)
+        self.assertLessEqual(len(page["expand"]["refs"]),7)
+        self.assertEqual(page["pending_total"],180)
+        args=["query","effective","R07","--expect",page["version"]]
+        self.assertEqual(len(self.cli(*args)["pending"]),180)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
