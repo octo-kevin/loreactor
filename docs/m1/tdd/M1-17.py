@@ -18,7 +18,7 @@ class Contract(RepoCase):
                 raise
             self.fail("missing implementation: " + error.name)
 
-    def base(self):
+    def policy_input(self):
         ref, ids, note = sample(self, "# Duty\n\nConfirm impact\n\nImplementation\n\nIllustration")
         note["knowledge"] = [point("policy", "confirm", ["R01", "R03"]),
                              point("flow", "apply", ["R04"], depends=["policy"]),
@@ -28,7 +28,7 @@ class Contract(RepoCase):
         return ref, ids, note
 
     def test_T01_time_order_and_disputes(self):
-        first, ids, note = self.base()
+        first, ids, note = self.policy_input()
         note["items"][1]["disposition"] = "dispute"
         self.put("new.md", "later")
         second = self.commit()
@@ -43,7 +43,7 @@ class Contract(RepoCase):
         self.assertEqual([s["commit"] for s in result["steps"]], [first, second])
 
     def test_T02_transitive_not_display(self):
-        _, ids, note = self.base()
+        _, ids, note = self.policy_input()
         self.put("policy.md", "# Duty\n\nReject impact\n\nImplementation\n\nIllustration")
         tip = self.commit()
         result = self.api.track(tip, self.repo, notes=[note])
@@ -57,7 +57,7 @@ class Contract(RepoCase):
                              for row in result["items"].values()))
 
     def test_T03_move_scope_delete_and_rule(self):
-        _, ids, note = self.base()
+        _, ids, note = self.policy_input()
         self.git("mv", "policy.md", "moved.md")
         moved = self.commit()
         a = self.api.track(moved, self.repo, notes=[note])
@@ -79,7 +79,7 @@ class Contract(RepoCase):
         self.assertEqual(old["items"][ids[1]]["path"], "policy.md")
 
     def test_T04_resume_incremental_and_input_isolation(self):
-        first, _, note = self.base()
+        first, _, note = self.policy_input()
         self.put("other.md", "noise")
         end = self.commit()
         with self.assertRaises(InterruptedError):
