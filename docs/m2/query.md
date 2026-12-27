@@ -1,6 +1,6 @@
 # 只读查询
 
-在目标仓库根目录用 `python3 -B -S -m loreactor query` 加以下子命令。若工具与项目分开，把工具仓库路径放入 PYTHONPATH。所有命令默认只叠加本工作树、本分支尚未提交的记录。传 `--ref <Git 引用>` 只读固定提交，传 `--expect <version>` 拒绝换版。
+在目标仓库根目录用 `PYTHONPATH=/工具仓库绝对路径 python3 -P -B -S -m loreactor query` 加以下子命令。工具与资料同仓时可将路径写为 `"$PWD"`。-P 确保目标仓里的旧包不会覆盖指定工具。所有命令默认只叠加本工作树、本分支尚未提交的记录。传 `--ref <Git 引用>` 只读固定提交，传 `--expect <version>` 拒绝换版。
 
 ## 固定版本
 

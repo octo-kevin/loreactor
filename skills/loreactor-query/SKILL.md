@@ -9,7 +9,7 @@ description: Use for questions about a Loreactor project's current requirements,
 
 ## 先定位
 
-在目标仓库根目录运行 `python3 -B -S -m loreactor query` 加下列子命令。若工具与资料分离，先将工具根目录设为 PYTHONPATH。没指定版本时读当前工作树，指定历史时用 `--ref <提交>`。输入与输出为本地数据，避免外发。用 JSON 解析器只显示必要字段。
+先将已选工具根目录的绝对路径设为 PYTHONPATH，在目标仓库根目录运行 `python3 -P -B -S -m loreactor query` 加下列子命令。工具与资料同仓时也要指定。-P 避免目标仓库里的旧代码抢先被导入。没指定版本时读当前工作树，指定历史时用 `--ref <提交>`。输入与输出为本地数据，避免外发。用 JSON 解析器只显示必要字段。
 
 1. 从问题区分目标、适用端、动作和用途。目标风险用 plan，原意、例外用 analyze，实施和可改范围用 develop，验收用 review。动作对应 read、supplement、review、implement、accept、publish。
 2. 有编号用 `lookup --id Rnn`。无编号用 `lookup --text 关键词`，中文口语改成短词或同义词，如“拆任务”查“拆分任务”。不要求用户先提供编号。资料用 `--source <路径或链接>`，可带 `--line`、`--fragment` 或重复 `--tag`。按 next 续页，避免全仓搜索。无命中换短词，未关联说明缺口。
