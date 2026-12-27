@@ -1,0 +1,60 @@
+{
+  "digest": "7b854d34f179bf3d395b56e22e445e8d56e7ad2df0b1d91c4c3b143e8fa5fb8a",
+  "steps": [
+    {
+      "moves": 0,
+      "kept": 0,
+      "impact": {
+        "origins": {},
+        "points": [],
+        "requirements": []
+      },
+      "pending": 0,
+      "analyzed": 3
+    },
+    {
+      "moves": 3,
+      "kept": 0,
+      "impact": {
+        "origins": {},
+        "points": [],
+        "requirements": []
+      },
+      "pending": 0,
+      "analyzed": 0
+    },
+    {
+      "moves": 0,
+      "kept": 3,
+      "impact": {
+        "origins": {},
+        "points": [],
+        "requirements": []
+      },
+      "pending": 400,
+      "analyzed": 0
+    },
+    {
+      "moves": 1,
+      "kept": 400,
+      "impact": {
+        "origins": {
+          "8908f693471b6ebc0561fa34f7971e1eb252108642aa4b9077ee73adf977370a": "rewrite"
+        },
+        "points": [
+          "r",
+          "t"
+        ],
+        "requirements": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      "pending": 2,
+      "analyzed": 0
+    }
+  ],
+  "missing": "INVALID_PACKET",
+  "records": 6
+}

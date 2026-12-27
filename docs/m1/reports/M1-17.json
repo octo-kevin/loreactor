@@ -1,0 +1,92 @@
+{
+  "task": "M1-17",
+  "spec": "bdd1dcb3383e76e8bebfc57596d2159bbe7daf2d33e1d6fa0b76a059dd47082a",
+  "inputs": {
+    "M1-03": "226a4f1eebf38b18065e45e76368e87e93af9da70888b676f83b6b5ac5f5f062",
+    "M1-07": "fc93727a73685e900a577e8a3712a895aadfb608f45d10dfa162ccee3efbb5a0",
+    "M1-15": "b64a7a003ba2f3d506027600d05834b51a12f7af17c04d2828b193bc714d7f4a",
+    "M1-16": "b3f10ed138a6f1bc71ae314fd4b8263defe598301a274eb4ebbf644569e11f26"
+  },
+  "revision": "b95c5c3a68e3a55964bd298c8a360d1467aa250f20f521b628638b0abedd48cf",
+  "command": "python3 -B -S docs/m1/tdd/M1-17.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_time_order_and_disputes — 旧版争议可单独恢复，后来澄清没有提前出现。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_transitive_not_display — 共享规则影响两个知识、三个需求，纯展示不扩散。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_move_scope_delete_and_rule — 移动换定位，改范围、删除、加工规则变化需复核。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_resume_incremental_and_input_isolation — 中断接续、局部扩展和全量结果相等，不同输入分开存储。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "隔离仓库四步，先分析 3 段，迁移 3 段后中断。新增 400 段只新增 400 条待分析，已有三段原位沿用。再改共享条款，原段 rewrite，依赖项待核，命中 r、t 与 R1–R3。全量、增量接续和导出后只读恢复完全相同。6 条操作去掉一个分片报 INVALID_PACKET，详见 evidence/M1-17.json。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "主线按步保存输入、差异、引用和进度，复刻不会因为业务争议询问人类。",
+    "outputs": {
+      "coverage_history": "coverage-history --ref <tip> 从 stdin 读取 notes/rules。read_history(rows, id) 只读恢复。见 docs/m1/coverage-history.md。",
+      "impact": "steps[].impact 记录旧片段、变更原因、受影响的知识与需求，reuse/kept/pending 标记复用及缺口。"
+    },
+    "limits": [
+      "只对显式依赖传播。未知语义与歧义保留待核。按第一父链定位进度仍需枚举提交，已保存步骤不重复分析。"
+    ]
+  },
+  "red": {
+    "task": "M1-17",
+    "phase": "red",
+    "revision": "ed646e87bb9a3df1b2bf8a124a62de51bdbeb363c765183c97a7f0334ac33f23",
+    "at": "2026-12-27T12:57:48+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-17.py",
+    "test_file": "bbff1def5cac4ad0d2ba35d3b037f229d359c9cc006166d738a4805926010b6d",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_time_order_and_disputes",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_transitive_not_display",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_move_scope_delete_and_rule",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_resume_incremental_and_input_isolation",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "9ea1a09 缺模块。试跑暴露临时目录同名遮蔽夹具，撤下实现，仅重命名夹具，在 ed646e8 重见 4 个缺模块红灯。"
+  },
+  "prepared_at": "2026-12-27T12:55:50+08:00",
+  "tested_at": "2026-12-27T12:58:01+08:00",
+  "test_file": "bbff1def5cac4ad0d2ba35d3b037f229d359c9cc006166d738a4805926010b6d",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m1/evidence/M1-17.json"
+  ]
+}
