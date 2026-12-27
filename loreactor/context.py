@@ -11,7 +11,7 @@ from .trace import catalog
 
 PURPOSES = {"plan": "目标与风险", "analyze": "原意与依据",
             "develop": "实施边界", "review": "验收证据"}
-FIELDS = ("id", "ref", "area", "title", "target", "rules", "constraints", "exceptions",
+FIELDS = ("id", "ref", "area", "title", "target", "role", "plan_basis", "rules", "constraints", "exceptions",
           "forbidden", "criteria", "missing", "sources", "claims", "evidence", "shared", "status")
 
 
@@ -55,6 +55,8 @@ def _reading(data, budget):
     lines = [f"{data['id']} · {PURPOSES[mode]} · {data['scope']} · {data['version']}"]
     for fact in data["facts"]:
         lines.append(f"[{fact['area']}] {fact.get('title') or fact['id']} ({fact['ref']})")
+        if fact.get("role") == "technical-conditions" and fact.get("plan_basis"):
+            lines.append("技术计划条件，产品终验另行记录。依据 " + _show(fact["plan_basis"]))
         for field, label in (("rules", "规则"), ("constraints", "约束"), ("exceptions", "例外"),
                              ("forbidden", "禁止"), ("missing", "缺证"), ("claims", "声明")):
             if fact.get(field):

@@ -136,15 +136,31 @@ def effective(frame, identifier, scope="*"):
                 if not text(target):
                     gaps.append(dict(code="UNKNOWN_TARGET", ref=row["ref"], scope=area))
                     continue
-                groups[target][row["ref"]] = row
+                # Never accept a role supplied in a revision as a proof. A separate
+                # grouping key also prevents a literal business target from colliding.
+                proof = frame.get("technical", {}).get(row["ref"])
+                technical = bool(proof and "error" not in proof)
+                if technical:
+                    row = dict(row, role="technical-conditions", plan_basis=proof)
+                groups[target, technical][row["ref"]] = row
         active, retired = [], []
-        for target, rows in sorted(groups.items()):
+        for (target, technical), rows in sorted(groups.items()):
             winner, dispute = _resolve(rows)
             if dispute:
+                errors = {k:frame["technical"][k]["error"] for k in rows
+                          if "error" in frame.get("technical", {}).get(k,{})}
+                if errors:
+                    dispute["technical_errors"] = errors
                 disputes.append(dict(dispute, area=area, target=target,
                                      candidates=[rows[k] for k in dispute["heads"]]))
             elif winner["status"] == "retired":
                 retired.append(winner["ref"])
+            elif technical and not any(v["ref"] == winner["plan_basis"]["business"] for v in active):
+                # Ordinary targets sort before their technical conditions. A
+                # later business winner cannot carry the prior plan implicitly.
+                gaps.append(dict(code="STALE_TECHNICAL_BASIS", target=identifier, scope=area,
+                                 ref=winner["ref"], expected=winner["plan_basis"]["business"]))
+                inactive.append(dict(winner, area=area))
             else:
                 active.append(_evidence(frame, winner, area))
             for r in rows.values():

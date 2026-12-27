@@ -52,6 +52,8 @@ def reading(view):
         if page["selected"]:
             lines.append("依据提交 " + page["selected"])
         for fact in page["facts"]:
+            if fact.get("role") == "technical-conditions" and fact.get("plan_basis"):
+                lines.append("技术计划条件，产品终验另行记录。依据 "+_literal(fact["plan_basis"]))
             lines.append("规则 " + _literal(fact["ref"]) + " " + _literal(fact.get("rules",[])))
             for field,label in (("title","目标"),("constraints","约束"),("exceptions","例外"),
                                 ("forbidden","禁止"),("missing","缺证")):

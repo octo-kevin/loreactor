@@ -193,6 +193,39 @@ def resolution(records, problem, decisions, checks):
             "target": problem["target"], "field": problem["field"]}, None
 
 
+def settled(frame):
+    """Release only the exact conflicts and checks witnessed by this intake.
+
+    New journal entries may be present after the commit was checked. Revalidate
+    the active decision against them before retiring a restriction.
+    """
+    records, checked = frame["operations"], frame.get("checked")
+    if (not checked or checked.get("channel") != "checked" or not checked.get("resolved")
+            or frame.get("intake_binding") != (frame["version"], checked.get("binding"))
+            or frame.get("commit") != checked.get("snapshot", {}).get("commit")):
+        return set()
+    decisions = [r for r in records.values() if r["kind"] == "decision"]
+    checks = [r for r in records.values() if r["kind"] == "recheck"]
+    closed = set()
+    try:
+        root = get(records, checked["review"], "review")
+        if checked["commit"] != root["content"]["commit"]:
+            return set()
+        for receipt in checked["resolved"]:
+            uid = receipt["conflict"]
+            if uid not in root["refs"] or uid not in root["content"]["conflicts"]:
+                continue
+            data = get(records, uid, "conflict")["content"]
+            active, reason = resolution(records, dict(data, op_id=uid), decisions, checks)
+            if not reason and active == receipt:
+                closed.add(uid)
+                closed.update(r["op_id"] for r in checks
+                              if r["content"].get("decision") == active["decision"])
+    except (LoreactorError, KeyError, TypeError, ValueError):
+        return set()
+    return closed
+
+
 def evaluate(rows, review_id):
     """Reconstruct the comparison from immutable inputs, independent of record order."""
     records = {row["op_id"]: row for row in rows}

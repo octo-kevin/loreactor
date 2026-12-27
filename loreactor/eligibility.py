@@ -10,6 +10,7 @@ from .impact_review import closed
 from .impact_state import pending_impacts
 from .issue_state import heads
 from .merge_state import pending
+from .review import settled
 from .trace import catalog
 
 CONTROLLED = ("implement", "accept", "publish")
@@ -120,6 +121,7 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
     blocks = list(policy.get("blocks", []))
     reviews = {}
     resolved = closed(frame["operations"])
+    intake = settled(frame)
     for uid, op in sorted(frame["operations"].items()):
         data = op["content"]
         if op["kind"] == "recheck" and "decision" not in data:
@@ -128,7 +130,7 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
                 stop("REVIEW_REQUIRED", "run work resolve for this check", ref=uid,
                      area=data.get("scope"), path=data.get("path", []), status=data.get("status"),
                      criterion=data.get("criterion"), version=data.get("version"))
-        elif op["kind"] in ("conflict", "bypass", "recheck"):
+        elif op["kind"] in ("conflict", "bypass", "recheck") and uid not in intake:
             blocks.append(dict(data, ref=uid))
         if op["kind"] == "clearance" and not data.get("check") and _reviewed(data):
             for ref in op["refs"]:

@@ -13,6 +13,7 @@ from .restore import files_at, inspect
 from .snapshot import git, pin
 from .identity import head, repository_id
 from .legacy_links import unresolved
+from .technical import classify
 
 RULE = "snapshot/1"
 
@@ -123,14 +124,19 @@ def snapshot(repo=".", *, ref=None, expect=None, strict_local=False):
             if target not in records:
                 gaps.append(gap("MISSING_REFERENCE",op,missing=target))
     worktree=str(root) if current else None
-    version=digest([RULE,CHECK,repository,commit,branch,worktree,sorted(local),
-                    [(uid,digest(records[uid])) for uid in sorted(local)],conflicts,gaps])
+    roles = classify(root, records, state, tips=[commit])
+    identity = [RULE,CHECK,repository,commit,branch,worktree,sorted(local),
+                [(uid,digest(records[uid])) for uid in sorted(local)],conflicts,gaps]
+    if roles or (state and state["resolved"]):
+        identity.append(["intake-roles/1", roles, state["binding"]])
+    version=digest(identity)
     if expect is not None and expect!=version:
         raise LoreactorError("SNAPSHOT_CHANGED",expected=expect,observed=version,commit=commit)
     return dict(version=version,repository=repository,commit=commit,branch=branch,worktree=worktree,
                 current=current,rule=RULE,check_rule=CHECK,healthy=not gaps,gaps=gaps,
                 batches=sorted(p for p in files if p.endswith(".json")),operations=records,
-                conflicts=conflicts,local=sorted(local),checked=state,
+                conflicts=conflicts,local=sorted(local),checked=state,technical=roles,
+                intake_binding=(version, state["binding"]) if state else None,
                 states={k:r["content"].get("status","recorded") for k,r in records.items()})
 
 

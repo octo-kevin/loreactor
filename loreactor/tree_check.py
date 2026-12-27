@@ -16,6 +16,7 @@ from .merge_state import inspect_cases
 from .restore import DIRECTORY
 from .snapshot import Entry, Snapshot, git, pin
 from .trace import catalog
+from .technical import classify
 from .tree_bindings import bindings
 from .tree_records import decode
 
@@ -169,9 +170,11 @@ def _actions(repo, frame, problems):
                                          ops=[page["before"], page["after"], item["ref"]]))
         for issue in state["disputes"]:
             problems.append(dict(code="DISPUTE",reason=issue["reason"],id=owner,scope=issue["area"],
-                                 target=issue["target"],ops=issue["heads"]))
+                                 target=issue["target"],ops=issue["heads"],
+                                 **({"technical_errors":issue["technical_errors"]}
+                                    if "technical_errors" in issue else {})))
         for gap in state["gaps"]:
-            if gap["code"] in ("UNKNOWN_SCOPE_OR_LINEAGE","UNKNOWN_TARGET"):
+            if gap["code"] in ("UNKNOWN_SCOPE_OR_LINEAGE","UNKNOWN_TARGET","STALE_TECHNICAL_BASIS"):
                 problems.append(dict(gap,id=owner))
     for ref,item in cases.items():
         if item["type"]=="bypass":
@@ -265,7 +268,8 @@ def evaluate(repo, entries, parents, *, base=None, watch=()):
         git(repo,"merge-base","--is-ancestor",before,parents[0],error="NOT_RECEIVING_BASE")
     if checked:
         before = checked["commit"]
-    frame = dict(operations=rows,checked=checked,version=oid,check_rule=INTAKE,gaps=[])
+    frame = dict(operations=rows,checked=checked,version=oid,check_rule=INTAKE,gaps=[],
+                 technical=classify(repo, rows, checked, tips=parents, entries=entries))
     _guard(problems,bindings,repo,rows)
     _guard(problems,_reviews,rows)
     _guard(problems,_actions,repo,frame)
