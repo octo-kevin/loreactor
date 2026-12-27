@@ -150,7 +150,7 @@ class Contract(RepoCase):
     def test_T03_read_push_requires_one_run_and_job_and_verified_report(self):
         run,job,report,_=self.observed()
         binding={k:report[k] for k in ("repository","name","commit","project","rule")}
-        def reading(*,count=1,jobs=(job,),logs=None,fail=False):
+        def reading(*,count=1,jobs=(job,),job_count=None,logs=None,fail=False):
             paths=[]
             def get(path):
                 paths.append(path)
@@ -159,7 +159,7 @@ class Contract(RepoCase):
                     return dict(total_count=count,workflow_runs=[run])
                 if "/jobs?" in path:
                     self.assertIn("/runs/700/attempts/1/jobs?",path)
-                    return dict(total_count=len(jobs),jobs=list(jobs))
+                    return dict(total_count=len(jobs) if job_count is None else job_count,jobs=list(jobs))
                 if fail:
                     raise OSError
                 self.assertTrue(path.endswith("/jobs/800/logs"))
@@ -167,9 +167,58 @@ class Contract(RepoCase):
             data=self.api.read_push(self.project,binding,get,self.now)
             return observations(data,binding,300)["status"]
         self.assertEqual(reading(),"passed")
-        for sample in (dict(count=3),dict(jobs=(job,job)),dict(logs=""),dict(fail=True),
+        for sample in (dict(count=3),dict(count=True),dict(count=1.0),dict(job_count=True),
+                       dict(job_count=1.0),dict(jobs=(job,job)),dict(logs=""),dict(fail=True),
                        dict(logs="LOREACTOR_REPORT {}\nLOREACTOR_REPORT "+json.dumps(report))):
             self.assertEqual(reading(**sample),"unavailable")
+
+    def test_T01_reject_a_different_pull_request_base_repository(self):
+        subject=self.integration()
+        event=dict(repository=self.push["repository"],action="closed",pull_request=dict(merged=True,
+                   base=dict(ref=subject["branch"],repo=dict(full_name="another/repo")),
+                   head=dict(sha=self.base_rev),merge_commit_sha=self.rev))
+        with self.assertRaises(LoreactorError):
+            self.api.select(subject,"pull_request",event)
+
+    def test_T03_an_invalid_or_unrelated_source_cannot_bind_a_valid_receiver_report(self):
+        run,worker,good,_=self.observed()
+        data=self.integration()
+        binding={k:good[k] for k in ("repository","name","commit","project","rule")}
+        party={"full_name":"fork/sample"}
+        receipt=dict(repository=self.push["repository"],action="closed",pull_request=dict(merged=True,
+                     base=dict(ref=data["branch"],repo=self.push["repository"]),
+                     head=dict(sha=self.base_rev,ref="feature",repo=party),merge_commit_sha=self.rev))
+        src=dict(run,name=self.api.generate(data,self.tool)["name"],event="pull_request",event_payload=receipt,
+                 head_repository=party,head_branch="feature",head_sha=self.base_rev)
+        def verify(item):
+            job=dict(worker,head_sha=item["head_sha"],head_branch=item["head_branch"])
+            doc=self.api.observe(data,binding,[item],job,good,self.now)
+            return observations(doc,binding,300)["status"]
+        self.assertEqual(verify(src),"passed")
+        for invalid in (None,"HEAD","0"*40,False,{},[]):
+            item=deepcopy(src)
+            item["head_sha"]=invalid
+            item["event_payload"]["pull_request"]["head"]["sha"]=invalid
+            with self.subTest(value=invalid):
+                self.assertEqual(verify(item),"unavailable")
+        for patch in (dict(head_repository={"full_name":"other/project"}),dict(head_branch="unrelated")):
+            with self.subTest(value=patch):
+                self.assertEqual(verify(dict(src,**patch)),"unavailable")
+
+    def test_T04_keep_workflow_and_runtime_bindings_distinct(self):
+        run,job,report,read=self.observed()
+        binding={k:report[k] for k in ("repository","name","commit","project","rule")}
+        for edit in (dict(workflow_name="different"),dict(head_branch="other")):
+            with self.subTest(job=edit):
+                self.assertEqual(read([run],dict(job,**edit))["status"],"unavailable")
+        other=deepcopy(self.project)
+        other["runtime"]["tool"]="b"*64
+        self.assertNotEqual(self.api.generate(other,self.tool)["name"],run["name"])
+        for data,identity,r in ((other,binding,run),
+                (self.project,dict(binding,workflow_id=10),dict(run,workflow_id=20)),
+                (self.project,binding,dict(run,head_repository={"full_name":"different/repo"}))):
+            obs=self.api.observe(data,identity,[r],job,report,self.now)
+            self.assertEqual(observations(obs,binding,300)["status"],"unavailable")
 
 
 if __name__ == "__main__":
