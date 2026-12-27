@@ -266,6 +266,39 @@ class Contract(RepoCase):
         for change in ("workflow","id","rerun","log"):
             self.assertEqual(sample(change),"unavailable")
 
+    def test_T03_reused_pages_must_not_mask_changed_api_data(self):
+        run,job,report,_=self.observed()
+        binding=dict({k:report[k] for k in self.api.IDENTITY},workflow_id=92)
+        run.update(workflow_id=92,head_repository=self.push["repository"])
+        job.update(workflow_id=92,steps=[dict(name="Inspect received commit",status="completed",conclusion="success")])
+        workflow=self.api.yaml(self.api.generate(self.project,self.tool))
+        def read(kind,patch,later=True):
+            items={"jobs":[deepcopy(job)],"runs":[deepcopy(run)]}
+            seen=[]
+            def get(name,*args):
+                if name=="workflow":
+                    return workflow
+                if name=="logs":
+                    return "LOREACTOR_REPORT "+json.dumps(report)
+                if name==kind and (not later or name in seen):
+                    items[name][0].update(patch)
+                seen.append(name)
+                return items[name]
+            result=self.api.read_filtered(self.project,binding,self.tool,get,self.now)
+            return observations(result,binding,300)["status"]
+        self.assertEqual(read("runs",{}),"passed")
+        for kind,patches in (("runs",[dict(id=999),dict(id=700.0),dict(workflow_id=92.0),
+                                       dict(status="queued"),dict(conclusion="failure")]),
+                             ("jobs",[dict(id=999),dict(id=800.0),dict(run_id=700.0),
+                                       dict(status="in_progress"),dict(conclusion="failure")])):
+            for patch in patches:
+                with self.subTest(kind=kind,patch=patch):
+                    self.assertEqual(read(kind,patch),"unavailable")
+        for kind,patch in (("runs",dict(head_repository={"full_name":"alien/project"})),
+                           ("jobs",dict(workflow_id=666)),("jobs",dict(workflow_id=92.0))):
+            with self.subTest(kind=kind,patch=patch):
+                self.assertEqual(read(kind,patch,False),"unavailable")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
