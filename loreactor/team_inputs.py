@@ -4,7 +4,6 @@ from functools import cached_property
 from . import cross
 from .analysis import require
 from .codec import canonical, digest, text
-from .context import _related
 from .effective import effective, overlaps, scopes
 from .eligibility import eligibility
 from .errors import LoreactorError
@@ -13,7 +12,6 @@ from .projection import requirements
 from .query_snapshot import snapshot
 from .retention import _history_gaps
 from .snapshot import git, pin
-from .trace import catalog
 from .tree_bindings import bindings
 
 
@@ -80,7 +78,6 @@ class Receiver:
         require(cross._anchor(repo,self.parent,self.commit)==(self.tip,self.commit),
                 "NOT_RECEIVING_COMMIT")
         self.frame = _load(repo,self.commit)
-        self.nodes = catalog(self.frame)
         self.source = cross._input(self.root,self.config)
         self.cache = {}
         self.checks = []
@@ -114,9 +111,8 @@ class Receiver:
 
     def examine(self, owner, area):
         state,retired = _state(self.frame,owner,area)
-        _,impacts = _related(self.frame,state,self.nodes)
         gate = cross._guarded(self.frame,owner,area,state=state,repo=self.repo,required=True,
-                              impacts=impacts,read_parent=self._read_parent)
+                              read_parent=self._read_parent)
         info = gate["cross"]
         require(info.get("tip")==self.tip and info.get("commit")==self.commit
                 and info.get("config")==digest(self.config)
@@ -174,8 +170,7 @@ class Receiver:
             prev,retired = _state(old,owner,area)
             if not (retired or prev["effective"]):
                 continue
-            _,impacts = _related(old,prev,catalog(old))
-            stamp = eligibility(old,owner,area,state=prev,impacts=impacts)
+            stamp = eligibility(old,owner,area,state=prev)
             if not stamp["allowed"]["publish"]:
                 continue
             checks = self._checks(old,prev)

@@ -1,5 +1,4 @@
 """Build a versioned brief; the character budget never discards conditions."""
-from collections import deque
 import json
 
 from .activity import activity
@@ -7,8 +6,7 @@ from .analysis import require
 from .codec import text
 from .effective import effective, overlaps
 from .cross import guarded
-from .impact import ENDED, HISTORIC, impact, reverse
-from .recheck import unregistered
+from .impact import ENDED, HISTORIC, reverse
 from .trace import catalog
 
 PURPOSES = {"plan": "目标与风险", "analyze": "原意与依据",
@@ -17,28 +15,20 @@ FIELDS = ("id", "ref", "area", "title", "target", "rules", "constraints", "excep
           "forbidden", "criteria", "missing", "sources", "claims", "evidence", "shared", "status")
 
 
-def _related(frame, state, nodes):
+def _related(state, nodes):
     users = reverse(nodes)
     roots = {}
     for item in state["effective"]:
         roots.setdefault(item["area"], set()).add(item["ref"])
-    found, pages = {}, []
+    found = {}
     for area, current in sorted(roots.items()):
-        # Walk each area independently. An older ref can still be current elsewhere.
-        pending = deque(sorted(current))
-        visited = set()
-        while pending:
-            key = pending.popleft()
-            if key in visited or key not in nodes:
+        for key in sorted(current):
+            if key not in nodes:
                 continue
-            visited.add(key)
             for parent, relation in nodes[key]["links"].items():
-                if relation in ("supersedes", "compared_history", "replay"):
-                    pending.append(parent)
-                if key in current and relation in ("refs", "depends") and parent in nodes:
+                if relation in ("refs", "depends") and parent in nodes:
                     found[parent] = dict(ref=parent, kind=nodes[parent]["kind"], via=key,
                                          scope=nodes[parent]["content"].get("scope"))
-            relevant = []
             for ref, relation in users[key]:
                 op = nodes[ref]
                 data = op["content"]
@@ -50,12 +40,8 @@ def _related(frame, state, nodes):
                 if (area == "project" and text(data.get("scope")) and data["scope"] in roots
                         and data["scope"] != area):
                     continue
-                relevant.append(ref)
-                if key in current:
-                    found[ref] = dict(ref=ref, kind=op["kind"], via=key, scope=data.get("scope"))
-            if key not in current and relevant:
-                pages.append(unregistered(frame, impact(frame, key, scope=area), current))
-    return [found[k] for k in sorted(found)], pages
+                found[ref] = dict(ref=ref, kind=op["kind"], via=key, scope=data.get("scope"))
+    return [found[k] for k in sorted(found)]
 
 
 def _show(value):
@@ -108,12 +94,11 @@ def context(frame, identifier, *, scope="*", purpose="develop", budget=3200, pol
             "INVALID_CONTEXT")
     state = effective(frame, identifier, scope)
     busy = activity(frame, identifier, scope)
-    nodes = catalog(frame)
-    deps, pages = _related(frame, state, nodes)
-    gate = guarded(frame, identifier, scope, policy=policy, state=state, impacts=pages)
+    deps = _related(state, catalog(frame))
+    gate = guarded(frame, identifier, scope, policy=policy, state=state)
     facts = [{k: r[k] for k in FIELDS if k in r} for r in state["effective"]]
     pending = [dict(ref=r["ref"], status=r.get("status")) for r in state["pending"][:4]]
-    review = [x for page in pages for x in page["review"]]
+    review = gate["review"]
     refs = {x["ref"] for x in facts + review + deps + pending}
     refs.update(x["op"] for x in busy["active"])
     refs.update(k for f in facts for k in f["claims"])

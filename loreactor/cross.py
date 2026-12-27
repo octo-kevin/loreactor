@@ -9,6 +9,7 @@ from .effective import effective, scopes, overlaps
 from .eligibility import CONTROLLED, eligibility
 from .errors import LoreactorError
 from .identity import head
+from .impact import UNKNOWN
 from .merge_state import inspect_cases
 from .query_snapshot import snapshot
 from .snapshot import git, pin
@@ -16,7 +17,6 @@ from .status_source import observations
 from .trace import catalog
 
 SCHEMA = "cross/1"
-UNKNOWN = {"unknown","?","tbd","待定","待确认","未知"}
 
 
 def directory(repo):
@@ -166,7 +166,7 @@ def _parent(repo, frame, affected, tip, read_parent):
         verdict = eligibility(parent,owner,scope)
         for reason in verdict["reasons"]:
             if reason["code"] in ("DISPUTE","REVIEW_REQUIRED","ISSUE_PENDING","MISSING_DEPENDENCY",
-                                  "UNKNOWN_TARGET","UNKNOWN_SCOPE_OR_LINEAGE"):
+                                  "UNKNOWN_TARGET","UNKNOWN_SCOPE_OR_LINEAGE","UNREVIEWED_DEPENDENCY"):
                 yield dict(code="PARENT_RESTRICTION",id=owner,area=scope,detail=reason,
                            actions=reason["actions"])
 

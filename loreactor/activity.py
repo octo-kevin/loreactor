@@ -4,6 +4,7 @@ from collections import defaultdict
 from .analysis import names
 from .codec import text
 from .effective import effective, overlaps, scopes
+from .impact_review import clears
 
 
 WORK = {"proposal", "analysis", "task", "boundary", "recheck", "outcome", "issue", "followup"}
@@ -110,10 +111,9 @@ def activity(frame, identifier, scope="*"):
     actions = []
     for key, op in sorted(frame["operations"].items()):
         data, kind = op["content"], op["kind"]
-        if (op["kind"] == "clearance" and data.get("status") == "reviewed"
-                and data.get("version") == data.get("reviewed_version") and text(data.get("proof"))
-                and names(data.get("closes"))):
-            actions.append((key, op))
+        if kind == "clearance":
+            if clears(frame["operations"], op):
+                actions.append((key, op))
             continue
         if kind == "outcome" and data.get("status") in ("passed","failed"):
             continue

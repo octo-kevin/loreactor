@@ -6,17 +6,20 @@ from pathlib import PurePosixPath
 from .analysis import names, require
 from .check import RULE as INTAKE, check, tree_oid
 from .codec import canonical, text
-from .effective import effective, scopes
+from .effective import effective
 from .errors import LoreactorError
 from .identity import PROJECT, decode_marker, marker
+from .impact import known_scopes, reverse
+from .impact_state import pending_impacts
 from .legacy_links import pending_decisions, unresolved
 from .merge_state import inspect_cases
 from .restore import DIRECTORY
 from .snapshot import Entry, Snapshot, git, pin
+from .trace import catalog
 from .tree_bindings import bindings
 from .tree_records import decode
 
-RULE = "tree-check/2"
+RULE = "tree-check/3"
 
 
 def _tree(repo, revision, path=None):
@@ -104,7 +107,7 @@ def _authority(repo, entries, rows, files, oid, problems):
 
 def _reviews(rows, problems):
     """Impact checks are distinct from intake rechecks carrying a decision."""
-    from .eligibility import _reviewed
+    from .impact_review import clears
     cleared = set()
     for uid,row in rows.items():
         if row["kind"]!="clearance":
@@ -115,8 +118,7 @@ def _reviews(rows, problems):
         if check.get("kind")!="recheck":
             continue
         target = check["content"]
-        if (key in row["refs"] and _reviewed(data) and text(data.get("actor"))
-                and all(target.get(k)==data.get(k) for k in ("id","scope","subject","criterion","version"))):
+        if clears(rows, row):
             cleared.add(key)
         else:
             problems.append(dict(code="INVALID_CLEARANCE",id=target.get("id"),
@@ -143,8 +145,7 @@ def _actions(repo, frame, problems):
         body = entry["content"]
         if entry["kind"]=="revision":
             owner, area = body.get("id"), body.get("scope")
-            if (not text(owner) or not text(body.get("target",owner)) or not scopes(area)
-                    or any(a.strip().lower() in ("unknown","?","tbd","待定","待确认","未知") for a in scopes(area))):
+            if (not text(owner) or not text(body.get("target",owner)) or not known_scopes(area)):
                 problems.append(dict(code="UNKNOWN_TARGET_OR_SCOPE",scope="*",ops=[op]))
                 continue
             ids.add(owner)
@@ -154,8 +155,18 @@ def _actions(repo, frame, problems):
                 problems.append(dict(code="LEGACY_REVIEW_REQUIRED",id=owner,scope=area,ops=[op]))
         if entry["kind"] in ("merge.review","merge.decision") and body.get("case") not in cases:
             problems.append(dict(code="MISSING_CASE",scope="*",ops=[op]))
+    nodes = catalog(frame)
+    users = reverse(nodes)
+    ids.update(node["content"]["id"] for node in nodes.values() if node["kind"] == "fact"
+               and node["content"].get("baseline") and not node["content"].get("history"))
     for owner in sorted(ids):
         state = effective(frame,owner)
+        for page in pending_impacts(frame, state, nodes, users=users, sources_only=True):
+            for group in ("review", "possible", "gaps"):
+                for item in page[group]:
+                    problems.append(dict(code="UNREVIEWED_DEPENDENCY", id=item.get("id") or owner,
+                                         scope=item["scope"], group=group, reason=item.get("code"),
+                                         ops=[page["before"], page["after"], item["ref"]]))
         for issue in state["disputes"]:
             problems.append(dict(code="DISPUTE",reason=issue["reason"],id=owner,scope=issue["area"],
                                  target=issue["target"],ops=issue["heads"]))

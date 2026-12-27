@@ -6,6 +6,8 @@ from .analysis import names, require
 from .codec import fields, loads, text
 from .effective import effective, overlaps, scopes
 from .errors import LoreactorError
+from .impact_review import closed
+from .impact_state import pending_impacts
 from .issue_state import heads
 from .merge_state import pending
 from .trace import catalog
@@ -36,9 +38,8 @@ def _reviewed(block):
             and _covers(block.get("reviewed_scope", block.get("scope")), block.get("scope")))
 
 
-def _unresolved(frame, facts):
+def _unresolved(nodes, facts):
     """Follow semantic links only. History remains independently inspectable."""
-    nodes = catalog(frame)
     pending = [[fact["ref"]] for fact in facts]
     seen = set()
     while pending:
@@ -98,7 +99,8 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
         if scopes(gap.get("scope")) and not overlaps(gap["scope"], scope):
             continue
         stop(gap.get("code", "UNRESOLVED_GAP"), "restore source or confirm missing basis", detail=gap)
-    for path in _unresolved(frame, state["effective"]):
+    nodes = catalog(frame)
+    for path in _unresolved(nodes, state["effective"]):
         stop("MISSING_DEPENDENCY", "restore or recheck the referenced dependency", path=path)
     for dispute in state["disputes"]:
         stop("DISPUTE", "resolve the competing revisions and verify",
@@ -117,11 +119,18 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
              version=hold["version"], status=hold["type"])
     blocks = list(policy.get("blocks", []))
     reviews = {}
+    resolved = closed(frame["operations"])
     for uid, op in sorted(frame["operations"].items()):
         data = op["content"]
-        if op["kind"] in ("conflict", "bypass", "recheck"):
+        if op["kind"] == "recheck" and "decision" not in data:
+            if (uid not in resolved and data.get("id") in (identifier, "*", None)
+                    and (not scopes(data.get("scope")) or overlaps(data["scope"], scope))):
+                stop("REVIEW_REQUIRED", "run work resolve for this check", ref=uid,
+                     area=data.get("scope"), path=data.get("path", []), status=data.get("status"),
+                     criterion=data.get("criterion"), version=data.get("version"))
+        elif op["kind"] in ("conflict", "bypass", "recheck"):
             blocks.append(dict(data, ref=uid))
-        if op["kind"] == "clearance" and _reviewed(data):
+        if op["kind"] == "clearance" and not data.get("check") and _reviewed(data):
             for ref in op["refs"]:
                 reviews.setdefault(ref, []).append(data)
     for block in blocks:
@@ -137,7 +146,8 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
             continue
         stop("REVIEW_REQUIRED", "resolve, supplement and verify this version", block.get("actions"),
              ref=block.get("ref"), area=value, path=block.get("path", []), status=block.get("status"))
-    for page in impacts:
+    local = pending_impacts(frame, state, nodes)
+    for page in [*local, *impacts]:
         if page.get("version") != frame["version"]:
             stop("STALE_IMPACT", "recompute impact at current version")
             continue
@@ -145,7 +155,9 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
             for entry in page[group]:
                 area = entry.get("scope", page.get("scope"))
                 if not scopes(area) or overlaps(area, scope):
-                    stop("UNREVIEWED_DEPENDENCY", "review affected versions", group=group,
-                         ref=entry.get("ref"), area=area, path=entry.get("path", []))
+                    stop("UNREVIEWED_DEPENDENCY", "check scope and run work assess for this change",
+                         group=group, ref=entry.get("ref"), area=area, path=entry.get("path", []),
+                         source=page.get("before"), after=page.get("after"), problem=entry.get("code"))
     return dict(id=identifier, scope=scope, repository=frame["repository"], version=frame["version"],
-                required=required, passed=used, allowed=allowed, reasons=reasons)
+                required=required, passed=used, allowed=allowed, reasons=reasons,
+                review=[entry for page in local for entry in page["review"]])

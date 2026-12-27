@@ -45,9 +45,9 @@ def _replay(repository, name, commit, rules):
     return result
 
 
-def _checked(tree, watch):
+def _checked(tree, watch, tree_rule=TREE_RULE):
     require(fields(tree,("tree","rule","parents","watch","project","base","operations","passed","problems"))
-            and object_id(tree["tree"]) and tree["rule"]==TREE_RULE and tree["watch"]==watch
+            and object_id(tree["tree"]) and tree["rule"]==tree_rule and tree["watch"]==watch
             and isinstance(tree["parents"],list) and all(map(object_id,tree["parents"]))
             and (tree["project"] is None or text(tree["project"]))
             and (tree["base"] is None or object_id(tree["base"]))
@@ -109,16 +109,19 @@ def check_commit(repo, *, repository, commit, name=DEFAULT, base=None, watch=())
     return _report(binding,"unavailable",[dict(fault,scope="*")])
 
 
-def valid(report):
-    """Verify the record contract, not the transport. Callers must match trusted event identity."""
+def valid(report, *, historical=False):
+    """Verify the current contract. Only archive readers may request the frozen M4 contract."""
     try:
         if not fields(report,("schema","scope","repository","project","commit","name","policy","rule",
                               "reproduce","status","problems","tree_check","digest")):
             return False
         _identity(report["repository"],report["name"])
         rules = report["policy"]
-        if (report["schema"]!=SCHEMA or report["scope"]!="*" or not object_id(report["commit"])
-                or rules!=policy(base=rules["base"],watch=rules["watch"]) or report["rule"]!=digest(rules)
+        expected = policy(base=rules["base"], watch=rules["watch"])
+        if historical:
+            expected.update(schema="ci/1", tree="tree-check/2", intake="check/3")
+        if (report["schema"]!=expected["schema"] or report["scope"]!="*" or not object_id(report["commit"])
+                or rules!=expected or report["rule"]!=digest(rules)
                 or report["reproduce"]!=_replay(report["repository"],report["name"],report["commit"],rules)
                 or report["digest"]!=digest({k:v for k,v in report.items() if k!="digest"})):
             return False
@@ -126,7 +129,7 @@ def valid(report):
         if report["status"]=="unavailable":
             return tree is None and isinstance(report["problems"],list) and bool(report["problems"]) and all(
                 isinstance(p,dict) and text(p.get("code")) for p in report["problems"])
-        _checked(tree,rules["watch"])
+        _checked(tree,rules["watch"],expected["tree"])
         return (_consistent(report,tree)
                 and (not tree["passed"] or bool(tree["operations"] or tree["project"]))
                 and report["status"]==("passed" if tree["passed"] else "failed")

@@ -3,23 +3,10 @@ from .analysis import names, require
 from .codec import digest, fields, text
 from .effective import effective, overlaps, scopes
 from .impact import domains, impact, intersect
+from .impact_review import closed, registered
+from .impact_state import uses_for
 from .trace import catalog, diff
 from .workspace import event, get
-
-
-def _uses(body, owner, area):
-    uses = body.get("uses")
-    if not uses:
-        owners = body.get("requirements") or [body.get("id") or owner]
-        require(names(owners), "INVALID_OWNER")
-        uses = [dict(id=rid, scope=body.get("scope") or area, criterion=body.get("criterion"))
-                for rid in owners]
-    require(isinstance(uses, list), "INVALID_USE")
-    for use in uses:
-        require(isinstance(use, dict) and text(use.get("id")) and scopes(use.get("scope"))
-                and (use.get("criterion") is None or text(use["criterion"])), "INVALID_USE")
-        for scope in sorted(intersect(domains(area), domains(use["scope"]))):
-            yield use["id"], scope, use.get("criterion")
 
 
 def _register(op, details):
@@ -30,14 +17,14 @@ def _register(op, details):
 
 
 def _checks(frame, data, page, nodes):
-    known = {r["content"].get("version") for r in frame["operations"].values()
-             if r["kind"] == "recheck"}
+    known = {row["content"]["version"] for key, row in frame["operations"].items()
+             if registered(frame["operations"], key)}
     result = {}
     for kind in ("review", "possible"):
         for entry in page[kind]:
             ref = entry["ref"]
             body = nodes[ref]["content"]
-            for rid, area, criterion in _uses(body, data["id"], entry["scope"]):
+            for rid, area, criterion in uses_for(body, data["id"], entry["scope"], data["before"]):
                 details = dict(id=rid, scope=area, criterion=criterion, subject=ref,
                                target=body.get("target") or ref, category=kind,
                                before=data["before"], after=data["after"],
@@ -98,9 +85,7 @@ def assess(work, data):
 
 
 def _closed(frame):
-    return {ref: uid for uid, row in frame["operations"].items() if row["kind"] == "clearance"
-            and row["content"].get("status") == "reviewed" for ref in row["refs"]
-            if ref == row["content"].get("check")}
+    return closed(frame["operations"])
 
 
 def resolve(work, data):
@@ -110,6 +95,7 @@ def resolve(work, data):
     frame = work.frame(data["expect"])
     ref = data["check"]
     check = get(frame, ref, "recheck")["content"]
+    require(registered(frame["operations"], ref), "INVALID_RECHECK", check=ref)
     require(ref not in _closed(frame), "ALREADY_REVIEWED")
     require(data["version"] == check["version"] and data["scope"] == check["scope"],
             "VERSION_MISMATCH")
@@ -146,16 +132,3 @@ def rechecks(work, data):
             and overlaps(data.get("scope","*"), row["content"].get("scope"))]
     return dict(version=frame["version"], pending=[r for r in rows if not r["by"]],
                 reviewed=[r for r in rows if r["by"]])
-
-
-def unregistered(frame, page, current):
-    """Registered subjects are enforced by eligibility on each use and its clearance."""
-    covered = [(r["content"].get("subject"), r["content"].get("scope"))
-               for r in frame["operations"].values() if r["kind"] == "recheck"
-               and r["content"].get("before") == page["before"]
-               and r["content"].get("after") in current]
-    def pending(entry):
-        return entry["ref"] not in current and not any(
-            entry["ref"] == ref and (scope in ("*", "project") or entry["scope"] == scope)
-            for ref, scope in covered)
-    return dict(page, **{k: [r for r in page[k] if pending(r)] for k in ("review", "possible")})

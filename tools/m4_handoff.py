@@ -188,7 +188,7 @@ def platform(data):
                   and local["action"]["ref"] == branch
                   and item["after"]["refs"] == {**item["before"]["refs"], branch:commit}
                   and ["runs", repo, commit, "push"] in item["api"], "event "+commit)
-            _need(observed["run"] == f'{number}/job/{job["id"]}' and ci.valid(report)
+            _need(observed["run"] == f'{number}/job/{job["id"]}' and ci.valid(report, historical=True)
                   and all(observed[k] == report[k] for k in ("commit","name","repository","project","rule"))
                   and observed["status"] == report["status"] == status and report["repository"] == repo
                   and report["digest"] == local["digest"] and local["byte_equal"] and item["local_equal"]
