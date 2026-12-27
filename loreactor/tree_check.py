@@ -12,6 +12,7 @@ from .legacy_links import pending_decisions, unresolved
 from .merge_state import inspect_cases
 from .restore import DIRECTORY
 from .snapshot import Entry, Snapshot, git, pin
+from .tree_bindings import bindings
 from .tree_records import decode
 
 RULE = "tree-check/1"
@@ -205,6 +206,7 @@ def evaluate(repo, entries, parents, *, base=None, watch=()):
     if checked:
         before = checked["commit"]
     frame = dict(operations=rows,checked=checked,version=oid,check_rule=INTAKE,gaps=[])
+    _guard(problems,bindings,repo,rows)
     _guard(problems,_actions,repo,frame)
     _guard(problems,_materials,repo,before,entries,frame,watch)
     for p in problems:

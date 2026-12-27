@@ -7,8 +7,8 @@ from .analysis import names, require
 from .check import index_entries, selected
 from .codec import canonical
 from .errors import LoreactorError
-from .identity import head
-from .journal import validate
+from .identity import PROJECT, decode_marker, head
+from .journal import local_path, validate
 from .query_snapshot import _branch, _local
 from .restore import files_at, inspect
 from .snapshot import git, pin
@@ -89,6 +89,10 @@ def inspect_index(repo=".",*,base=None,batches=(),ops=(),watch=()):
     report, rows, locations, files = evaluate(repo,entries,parents,base=base,watch=watch)
     try:
         local = _selection(repo,parents,list(batches),list(ops),rows,locations,files)
+        path = local_path(Path(repo).resolve(),"project.json")
+        if path.is_file() and decode_marker(path.read_bytes())!=report["project"]:
+            local["passed"] = False
+            local["problems"].append(dict(code="PROJECT_MARKER_CHANGED",path=PROJECT))
     except LoreactorError as exc:
         local = dict(passed=False,problems=[exc.as_dict()])
     except (OSError,sqlite3.Error,AttributeError,KeyError,ValueError,IndexError,TypeError) as exc:

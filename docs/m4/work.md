@@ -81,3 +81,5 @@ PYTHONPATH="$TOOL" python3 -P -B -S -m loreactor inspect-tree --staged --base "$
 ```
 
 `tree-check/1` 的 `tree_check` 只由树、父提交和相同规则输入计算。`loreactor.tree_check.committed(repo, ref, base=…, watch=…)` 无需本地库。`selection` 单独列出与当前树已选操作的差异。成功退出 0，失败非零。`TREE_CHECK_FAILED` 从标准错误的 `report` 看两处 problems。按 file、manifest、line 和 ops 查缺片、意外批次、引用、组合、原文及冲突。补齐分片应重新暂存清单指向的原片。多带批次先核实选择，历史批次不可改写。修正仅存在于工作区时仍以索引为准。用同一 base 和 watch 在提交后核对相同树。
+
+首次提交要连同 `project init` 生成的 `.loreactor/project.json` 一并暂存。`PROJECT_MARKER_CHANGED` 要先核对项目身份，不能用另一份标记补缺。旧项目沿用已有历史。`INCOMPLETE_GROUP` 和 `MISSING_REVISION` 分别核对 M3 共同生效组的全部决定与获准产物。`INVALID_ATTACHMENT` 检查原提交、附件内容、任务版本及其审阅。资料原件登记只解决入库问题。换版后遇到 `SOURCE_REVIEW_REQUIRED` 时，按 `work assess` 完成新旧资料的影响复查，或按旧分支接入流程完成对应的 `legacy review`，再暂存本次记录。
