@@ -195,6 +195,23 @@ class GateTest(unittest.TestCase):
 
         save()
         self.assertEqual(self.plan.status("M1-06")[0], "DONE")
+
+        # A later grant must not invalidate the earlier grant or its accepted reports.
+        registry = self.root / "mandates"
+        registry.mkdir()
+        original = report["mandate"]
+        raw = json.dumps({**mandate, "instruction": "Next review"}).encode()
+        new = digest(raw)
+        other = registry / (new + ".json")
+        other.write_bytes(raw)
+        report["mandate"] = new
+        self.put(report)
+        self.assertEqual(self.plan.status("M1-06")[0], "DONE")
+        other.write_bytes(raw + b" ")
+        self.assertEqual(self.plan.status("M1-06")[0], "INVALID")
+        report["mandate"] = original
+        self.put(report)
+        self.assertEqual(self.plan.status("M1-06")[0], "DONE")
         for field, value in (("revision", "another"), ("findings", {}), ("final", "approved"),
                              ("reviewed_at", "2026-12-27T01:00:00+00:00"), ("reviewed_at", "bad")):
             old = review[field]

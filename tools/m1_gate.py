@@ -92,8 +92,16 @@ def check_rows(rows, ids, allowed):
 def check_delegation(root, spec, report):
     """Read dated evidence only. An Agent must never be recorded as a human reviewer."""
     def evidence(name, field):
+        path = root / "reviews" / f"{name}.json"
+        if field == "mandate":
+            fingerprint = report.get(field)
+            require(text(fingerprint) and re.fullmatch(r"[a-f0-9]{64}", fingerprint),
+                    "缺少有效的委托版本")
+            scoped = root / "mandates" / f"{fingerprint}.json"
+            if scoped.is_file():
+                path = scoped
         try:
-            raw = (root / "reviews" / f"{name}.json").read_bytes()
+            raw = path.read_bytes()
         except OSError as exc:
             raise ValueError("缺少委托或复核记录") from exc
         require(digest(raw) == report.get(field), "委托或复核记录已变化")
