@@ -2,15 +2,15 @@
   "task": "M2-07",
   "spec": "f93731469bf229576b9b8f1c77f7e54976c269e423c74da05bd398359b4e5eb8",
   "inputs": {
-    "M2-03": "066b814f0dc4b0c7e1f62eb32ef69ff3f1d89d417fba891addabaa446ed8251c",
-    "M2-06": "ae5dfb57a4ee072c1968c7ee8bc7d9c95e2e30e40c4c0d7eb788f1ff09073fc3"
+    "M2-03": "19c85b1465ad0ade668cd468845add80d21233edf7e40d9fb2e38353408fb537",
+    "M2-06": "46fc141f6c7d5269e5e2e2a9aedc783978dacb1d17c8daf17150a2dfe7b500a7"
   },
-  "revision": "de09600f32ed11c8de5aa805637e815a6b9724076455aec2314e846dc77f6c31",
+  "revision": "16995e933ef358365b6263b5e926501050872915f663b69347874d30b6a8b048",
   "command": "python3 -B -S docs/m2/tdd/M2-07.py",
   "tdd": {
     "T01": {
       "status": "green",
-      "evidence": "test_T01_required_unknown — 等待、不可读和必需检查缺失均保留查阅补证及复查。"
+      "evidence": "test_T01_global_success_cannot_cancel_local_failure, test_T01_required_unknown — 等待、不可读和必需检查缺失均保留查阅补证及复查。通用通过不能盖过覆盖范围内的失败、进行中和未知项。"
     },
     "T02": {
       "status": "green",
@@ -18,7 +18,7 @@
     },
     "T03": {
       "status": "green",
-      "evidence": "test_T03_scope — 仅网页冲突不影响移动端，未知范围及未复查影响保留路径并限制。"
+      "evidence": "test_T03_missing_dependencies, test_T03_scope — 仅网页冲突不影响移动端，未知范围及未复查影响保留路径并限制。沿现行依赖报告断点，补件后恢复，独立端仍可继续。"
     },
     "T04": {
       "status": "green",
@@ -28,7 +28,7 @@
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "同一 R04 两端、当前与过期版本、缺失等待失败通过四态、六动作共 96 格逐项对照。网页单独限制发布，允许条件和修正入口均符合预期。"
+      "evidence": "同一 R04 两端、当前与过期版本、缺失等待失败通过四态、六动作共 96 格逐项对照。网页单独限制发布，允许条件和修正入口均符合预期。 本次复验：96 格复测一致。使用独立复核者固定在 06d9c3a 的同一组样本，核对 A 至 H 八项反例，四类误放行均被阻止，三项对照和四组顺序检查均符合预期。"
     }
   },
   "verdict": "accepted",
@@ -46,44 +46,56 @@
   "red": {
     "task": "M2-07",
     "phase": "red",
-    "revision": "1b8387fb85217d784ffbab73a65fe04192f168649c7dd7802e5ee42487a981de",
-    "at": "2026-12-27T13:45:31+08:00",
+    "revision": "7a946fb18e24e5aea5262cb997d1793723d41558680db2cae49b222624982114",
+    "at": "2026-12-27T13:59:54+08:00",
     "command": "python3 -B -S docs/m2/tdd/M2-07.py",
-    "test_file": "4bb618a37a7534d929db7cb9846e0ecba63e580d02bb36388052655d5ee8e7d2",
+    "test_file": "71930473bb2db910f5dd1b17ac18aec0b99cadf234b53fb9a4be4ae2dd838077",
     "exit": 1,
     "results": {
       "T01": [
         [
-          "test_T01_required_unknown",
+          "test_T01_global_success_cannot_cancel_local_failure",
           "FAIL"
+        ],
+        [
+          "test_T01_required_unknown",
+          "ok"
         ]
       ],
       "T02": [
         [
           "test_T02_stale_or_unreviewed",
-          "FAIL"
+          "ok"
         ]
       ],
       "T03": [
         [
-          "test_T03_scope",
+          "test_T03_missing_dependencies",
           "FAIL"
+        ],
+        [
+          "test_T03_scope",
+          "ok"
         ]
       ],
       "T04": [
         [
           "test_T04_local_only",
-          "FAIL"
+          "ok"
         ]
       ]
     },
-    "observed": "四项无法加载动作判定接口，不能出具限制结果。"
+    "observed": "7a946fb 全局成功覆盖局部失败，语义依赖缺失时误放行。"
   },
-  "prepared_at": "2026-12-27T13:45:00+08:00",
-  "tested_at": "2026-12-27T13:46:40+08:00",
-  "test_file": "4bb618a37a7534d929db7cb9846e0ecba63e580d02bb36388052655d5ee8e7d2",
+  "prepared_at": "2026-12-27T13:59:37+08:00",
+  "tested_at": "2026-12-27T14:00:27+08:00",
+  "test_file": "71930473bb2db910f5dd1b17ac18aec0b99cadf234b53fb9a4be4ae2dd838077",
   "final": "pending_user",
+  "issues": [
+    "M2-I02"
+  ],
   "evidence_files": [
-    "docs/m2/evidence/M2-07.json"
+    "docs/m2/evidence/M2-07.json",
+    "docs/m2/evidence/M2-07-review.json"
   ]
 }
