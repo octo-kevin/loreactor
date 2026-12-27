@@ -1,0 +1,1328 @@
+{
+  "first": {
+    "red": {
+      "task": "M3-05",
+      "phase": "red",
+      "revision": "b79016a5f7e44cf364717c608697366ab19228a216850357fddf2d776aab9c76",
+      "at": "2026-12-27T14:33:52+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-05.py",
+      "test_file": "8d01a6b0bce69cf5f6d5d8ab7df7b27f2d2fde97924ce477e13ad302411b8b40",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_relocate_and_propagate",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_implementation_pinned",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_exact_clearance",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_new_skill_is_not_a_decision",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M3-05",
+      "phase": "green",
+      "revision": "b26215bfc0bfce411c399386e9f5f8ff5547fdb243dadad777f7c44978e28aad",
+      "at": "2026-12-27T14:35:20+08:00",
+      "command": "python3 -B -S docs/m3/tdd/M3-05.py",
+      "test_file": "8d01a6b0bce69cf5f6d5d8ab7df7b27f2d2fde97924ce477e13ad302411b8b40",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_relocate_and_propagate",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_implementation_pinned",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_exact_clearance",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_new_skill_is_not_a_decision",
+            "ok"
+          ]
+        ]
+      }
+    }
+  },
+  "commit": "802913b958fbd1ee0a8ed3fe0794c35981be61fb",
+  "same": {
+    "fields": {
+      "position": {
+        "old": 1,
+        "new": 2
+      }
+    },
+    "basis": {
+      "old": {
+        "ref": "k",
+        "rule": "1",
+        "baseline": null,
+        "links": {}
+      },
+      "new": {
+        "ref": "kpage",
+        "rule": "1",
+        "baseline": null,
+        "links": {}
+      },
+      "users": [
+        {
+          "ref": "a",
+          "uses": "k",
+          "relation": "refs",
+          "rule": null
+        }
+      ]
+    },
+    "checks": [],
+    "relocated": [
+      "a"
+    ],
+    "followup": null
+  },
+  "changed": {
+    "fields": {
+      "conditions": {
+        "old": "含周末",
+        "new": "工作日"
+      }
+    },
+    "basis": {
+      "old": {
+        "ref": "kpage",
+        "rule": "1",
+        "baseline": null,
+        "links": {}
+      },
+      "new": {
+        "ref": "kchanged",
+        "rule": "1",
+        "baseline": null,
+        "links": {}
+      },
+      "users": [
+        {
+          "ref": "format",
+          "uses": "kpage",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "format#same",
+          "uses": "kpage",
+          "relation": "historical",
+          "rule": null
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "a",
+        "target": "original",
+        "category": "review",
+        "before": "kpage",
+        "after": "kchanged",
+        "path": [
+          "kpage",
+          "k",
+          "a"
+        ],
+        "relation": [
+          {
+            "via": "k",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58",
+        "status": "pending",
+        "historical": [
+          "kpage",
+          "k",
+          "a"
+        ],
+        "ref": "changed#e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "old",
+        "target": "period",
+        "category": "review",
+        "before": "kpage",
+        "after": "kchanged",
+        "path": [
+          "kpage",
+          "k",
+          "a",
+          "old"
+        ],
+        "relation": [
+          {
+            "via": "a",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb",
+        "status": "pending",
+        "historical": [
+          "kpage",
+          "k",
+          "a",
+          "old"
+        ],
+        "ref": "changed#efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "ongoing",
+        "target": "period",
+        "category": "review",
+        "before": "kpage",
+        "after": "kchanged",
+        "path": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "ongoing"
+        ],
+        "relation": [
+          {
+            "via": "old",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a",
+        "status": "pending",
+        "historical": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "ongoing"
+        ],
+        "ref": "changed#da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "跨度",
+        "subject": "proof",
+        "target": "proof",
+        "category": "review",
+        "before": "kpage",
+        "after": "kchanged",
+        "path": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "proof"
+        ],
+        "relation": [
+          {
+            "via": "old",
+            "relation": "refs",
+            "scope": "web"
+          },
+          {
+            "via": "report",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711",
+        "status": "pending",
+        "historical": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "proof"
+        ],
+        "ref": "changed#d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "跨度",
+        "subject": "report",
+        "target": "report",
+        "category": "review",
+        "before": "kpage",
+        "after": "kchanged",
+        "path": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "relation": [
+          {
+            "via": "ongoing",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe",
+        "status": "pending",
+        "historical": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "ref": "changed#b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "首日",
+        "subject": "report",
+        "target": "report",
+        "category": "review",
+        "before": "kpage",
+        "after": "kchanged",
+        "path": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "relation": [
+          {
+            "via": "ongoing",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2",
+        "status": "pending",
+        "historical": [
+          "kpage",
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "ref": "changed#cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2"
+      }
+    ],
+    "relocated": [],
+    "followup": "changed#next"
+  },
+  "after_one": 5,
+  "updated": {
+    "fields": {
+      "conditions": {
+        "old": "含周末",
+        "new": "仅工作日"
+      },
+      "position": {
+        "old": 1,
+        "new": 2
+      }
+    },
+    "basis": {
+      "old": {
+        "ref": "k",
+        "rule": "1",
+        "baseline": null,
+        "links": {}
+      },
+      "new": {
+        "ref": "knew",
+        "rule": "2",
+        "baseline": null,
+        "links": {}
+      },
+      "users": [
+        {
+          "ref": "a",
+          "uses": "k",
+          "relation": "refs",
+          "rule": null
+        },
+        {
+          "ref": "changed#b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "format",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "format#same",
+          "uses": "k",
+          "relation": "historical",
+          "rule": null
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "a",
+        "target": "original",
+        "category": "review",
+        "before": "k",
+        "after": "knew",
+        "path": [
+          "k",
+          "a"
+        ],
+        "relation": [
+          {
+            "via": "k",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113",
+        "status": "pending",
+        "historical": [
+          "k",
+          "a"
+        ],
+        "ref": "skill#f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "old",
+        "target": "period",
+        "category": "review",
+        "before": "k",
+        "after": "knew",
+        "path": [
+          "k",
+          "a",
+          "old"
+        ],
+        "relation": [
+          {
+            "via": "a",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85",
+        "status": "pending",
+        "historical": [
+          "k",
+          "a",
+          "old"
+        ],
+        "ref": "skill#434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "ongoing",
+        "target": "period",
+        "category": "review",
+        "before": "k",
+        "after": "knew",
+        "path": [
+          "k",
+          "a",
+          "old",
+          "ongoing"
+        ],
+        "relation": [
+          {
+            "via": "old",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d",
+        "status": "pending",
+        "historical": [
+          "k",
+          "a",
+          "old",
+          "ongoing"
+        ],
+        "ref": "skill#a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "跨度",
+        "subject": "proof",
+        "target": "proof",
+        "category": "review",
+        "before": "k",
+        "after": "knew",
+        "path": [
+          "k",
+          "a",
+          "old",
+          "proof"
+        ],
+        "relation": [
+          {
+            "via": "old",
+            "relation": "refs",
+            "scope": "web"
+          },
+          {
+            "via": "report",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091",
+        "status": "pending",
+        "historical": [
+          "k",
+          "a",
+          "old",
+          "proof"
+        ],
+        "ref": "skill#2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "跨度",
+        "subject": "report",
+        "target": "report",
+        "category": "review",
+        "before": "k",
+        "after": "knew",
+        "path": [
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "relation": [
+          {
+            "via": "ongoing",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3",
+        "status": "pending",
+        "historical": [
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "ref": "skill#3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "首日",
+        "subject": "report",
+        "target": "report",
+        "category": "review",
+        "before": "k",
+        "after": "knew",
+        "path": [
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "relation": [
+          {
+            "via": "ongoing",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449",
+        "status": "pending",
+        "historical": [
+          "k",
+          "a",
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "ref": "skill#4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449"
+      }
+    ],
+    "relocated": [],
+    "followup": "skill#next"
+  },
+  "adopted": {
+    "fields": {
+      "decision": {
+        "new": "approve#decision#days"
+      },
+      "rules": {
+        "old": [
+          "7 天"
+        ],
+        "new": [
+          "仅工作日"
+        ]
+      }
+    },
+    "basis": {
+      "old": {
+        "ref": "old",
+        "rule": null,
+        "baseline": null,
+        "links": {
+          "a": "refs"
+        }
+      },
+      "new": {
+        "ref": "approve#days",
+        "rule": null,
+        "baseline": "old",
+        "links": {
+          "approve#decision#days": "refs",
+          "old": "supersedes"
+        }
+      },
+      "users": [
+        {
+          "ref": "changed#b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "changed#efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "ongoing",
+          "uses": "old",
+          "relation": "refs",
+          "rule": null
+        },
+        {
+          "ref": "proof",
+          "uses": "old",
+          "relation": "refs",
+          "rule": null
+        },
+        {
+          "ref": "skill#2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "skill#3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "skill#434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "skill#4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        },
+        {
+          "ref": "skill#a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d",
+          "uses": "old",
+          "relation": "historical",
+          "rule": null
+        }
+      ]
+    },
+    "checks": [
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "ongoing",
+        "target": "period",
+        "category": "review",
+        "before": "old",
+        "after": "approve#days",
+        "path": [
+          "old",
+          "ongoing"
+        ],
+        "relation": [
+          {
+            "via": "old",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20",
+        "status": "pending",
+        "historical": [
+          "old",
+          "ongoing"
+        ],
+        "ref": "business#23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "跨度",
+        "subject": "proof",
+        "target": "proof",
+        "category": "review",
+        "before": "old",
+        "after": "approve#days",
+        "path": [
+          "old",
+          "proof"
+        ],
+        "relation": [
+          {
+            "via": "old",
+            "relation": "refs",
+            "scope": "web"
+          },
+          {
+            "via": "report",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4",
+        "status": "pending",
+        "historical": [
+          "old",
+          "proof"
+        ],
+        "ref": "business#e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "跨度",
+        "subject": "report",
+        "target": "report",
+        "category": "review",
+        "before": "old",
+        "after": "approve#days",
+        "path": [
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "relation": [
+          {
+            "via": "ongoing",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6",
+        "status": "pending",
+        "historical": [
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "ref": "business#a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": "首日",
+        "subject": "report",
+        "target": "report",
+        "category": "review",
+        "before": "old",
+        "after": "approve#days",
+        "path": [
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "relation": [
+          {
+            "via": "ongoing",
+            "relation": "refs",
+            "scope": "web"
+          }
+        ],
+        "version": "e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779",
+        "status": "pending",
+        "historical": [
+          "old",
+          "ongoing",
+          "report"
+        ],
+        "ref": "business#e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779"
+      },
+      {
+        "id": "R04",
+        "scope": "web",
+        "criterion": null,
+        "subject": "candidate#days",
+        "target": "period",
+        "category": "possible",
+        "before": "old",
+        "after": "approve#days",
+        "path": [
+          "old",
+          "candidate#days"
+        ],
+        "relation": [
+          "old",
+          "ongoing"
+        ],
+        "version": "03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441",
+        "status": "pending",
+        "historical": [
+          "old",
+          "candidate#days"
+        ],
+        "ref": "business#03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441"
+      }
+    ],
+    "relocated": [],
+    "followup": "business#next"
+  },
+  "receipts": {
+    "final4": {
+      "actor": "trial",
+      "check": "business#03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441",
+      "closes": [
+        "business#03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441"
+      ],
+      "criterion": null,
+      "decision": "invalidate",
+      "expect": "5b52f1eabe1b67ea0e538590973724164aba4c2bb250acb6b8c80326b41afc03",
+      "historical": [
+        "business#03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441"
+      ],
+      "id": "R04",
+      "op": "final4",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "candidate#days",
+      "version": "03c323505555d2df3fbe0cdc89de7885edd4f6c13d048499998a12cdc1e36441"
+    },
+    "final0": {
+      "actor": "trial",
+      "check": "business#23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20",
+      "closes": [
+        "business#23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20"
+      ],
+      "criterion": null,
+      "decision": "invalidate",
+      "expect": "11ce6dd16e8b4b70b61c217824c1ef7600116c82bfedfd88e3b834a78be7c715",
+      "historical": [
+        "business#23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20"
+      ],
+      "id": "R04",
+      "op": "final0",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "ongoing",
+      "version": "23bd2ffc49ca5b063407fa60a752fa9a838c2fcbdb9743c9d7a45c563d44cf20"
+    },
+    "final2": {
+      "actor": "trial",
+      "check": "business#a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6",
+      "closes": [
+        "business#a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6"
+      ],
+      "criterion": "跨度",
+      "decision": "invalidate",
+      "expect": "1d00b629724d9e5f019c5fb0db4d8cbecbe3fee8a805d88c81ef04431f53e344",
+      "historical": [
+        "business#a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6"
+      ],
+      "id": "R04",
+      "op": "final2",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "report",
+      "version": "a5756fb84cd6a8b2bd7ef8d08566745bb3eb9f346bbdbd43c5da26ef87c305f6"
+    },
+    "final1": {
+      "actor": "trial",
+      "check": "business#e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4",
+      "closes": [
+        "business#e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4"
+      ],
+      "criterion": "跨度",
+      "decision": "invalidate",
+      "expect": "682ecfe7e972f439bcc88df5a283be31f9ce3e1616c9a65f43bf36b5e84cb313",
+      "historical": [
+        "business#e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4"
+      ],
+      "id": "R04",
+      "op": "final1",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "proof",
+      "version": "e1fa8e9248c1b736e13add2b434216d3b8c6bc47831ae28ec766dcd83ecd50c4"
+    },
+    "final3": {
+      "actor": "trial",
+      "check": "business#e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779",
+      "closes": [
+        "business#e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779"
+      ],
+      "criterion": "首日",
+      "decision": "invalidate",
+      "expect": "0d08afc4d00e37fa109891238e68450cb5b4c3c940395faa0bc867623a7d5610",
+      "historical": [
+        "business#e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779"
+      ],
+      "id": "R04",
+      "op": "final3",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "report",
+      "version": "e25e004eef5099685efb3932c2c640e82f02e79395c006edaf18e52756fe5779"
+    },
+    "left": {
+      "actor": "trial",
+      "check": "changed#b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe",
+      "closes": [
+        "changed#b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe"
+      ],
+      "criterion": "跨度",
+      "decision": "invalidate",
+      "expect": "752f6fda77e6bd220d794942ae0f14ba258c979e91a86c3732a0689173629ea4",
+      "historical": [
+        "changed#b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe"
+      ],
+      "id": "R04",
+      "op": "left",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "report",
+      "version": "b1b7033a79e558f07aeab03dba26105fa35dd96bb1bd1c4315289d184b47affe"
+    },
+    "checked0": {
+      "actor": "trial",
+      "check": "changed#cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2",
+      "closes": [
+        "changed#cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2"
+      ],
+      "criterion": "首日",
+      "decision": "invalidate",
+      "expect": "10c3b1d56ef3f83c11e6f11c2f1327fd0b8d6d89fc909a8dd5821919fc1f0055",
+      "historical": [
+        "changed#cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2"
+      ],
+      "id": "R04",
+      "op": "checked0",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "report",
+      "version": "cc255116df747411d931e82d3bc29f2d7c269480a3910f2d0e2720d37934eeb2"
+    },
+    "checked1": {
+      "actor": "trial",
+      "check": "changed#d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711",
+      "closes": [
+        "changed#d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711"
+      ],
+      "criterion": "跨度",
+      "decision": "invalidate",
+      "expect": "45c0bfed519907f45161365f6cfa716184872f34e5db33edbf6a6562819e9eb0",
+      "historical": [
+        "changed#d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711"
+      ],
+      "id": "R04",
+      "op": "checked1",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "proof",
+      "version": "d2da6dffaa932370496fb58127176b192aae5564ed99e5dba3869f4a1506c711"
+    },
+    "checked2": {
+      "actor": "trial",
+      "check": "changed#da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a",
+      "closes": [
+        "changed#da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a"
+      ],
+      "criterion": null,
+      "decision": "reuse",
+      "expect": "9932b7de79eb1eda80a20fff22da63d58c380ebc7d3954832393354462656a17",
+      "historical": [
+        "changed#da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a"
+      ],
+      "id": "R04",
+      "op": "checked2",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "ongoing",
+      "version": "da1c8724dd02493904c95df0b0f0a6d762ee28e13454a5660ad097dd28a2538a"
+    },
+    "checked3": {
+      "actor": "trial",
+      "check": "changed#e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58",
+      "closes": [
+        "changed#e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58"
+      ],
+      "criterion": null,
+      "decision": "reuse",
+      "expect": "d5628b38e2878e041e59b7f7bda73eb090663e907b95754a1cced60a31405d07",
+      "historical": [
+        "changed#e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58"
+      ],
+      "id": "R04",
+      "op": "checked3",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "a",
+      "version": "e0f63f93e73a204e8c8e0199251ca0cfa4a69328b4c941892ec4c01a491aac58"
+    },
+    "checked4": {
+      "actor": "trial",
+      "check": "changed#efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb",
+      "closes": [
+        "changed#efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb"
+      ],
+      "criterion": null,
+      "decision": "reuse",
+      "expect": "0c4419075c35e5e6bb22cf8aa769d6458853884251efb111b33a37357905a247",
+      "historical": [
+        "changed#efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb"
+      ],
+      "id": "R04",
+      "op": "checked4",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "old",
+      "version": "efe14ad7337c1222d872be2ec4ff23bf698c065b81f8ee237e133cf8e660f5eb"
+    },
+    "new-check3": {
+      "actor": "trial",
+      "check": "skill#2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091",
+      "closes": [
+        "skill#2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091"
+      ],
+      "criterion": "跨度",
+      "decision": "invalidate",
+      "expect": "e7ac15b2c46668e7efff9313918bfe309b912cae689a758df1252d198a132165",
+      "historical": [
+        "skill#2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091"
+      ],
+      "id": "R04",
+      "op": "new-check3",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "proof",
+      "version": "2d5f3d652d48a77886916ec2b74e612a31f01506694be6872c39291669bd4091"
+    },
+    "new-check4": {
+      "actor": "trial",
+      "check": "skill#3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3",
+      "closes": [
+        "skill#3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3"
+      ],
+      "criterion": "跨度",
+      "decision": "invalidate",
+      "expect": "9da153b87e5333213c43452547677dfa46e4e9da7f7542af9b07d017db2b5229",
+      "historical": [
+        "skill#3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3"
+      ],
+      "id": "R04",
+      "op": "new-check4",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "report",
+      "version": "3dec253a8242c676cce148f4a22f75b058dcbc365d45bf37f5d9bd37ecc460b3"
+    },
+    "human": {
+      "actor": "trial",
+      "check": "skill#434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85",
+      "closes": [
+        "skill#434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85"
+      ],
+      "criterion": null,
+      "decision": "change",
+      "expect": "5062c1ab1dc41e6d65eb29073263f5e1c35e43c6d671a84e1a97bbd520f589aa",
+      "historical": [
+        "skill#434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85",
+        "approve#days"
+      ],
+      "id": "R04",
+      "op": "human",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85",
+      "revision": "approve#days",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "old",
+      "version": "434cac615872a2d57374e25a57a7e501a536ff79b232d2bc9dad98382ae8dc85"
+    },
+    "new-check5": {
+      "actor": "trial",
+      "check": "skill#4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449",
+      "closes": [
+        "skill#4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449"
+      ],
+      "criterion": "首日",
+      "decision": "invalidate",
+      "expect": "a2f06a289092b1a77eee82fa0f190a0295189466c491cab7270ef18156516dfa",
+      "historical": [
+        "skill#4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449"
+      ],
+      "id": "R04",
+      "op": "new-check5",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "report",
+      "version": "4d87ea81c35acb1a7d2641ba86eab4897f7fa24ef3ab37b141bcc9ccc36be449"
+    },
+    "new-check2": {
+      "actor": "trial",
+      "check": "skill#a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d",
+      "closes": [
+        "skill#a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d"
+      ],
+      "criterion": null,
+      "decision": "invalidate",
+      "expect": "87c0ff45756d69d57dd0eecd1701ab297fea42ae1258ce795b78f13d769c91b7",
+      "historical": [
+        "skill#a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d"
+      ],
+      "id": "R04",
+      "op": "new-check2",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "ongoing",
+      "version": "a62cf79e1bb6e9abbbc9d64d816c1c81d3abbc6a2f1f19aeef3080766110784d"
+    },
+    "new-check0": {
+      "actor": "trial",
+      "check": "skill#f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113",
+      "closes": [
+        "skill#f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113"
+      ],
+      "criterion": null,
+      "decision": "invalidate",
+      "expect": "304e292bc0ed1160ed60533a03e4534cfa2f15b3fd2033b0a26dc00cefaefc0d",
+      "historical": [
+        "skill#f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113"
+      ],
+      "id": "R04",
+      "op": "new-check0",
+      "proof": "对照原件核对范围",
+      "reviewed_version": "f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113",
+      "scope": "web",
+      "status": "reviewed",
+      "subject": "a",
+      "version": "f09480d9e6916590e3a96a62160338821205331318fab9ae39a6a5b5b4afa113"
+    }
+  },
+  "old": {
+    "criterion": "跨度",
+    "id": "R04",
+    "proof": "report",
+    "revision": "old",
+    "scope": "web",
+    "status": "verified"
+  },
+  "current": [
+    {
+      "criteria": [
+        "跨度",
+        "首日"
+      ],
+      "decision": "approve#decision#days",
+      "id": "R04",
+      "rules": [
+        "仅工作日"
+      ],
+      "scope": "web",
+      "status": "confirmed",
+      "supersedes": [
+        "old"
+      ],
+      "target": "period",
+      "ref": "approve#days",
+      "sources": [],
+      "baseline": false,
+      "history": false,
+      "area": "web",
+      "evidence": {
+        "跨度": [],
+        "首日": []
+      },
+      "claims": [],
+      "missing": [
+        "跨度",
+        "首日"
+      ]
+    }
+  ],
+  "other": [
+    {
+      "criteria": [
+        "布局"
+      ],
+      "id": "R08",
+      "rules": [
+        "不变"
+      ],
+      "scope": "phone",
+      "status": "confirmed",
+      "target": "layout",
+      "ref": "side",
+      "sources": [],
+      "baseline": false,
+      "history": false,
+      "area": "phone",
+      "evidence": {
+        "布局": [
+          {
+            "ref": "unrelated",
+            "proof": "report"
+          }
+        ]
+      },
+      "claims": [],
+      "missing": []
+    }
+  ]
+}

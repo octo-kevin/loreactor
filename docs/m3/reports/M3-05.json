@@ -1,0 +1,92 @@
+{
+  "task": "M3-05",
+  "spec": "017d5109aa4230af6cd1efbe36c013e5c286eff9d89b3012891401ae2a2f530f",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-04": "21335a63c61819bc6b4aaaccb80fba312f0f9198a454113615e5603046b4f44a"
+  },
+  "revision": "37b8c3fe6c82edd5a6337dc3c56f68919e2844f572ccd5d73c83be38c140c5b3",
+  "command": "python3 -B -S docs/m3/tdd/M3-05.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_relocate_and_propagate — 排版变动只定位直接引用。第二次从新定位改适用条件仍沿原分析到任务和证据。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_implementation_pinned — 旧任务、凭证继续引用 7 天，新要求产生跟进，清单、限制和结果保持一致。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_exact_clearance — 只按对应使用关系关闭。错域、错版和重复关闭被拒。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_new_skill_is_not_a_decision — 加工版本保留，改变事实须先走带决定的修订。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "同一份资料关联两项网页条件和一项手机条件。纯迁址无待核，工作日变动生成 6 项，关一项剩 5 项。加工升级后还需复核。802913b 纯 Git 恢复 17 项历史结论，网页新版两项仍缺证，手机条件保持合格。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "复查沿依赖与共用目标传播，按版本和用途关闭，原任务与报告不换版。",
+    "outputs": {
+      "recheck": "work assess / rechecks / resolve 与 loreactor/recheck.py。跟进引用 followup，规则差异看 basis 和 fields。复查结论为 clearance，按 proof 和版本约束范围。"
+    },
+    "limits": [
+      "语义复用需要 Agent 人工检查并提交依据，未知或无法从 Git 读取的外部资料需要补充核对。接受复用不自动迁移成果。"
+    ]
+  },
+  "red": {
+    "task": "M3-05",
+    "phase": "red",
+    "revision": "bbc492b07b1516cadb4cdfaa68fc0cf10b86f7bc8580980eacd3ea86e4fa7286",
+    "at": "2026-12-27T14:35:52+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-05.py",
+    "test_file": "14969e19b857f17650d8ada6b46970b47a1d616ec4cee50fc85f532c27340e3a",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_relocate_and_propagate",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_implementation_pinned",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_exact_clearance",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_new_skill_is_not_a_decision",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "b79016a 缺少复查入口。首次四例绿后，bbc492b 再现两个失败，迁址后从新位置修改找不到旧依赖，已关闭项仍在活跃清单。"
+  },
+  "prepared_at": "2026-12-27T14:32:46+08:00",
+  "tested_at": "2026-12-27T14:37:06+08:00",
+  "test_file": "14969e19b857f17650d8ada6b46970b47a1d616ec4cee50fc85f532c27340e3a",
+  "final": "pending_user",
+  "issues": [
+    "M3-I03"
+  ],
+  "evidence_files": [
+    "docs/m3/evidence/M3-05.json"
+  ]
+}
