@@ -17,6 +17,7 @@ from .issues import issue, issues
 from .retention import retention, cleanup
 from .workflow import audit, review_path, package
 from .workspace import Workspace, get, save, resume
+from .update_review import review_update
 
 
 def _get(work, data):
@@ -31,7 +32,8 @@ def _seal(work, data):
 
 ACTIONS = {"save": save, "resume": resume, "get": _get, "seal": _seal}
 
-ACTIONS.update({"collect": collect, "learn": learn, "materials": materials})
+ACTIONS.update({"collect": collect, "learn": learn, "materials": materials,
+                "review-update": review_update})
 
 ACTIONS.update({"propose": propose, "change": change, "clarify": clarify})
 

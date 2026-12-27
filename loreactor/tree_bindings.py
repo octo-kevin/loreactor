@@ -5,7 +5,8 @@ from hashlib import sha256
 from .analysis import names, require
 from .codec import digest, fields, text
 from .errors import LoreactorError
-from .legacy_links import unresolved
+from .legacy_links import unresolved, reviews
+from .impact_review import closed
 from .snapshot import Entry, git, pin
 
 
@@ -55,6 +56,60 @@ def _knowledge(rows, row):
             for s in row["sources"]),"INVALID_KNOWLEDGE")
 
 
+def _retired_references(rows,record):
+    """An old coverage pass may have observed unscoped, reference-only material.
+
+    Its original findings remain part of history. Only exact invalidations of every
+    listed use can close this particular transition. Never infer a business scope.
+    """
+    analysis = record["content"]
+    old,new = analysis["before"],analysis["after"]
+    owner,scope = analysis.get("id"),analysis.get("scope")
+    if not text(owner) or not text(scope) or not analysis.get("checks"):
+        return False
+    origins = [rows[k]["content"] for k in (old,new)]
+    if (origins[0]["path"]!=origins[1]["path"]
+            or any(v.get("gap") or v.get("requirements")!=[owner] for v in origins)):
+        return False
+    # The two actual files must have been separately captured and reviewed.
+    authorized = set()
+    seen = set()
+    for entry in rows.values():
+        if entry["kind"]!="legacy.capture":
+            continue
+        key = entry["content"]["key"]
+        if entry["content"].get("use") not in (old,new):
+            continue
+        for vote,review,capture in reviews(rows,key):
+            use = capture["use"]
+            src = rows[use]["content"]
+            file = capture.get("new") or {}
+            if (file.get("version")!=src["version"] or file.get("path")!=src["path"]
+                    or review["mode"]!="retain" or review["decisions"]):
+                continue
+            seen.add(use)
+            if use==old:
+                authorized.update([review["capture"],vote])
+                authorized.update(k for k in review["points"]
+                                  if rows[k]["content"].get("use")==old)
+    if seen!={old,new}:
+        return False
+    cleared = closed(rows)
+    retired = set()
+    for ref in analysis["checks"]:
+        if ref not in cleared or rows[ref]["change_id"]!=record["op_id"]:
+            return False
+        check = rows[ref]["content"]
+        if (rows[cleared[ref]]["content"]["decision"]!="invalidate"
+                or check["id"]!=owner or check["scope"]!=scope or check["subject"] not in authorized):
+            return False
+        retired.add(check["subject"])
+    if retired!=authorized or len(retired)!=len(analysis["checks"]):
+        return False
+    return all(gap.get("code")=="UNKNOWN_SCOPE" and gap.get("scope")==scope
+               and gap.get("ref") in retired for gap in analysis["gaps"])
+
+
 def _source(repo, rows, op, row):
     body = row["content"]
     original = body["original"]
@@ -84,9 +139,10 @@ def _source(repo, rows, op, row):
     for record in rows.values():
         analysis = record["content"]
         if (record["kind"]=="assessment" and (analysis.get("before"),analysis.get("after"))==(prior,op)
-                and not analysis.get("gaps") and text(analysis.get("reason"))
+                and text(analysis.get("reason"))
                 and prior in record["refs"] and op in record["refs"]
-                and all(rows.get(k,{}).get("kind")=="recheck" for k in analysis["checks"])):
+                and all(rows.get(k,{}).get("kind")=="recheck" for k in analysis["checks"])
+                and (not analysis.get("gaps") or _retired_references(rows,record))):
             return
     require(False,"SOURCE_REVIEW_REQUIRED",path=body["path"],prior=prior)
 

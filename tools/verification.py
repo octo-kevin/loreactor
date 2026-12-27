@@ -46,9 +46,9 @@ def controls(task, values):
              or (item["signal"]=="refusal" and re.fullmatch(r"[A-Z][A-Z0-9_]+",signal)
                  and signal not in {"OK","PASS","PASSED","ERROR","EXCEPTION","FAIL","FAILED"}),
              name+" unrelated signal")
-    if task in ("M5-07","M5-08"):
-        from tools.probe_tdd import BOOTSTRAP, HANDOFF, PROBES
-        probes = BOOTSTRAP if task=="M5-08" else {**PROBES, **HANDOFF}
+    if task in ("M5-07","M5-08","M5-09"):
+        from tools.probe_tdd import BOOTSTRAP, HANDOFF, PROBES, UPDATES
+        probes = {"M5-07":{**PROBES, **HANDOFF},"M5-08":BOOTSTRAP,"M5-09":UPDATES}[task]
         need(cases==probes.keys(),"missing probe")
         for item in values:
             sample = probes[item["case"]]
@@ -135,7 +135,8 @@ def _receipt(key, raw, report, result, witness):
     from loreactor.receipts import _last, check_import
     from loreactor.workspace import get
     frame,files = witness
-    check = _last(frame,"M5-execution",key)
+    batch = "M5-update-execution" if key=="M5-09" else "M5-execution"
+    check = _last(frame,batch,key)
     need(check and check["digest"]==gate.digest(raw),key+" receipt digest")
     entry = get(frame,check["report"],"task.report")["content"]
     need(entry["body"]==report and entry["preparation"]==report["preparation"]

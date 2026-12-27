@@ -20,7 +20,7 @@ from .technical import classify
 from .tree_bindings import bindings
 from .tree_records import decode
 
-RULE = "tree-check/3"
+RULE = "tree-check/4"
 
 
 def _tree(repo, revision, path=None):
@@ -209,7 +209,9 @@ def _reference(repo, item, rows):
     return False
 
 
-def _materials(repo, before, entries, frame, watch, problems):
+def _materials(repo, before, entries, frame, watch, parents, problems):
+    from .update_review import admission, covers
+    update = admission(repo,parents,entries,frame["operations"])
     from .legacy import compare_entries
     from .merge_candidates import material_findings
     prior = Snapshot.scan(before,repo).files if before else []
@@ -226,6 +228,8 @@ def _materials(repo, before, entries, frame, watch, problems):
     old,new = (list(filter(keep,items)) for items in (prior,entries))
     report = compare_entries(repo,old,new,frame,before=before,after=frame["version"])
     for item in material_findings(report,rows):
+        if covers(update,item,rows):
+            continue
         if item["code"]=="UNREVIEWED_MATERIAL":
             if _reference(repo,item,rows):
                 continue
@@ -240,6 +244,7 @@ def _materials(repo, before, entries, frame, watch, problems):
             path = item.get("path") or (item.get("new") or item.get("old") or {}).get("path")
         problems.append(dict(code=item["code"],path=path,key=item["key"],missing=item.get("missing",[]),
                              fragments=item.get("uncovered",[]),ops=item.get("affected",[]),scope="*"))
+    return update
 
 
 def _guard(problems, fn, *args):
@@ -273,13 +278,15 @@ def evaluate(repo, entries, parents, *, base=None, watch=()):
     _guard(problems,bindings,repo,rows)
     _guard(problems,_reviews,rows)
     _guard(problems,_actions,repo,frame)
-    _guard(problems,_materials,repo,before,entries,frame,watch)
+    update = _guard(problems,_materials,repo,before,entries,frame,watch,parents)
     for p in problems:
         if "ops" in p:
             p["locations"] = [loc for uid in p["ops"] for loc in locations.get(uid,[])]
     ordered = {canonical(p):p for p in problems}
     result = dict(rule=RULE,tree=oid,parents=parents,project=project,base=before,watch=watch,
                   operations=len(rows),problems=[ordered[k] for k in sorted(ordered)],passed=not problems)
+    if update:
+        result["pending_updates"] = [update["path"]]
     return result,rows,locations,files
 
 

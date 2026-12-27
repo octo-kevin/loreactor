@@ -14,6 +14,7 @@ from .snapshot import git, pin
 from .identity import head, repository_id
 from .legacy_links import unresolved
 from .technical import classify
+from .update_review import pending as pending_updates
 
 RULE = "snapshot/1"
 
@@ -117,6 +118,10 @@ def snapshot(repo=".", *, ref=None, expect=None, strict_local=False):
                 for target in body.get("requirements") or [None]:
                     drift.append(dict(code="SOURCE_CHANGED", path=body["path"], reviewed=None,
                                       observed=body["version"], target=target, op_id=uid))
+    for op,row in pending_updates(records):
+        if op not in local:
+            gaps.append(dict(code="UPDATE_REVIEW_REQUIRED",scope="*",op_id=op,
+                             path=row["content"].get("path")))
     if drift:
         gaps.extend({"scope":"*",**g} for g in unresolved(records,drift))
     for op in records.values():

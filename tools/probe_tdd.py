@@ -93,6 +93,22 @@ BOOTSTRAP = {
 }
 
 
+
+UPDATES = {
+    "M5-09.T02": Probe("loreactor/update_review.py",
+        "Update.test_T02_unbound_or_outdated_reviews_cannot_be_issued",
+        'all(text(data[k]) for k in KEYS)', 'all(text(data[k]) for k in KEYS if k!="proof")',
+        "受审换版必须有明确依据", "空白依据仍能登记"),
+    "M5-09.T03": Probe("loreactor/update_review.py",
+        "Update.test_T03_authorization_cannot_outlive_the_pair_or_cover_other_actions",
+        'parents==[body["parent"]] and ', '',
+        "审阅只适用于一个直接父版本", "父提交前移后仍可复用审阅"),
+    "M5-09.T04": Probe("loreactor/tree_check.py",
+        "Update.test_T04_local_review_does_not_publish_or_release_a_later_commit",
+        'if update:\n        result["pending_updates"]', 'if False and update:\n        result["pending_updates"]',
+        "允许记录不等于允许发布", "遗漏换版标记，CI 将中间提交视为完成"),
+}
+
 def detected(name, original, changed):
     """Reject an unrelated test failure, a skipped control or a module error."""
     log = changed.stdout.decode(errors="replace")
@@ -136,10 +152,11 @@ def main():
     import argparse
     cli = argparse.ArgumentParser(description=__doc__)
     choose = cli.add_mutually_exclusive_group()
-    probes = {**PROBES, **HANDOFF, **BOOTSTRAP}
+    probes = {**PROBES, **HANDOFF, **BOOTSTRAP, **UPDATES}
     choose.add_argument("--task",action="append",choices=sorted(probes))
     choose.add_argument("--handoff",action="store_true",help="replay six historical handoff errors")
     choose.add_argument("--bootstrap",action="store_true",help="check the two rounds and recovery")
+    choose.add_argument("--updates",action="store_true",help="check scoped same-path updates")
     cli.add_argument("--output",type=Path,help="new directory outside the source for raw logs")
     args = cli.parse_args()
     if args.output:
@@ -151,7 +168,13 @@ def main():
     with TemporaryDirectory() as tmp:
         base = Path(tmp)/"base"
         seed(base,tip)
-        batch = BOOTSTRAP if args.bootstrap else HANDOFF if args.handoff else PROBES
+        batch = PROBES
+        if args.bootstrap:
+            batch = BOOTSTRAP
+        elif args.handoff:
+            batch = HANDOFF
+        elif args.updates:
+            batch = UPDATES
         for key in args.task or batch:
             control = probe(base,key,probes[key],args.output)
             controls.append(control)

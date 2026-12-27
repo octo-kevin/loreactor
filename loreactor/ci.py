@@ -93,6 +93,8 @@ def check_commit(repo, *, repository, commit, name=DEFAULT, base=None, watch=())
         require(git(repo,"rev-parse","--is-shallow-repository").strip()==b"false","SHALLOW_HISTORY")
         binding["project"] = repository_id(repo,commit)
         tree = committed(repo,commit,base=base,watch=watch)
+        require(not tree.get("pending_updates"),"UPDATE_REVIEW_REQUIRED",
+                paths=tree.get("pending_updates",[]))
         _checked(tree,rules["watch"])
         require(tree["tree"]==git(repo,"rev-parse",commit+"^{tree}").decode().strip(),"TREE_MISMATCH")
         if any(p["code"] in _UNAVAILABLE for p in tree["problems"]):
