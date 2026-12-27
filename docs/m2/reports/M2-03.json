@@ -1,0 +1,88 @@
+{
+  "task": "M2-03",
+  "spec": "eaa3a119ef2f02ac6c605b4526683552dfdf5fd9fe73c4f981186088f1a6a3f9",
+  "inputs": {
+    "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
+  },
+  "revision": "dcaa426bc0bb3465a00cabc10a48da71900b8aaf01b5292dba6080278bb04f91",
+  "command": "python3 -B -S docs/m2/tdd/M2-03.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_partial_override — 按端替代 30 天，手选例外与两版出处保留。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_proposal — 归档不撤销采纳，14 天待定。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_retire_or_compete — 竞争只展示双方和最后共同依据，已废弃范围无效。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_no_pass_by_assertion — 声明、同版已核凭证与缺项分开。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "分别固定竞争前后版本，检查网页、移动、跨端六格。网页从 7 天和条件 two 缺证变为竞争，最后可信为 v2，移动仍 30 天，手选保留两端。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "现行依据按范围和替代关系计算，不按写入次序选胜方。",
+    "outputs": {
+      "effective": "loreactor.effective.effective(frame,id,scope) 或 query effective R04 --scope web。effective[].ref、sources、missing，pending、inactive、disputes[].heads/last 和 gaps。格式见 docs/m2/query.md。"
+    },
+    "limits": [
+      "按显式 target 和范围标识解释，缺少语义关系时不推断。验收判定由后续任务办理。"
+    ]
+  },
+  "red": {
+    "task": "M2-03",
+    "phase": "red",
+    "revision": "1f1967105b404039c6d5e02f5dc6ce55b6a86d2ace774830840ef49fd118e2ee",
+    "at": "2026-12-27T13:36:25+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-03.py",
+    "test_file": "5893c920d88e3e76e3bc8b51baa6cc5d132ac09c1b369c2296b3ea76d9c67394",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_partial_override",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_proposal",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_retire_or_compete",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_no_pass_by_assertion",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "四项找不到现行解析器，无法比较适用范围。"
+  },
+  "prepared_at": "2026-12-27T13:35:52+08:00",
+  "tested_at": "2026-12-27T13:37:12+08:00",
+  "test_file": "5893c920d88e3e76e3bc8b51baa6cc5d132ac09c1b369c2296b3ea76d9c67394",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m2/evidence/M2-03.json"
+  ]
+}

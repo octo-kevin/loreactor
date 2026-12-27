@@ -1,0 +1,632 @@
+{
+  "before": {
+    "web": {
+      "id": "R04",
+      "version": "9712bf1071b0d2f89c4b22152c26b55faeb7d5c4f79b9374e17c035a6bc11b4b",
+      "scope": "web",
+      "effective": [
+        {
+          "criteria": [
+            "one",
+            "two"
+          ],
+          "id": "R04",
+          "rules": [
+            "7"
+          ],
+          "scope": "web",
+          "status": "confirmed",
+          "supersedes": [
+            "v1"
+          ],
+          "target": "default",
+          "ref": "v2",
+          "sources": [],
+          "baseline": false,
+          "history": false,
+          "area": "web",
+          "evidence": {
+            "one": [
+              {
+                "ref": "receipt",
+                "proof": "T1@1"
+              }
+            ],
+            "two": []
+          },
+          "claims": [],
+          "missing": [
+            "two"
+          ]
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "web",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending": [],
+      "inactive": [
+        {
+          "id": "R04",
+          "rules": [
+            "30"
+          ],
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "status": "confirmed",
+          "target": "default",
+          "ref": "v1",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 1,
+              "path": "doc.md",
+              "start": 1,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "web"
+        }
+      ],
+      "disputes": [],
+      "gaps": []
+    },
+    "mobile": {
+      "id": "R04",
+      "version": "9712bf1071b0d2f89c4b22152c26b55faeb7d5c4f79b9374e17c035a6bc11b4b",
+      "scope": "mobile",
+      "effective": [
+        {
+          "id": "R04",
+          "rules": [
+            "30"
+          ],
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "status": "confirmed",
+          "target": "default",
+          "ref": "v1",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 1,
+              "path": "doc.md",
+              "start": 1,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending": [],
+      "inactive": [],
+      "disputes": [],
+      "gaps": []
+    },
+    "*": {
+      "id": "R04",
+      "version": "9712bf1071b0d2f89c4b22152c26b55faeb7d5c4f79b9374e17c035a6bc11b4b",
+      "scope": "*",
+      "effective": [
+        {
+          "id": "R04",
+          "rules": [
+            "30"
+          ],
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "status": "confirmed",
+          "target": "default",
+          "ref": "v1",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 1,
+              "path": "doc.md",
+              "start": 1,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        },
+        {
+          "criteria": [
+            "one",
+            "two"
+          ],
+          "id": "R04",
+          "rules": [
+            "7"
+          ],
+          "scope": "web",
+          "status": "confirmed",
+          "supersedes": [
+            "v1"
+          ],
+          "target": "default",
+          "ref": "v2",
+          "sources": [],
+          "baseline": false,
+          "history": false,
+          "area": "web",
+          "evidence": {
+            "one": [
+              {
+                "ref": "receipt",
+                "proof": "T1@1"
+              }
+            ],
+            "two": []
+          },
+          "claims": [],
+          "missing": [
+            "two"
+          ]
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "web",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending": [],
+      "inactive": [
+        {
+          "id": "R04",
+          "rules": [
+            "30"
+          ],
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "status": "confirmed",
+          "target": "default",
+          "ref": "v1",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 1,
+              "path": "doc.md",
+              "start": 1,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "web"
+        }
+      ],
+      "disputes": [],
+      "gaps": []
+    }
+  },
+  "after": {
+    "web": {
+      "id": "R04",
+      "version": "83b03da09b5ddc252e5c301ff2e5a545184a1c86c5775d71127492d6eedca6d2",
+      "scope": "web",
+      "effective": [
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "web",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending": [],
+      "inactive": [],
+      "disputes": [
+        {
+          "reason": "competing",
+          "heads": [
+            "alt",
+            "v3"
+          ],
+          "last": {
+            "criteria": [
+              "one",
+              "two"
+            ],
+            "id": "R04",
+            "rules": [
+              "7"
+            ],
+            "scope": "web",
+            "status": "confirmed",
+            "supersedes": [
+              "v1"
+            ],
+            "target": "default",
+            "ref": "v2",
+            "sources": [],
+            "baseline": false,
+            "history": false
+          },
+          "area": "web",
+          "target": "default",
+          "candidates": [
+            {
+              "id": "R04",
+              "rules": [
+                "alt"
+              ],
+              "scope": "web",
+              "status": "confirmed",
+              "supersedes": [
+                "v2"
+              ],
+              "target": "default",
+              "ref": "alt",
+              "sources": [],
+              "baseline": false,
+              "history": false
+            },
+            {
+              "id": "R04",
+              "rules": [
+                "v3"
+              ],
+              "scope": "web",
+              "status": "confirmed",
+              "supersedes": [
+                "v2"
+              ],
+              "target": "default",
+              "ref": "v3",
+              "sources": [],
+              "baseline": false,
+              "history": false
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "mobile": {
+      "id": "R04",
+      "version": "83b03da09b5ddc252e5c301ff2e5a545184a1c86c5775d71127492d6eedca6d2",
+      "scope": "mobile",
+      "effective": [
+        {
+          "id": "R04",
+          "rules": [
+            "30"
+          ],
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "status": "confirmed",
+          "target": "default",
+          "ref": "v1",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 1,
+              "path": "doc.md",
+              "start": 1,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending": [],
+      "inactive": [],
+      "disputes": [],
+      "gaps": []
+    },
+    "*": {
+      "id": "R04",
+      "version": "83b03da09b5ddc252e5c301ff2e5a545184a1c86c5775d71127492d6eedca6d2",
+      "scope": "*",
+      "effective": [
+        {
+          "id": "R04",
+          "rules": [
+            "30"
+          ],
+          "scope": [
+            "web",
+            "mobile"
+          ],
+          "status": "confirmed",
+          "target": "default",
+          "ref": "v1",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 1,
+              "path": "doc.md",
+              "start": 1,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "mobile",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        },
+        {
+          "exceptions": [
+            "hand"
+          ],
+          "id": "R04",
+          "scope": "project",
+          "status": "confirmed",
+          "target": "manual",
+          "ref": "manual",
+          "sources": [
+            {
+              "commit": "1b219b9a72f8634eda24c981abe1d8e135c1dba2",
+              "end": 2,
+              "path": "doc.md",
+              "start": 2,
+              "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+            }
+          ],
+          "baseline": false,
+          "history": false,
+          "area": "web",
+          "evidence": {},
+          "claims": [],
+          "missing": []
+        }
+      ],
+      "pending": [],
+      "inactive": [],
+      "disputes": [
+        {
+          "reason": "competing",
+          "heads": [
+            "alt",
+            "v3"
+          ],
+          "last": {
+            "criteria": [
+              "one",
+              "two"
+            ],
+            "id": "R04",
+            "rules": [
+              "7"
+            ],
+            "scope": "web",
+            "status": "confirmed",
+            "supersedes": [
+              "v1"
+            ],
+            "target": "default",
+            "ref": "v2",
+            "sources": [],
+            "baseline": false,
+            "history": false
+          },
+          "area": "web",
+          "target": "default",
+          "candidates": [
+            {
+              "id": "R04",
+              "rules": [
+                "alt"
+              ],
+              "scope": "web",
+              "status": "confirmed",
+              "supersedes": [
+                "v2"
+              ],
+              "target": "default",
+              "ref": "alt",
+              "sources": [],
+              "baseline": false,
+              "history": false
+            },
+            {
+              "id": "R04",
+              "rules": [
+                "v3"
+              ],
+              "scope": "web",
+              "status": "confirmed",
+              "supersedes": [
+                "v2"
+              ],
+              "target": "default",
+              "ref": "v3",
+              "sources": [],
+              "baseline": false,
+              "history": false
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    }
+  }
+}
