@@ -264,9 +264,13 @@ class Contract(RepoCase):
         self.assertEqual(self.page(result,"mobile")["status"],"current")
 
     def test_T04_material_is_not_a_proposal_and_new_extraction_keeps_its_own_claim(self):
+        from loreactor.materials import collect, learn
+        at=datetime.now(timezone.utc).isoformat()
+        collect(self.work,dict(op="manual",expect=self.work.frame()["version"],origin="repo",
+                               locator="spec.md",purpose="example",context="web",requirements=["R7"],at=at))
+        learn(self.work,dict(op="input",expect=self.work.frame()["version"],use="manual",
+                             claim="source",position="guide",conditions="test",at=at))
         self.append(self.rev("w0","30"),self.rev("m0","14","mobile"),
-                    event("input","knowledge",dict(role="reference",status="parsed",claim="source",
-                          requirements=["R7"],use="manual",position="guide",conditions="test",exceptions=[])),
                     event("use","interpretation",dict(sources=["input"]),refs=["input"]),
                     event("suggestion","proposal",dict(id="R7",target="period",scope="web",
                           status="proposed",after={"rules":["9"]}),refs=["use"]),
