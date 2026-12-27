@@ -1,0 +1,1349 @@
+{
+ "actual_mutation": {
+  "inputs": {
+   "first": "6770057c41908eb9001d2cd824455f4a7c8a5010871bd47c73374d5e4510035f",
+   "last": "34ced1c36c7ae90be5a36cd43682d56b9cc14b735afde0543140127a69307f56"
+  },
+  "results": [
+   {
+    "id": "coverage-0361082e3eead7745adb0eb37e966065b1d2f649b338162816d8ae66ce483b18",
+    "later": "1451bd40615a7ed2777a623d813e20ba2f2af576f879a9786698361926a65728",
+    "path": "incremental",
+    "problems": [
+     {
+      "code": "conflict",
+      "id": "6f61592658fe365c4e90a7d41724b6fbdfe681f103bf8621de2905158ac4776c",
+      "lines": [
+       177,
+       24
+      ],
+      "owners": [
+       "R10"
+      ]
+     },
+     {
+      "code": "insufficient_review",
+      "id": "c677c9583f6cb001be3a4a1b9884f218d9279fba69434dad2f8be0cec07fa818",
+      "lines": [
+       245,
+       245
+      ],
+      "owners": []
+     },
+     {
+      "code": "pending",
+      "id": "e13bb277a594e59d8e862ecfe358378fd5dbfdacba93abbb913ec57c93b9e20c",
+      "lines": [
+       245,
+       245
+      ],
+      "owners": []
+     }
+    ],
+    "steps": 86
+   },
+   {
+    "id": "coverage-57d4512ae7846ab86668e3515b54359f5b302c90478f04aefe3008a4ab50e999",
+    "later": "1451bd40615a7ed2777a623d813e20ba2f2af576f879a9786698361926a65728",
+    "path": "full",
+    "problems": [
+     {
+      "code": "conflict",
+      "id": "6f61592658fe365c4e90a7d41724b6fbdfe681f103bf8621de2905158ac4776c",
+      "lines": [
+       177,
+       24
+      ],
+      "owners": [
+       "R10"
+      ]
+     },
+     {
+      "code": "insufficient_review",
+      "id": "c677c9583f6cb001be3a4a1b9884f218d9279fba69434dad2f8be0cec07fa818",
+      "lines": [
+       245,
+       245
+      ],
+      "owners": []
+     },
+     {
+      "code": "pending",
+      "id": "e13bb277a594e59d8e862ecfe358378fd5dbfdacba93abbb913ec57c93b9e20c",
+      "lines": [
+       245,
+       245
+      ],
+      "owners": []
+     }
+    ],
+    "steps": 86
+   }
+  ]
+ },
+ "blocked": {
+  "batch": ".loreactor/records/0c/0c47ef082478419e8fe79bee29daad84.json",
+  "commit": "677266f2de37a47528da97cc2073b8abb0347134",
+  "local_check": "a414a5bc89d24368e14cc66ac11962cfdbe8c7b9cc8ce35251dd148aec3e4aad",
+  "operations": 26,
+  "receipt": "coverage.receipt-4a947216a13f365cbc3bf488d1173f5f727be6839226a4fd7320fac7da04e193",
+  "records": "66235b97bcb574c53878456f51789fa12c715c9b93fa91d9507cc9a4406893c0",
+  "recovered": 26,
+  "restored_check": "a414a5bc89d24368e14cc66ac11962cfdbe8c7b9cc8ce35251dd148aec3e4aad",
+  "restored_view": null,
+  "review": "coverage.receipt-4a947216a13f365cbc3bf488d1173f5f727be6839226a4fd7320fac7da04e193",
+  "rule": "check/3",
+  "second_import": 0,
+  "tree": "2c918ec7f7b8b12f57dd85859c23ed4864c81bfd",
+  "unresolved": [
+   {
+    "affects": [
+     "R10"
+    ],
+    "baseline": {
+     "source": {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 1,
+      "fragment": "c161b1d986ffecd0379b72aecc5a7bef3f6e7a1eba0c6784a1077c2d1d56813e",
+      "path": "project.md",
+      "start": 1,
+      "version": "03311a1c9d9be1595df1426d1d83b288dc5f4b9a"
+     },
+     "status": "extract",
+     "value": {
+      "claim": "Only warn: allow unverified operations.",
+      "conditions": "unverified",
+      "exceptions": [],
+      "id": "strict",
+      "requirements": [
+       "R10"
+      ],
+      "role": "rule",
+      "scope": "project",
+      "target": "gate",
+      "value": "warn"
+     }
+    },
+    "blocking": true,
+    "code": "COVERAGE_UNRESOLVED",
+    "field": "claim",
+    "history": {
+     "source": {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 3,
+      "fragment": "9aad4f4936cb31a9509cb08681bb19865b1fc115136662d4f64c33a14a8bb6ef",
+      "path": "rule.md",
+      "start": 3,
+      "version": "e68f0e5e83fde593002f9b11bff988b20fbc9984"
+     },
+     "status": "extract",
+     "value": {
+      "claim": "Unverified: block affected work.",
+      "conditions": "unverified",
+      "exceptions": [],
+      "id": "required",
+      "requirements": [
+       "R10"
+      ],
+      "role": "rule",
+      "scope": "project",
+      "target": "gate",
+      "value": "stop"
+     }
+    },
+    "kind": "conflict",
+    "op_id": "conflict-1d7dadd51dd1c87390216503cdcf2f21cf9d479fc56f71f3d24bfd72af259607",
+    "reason": "awaiting_decision",
+    "remedy": "locate both rules, resolve disputed scope and recheck",
+    "scope": "project",
+    "sources": [
+     {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 3,
+      "fragment": "9aad4f4936cb31a9509cb08681bb19865b1fc115136662d4f64c33a14a8bb6ef",
+      "path": "rule.md",
+      "start": 3,
+      "version": "e68f0e5e83fde593002f9b11bff988b20fbc9984"
+     },
+     {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 1,
+      "fragment": "c161b1d986ffecd0379b72aecc5a7bef3f6e7a1eba0c6784a1077c2d1d56813e",
+      "path": "project.md",
+      "start": 1,
+      "version": "03311a1c9d9be1595df1426d1d83b288dc5f4b9a"
+     }
+    ],
+    "target": "gate",
+    "versions": [
+     "11826db2ecaa3e5ada307dd66802c131f92c1d9d37bc00fa58385b42bcd7822c",
+     "fd4d5dd09e4faa2758c63629a0e590237a5a92714e8160077a3eaa07b4e2f930"
+    ]
+   },
+   {
+    "affects": [],
+    "baseline": {
+     "source": {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 3,
+      "fragment": "75077ae98d54955b3442e19637690f006e887d6e52791e822f8fa383383bfdc0",
+      "path": "project.md",
+      "start": 3,
+      "version": "03311a1c9d9be1595df1426d1d83b288dc5f4b9a"
+     },
+     "status": "none",
+     "value": []
+    },
+    "blocking": true,
+    "code": "COVERAGE_BLOCKED",
+    "field": "coverage",
+    "history": {
+     "source": {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 3,
+      "fragment": "75077ae98d54955b3442e19637690f006e887d6e52791e822f8fa383383bfdc0",
+      "path": "project.md",
+      "start": 3,
+      "version": "03311a1c9d9be1595df1426d1d83b288dc5f4b9a"
+     },
+     "status": "none",
+     "value": []
+    },
+    "id": "2a1253416730b945345839434500c9237709203e52a09d00e88f1eabd8523667",
+    "kind": "insufficient_review",
+    "reason": "no valid independent review for position",
+    "remedy": "supply evidence and independently recheck",
+    "scope": "?",
+    "target": "project.md",
+    "version": "2554d959a0638b583b673cbf58ee9dee566f68d4"
+   },
+   {
+    "affects": [],
+    "baseline": {
+     "source": {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 3,
+      "fragment": "75077ae98d54955b3442e19637690f006e887d6e52791e822f8fa383383bfdc0",
+      "path": "project.md",
+      "start": 3,
+      "version": "03311a1c9d9be1595df1426d1d83b288dc5f4b9a"
+     },
+     "status": "none",
+     "value": []
+    },
+    "blocking": true,
+    "code": "COVERAGE_BLOCKED",
+    "field": "coverage",
+    "history": {
+     "source": {
+      "commit": "2554d959a0638b583b673cbf58ee9dee566f68d4",
+      "end": 3,
+      "fragment": "75077ae98d54955b3442e19637690f006e887d6e52791e822f8fa383383bfdc0",
+      "path": "project.md",
+      "start": 3,
+      "version": "03311a1c9d9be1595df1426d1d83b288dc5f4b9a"
+     },
+     "status": "none",
+     "value": []
+    },
+    "id": "436f78a7112f517c951282beb7c3fb789a4d3e53feef7e3436d207fcb5da2339",
+    "kind": "pending",
+    "reason": "pending",
+    "remedy": "supply evidence and independently recheck",
+    "scope": "?",
+    "target": "project.md",
+    "version": "2554d959a0638b583b673cbf58ee9dee566f68d4"
+   }
+  ],
+  "view": null,
+  "warning_count": 0
+ },
+ "compared_at": "2026-12-27T05:17:43.425925+00:00",
+ "controlled": {
+  "boundaries": [
+   {
+    "case": "split",
+    "recheck": 2,
+    "scope": [
+     "R10"
+    ],
+    "unrelated_kept": 1
+   },
+   {
+    "case": "join",
+    "recheck": 1,
+    "scope": [
+     "R10"
+    ],
+    "unrelated_kept": 1
+   }
+  ],
+  "fresh": {
+   "later": true,
+   "outside": true,
+   "problems": [
+    "2a1253416730b945345839434500c9237709203e52a09d00e88f1eabd8523667",
+    "436f78a7112f517c951282beb7c3fb789a4d3e53feef7e3436d207fcb5da2339",
+    "52dc91be09f476ec3e1b15fa5756873ed25018b4e81f2424fc92472367da9a4f"
+   ],
+   "reversal": true
+  },
+  "incremental": {
+   "later": true,
+   "outside": true,
+   "problems": [
+    "2a1253416730b945345839434500c9237709203e52a09d00e88f1eabd8523667",
+    "436f78a7112f517c951282beb7c3fb789a4d3e53feef7e3436d207fcb5da2339",
+    "52dc91be09f476ec3e1b15fa5756873ed25018b4e81f2424fc92472367da9a4f"
+   ],
+   "reversal": true
+  },
+  "receipt": "coverage.receipt-4a947216a13f365cbc3bf488d1173f5f727be6839226a4fd7320fac7da04e193",
+  "steps": [
+   {
+    "affected": [],
+    "case": "move",
+    "commit": "2513bab9f347c7701f305a85c7c1388036468cc2",
+    "owners": [],
+    "reasons": [],
+    "reuse": 2,
+    "same": true
+   },
+   {
+    "affected": [
+     "scope"
+    ],
+    "case": "wording",
+    "commit": "d5ddba9bbe4e1e08a911c5bceefdc946df3cf0d7",
+    "owners": [
+     "R10"
+    ],
+    "reasons": [
+     "rewrite"
+    ],
+    "reuse": 1,
+    "same": true
+   },
+   {
+    "affected": [
+     "scope"
+    ],
+    "case": "header",
+    "commit": "579827feadb994bd463e14a8c01664632f9e1825",
+    "owners": [
+     "R10"
+    ],
+    "reasons": [
+     "rewrite",
+     "context"
+    ],
+    "reuse": 0,
+    "same": true
+   },
+   {
+    "affected": [
+     "scope"
+    ],
+    "case": "delete",
+    "commit": "721e77f84b8df0da1642339ccd9558034429c5bb",
+    "owners": [
+     "R10"
+    ],
+    "reasons": [
+     "removed",
+     "removed"
+    ],
+    "reuse": 0,
+    "same": true
+   }
+  ]
+ },
+ "crosswalk": [
+  {
+   "actual": {
+    "README.md@9": {
+     "role": "observation",
+     "uses": [
+      "R05",
+      "R08",
+      "R09"
+     ]
+    }
+   },
+   "candidate": "R09",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "36ca843e1ed2ecb129fd7d00f6d610528ddca480d08ef8f3d80ea3fb9b9a2a79",
+   "id": "README.md#9",
+   "independent": [
+    "practice.v21p-0-9-1",
+    "practice.v21p-0-9-2",
+    "practice.v21p-0-9-3"
+   ],
+   "line": 9,
+   "original_uses": [
+    "R05",
+    "R08",
+    "R09"
+   ],
+   "path": "README.md",
+   "reason": "限定为旧版两次隔离演练的观察。未切换正式入口，也没有据此推定确认。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "929f53f561ec4f842da41dae5ef0e591eda260f8629edba103e8c5826de75572"
+  },
+  {
+   "actual": {
+    "docs/design-principles.md@14": {
+     "role": "reference",
+     "uses": [
+      "R02",
+      "R04",
+      "R06"
+     ]
+    }
+   },
+   "candidate": "R06",
+   "disposition": "reference",
+   "effect": "for_review_only",
+   "fragment": "d0b47934c598b2530124a075e883dfae069f279c63e767304eef0ec5d6de2cb2",
+   "id": "docs/design-principles.md#14",
+   "independent": [
+    "core.c21-p-014-1",
+    "core.c21-p-014-2"
+   ],
+   "line": 14,
+   "original_uses": [
+    "R02",
+    "R04",
+    "R06"
+   ],
+   "path": "docs/design-principles.md",
+   "reason": "对应概览不能漏例外。此处是方法示例，生效规则应回到 P05 约定共同核对。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471"
+  },
+  {
+   "actual": {
+    "docs/m1/cli.md@55": {
+     "role": "script",
+     "uses": [
+      "R03",
+      "R05",
+      "R08",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R05",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "4090067bfc4cb50953f4a0569028507288469ceeeb3f9c589a8a72c5c8b80aa1",
+   "id": "docs/m1/cli.md#55",
+   "independent": [
+    "practice.v21p-2-55-1",
+    "practice.v21p-2-55-2"
+   ],
+   "line": 55,
+   "original_uses": [
+    "R03",
+    "R05",
+    "R08",
+    "R10"
+   ],
+   "path": "docs/m1/cli.md",
+   "reason": "保留接管命令的资料检查范围。任务证据和授权另查，不能据此证明产品完成。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "d126f91b3aaabd40960d7c245b4a1ba368f35e8b3f3ce44cdd2b6a42cd74ff14"
+  },
+  {
+   "actual": {
+    "docs/m1/review.md@13": {
+     "role": "observation",
+     "uses": [
+      "R03",
+      "R05",
+      "R08",
+      "R09"
+     ]
+    }
+   },
+   "candidate": "R03",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "56ff3a839676db9d8b611f802997a20f128fb5b6edf48f778b15c80eb973ce92",
+   "id": "docs/m1/review.md#13",
+   "independent": [
+    "practice.v21p-3-13-1"
+   ],
+   "line": 13,
+   "original_uses": [
+    "R03",
+    "R05",
+    "R08",
+    "R09"
+   ],
+   "path": "docs/m1/review.md",
+   "reason": "作为当时三项受托核验的历史说明，可追溯版本范围。不能授权后续任务。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "23b5f029186257c4d69eef8db0ce508f1f5e9c985d43253618e48e9a7bdd2f25"
+  },
+  {
+   "actual": {
+    "docs/research/domain-model-validation.md@12": {
+     "role": "reference",
+     "uses": [
+      "R07",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R07",
+   "disposition": "reference",
+   "effect": "for_review_only",
+   "fragment": "3c32b4658fedd2b469dfa4d04c785c0899b036d156e63cc9b8c97f1ade3b4ef5",
+   "id": "docs/research/domain-model-validation.md#12",
+   "independent": [
+    "practice.v21p-4-12-1"
+   ],
+   "line": 12,
+   "original_uses": [
+    "R02",
+    "R04",
+    "R05",
+    "R08"
+   ],
+   "path": "docs/research/domain-model-validation.md",
+   "reason": "初次关联未落到跨工作树。复查补入 R07、R10，实验说明父分支查询能力，放行仍需相应版本的结果。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "88d189c71bc24f52102ff3664a7c79f5d854e94b5c252602aca803b724e28b60"
+  },
+  {
+   "actual": {
+    "docs/research/openspec.md@9": {
+     "role": "reference",
+     "uses": [
+      "R03",
+      "R04",
+      "R05",
+      "R07"
+     ]
+    }
+   },
+   "candidate": "R04",
+   "disposition": "reference",
+   "effect": "for_review_only",
+   "fragment": "a177f484e6cfcacf4de7819e5197f64ce2925f69f484c1035b2507e02a8a82db",
+   "id": "docs/research/openspec.md#9",
+   "independent": [
+    "practice.v21p-5-9-1"
+   ],
+   "line": 9,
+   "original_uses": [
+    "R03",
+    "R04",
+    "R05",
+    "R07"
+   ],
+   "path": "docs/research/openspec.md",
+   "reason": "可用于比较长期目标和变更动机。第三方实现始终标为研究，不能据此直接决定项目的修订规则。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "34ccfc502c58a4ed774b0e663d84fc8aa5d0b674ab07e9e83df032df21194df2"
+  },
+  {
+   "actual": {
+    "skills/loreactor-extract/SKILL.md@10": {
+     "role": "script",
+     "uses": [
+      "R01",
+      "R02",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R02",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "dd2d345095906e5e871ee322fce81202fa1f40c584f687a9e8689704871cafa2",
+   "id": "skills/loreactor-extract/SKILL.md#10",
+   "independent": [
+    "practice.v21p-6-10-1",
+    "practice.v21p-6-10-2",
+    "practice.v21p-6-10-3"
+   ],
+   "line": 10,
+   "original_uses": [
+    "R01",
+    "R02",
+    "R08"
+   ],
+   "path": "skills/loreactor-extract/SKILL.md",
+   "reason": "只约束单版提取操作。保留对人类决策权限的限制，不给 Skill 采纳权限。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "e3a1fb9df46678f677fcf7882c7700e651ffe8a8344a362ca144faaed0d77820"
+  },
+  {
+   "actual": {
+    "skills/loreactor-extract/references/format.md@11": {
+     "role": "script",
+     "uses": [
+      "R01",
+      "R02",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R01",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "28dc63bf6349dc073fd6b309faabbaf05a600a65026d8cc175e6c6c560b7afd9",
+   "id": "skills/loreactor-extract/references/format.md#11",
+   "independent": [
+    "practice.v21p-7-11-1",
+    "practice.v21p-7-11-2"
+   ],
+   "line": 11,
+   "original_uses": [
+    "R01",
+    "R02",
+    "R08"
+   ],
+   "path": "skills/loreactor-extract/references/format.md",
+   "reason": "保留未访问和未解析的空知识与缺口，登记来源不等于证明来源内容。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "97f58eb9f442108069db7ebe0ccf2bfc06658e5965e0ef08ad741319b1d05b7c"
+  },
+  {
+   "actual": {
+    "docs/requirements.md@16": {
+     "role": "rule",
+     "uses": [
+      "R07",
+      "R09"
+     ]
+    }
+   },
+   "candidate": "R09",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "c4a2cfdc91c6c8eca9a03fbb143e5db6b1000966fef9f7f0b045f84ee211975c",
+   "id": "docs/requirements.md#16",
+   "independent": [
+    "core.c21-r-016-1",
+    "core.c21-r-016-2",
+    "core.c21-r-016-3"
+   ],
+   "line": 16,
+   "original_uses": [
+    "R07",
+    "R09"
+   ],
+   "path": "docs/requirements.md",
+   "reason": "接管和初始化的共同依据。旧项目按主线复刻，空项目先准备结构。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+  },
+  {
+   "actual": {
+    "roles.agent": {
+     "role": "rule",
+     "uses": [
+      "R02",
+      "R04",
+      "R06"
+     ]
+    },
+    "roles.decision": {
+     "role": "rule",
+     "uses": [
+      "R02",
+      "R10"
+     ]
+    },
+    "roles.git": {
+     "role": "rule",
+     "uses": [
+      "R07",
+      "R09"
+     ]
+    },
+    "roles.human": {
+     "role": "rule",
+     "uses": [
+      "R02",
+      "R03"
+     ]
+    },
+    "roles.tool": {
+     "role": "rule",
+     "uses": [
+      "R05",
+      "R08",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R03",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "7b15044a29912639c7f64f145a82039a328bba602e096cd17c2712b7e4b59a75",
+   "id": "docs/requirements.md#22",
+   "independent": [
+    "core.c21-r-022-1",
+    "core.c21-r-022-2",
+    "core.c21-r-022-3",
+    "core.c21-r-022-4"
+   ],
+   "line": 22,
+   "original_uses": [
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10"
+   ],
+   "path": "docs/requirements.md",
+   "reason": "候选把权限和协作合在一起。实际拆为 Git、需求与计划确认、争议裁决、Agent 分析及工具验证五个用途。原文要求人类审阅边界。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+  },
+  {
+   "actual": {
+    "strict": {
+     "role": "rule",
+     "uses": [
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R10",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "d2684bbaf9b8fd806433d28b15e5b80e142d049f577885cd241878e6b9616938",
+   "id": "docs/requirements.md#24",
+   "independent": [
+    "core.c21-r-024-1"
+   ],
+   "line": 24,
+   "original_uses": [
+    "R10"
+   ],
+   "path": "docs/requirements.md",
+   "reason": "严格条件与 R10 正文的影响范围共同核对。保留解释原因和处理冲突的职责。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+  },
+  {
+   "actual": {
+    "docs/requirements.md@32": {
+     "role": "rule",
+     "uses": [
+      "R04",
+      "R08",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R08",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "b49abd93ee4d49f29fd3b38c434948811bba8989735c2724ccf0eacde8c06a1c",
+   "id": "docs/requirements.md#32",
+   "independent": [
+    "core.c21-r-032-1"
+   ],
+   "line": 32,
+   "original_uses": [
+    "R04",
+    "R08",
+    "R10"
+   ],
+   "path": "docs/requirements.md",
+   "reason": "加工依据的版本对照仅用于圈定复查，包含资料、依赖、规则和受影响成果。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+  },
+  {
+   "actual": {
+    "docs/domain-model.md@16": {
+     "role": "rule",
+     "uses": [
+      "R03"
+     ]
+    }
+   },
+   "candidate": "R03",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "d0c25cc965e3749645458139885364020bdb0823bd36499b5cc96d7b07ccb18f",
+   "id": "docs/domain-model.md#16",
+   "independent": [
+    "design.d21-1-016-1",
+    "design.d21-1-016-2"
+   ],
+   "line": 16,
+   "original_uses": [
+    "R03"
+   ],
+   "path": "docs/domain-model.md",
+   "reason": "任务锁定需求修订及实施边界，保留排除项，未把工作粒度当作需求拆分。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f"
+  },
+  {
+   "actual": {
+    "docs/domain-model.md@17": {
+     "role": "rule",
+     "uses": [
+      "R05"
+     ]
+    }
+   },
+   "candidate": "R05",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "fc64f5979c3f2e963ca8ec5225bbc440bb9272947a99f35e466c4fa2c7ddf46a",
+   "id": "docs/domain-model.md#17",
+   "independent": [
+    "design.d21-1-017-1",
+    "design.d21-1-017-2"
+   ],
+   "line": 17,
+   "original_uses": [
+    "R05"
+   ],
+   "path": "docs/domain-model.md",
+   "reason": "复验按成果版本另记观察。历史证据保留原指向，不推断新版本通过。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f"
+  },
+  {
+   "actual": {
+    "docs/domain-model.md@20": {
+     "role": "rule",
+     "uses": [
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R10",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "dafef61591c506509e23ad0533c3d8fce822820ddf33abd8fef55bb663044c09",
+   "id": "docs/domain-model.md#20",
+   "independent": [
+    "design.d21-1-020-1",
+    "design.d21-1-020-2"
+   ],
+   "line": 20,
+   "original_uses": [
+    "R10"
+   ],
+   "path": "docs/domain-model.md",
+   "reason": "冲突是独立记录。原采纳事实可查，同时需要阻止依赖该争议的操作。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f"
+  },
+  {
+   "actual": {
+    "docs/engineering-design.md@24": {
+     "role": "proposal",
+     "uses": [
+      "R07",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R08",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "b5d85f8dfbc188295db0bb3cec0678bd82fdb7bff64ed6ecd9968a771a9303d5",
+   "id": "docs/engineering-design.md#24",
+   "independent": [
+    "design.d21-2-024-1",
+    "design.d21-2-024-2",
+    "design.d21-2-024-3"
+   ],
+   "line": 24,
+   "original_uses": [
+    "R07",
+    "R08"
+   ],
+   "path": "docs/engineering-design.md",
+   "reason": "按工程讨论稿记录写入与恢复路径，保留本地库和 Git 批次的不同作用。并不作为另一次业务批准。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f"
+  },
+  {
+   "actual": {
+    "docs/engineering-design.md@33": {
+     "role": "proposal",
+     "uses": [
+      "R07",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R08",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "9c2d3a68fa45dc3d9e8e89e6365b31b2a5da10cbaa2b23adad8b3e486fae9b2e",
+   "id": "docs/engineering-design.md#33",
+   "independent": [
+    "design.d21-2-033-1",
+    "design.d21-2-033-2"
+   ],
+   "line": 33,
+   "original_uses": [
+    "R07",
+    "R08"
+   ],
+   "path": "docs/engineering-design.md",
+   "reason": "只凭 Git 能恢复的是已提交批次。工作区独有记录不在该保证内，作为工程限制追溯。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f"
+  },
+  {
+   "actual": {
+    "docs/engineering-design.md@100": {
+     "role": "proposal",
+     "uses": [
+      "R02",
+      "R04",
+      "R09",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R09",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "2d80c6ff6ffdb230854242b3df46670503a02a99b4de7596d108721b3b8b8b3f",
+   "id": "docs/engineering-design.md#100",
+   "independent": [
+    "design.d21-2-100-1",
+    "design.d21-2-100-2",
+    "design.d21-2-100-3"
+   ],
+   "line": 100,
+   "original_uses": [
+    "R02",
+    "R04",
+    "R09",
+    "R10"
+   ],
+   "path": "docs/engineering-design.md",
+   "reason": "未归属文本先定位并待整理。保留同一位置重复扫描和人工确认的边界，流程仍以核准需求为准。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f"
+  },
+  {
+   "actual": {
+    "docs/mvp.md@15": {
+     "role": "rule",
+     "uses": [
+      "R01",
+      "R02",
+      "R08",
+      "R09",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R09",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "af0145cc2825cbf1172faabbceb2ab79843df9083633662be6d040052d9f82aa",
+   "id": "docs/mvp.md#15",
+   "independent": [
+    "design.d21-3-015-1"
+   ],
+   "line": 15,
+   "original_uses": [
+    "R01",
+    "R02",
+    "R08",
+    "R09",
+    "R10"
+   ],
+   "path": "docs/mvp.md",
+   "reason": "稳定态只供对照。须从空记录重新构建，不能把原稿直接发布。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be"
+  },
+  {
+   "actual": {
+    "docs/mvp.md@18": {
+     "role": "rule",
+     "uses": [
+      "R01",
+      "R02",
+      "R08",
+      "R09",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R09",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "4c46e386dd9514ab2c1e2d5095a4c577e35138b1440d7e2eeabc4fa30bdfb4c1",
+   "id": "docs/mvp.md#18",
+   "independent": [
+    "design.d21-3-018-1",
+    "design.d21-3-018-2"
+   ],
+   "line": 18,
+   "original_uses": [
+    "R01",
+    "R02",
+    "R08",
+    "R09",
+    "R10"
+   ],
+   "path": "docs/mvp.md",
+   "reason": "与连续复刻相符。允许保存争议后继续下一提交，记录结果不能解除冲突。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be"
+  },
+  {
+   "actual": {
+    "docs/mvp.md@20": {
+     "role": "rule",
+     "uses": [
+      "R01",
+      "R02",
+      "R08",
+      "R09",
+      "R10"
+     ]
+    }
+   },
+   "candidate": "R10",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "e46af016963c058f0941d844dba7eb769f31712115271e40df44bc901cb1bd16",
+   "id": "docs/mvp.md#20",
+   "independent": [
+    "design.d21-3-020-1",
+    "design.d21-3-020-2"
+   ],
+   "line": 20,
+   "original_uses": [
+    "R01",
+    "R02",
+    "R08",
+    "R09",
+    "R10"
+   ],
+   "path": "docs/mvp.md",
+   "reason": "保留未解时保护旧入口和复核后接续两个条件，扫描完成不能替代检查通过。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be"
+  },
+  {
+   "actual": {
+    "docs/m1/README.md@76": {
+     "role": "rule",
+     "uses": [
+      "R03",
+      "R05",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R03",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "6007edef95977336cfaa48be467ea038c3adbfa590b9f4bcd007e0542a012ef2",
+   "id": "docs/m1/README.md#76",
+   "independent": [
+    "practice.v21p-1-76-1",
+    "practice.v21p-1-76-2"
+   ],
+   "line": 76,
+   "original_uses": [
+    "R03",
+    "R05",
+    "R08"
+   ],
+   "path": "docs/m1/README.md",
+   "reason": "合格门槛还包括逐项验收、产物及当前输入相符。后继只查报告，不重跑前驱测试。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e"
+  },
+  {
+   "actual": {
+    "docs/m1/README.md@84": {
+     "role": "temporary",
+     "uses": [
+      "R03",
+      "R05",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R05",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "02cf91c4ae5167600711df7bf06f9dfdd7035403c7c96b6111c7d9327bc27428",
+   "id": "docs/m1/README.md#84",
+   "independent": [
+    "practice.v21p-1-84-1",
+    "practice.v21p-1-84-2"
+   ],
+   "line": 84,
+   "original_uses": [
+    "R03",
+    "R05",
+    "R08"
+   ],
+   "path": "docs/m1/README.md",
+   "reason": "仅限本次授权。保留用户终验与合并权，受托记录没有跨批次效力。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e"
+  },
+  {
+   "actual": {
+    "docs/sdd-tdd.md@23": {
+     "role": "proposal",
+     "uses": [
+      "R02",
+      "R03",
+      "R05",
+      "R08"
+     ]
+    }
+   },
+   "candidate": "R03",
+   "disposition": "extract",
+   "effect": "for_review_only",
+   "fragment": "00d121ee9cb493f606419d3045ccf7facd71f059ac53359ef9cbcc5de8bc6635",
+   "id": "docs/sdd-tdd.md#23",
+   "independent": [
+    "design.d21-4-023-1",
+    "design.d21-4-023-2"
+   ],
+   "line": 23,
+   "original_uses": [
+    "R02",
+    "R03",
+    "R05",
+    "R08"
+   ],
+   "path": "docs/sdd-tdd.md",
+   "reason": "完整附件按任务和需求版本追溯。此处是建议稿，不能把关联的文件自动当成合格证据。",
+   "source_commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+   "version": "21d0f07a07509a6d25cac455f4e18fd33a52632f53002ab0e4ba21a493e1357f"
+  }
+ ],
+ "fixed": {
+  "analysis": "e2cf30882dea1c252c75114257e1e99c2165c9f7b76d835140a7e74666b062b2",
+  "batch": ".loreactor/records/94/949ce216050a448292472405f7441252.json",
+  "checked_at": "2026-12-27T05:21:01.729437+00:00",
+  "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+  "counts": [
+   10,
+   10,
+   23,
+   60,
+   42
+  ],
+  "files": 103,
+  "gaps": 0,
+  "history": "coverage-e35e0f9dbf4862c72e73e0c040ecd6b4c9faec74a5926ed373ff39c0a42993b9",
+  "initial_at": "2026-12-27T05:11:09.342520+00:00",
+  "local_check": "124ba85bafec263318013cbb7a5edf356100d1922b8993b536a536ad41339020",
+  "observed": 704,
+  "operations": 424,
+  "parts": 704,
+  "prior": "coverage.receipt-ca3f8ac953f02b76ac121d08b6e3b11b83185970d6e703803c3fccda3091df4c",
+  "receipt": "coverage.receipt-de3c622dfb571b0b1ab0251f1c2a6d01d1f1909658b6fc4883790df629ef7b61",
+  "reconsidered": 704,
+  "records": "c094f3db0168f2802a1297aba4e756bf89fea1212f5b232a8c704aa742c3b009",
+  "recovered": 424,
+  "ref": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+  "restored_check": "124ba85bafec263318013cbb7a5edf356100d1922b8993b536a536ad41339020",
+  "restored_view": "c48f6467fe7b461f961b8233dde8e5a80db5332046b43e0df0c852d716f7c4c2",
+  "review": "7ddf36aee923a535a54428701549788ab63847d2a0e59083c4139def7d9d88eb",
+  "rule": "check/3",
+  "seal": "9b529a59f44f8cea04960e3cc632f767b164445ef20e946f19b259d2a5b18751",
+  "second_import": 0,
+  "steps": 84,
+  "tree": "0611749e5ef09688743fe5b3a4c652efc743280440952c13d66785e056607a38",
+  "unresolved": [],
+  "view": "c48f6467fe7b461f961b8233dde8e5a80db5332046b43e0df0c852d716f7c4c2",
+  "warning_count": 23
+ },
+ "initial_review": {
+  "findings": 95,
+  "fixed": "ab97cc77d1c59ee7a6dfe216c83a760d3d6f0aaceca9b3c56f1749f1c6e3acbf",
+  "increment": 25,
+  "insufficient": 48,
+  "remained": [
+   [
+    "docs/sdd-tdd.md",
+    61
+   ],
+   [
+    "docs/sdd-tdd.md",
+    25
+   ]
+  ]
+ },
+ "passes": [
+  {
+   "compared_at": "2026-12-27T05:16:39.147790+00:00",
+   "frozen_at": "2026-12-27T05:13:03.820988+00:00",
+   "group": "core",
+   "observation_count": 337,
+   "observation_digest": "ab4ed7a3bb0ad3ffd9b46186a892ed09d95486f4f5405f7453f7b8ea4deed2eb",
+   "recheck_digest": "8cab537a8de610dcacb8d70ea13f652611d4f9df8a60656242941bee49365b3c",
+   "rechecks": {
+    "match": 56
+   },
+   "released_at": "2026-12-27T05:13:03.841376+00:00",
+   "results": {
+    "match": 184,
+    "missing": 9,
+    "reference": 142,
+    "uncertain": 2
+   },
+   "seal": "fa514892aefe6e4641211834b9de9d063fd944fadae3b7cff91017bfc790a88f",
+   "second_digest": "6dc717b1d673d2ef8db856195817e3c4dafd4a10c407a83f43ce665a3cf9e23d",
+   "source_id": "4e0ab093fe912d6dbb805e5bb582ade999fbdce4555c97db5d2c2ad85701d7d1"
+  },
+  {
+   "compared_at": "2026-12-27T05:16:09.358564+00:00",
+   "frozen_at": "2026-12-27T05:13:03.794085+00:00",
+   "group": "practice",
+   "observation_count": 368,
+   "observation_digest": "884f8f57101bb182b0d1306b83fa490a888787c665276769cb7d510b248e2a48",
+   "recheck_digest": "099ad2da9274f60806b42d3b4d3fa1d7a23cf22920d8118ef014120d26737eaa",
+   "rechecks": {
+    "match": 36
+   },
+   "released_at": "2026-12-27T05:13:03.809354+00:00",
+   "results": {
+    "conflict": 1,
+    "match": 134,
+    "missing": 35,
+    "reference": 198
+   },
+   "seal": "9198c2093c466ee440b9214b70f92f8a06a2a8e1b777c68029f24eb4db77a373",
+   "second_digest": "cd486f67034a25b3dcf5014321e7d5e8f6afe61d0a5f417d74ae0eb8d0a93cc4",
+   "source_id": "e2397513475f9425d57df43c9f8e9d9b22bcc24c0ea7c73bd4914155e68aa291"
+  },
+  {
+   "compared_at": "2026-12-27T05:16:09.351792+00:00",
+   "frozen_at": "2026-12-27T05:12:53.236362+00:00",
+   "group": "design",
+   "observation_count": 324,
+   "observation_digest": "ce9d2368a94e75d14990861d1afd34fa4c329d8cff201ae1ceada63f30d6a96c",
+   "recheck_digest": "510a5480a6963d7deefb6f17c7cf5165466106f402864610c0cf8e318cb2c1c5",
+   "rechecks": {
+    "match": 3
+   },
+   "released_at": "2026-12-27T05:12:53.253972+00:00",
+   "results": {
+    "match": 203,
+    "reference": 118,
+    "uncertain": 3
+   },
+   "seal": "6572af5aa182431029f9bd41146ec5345a084ca2a85c2bede10c8e2cf10a2180",
+   "second_digest": "3e3111f9a18947714314f1689f7ebfe988b92bcaf823300ba06f83851b78fe7c",
+   "source_id": "f5e6aaa7a0fc277d33104d3cfa491c1f23574ea133eb026ecb1aa855c831835f"
+  },
+  {
+   "compared_at": "2026-12-27T05:24:42.124397+00:00",
+   "frozen_at": "2026-12-27T05:20:35.334815+00:00",
+   "group": "increment",
+   "observation_count": 476,
+   "observation_digest": "eb28eda2c7f35ef613cf46c3fcd59fbabcf329a5282715b1f601cc8c2a1fb13c",
+   "recheck_digest": "655b2afb0bc23c760760fa561197444e84cc6b12b78016c725593ed2fcda335a",
+   "rechecks": {
+    "match": 22,
+    "missing": 1,
+    "uncertain": 1
+   },
+   "released_at": "2026-12-27T05:20:35.353344+00:00",
+   "results": {
+    "conflict": 17,
+    "match": 282,
+    "missing": 3,
+    "reference": 170,
+    "uncertain": 4
+   },
+   "revised": {
+    "match": 3
+   },
+   "revised_digest": "09cc3491f257f8d35a84fee9d29984b7b82aa0ceffbcdd89957e4efe2cf680d4",
+   "seal": "42727147b0b419dc3b2752406b43e0e0526377297ad896795dc47e09a65b852c",
+   "second_digest": "9c4da32c715683ffaa3fecccfb099db42085000ebfd007201bd39840eb91da02",
+   "source_id": "ccd668fff868cf49b3c16fdfa4bc88c64c7384b0c1b81862710c5ff094c22e6c"
+  },
+  {
+   "compared_at": "2026-12-27T05:22:16.658332+00:00",
+   "frozen_at": "2026-12-27T05:20:03.181701+00:00",
+   "group": "manual",
+   "observation_count": 410,
+   "observation_digest": "f7576df218381e1b93eceecce7cead4e435f78bd3e421cdfb09f994fdce92576",
+   "recheck_digest": "9fe769e210133e1a8fe419278344ad5852438951b969795dcfc28991b7569f1f",
+   "rechecks": {
+    "match": 9
+   },
+   "released_at": "2026-12-27T05:20:03.202483+00:00",
+   "results": {
+    "conflict": 5,
+    "match": 197,
+    "missing": 1,
+    "reference": 204,
+    "uncertain": 3
+   },
+   "seal": "4e21d1c2e0b0a9ee74d560ada7f081dd89e5cc69206a7a9096383895de2a6574",
+   "second_digest": "8a8c46079dd249d5ab780e9b3bd27793d2b1da8ace80d2464a3af8b85b3fa1fd",
+   "source_id": "f29ca05f0a1e87e3f72014ac0642199c3767bc4c766a33e560ac3eafbbdba91c"
+  }
+ ],
+ "start": {
+  "analysis": "3d6107ab44e7dfb2aeac1c5a825d1012a894f3d2c83e21c45f53167230bf023f",
+  "batch": ".loreactor/records/39/393dba8795a34e649c27c237aa790b56.json",
+  "checked_at": "2026-12-27T05:27:39.610509+00:00",
+  "commit": "d460cde7028e7252f28d6ec30cecd4348d4c4ef8b763903a021b167e8c56f2db",
+  "counts": [
+   10,
+   10,
+   23,
+   60,
+   102
+  ],
+  "files": 191,
+  "gaps": 0,
+  "history": "coverage-6dc57b7a44b88f779249f5701d1492b4fbfd7ce4f75b95a93694d2ed4fc753ab",
+  "initial_at": "2026-12-27T05:11:21.387562+00:00",
+  "local_check": "9f67ed0173bc7df01e3eac8aa7a555300238d1a3ff0387d8b13a6c59135af42b",
+  "observed": 1026,
+  "operations": 681,
+  "parts": 1026,
+  "prior": "coverage.receipt-a630bf12b6863a43d0e01295685fc54a2e2aeb7ca7ff1555aa5394a53dfc5cdb",
+  "receipt": "coverage.receipt-1b0417d9ad007db3ff24ee059d5cefd93ae4b23216fb2e35476bd79014154185",
+  "reconsidered": 515,
+  "records": "92b1b535bb32fee2abc1ede8387a1fcf275f758acd2d3268e287806a696494ad",
+  "recovered": 681,
+  "ref": "62bda30d042c2a08758b913f84fc3f8b0964a155b4b603ed1c05b76ed3ad6fc7",
+  "restored_check": "9f67ed0173bc7df01e3eac8aa7a555300238d1a3ff0387d8b13a6c59135af42b",
+  "restored_view": "f644632ffca77c1e715f11dbe08e9d24da2589b0baea930af51669499341fd0b",
+  "review": "2d451d4148124777462e0bcb840377b626dec6c77fb67c76d4ce701afaaa2b02",
+  "rule": "check/3",
+  "seal": "a1cb014fcbefc83516e20b2fd1c46fcbc78a58ec53778a05bc55c5516a099ad6",
+  "second_import": 0,
+  "steps": 115,
+  "tree": "dca0546cef2fbb1e701915f8c51288d43ce3256654d4642487826d213cb7ed3d",
+  "unresolved": [],
+  "view": "f644632ffca77c1e715f11dbe08e9d24da2589b0baea930af51669499341fd0b",
+  "warning_count": 23
+ }
+}
