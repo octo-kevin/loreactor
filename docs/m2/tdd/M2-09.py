@@ -82,6 +82,7 @@ class Contract(RepoCase):
     def test_T01_separate_tool_version(self):
         import re
         import subprocess
+        self.put("loreactor/__init__.py", "")
         self.put("loreactor/__main__.py", "raise SystemExit(23)\n")
         guide = (ROOT / "skills/loreactor-query/SKILL.md").read_text()
         cmd = re.search(r"`(python3 [^`]+-m loreactor query)`", guide).group(1)
