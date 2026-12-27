@@ -5,48 +5,99 @@
     "M1-01": "5550313f82cb6646dc1622a0e19fb31864f97478f6c985bfa97a6a007e47a37c",
     "M1-13": "b92cb025ef1f869de21eed5244cdf83010c6e9d405881cf89b4cb44d85643aef"
   },
-  "revision": "e29dbb2680e5f4a1a1ce401b44959aaef356490966a40bf46aecc73141eac1ec",
-  "command": "python3 -B docs/m1/tdd/M1-14.py",
+  "revision": "c8fa3ab3e29792246e1a27ce0485e21b33105fa07cb486fbfa0049bab5a96d8a",
+  "command": "python3 -B -S docs/m1/tdd/M1-14.py",
   "tdd": {
     "T01": {
-      "status": "red",
-      "evidence": "test_T01_unnumbered_rules_and_paragraph_continuations — CLI 返回 2，未识别 fragments，尚无法核对未编号段落、续行和标题归属。"
+      "status": "green",
+      "evidence": "test_T01_unnumbered_rules_and_paragraph_continuations — 精确核对前言、标题、段落续行和未编号严格规则。"
     },
     "T02": {
-      "status": "red",
-      "evidence": "test_T02_inherit_list_and_table_context_and_keep_examples_intact — CLI 返回 2，未识别 fragments，尚无法核对列表、表格与示例上下文。"
+      "status": "green",
+      "evidence": "test_T02_inherit_list_and_table_context_and_keep_examples_intact — 表头、父项和围栏内伪标题均按原行保留。"
     },
     "T03": {
-      "status": "red",
-      "evidence": "test_T03_keep_task_files_whole_and_record_unreadable_material — CLI 返回 2，未识别 fragments，尚无法核对整件附件、不可读件与指针。"
+      "status": "green",
+      "evidence": "test_T03_keep_task_files_whole_and_record_unreadable_material — 四类任务附件整件保留，三类占位可见，示例未被执行。"
     },
     "T04": {
-      "status": "red",
-      "evidence": "test_T04_repeatable_pinned_output_without_local_changes — CLI 返回 2，未识别 fragments，尚无法比较两次输出和项目状态。"
+      "status": "green",
+      "evidence": "test_T04_repeatable_pinned_output_without_local_changes — 固定旧提交后两次输出相同，索引、工作区和分支不变。"
     },
     "T05": {
-      "status": "red",
-      "evidence": "test_T05_locate_the_real_samples_after_inventory — CLI 返回 2，未识别 fragments，尚无法核对固定原件覆盖范围和 24 处定位。"
+      "status": "green",
+      "evidence": "test_T05_locate_the_real_samples_after_inventory — 103 个原件的版本匹配，24 处精确定位通过。"
     }
   },
   "acceptance": {
     "A01": {
-      "status": "pending",
-      "evidence": ""
+      "status": "passed",
+      "evidence": "隔离用例按原文非空行独立计数，漏行和重复均为零。固定旧版、暂存和未暂存变化前后工作区与索引相同。"
     },
     "A02": {
-      "status": "pending",
-      "evidence": ""
+      "status": "passed",
+      "evidence": "3e1a87f 的 27 份 Markdown 共 628 个区间，独立从 Git 原件复算非空行。14 份资料的 24 处均精确匹配，片段标识与上下文见 docs/m1/evidence/M1-14.json。未用样本生成清单。"
     }
   },
-  "verdict": "pending",
-  "reviewer_type": "",
-  "reviewer": "",
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
   "handoff": {
-    "result": "",
+    "result": "按提交产出只读原件清单和含上下文的片段范围。",
     "outputs": {
-      "fragments": ""
+      "fragments": "python3 -B -m loreactor fragments --ref <提交> 或 loreactor.fragments.inventory(ref, repo)。fragments/1 返回 files[].path、version、fragments[]。以文件和从 1 起算的 start/end 闭区间反查原文，context 按外到内引用标题、父项和表头。id 只在快照中定位，content 和 scope 分别表示内容和上下文。opaque、empty、pointer 无行号。"
     },
-    "limits": []
-  }
+    "limits": [
+      "结构划分覆盖常用 Markdown 块和完整任务附件。复杂嵌套、跨段语义和长期身份须后续核对。"
+    ]
+  },
+  "red": {
+    "task": "M1-14",
+    "phase": "red",
+    "revision": "e29dbb2680e5f4a1a1ce401b44959aaef356490966a40bf46aecc73141eac1ec",
+    "command": "python3 -B docs/m1/tdd/M1-14.py",
+    "at": "2026-12-27T12:53:34+09:00",
+    "test_file": "554febf1ef6ee2d295d73be16b5fa30b12924f04059acf193ae703a96d9a19d4",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_unnumbered_rules_and_paragraph_continuations",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_inherit_list_and_table_context_and_keep_examples_intact",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_keep_task_files_whole_and_record_unreadable_material",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_repeatable_pinned_output_without_local_changes",
+          "FAIL"
+        ]
+      ],
+      "T05": [
+        [
+          "test_T05_locate_the_real_samples_after_inventory",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "原报告 49718b3 的 5 项均遇到未提供的 fragments 命令。开工时重现，参数解析返回 2，尚未执行范围断言。"
+  },
+  "prepared_at": "2026-12-27T12:45:18+08:00",
+  "tested_at": "2026-12-27T12:48:50+08:00",
+  "test_file": "554febf1ef6ee2d295d73be16b5fa30b12924f04059acf193ae703a96d9a19d4",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m1/evidence/M1-14.json"
+  ]
 }
