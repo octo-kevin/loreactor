@@ -7,6 +7,7 @@ from .codec import digest, fields, text
 from .eligibility import eligibility
 from .errors import LoreactorError
 from .journal import Journal, insert
+from .projection import cleaned_drafts
 from .query_snapshot import snapshot
 
 
@@ -38,6 +39,7 @@ class Workspace:
         with self.book.transaction() as db:
             frame = self.frame()
             current = frame["operations"]
+            cleaned = cleaned_drafts(frame)
             incoming = {r["op_id"] for r in rows}
             pending = []
             for data in rows:
@@ -53,6 +55,12 @@ class Workspace:
                     require(not changed, "OP_ID_CONFLICT", op_id=key, changed=changed,
                             existing=digest(stored), incoming=digest(row))
                     continue
+                linked = set(row["refs"])
+                for attr in ("depends","display","supersedes","historical"):
+                    values = row["content"].get(attr)
+                    if isinstance(values,list):
+                        linked.update(k for k in values if text(k))
+                require(not linked & cleaned, "CLEANED_DRAFT", refs=sorted(linked & cleaned))
                 for ref in row["refs"]:
                     require(ref in incoming or ref in current, "MISSING_REFERENCE", op_id=key, target=ref)
                 pending.append(row)

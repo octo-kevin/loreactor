@@ -14,6 +14,7 @@ from .delivery import handoff
 from .gate import prepare, observe, submit, gate
 from .outcomes import criterion, outcome, outcomes
 from .issues import issue, issues
+from .retention import retention, cleanup
 from .workspace import Workspace, get, save, resume
 
 
@@ -48,6 +49,8 @@ ACTIONS.update({"handoff": handoff, "prepare": prepare, "observe": observe, "rep
 ACTIONS.update({"criterion": criterion, "outcome": outcome, "outcomes": outcomes})
 
 ACTIONS.update({"issue": issue, "issues": issues})
+
+ACTIONS.update({"retention": retention, "cleanup": cleanup})
 
 
 def command(args):

@@ -7,7 +7,7 @@ import re
 from .analysis import require
 from .codec import digest, text
 from .errors import LoreactorError
-from .projection import attachments, requirements
+from .projection import attachments, cleaned_drafts, requirements
 from .snapshot import Snapshot, git
 
 
@@ -35,6 +35,8 @@ def catalog(frame):
         links.update((ref, labels[0]) for ref, labels in _relations(body).items())
         nodes[uid] = dict(kind=row["kind"], content=body, links=links,
                           sources=row["sources"], baseline=row["baseline"], rule=body.get("rule"))
+    for key in cleaned_drafts(frame) & nodes.keys():
+        nodes[key]["content"] = dict(nodes[key]["content"], history=True)
     facts = requirements(frame)
     for fact in list(facts.values()) + list(attachments(frame)):
         nodes.setdefault(fact["ref"], dict(kind="fact", content=fact, links={},
