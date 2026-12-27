@@ -1,0 +1,157 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-09",
+  "red": {
+    "task": "M5-09",
+    "phase": "red",
+    "revision": "ab85d56c5d21df77369dad14a019eeee77bb16306a8be4f6b8db8c7033aca1c8",
+    "at": "2026-12-28T01:23:15+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-09.py",
+    "test_file": "3657d9bd9c8171410ca86e93205f0eaa0b9124225091f5a2fc1d6b594c024817",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_same_path_is_reviewed_against_exact_staged_bytes",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_unbound_or_outdated_reviews_cannot_be_issued",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_authorization_cannot_outlive_the_pair_or_cover_other_actions",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_local_review_does_not_publish_or_release_a_later_commit",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 4,
+    "failures": 4,
+    "failed_methods": {
+      "T01": [
+        "test_T01_same_path_is_reviewed_against_exact_staged_bytes"
+      ],
+      "T02": [
+        "test_T02_unbound_or_outdated_reviews_cannot_be_issued"
+      ],
+      "T03": [
+        "test_T03_authorization_cannot_outlive_the_pair_or_cover_other_actions"
+      ],
+      "T04": [
+        "test_T04_local_review_does_not_publish_or_release_a_later_commit"
+      ]
+    },
+    "log_sha256": "bf56bdc8f231848f8aa40f5369f53f00b7cc8cc3bb490d972bb5482bb59ed453"
+  },
+  "green": {
+    "task": "M5-09",
+    "phase": "green",
+    "revision": "b70eff8e007afbf64df35ef3308d43b5945b0d5d1a9e626765a26db712b7b436",
+    "at": "2026-12-28T01:35:30+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-09.py",
+    "test_file": "3657d9bd9c8171410ca86e93205f0eaa0b9124225091f5a2fc1d6b594c024817",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_same_path_is_reviewed_against_exact_staged_bytes",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_unbound_or_outdated_reviews_cannot_be_issued",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_authorization_cannot_outlive_the_pair_or_cover_other_actions",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_local_review_does_not_publish_or_release_a_later_commit",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 4,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "T04": []
+    },
+    "log_sha256": "64c6214bf64f565c3bdd5addd782a805a86dc26fd8bfa9363f67fe52275d2da2"
+  },
+  "controls": [
+    {
+      "protocol": "behavior/1",
+      "case": "M5-09.T02",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-09.T02",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "受审换版必须有明确依据",
+      "violation": "空白依据仍能登记",
+      "expected": "test_T02_unbound_or_outdated_reviews_cannot_be_issued",
+      "observed": "test_T02_unbound_or_outdated_reviews_cannot_be_issued",
+      "evidence": "loreactor/update_review.py",
+      "original_log": "5155df61468d65a1374709ba6a164f16d0bfedc7c1dc3fcad71df47051ec47d3",
+      "changed_log": "e9d8c7d24b6a32b9e83184bbcc6a191e19984d45ecb1c9a509f26ccec565ca47"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-09.T03",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-09.T03",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "审阅只适用于一个直接父版本",
+      "violation": "父提交前移后仍可复用审阅",
+      "expected": "test_T03_authorization_cannot_outlive_the_pair_or_cover_other_actions",
+      "observed": "test_T03_authorization_cannot_outlive_the_pair_or_cover_other_actions",
+      "evidence": "loreactor/update_review.py",
+      "original_log": "029967216b41d2ee597f8297566aeef4ae4dba825a5f99ad7a7d3680c897d717",
+      "changed_log": "4a2d62a8d0106ce7b1aebf5485bf177126daf3673881518d5edfb1c76ad56017"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-09.T04",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-09.T04",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "允许记录不等于允许发布",
+      "violation": "遗漏换版标记，CI 将中间提交视为完成",
+      "expected": "test_T04_local_review_does_not_publish_or_release_a_later_commit",
+      "observed": "test_T04_local_review_does_not_publish_or_release_a_later_commit",
+      "evidence": "loreactor/tree_check.py",
+      "original_log": "38f20ea7ff38d0aafba0211e07bd21a0c7e3700315d6b41819d199245ce20a25",
+      "changed_log": "409546ddc0930c7cda055f3c960116fa36dbe1d9ba4f8278d513e63385fb129f"
+    }
+  ],
+  "findings": [
+    "原件可信不代表新版本已复核。过期、混批、未登记或无法重新定位的样本必须拒绝。",
+    "两次独立收录后，旧的未知范围记录仍可把已失效的历史用途当成活跃阻断。仅同需求同路径、整组逐一作废的旧资料引用才可关闭。",
+    "保留 320、325、494、536 与同树重查依据，历史原文与基准均未更换。"
+  ],
+  "limits": [
+    "仅适用于单一直接父提交、已复核的同路径普通文本和单批隔离操作。不能据此批准目标或公开交付。",
+    "真实试用首轮用原工具开发，封存受阻。补充版本将用于继续原树的封存与下一轮，实际结果归 M5-08。用户终验待定。"
+  ],
+  "final": "pending_user"
+}

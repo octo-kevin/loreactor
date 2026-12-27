@@ -1,0 +1,20 @@
+{
+  "task": "M5-09",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "b70eff8e007afbf64df35ef3308d43b5945b0d5d1a9e626765a26db712b7b436",
+  "inputs": {
+    "M5-06": "74d524b83bdd7ecf1b73ce56af61d24615ffcaad53c01cb06c40515bb1e79541"
+  },
+  "spec": "2b10c10a62662d9b7bc3d49a7fc94f978faa15cb8ea78febb4a861fc91e17a61",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-28T01:35:44+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "在原始监控范围中以真仓库演练受审换版与冷读。补充五项检查覆盖队伍发布限制、未登记的旧件、其他变化、不可登记内容和已明确作废的历史用途。",
+    "A02": "三组独立的实现错误都被预期的测试拒绝。真实试用树 4a15c6c3ba3c 保留两批不变，六项引用已逐一失效，原 536 的两处拒绝已可通过。少一次明确失效或改为继续使用仍拒绝。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-09.json"
+  ]
+}
