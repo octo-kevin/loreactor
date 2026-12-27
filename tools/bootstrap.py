@@ -29,7 +29,10 @@ def oid(value):
 
 def red_signal(log, methods):
     failures = re.findall(r"^FAIL: (test_\w+) ",log,re.M)
-    need(failures and set(failures)<=set(methods) and log.count("\nAssertionError:")==len(failures)
+    passed = Counter(re.findall(r"^(test_\w+) \(.+?\) \.\.\. ok\s*$",log,re.M))
+    # Multiple failing subtests may report the same method. Each successful method occurs once.
+    need(failures and passed+Counter(set(failures))==Counter(methods)
+         and log.count("\nAssertionError:")==len(failures)
          and re.findall(r"^Ran (\d+) tests? in ",log,re.M)==[str(len(methods))]
          and log.strip().endswith("FAILED (failures="+str(len(failures))+")")
          and not re.search(r"^ERROR:",log,re.M),"red assertion")

@@ -13,9 +13,10 @@ from loreactor.ci import check_commit
 from loreactor.codec import digest
 from loreactor.restore import inspect_ref
 from loreactor.workspace import Workspace, event
-from tools.bootstrap import check_delivery, check_restore
+from tools.bootstrap import check_delivery, check_restore, red_signal
 
 trial = runpy.run_path(str(ROOT/"docs/m5/tdd/M5-08.py"))
+rounds = runpy.run_path(str(ROOT/"docs/m5/checks/rounds.py"))
 
 
 class Recovery(RepoCase):
@@ -88,6 +89,51 @@ class Recovery(RepoCase):
             other["red"]["log"] = data["red"]["log"].replace(field,replacement)
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"red assertion"):
                 check_delivery(other)
+
+
+    def test_red_cannot_claim_an_unobserved_success(self):
+        row = trial["trial"](7)
+        methods = row["methods"]+["test_T02_review"]
+        log = row["red"]["log"].replace("Ran 1 test","Ran 2 tests")
+        passed = "test_T02_review (__main__.Checks.test_T02_review) ... ok\n"
+        self.assertEqual(red_signal(passed+log,methods),{"T01"})
+        for prefix in ("",passed+passed,passed.replace(" ... ok"," ... skipped"),
+                       passed.replace("test_T02_review","test_T02_other")):
+            with self.subTest(prefix=prefix),self.assertRaises(ValueError):
+                red_signal(prefix+log,methods)
+
+    def test_measured_window_is_bound_to_the_correct_criterion(self):
+        record = trial["trial"](7)
+        subject = dict(id="R05",scope="review",revision="old",criterion="period")
+        row, = record["outcomes"]
+        row.update(subject,rule="rule",actual=7)
+        rule = dict(subject,mode="objective",expected=7)
+        def check(item,condition):
+            return rounds["window"](item,{"rule":dict(kind="criterion",content=condition)})
+        self.assertEqual(check(record,rule),7)
+        for key,value in (("revision","new"),("scope","other"),("id","R99"),("actual",7.0)):
+            bad = deepcopy(record)
+            bad["outcomes"][0][key] = value
+            with self.subTest(outcome=key),self.assertRaises(ValueError):
+                check(bad,rule)
+        for key,value in (("criterion","other"),("expected","7"),("mode","subjective")):
+            with self.subTest(rule=key),self.assertRaises(ValueError):
+                check(record,dict(rule,**{key:value}))
+
+    def test_partial_carry_over_is_not_a_fresh_round(self):
+        observed = dict(revisions=["new"],conflicts=[],gaps=[],status="pending",
+                        conditions=[dict(status="pending",current=[],evidence=[],criterion=name)
+                                    for name in ("days","source")])
+        def verify(page):
+            rounds["unaccepted"](page,"new",{"source","days"})
+        verify(observed)
+        for key,value in (("current",["old"]),("evidence",["old"]),("status","passed")):
+            changed = deepcopy(observed)
+            changed["conditions"][0][key] = value
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                verify(changed)
+        with self.assertRaises(ValueError):
+            verify(dict(observed,conditions=observed["conditions"][:1]))
 
 
 if __name__=="__main__":
