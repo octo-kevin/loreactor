@@ -146,6 +146,57 @@ class Contract(RepoCase):
         self.assertIn(source, change["sources"])
         self.assertEqual(data["operations"]["proof"], proof)
 
+    def test_T03_shared_revisions_still_need_valid_predecessors(self):
+        other = revision("other", "60", prior=None, scope="project")
+        other["content"]["target"] = "retention.days"
+        missing = revision("missing", "21", prior="absent")
+        wrong = revision("wrong", "22", prior="other", scope="mobile")
+        self.batch(2, other, missing, wrong)
+        common = self.commit()
+        self.batch(3, revision("web-tip", "7", prior="missing"),
+                   revision("mobile-tip", "8", prior="wrong", scope="mobile"),
+                   revision("valid", "9", scope="desktop"))
+        tip = self.commit()
+        forward = self.compare(tip, common)
+        reverse = self.compare(common, tip)
+        self.assertEqual(forward["gaps"], reverse["gaps"])
+        self.assertTrue({"missing", "wrong"} <= set(forward["common"]))
+        for data, side in ((forward, "left"), (reverse, "right")):
+            self.assertEqual([row["op_id"] for row in data["changes"][side]], ["valid"])
+            for scope, ids in (("web", {"missing", "web-tip"}), ("mobile", {"wrong", "mobile-tip"})):
+                self.assertTrue(any(g.get("scope") == scope and g.get("op_id") in ids
+                                    for g in data["gaps"]), data["gaps"])
+
+    def test_T03_baseline_only_shared_record_cannot_hide_a_stale_predecessor(self):
+        shared = revision("prior", "21")
+        del shared["content"]["supersedes"]
+        self.batch(2, shared)
+        self.batch(3, revision("stale", "7"), revision("independent", "9", scope="mobile"))
+        left = self.commit()
+        self.fork()
+        self.batch(2, shared)
+        right = self.commit()
+        data = self.compare(left, right)
+        self.assertEqual(data["base"], self.start)
+        self.assertIn("prior", data["common"])
+        self.assertNotIn("prior", data["base_ids"])
+        self.assertEqual([r["op_id"] for r in data["changes"]["left"]], ["independent"])
+        self.assertFalse(data["changes"]["right"])
+        self.assertTrue(any(g.get("op_id") == "stale" and g.get("scope") == "web"
+                            for g in data["gaps"]), data["gaps"])
+
+    def test_T04_decision_and_revision_must_agree_on_explicit_base(self):
+        decision = operation("vote", "decision", dict(status="confirmed", id="R07",
+                             target="report.days", scope="web", base="another-version"))
+        bad = revision("bad", "7", refs=["vote"])
+        bad["content"]["decision"] = "vote"
+        self.batch(2, decision, bad, revision("valid", "9", scope="mobile"))
+        data = self.compare(self.commit(), self.start)
+        self.assertEqual([r["op_id"] for r in data["changes"]["left"]], ["valid"])
+        self.assertTrue(any(g.get("op_id") == "bad" and g.get("scope") == "web"
+                            for g in data["gaps"]), data["gaps"])
+        self.assertEqual(data["operations"]["vote"], decision)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
