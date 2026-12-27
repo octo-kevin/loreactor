@@ -1,0 +1,123 @@
+{
+  "trace": [
+    {
+      "case": "incomplete",
+      "exit": 1,
+      "before": "8b775f400a0610c4a31855f9c1858ea39748fa7aec3cc1943346ba4171c65809",
+      "after": "8b775f400a0610c4a31855f9c1858ea39748fa7aec3cc1943346ba4171c65809",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [
+        "COVERAGE_BLOCKED",
+        "COVERAGE_UNRESOLVED"
+      ],
+      "binding": null
+    },
+    {
+      "case": "only on disk",
+      "exit": 1,
+      "before": "57cdb841c9e9a83283e6962277246e1a18fa5e0b1617752042b7d1281acfaa35",
+      "after": "57cdb841c9e9a83283e6962277246e1a18fa5e0b1617752042b7d1281acfaa35",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [
+        "COVERAGE_BLOCKED",
+        "COVERAGE_UNRESOLVED",
+        "MISSING_BATCH",
+        "MISSING_OPERATIONS"
+      ],
+      "binding": null
+    },
+    {
+      "case": "two conflicts",
+      "exit": 1,
+      "before": "a1d1ee13e7d6f7ac989899b75e8d3b010f643a1c2761949797f87f8e6a9b8729",
+      "after": "a1d1ee13e7d6f7ac989899b75e8d3b010f643a1c2761949797f87f8e6a9b8729",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [
+        "COVERAGE_UNRESOLVED"
+      ],
+      "binding": null
+    },
+    {
+      "case": "decision without check 0",
+      "exit": 1,
+      "before": "2514bb85a39433c458029fec68e53e80dbdf45d108aa1191506d98668a82fc4d",
+      "after": "2514bb85a39433c458029fec68e53e80dbdf45d108aa1191506d98668a82fc4d",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [
+        "COVERAGE_UNRESOLVED"
+      ],
+      "binding": null
+    },
+    {
+      "case": "one resolved",
+      "exit": 1,
+      "before": "cd93473d05a2602e17207fce242058b981fa9511edcd343f6e17802fb94483ad",
+      "after": "cd93473d05a2602e17207fce242058b981fa9511edcd343f6e17802fb94483ad",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [
+        "COVERAGE_UNRESOLVED"
+      ],
+      "binding": null
+    },
+    {
+      "case": "decision without check 1",
+      "exit": 1,
+      "before": "cb47cce75d59e558bad57173b47b1b362f41951329ab97fa536114123114459e",
+      "after": "cb47cce75d59e558bad57173b47b1b362f41951329ab97fa536114123114459e",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [
+        "COVERAGE_UNRESOLVED"
+      ],
+      "binding": null
+    },
+    {
+      "case": "index",
+      "exit": 0,
+      "before": "6e2419519e03ca54eeb536c0a8e519356f3003aa852419e821aa0f499d71ef99",
+      "after": "6e2419519e03ca54eeb536c0a8e519356f3003aa852419e821aa0f499d71ef99",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [],
+      "binding": "54e2fb59279ffef02cefbb2343437e1d2232e2c408d81ad1ca0c829d50f25a26"
+    },
+    {
+      "case": "commit",
+      "exit": 0,
+      "before": "6bd87a05b4d01d5b5b3d9f5b6b39ff00e50189ec8bb0a4901665b522fbee1177",
+      "after": "6bd87a05b4d01d5b5b3d9f5b6b39ff00e50189ec8bb0a4901665b522fbee1177",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "problems": [],
+      "binding": "54e2fb59279ffef02cefbb2343437e1d2232e2c408d81ad1ca0c829d50f25a26"
+    },
+    {
+      "case": "publish",
+      "exit": 0,
+      "before": "6bd87a05b4d01d5b5b3d9f5b6b39ff00e50189ec8bb0a4901665b522fbee1177",
+      "after": "6bd87a05b4d01d5b5b3d9f5b6b39ff00e50189ec8bb0a4901665b522fbee1177",
+      "view_in": "0f2543634ba21826573491b44c073e7ea9effebda1ab2aab9c134129738c2d9c",
+      "view_out": "ec5a0f03bbad329278f3cce88f4a177d6749192ba6c8612907de1c827a81373d",
+      "problems": [],
+      "binding": "54e2fb59279ffef02cefbb2343437e1d2232e2c408d81ad1ca0c829d50f25a26"
+    },
+    {
+      "case": "stale version",
+      "exit": 1,
+      "before": "226ba8b72139c15f2de427cbeecf0b3ac9100bdcc85f4de0df45028d6a5ecbe7",
+      "after": "226ba8b72139c15f2de427cbeecf0b3ac9100bdcc85f4de0df45028d6a5ecbe7",
+      "view_in": "ec5a0f03bbad329278f3cce88f4a177d6749192ba6c8612907de1c827a81373d",
+      "view_out": "ec5a0f03bbad329278f3cce88f4a177d6749192ba6c8612907de1c827a81373d",
+      "problems": [
+        "SOURCE_CHANGED"
+      ],
+      "binding": null
+    }
+  ],
+  "example": "<!-- generated by loreactor render/3 -->\n\n# R10 Gate\n\n[返回目录](../index.md) · [待确认与证据缺口](pending.md)\n\n## 目标、规则与例外\n\n适用范围　project\n\n- Verify scope\n\n依据　goals.md 第 1–3 行 · Git 提交 `df0301be73f595b8784ef7c68452d52fc3339f4b` · 对象 `d0921e2119418bf552a405b7cdeebaa6a3898433`\n\n## 关联知识与效力\n\n- 已核准 · global · stop\n  - project · always\n  - 原件　policy.md 第 1–1 行 · Git 提交 `df0301be73f595b8784ef7c68452d52fc3339f4b` · 对象 `2a0aea133e1dda866fef695727045f834cd46095`\n- 待核准 · global-two · stop\n  - project · always\n  - 原件　policy.md 第 1–1 行 · Git 提交 `df0301be73f595b8784ef7c68452d52fc3339f4b` · 对象 `2a0aea133e1dda866fef695727045f834cd46095`\n- 未采纳 · local · warn\n  - checkout · always\n  - 原件　policy.md 第 3–3 行 · Git 提交 `df0301be73f595b8784ef7c68452d52fc3339f4b` · 对象 `2a0aea133e1dda866fef695727045f834cd46095`\n- 未采纳 · local-two · warn\n  - checkout · always\n  - 原件　policy.md 第 3–3 行 · Git 提交 `df0301be73f595b8784ef7c68452d52fc3339f4b` · 对象 `2a0aea133e1dda866fef695727045f834cd46095`\n\n## 验收条件与证据\n\n待验证。尚未关联验收场景。\n\n## 任务与成果\n\n暂无关联的任务报告或成果版本。\n\n## 历史与复核\n\n历史运行 `82b6c48bc1fbef0ead59231500b5698c127434dc02bd20532df6eda69b1a2749`  \n复核记录 `review-93b6f4902eb5cb850e15f6c4e99be0c69e84ad66ac9e05375c11ee6eaec6ed5a`\n"
+}

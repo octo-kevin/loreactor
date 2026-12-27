@@ -1,0 +1,105 @@
+{
+  "task": "M1-20",
+  "spec": "88d32d620625085a91ce0d45af71f77208fb43c5f6fcd6b7a55af6b9e79d12d3",
+  "inputs": {
+    "M1-10": "5a450bd2c8b9fc31ce3f8a73ccf1e19135a6d1141d380bf87c967dfdf69d21e1",
+    "M1-11": "7f1be36490cbc1004fb80de9ce54c545272afb247041ed1532edc9d7f9afefeb",
+    "M1-12": "6f889be6e1d515a3c03219e531dcb90b75b73bf776458286f21ab69ffd6d958e",
+    "M1-19": "818406b68e61504bd0c744886cb78f66da512992c45fee6682634eeed0e2d927"
+  },
+  "revision": "84d0465f5a354e5b37c6c763522411fb890ae6547028a02eb083117a4b028b5d",
+  "command": "python3 -B -S docs/m1/tdd/M1-20.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_legacy_and_index_only — 显式 legacy 只返回 check/2。未暂存的补件不能生效。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_scoped_decision_and_recheck — 重复办理不重复建冲突，两个独立冲突各需裁决及复查。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_new_intake_blocks_and_keeps_existing_view — 同版相反规则阻止渲染，旧入口内容不变。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_match_commit_and_index_without_db — 暂存区与全新副本提交树的 binding 相同，全新副本未创建 SQLite。"
+    },
+    "T05": {
+      "status": "green",
+      "evidence": "test_T05_scope_and_reference_warnings — 参考保持警示。R10 获准不影响 R03，均保留产品证据缺口。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "CLI 独立演练 10 次。缺件、仅磁盘、两次只有裁决、双冲突、局部解除均退出 1。模拟业务决定均补复查后暂存区与提交树各退出 0 且 binding 一致。改原件再查返回 SOURCE_CHANGED。逐次记录 Git、文件与 SQLite 状态摘要，检查都未写入。脚本首轮误读 decide 返回值，按公开 op_id 修正。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "未标记的手写 index.md 被 UNSAFE_OUTPUT 保护。改用渲染器生成的旧页再试，失败时旧内容保持，成功后有用途核准区分、原件和未交付提示。样例与十次状态见 evidence/M1-20.json，决定均为隔离测试输入。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "已将可补齐的证据缺口和需人类裁决的同版冲突接入版本化接管检查。",
+    "outputs": {
+      "coverage_check": "coverage-attach、check --staged/--ref 和 render 见 docs/m1/coverage-gate.md。历史只用 --legacy 检查，不能据此发布新版。"
+    },
+    "limits": [
+      "核对确认记录的内容与作用范围，操作者的真实身份依靠 Git 协作和原始授权。未写入正式入口。"
+    ]
+  },
+  "red": {
+    "task": "M1-20",
+    "phase": "red",
+    "revision": "7108ed08b4e64eac5192b17ecddf005eca01dc4181ab7eecff5ae991e985d026",
+    "at": "2026-12-27T13:05:57+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-20.py",
+    "test_file": "1849ef74b79e852ea8a1a73983fa7365e633f5e8a3d1095bac6f7a6b7e686a32",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_legacy_and_index_only",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_scoped_decision_and_recheck",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_new_intake_blocks_and_keeps_existing_view",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_match_commit_and_index_without_db",
+          "FAIL"
+        ]
+      ],
+      "T05": [
+        [
+          "test_T05_scope_and_reference_warnings",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "7108ed0 五项均因缺少新版接管检查模块失败。"
+  },
+  "prepared_at": "2026-12-27T13:04:56+08:00",
+  "tested_at": "2026-12-27T13:07:18+08:00",
+  "test_file": "1849ef74b79e852ea8a1a73983fa7365e633f5e8a3d1095bac6f7a6b7e686a32",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m1/evidence/M1-20.json"
+  ]
+}
