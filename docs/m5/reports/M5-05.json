@@ -1,0 +1,91 @@
+{
+  "task": "M5-05",
+  "spec": "cfd34defda6b3f7ecf2d14ca400a3d262b58e268254a19e283e09ecc89fdf657",
+  "inputs": {
+    "M5-01": "e79bc78df61fe049787564bc4a641647dac3979205a3fa1b837dfcd36256e5da",
+    "M5-04": "cf313f783246eaaf23cea26f64d9f2d595cdff1917158f5df222c23cabc808ec"
+  },
+  "revision": "490f459199072e569ce831e97d027583d23b08393d5d3d2617406a560fbc4d3f",
+  "command": "python3 -B -S docs/m5/tdd/M5-05.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_scoped_plan_is_preserved_without_accepting_the_product — 原业务值的声明和验收证据为空，技术条件按原审计划单列，所有原计划任务可用。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute — 缺原件、范围、规则、条件和审阅，或有另一真实业务断言，均保留冲突。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_only_the_receipted_decision_and_recheck_are_closed — 同一快照的当前裁决与复核可闭合。新争议、旧快照、变更或缺失的复核均不能借旧结论放行。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "固定接管样本两次独立克隆。409 份原件、1,633 片、2,268 笔，原 15 项计划与 25 页现行阅读均可用，两个 M4-13 审计均 DONE，冷恢复前后摘要一致。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "15 组每组单改 15 个要素共 225 例均未取得技术用途。另测任务登记、计划审阅、快照和新业务替代，保留无关范围的可用性。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "接管后能读取项目正文、计划条件及对应材料，未使用历史模拟裁决代替新项目授权。",
+    "outputs": {
+      "team_read": "见 docs/m5/checks/team_replay.py 与 technical.py。原始资料固定于本地验收目录 m5/inputs，执行记录见 m5/evidence/final05。旧裁决只用于封存样本，审批与原文保持不变。"
+    },
+    "limits": [
+      "仅对可核对的 execution.input、计划审批、任务登记及原件组合识别技术用途。其他格式、缺失证据和业务差异仍需确认。接收策略为离线空检查集，真实外部 CI 单列。"
+    ]
+  },
+  "red": {
+    "task": "M5-05",
+    "phase": "red",
+    "revision": "6496b9dc6454ced4d7924dd5bfb02df3463a32757e2d44ff1e0f9a71e69caca3",
+    "at": "2026-12-27T23:43:07+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-05.py",
+    "test_file": "eb31168855620640cac6414ce0369daeecf55a3cd3afa891ba7ce605971446ce",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_scoped_plan_is_preserved_without_accepting_the_product",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_only_the_receipted_decision_and_recheck_are_closed",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "旧版三个方法均遇到业务断言失败。先前测试夹具缺少图遍历需要的 baseline 元数据，补齐并确认无实现变动时仍是三处原失败，使用重新冻结的红灯。"
+  },
+  "prepared_at": "2026-12-27T23:40:03+08:00",
+  "tested_at": "2026-12-27T23:50:27+08:00",
+  "test_file": "eb31168855620640cac6414ce0369daeecf55a3cd3afa891ba7ce605971446ce",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:39:58+08:00",
+  "preparation": "M5-05-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-05.json",
+    "sha256": "046c3878d447bd398d1a7f269c4060514003b2e4bc3501f219f5593bc8c08fae"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-05.json"
+  ],
+  "mandate": "45a9684239f64c16863b13b96f1c7dcd0fa82f57fe1a78eb450dc9e47c558fd8",
+  "review": "32209f451c7e2ea4207f41b1dec2840cead92045fa88355585773ccf85e0e36a"
+}

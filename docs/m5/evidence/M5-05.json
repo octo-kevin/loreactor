@@ -1,0 +1,174 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-05",
+  "red": {
+    "task": "M5-05",
+    "phase": "red",
+    "revision": "6496b9dc6454ced4d7924dd5bfb02df3463a32757e2d44ff1e0f9a71e69caca3",
+    "at": "2026-12-27T23:43:07+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-05.py",
+    "test_file": "eb31168855620640cac6414ce0369daeecf55a3cd3afa891ba7ce605971446ce",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_scoped_plan_is_preserved_without_accepting_the_product",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_only_the_receipted_decision_and_recheck_are_closed",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 3,
+    "failures": 3,
+    "failed_methods": {
+      "T01": [
+        "test_T01_scoped_plan_is_preserved_without_accepting_the_product"
+      ],
+      "T02": [
+        "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute"
+      ],
+      "T03": [
+        "test_T03_only_the_receipted_decision_and_recheck_are_closed"
+      ]
+    },
+    "log_sha256": "a33dfb8ee28bdc0ef393e4081b1e2462ee1abdbce84dd2c0f0626b3291814f27"
+  },
+  "green": {
+    "task": "M5-05",
+    "phase": "green",
+    "revision": "490f459199072e569ce831e97d027583d23b08393d5d3d2617406a560fbc4d3f",
+    "at": "2026-12-27T23:50:27+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-05.py",
+    "test_file": "eb31168855620640cac6414ce0369daeecf55a3cd3afa891ba7ce605971446ce",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_scoped_plan_is_preserved_without_accepting_the_product",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_lookalikes_missing_criteria_and_invalid_reviews_keep_the_dispute",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_only_the_receipted_decision_and_recheck_are_closed",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 3,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": []
+    },
+    "log_sha256": "dec4f124471fb331bf8cd11397db3c91201c2dcff60f1a7b815528dcac96a573"
+  },
+  "controls": [
+    {
+      "command": "python3 -B -S docs/m5/checks/team_replay.py INPUTS NEW_OUTPUT",
+      "commit": "685a13b30ddf35155aaf6e8dda57cd0ae8886418951b021026bce6d1f5654159",
+      "initial": "29cd542eaf9f3de1d208dd8a4347a812a9fdbc30b8429a58e5cd933caa355b10",
+      "tasks": {
+        "M3-13": "bc278f202a1f8d312d572d42e18bf04482239d773fa39eb0bd50275fd6cf2933",
+        "M3-14": "e18943194fe780bb958627a7dcc215974aa551992a205c791bc773486f72495c",
+        "M4-01": "e01d65fbed059b0a17cc68e465b754fd02f67c124ff3956097d92cd43b818d7e",
+        "M4-02": "06c966fdb97ac1d559128011702ffc0d78a295f3015604260c9b4f6eba91a994",
+        "M4-03": "f514c2fe334de0f59084c501b22ab26eb19b786c0285fdc579943abcf7298e98",
+        "M4-04": "f42dbc45fc82162ad6bbf47fbc7c8ac271333892bcf6e86717877ab870e56e2a",
+        "M4-05": "4afd3fc3ea1de7a2e2894b0e97e095e5576bc9cc64fe2a46b872c75e0ac5b145",
+        "M4-06": "40ce8a99462be63bf893948926eeede0e15c266b83ec80dc28b70967be5c7551",
+        "M4-07": "d322c10d4fb8cf16b52ebb59d8b9aadb19ade5e4b071c89372bad125eb48ba20",
+        "M4-08": "6386587a9d2a646aba184820ed58f448c6df89c9176bd653a03f6559a67f1d34",
+        "M4-09": "91fb53a5bb3264a21859f278b6cda179323dad0bfc98489796eca7e6a31e44bf",
+        "M4-10": "bebfa3b685fc059c812e7f158365f169e5ce3fc43398e2a0e87aea1911d31aab",
+        "M4-12": "6f99e42926521909b72e3cd67811a73ce6d1654164fb412a5353b76ef3528dac",
+        "M4-11": "d04b0cafa406cd49b4bfb0f883519745cdeb9e01f3267e87d997241a295b22fd",
+        "M4-13": "df0cbc1d946c8ba2a8aa60a90dedd41c7e1065ce274a1b3cdaf65b3ddbe2310e"
+      },
+      "audits": {
+        "first": [
+          "M4-13-report",
+          "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+          "DONE",
+          "pending_user"
+        ],
+        "cold": [
+          "M4-13-report",
+          "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+          "DONE",
+          "pending_user"
+        ]
+      },
+      "views": [
+        {
+          "digest": "97ed31ca1482010a9c42899ded7dd17d0b017c3b6b03499868e08ea4f4f84c90",
+          "reading": "3757f5a3df885a6ac12f519bd34a09bd2de8af83e37b46a31628e12aa9aa630d",
+          "pages": 25,
+          "technical": 15
+        },
+        {
+          "digest": "97ed31ca1482010a9c42899ded7dd17d0b017c3b6b03499868e08ea4f4f84c90",
+          "reading": "3757f5a3df885a6ac12f519bd34a09bd2de8af83e37b46a31628e12aa9aa630d",
+          "pages": 25,
+          "technical": 15
+        }
+      ],
+      "inventory": [
+        409,
+        1633,
+        2268
+      ],
+      "operations": "a587b091cfb2d34578fddabbd9e63115ef14ac7b63af929789747b0d6f66f8f7",
+      "binding": "70cdb208a3c5a37639462414f845e1816878a57a78128d1781db80eb23eb8374",
+      "restored": 2268
+    },
+    {
+      "command": "python3 -B -S docs/m5/checks/technical.py",
+      "rejected": {
+        "commit": 15,
+        "constraints": 15,
+        "criteria": 15,
+        "depends": 15,
+        "end": 15,
+        "origin": 15,
+        "rules": 15,
+        "scope": 15,
+        "spec": 15,
+        "start": 15,
+        "status": 15,
+        "supersedes": 15,
+        "target": 15,
+        "title": 15,
+        "version": 15
+      },
+      "witnesses": 15,
+      "passed": 4
+    }
+  ],
+  "findings": [
+    "补测发现原业务值被新修订替代后旧技术条件仍可能可用。增加 STALE_TECHNICAL_BASIS，保留其他需求及不重叠范围的使用。",
+    "将读取上下文的提交、版本标识、受检凭证逐项替换，旧裁决均不能解除阻塞。"
+  ],
+  "limits": [
+    "仅对可核对的 execution.input、计划审批、任务登记及原件组合识别技术用途。其他格式、缺失证据和业务差异仍需确认。接收策略为离线空检查集，真实外部 CI 单列。"
+  ],
+  "final": "pending_user"
+}

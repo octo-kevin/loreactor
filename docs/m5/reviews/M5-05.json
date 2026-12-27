@@ -1,0 +1,21 @@
+{
+  "task": "M5-05",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "490f459199072e569ce831e97d027583d23b08393d5d3d2617406a560fbc4d3f",
+  "inputs": {
+    "M5-01": "e79bc78df61fe049787564bc4a641647dac3979205a3fa1b837dfcd36256e5da",
+    "M5-04": "cf313f783246eaaf23cea26f64d9f2d595cdff1917158f5df222c23cabc808ec"
+  },
+  "spec": "cfd34defda6b3f7ecf2d14ca400a3d262b58e268254a19e283e09ecc89fdf657",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T23:53:20+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "固定接管样本两次独立克隆。409 份原件、1,633 片、2,268 笔，原 15 项计划与 25 页现行阅读均可用，两个 M4-13 审计均 DONE，冷恢复前后摘要一致。",
+    "A02": "15 组每组单改 15 个要素共 225 例均未取得技术用途。另测任务登记、计划审阅、快照和新业务替代，保留无关范围的可用性。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-05.json"
+  ]
+}
