@@ -150,3 +150,7 @@
 - `pending` 单列尚未采纳的变更。沿 `sources` 或 `query trace <操作号>` 看依据。`materials` 保留待核资料，`boundaries` 展示活跃边界。`uncertain` 中的定位不明项须回查。
 - 有分歧时读 `allowed` 和 `reasons`。`last_trusted` 仅展示有唯一共同祖先的分歧，不能据此执行。缺少可信基础时保留空值。外部检查与跨树同步仍由接入方提供。
 - `loreactor.preview.rehearsal` 只比对演练记录的结构。真实技术验收另查 Git 对象、实际隔离和 `work gate`，不能凭样本放行。
+
+## 复核和移交
+
+`work audit` 输入 `{"plan":"M3-plan","task":"M3-13"}` 查阅一次执行、依赖、附件、授权和逐项结果。`work review-path` 用技术复核参数检查代签路径。`work package` 输入空对象检查安装包清单。操作方法及范围见 [M3 技术移交](handoff.md)。

@@ -1,0 +1,22 @@
+{
+  "intent": {
+    "mandate": "practice-no-grant",
+    "batch": "practice",
+    "plan": "practice-unapproved",
+    "plan_version": "0000000000000000000000000000000000000000000000000000000000000000",
+    "task": "PRACTICE-01",
+    "task_version": "0000000000000000000000000000000000000000000000000000000000000000",
+    "spec": "0000000000000000000000000000000000000000000000000000000000000000",
+    "actor": "practice-agent",
+    "role": "delegated_agent",
+    "action": "technical_review",
+    "at": "2026-12-27T00:00:00Z"
+  },
+  "prepare": {
+    "op": "practice-prepare",
+    "plan": "practice-unapproved",
+    "task": "PRACTICE-01",
+    "path": "docs/m3/practice/PRACTICE-01.md",
+    "at": "2026-12-27T00:00:00Z"
+  }
+}

@@ -15,6 +15,7 @@ from .gate import prepare, observe, submit, gate
 from .outcomes import criterion, outcome, outcomes
 from .issues import issue, issues
 from .retention import retention, cleanup
+from .workflow import audit, review_path, package
 from .workspace import Workspace, get, save, resume
 
 
@@ -51,6 +52,8 @@ ACTIONS.update({"criterion": criterion, "outcome": outcome, "outcomes": outcomes
 ACTIONS.update({"issue": issue, "issues": issues})
 
 ACTIONS.update({"retention": retention, "cleanup": cleanup})
+
+ACTIONS.update({"audit": audit, "review-path": review_path, "package": package})
 
 
 def command(args):

@@ -47,9 +47,46 @@ def _basis(frame, tree, plan, key, *, policy=None):
     return task
 
 
+def _attachment_pins(frame, bindings):
+    """Read the recorded object IDs, including receipts predating explicit attachment pins."""
+    targets = {}
+    tests = {}
+    for row in frame["operations"].values():
+        if row["kind"] != "task.check":
+            continue
+        check = row["content"]
+        task = check.get("task")
+        if task not in bindings or check["digest"] != bindings[task]["digest"]:
+            continue
+        prep = get(frame, check["preparation"], "task.prepare")["content"]
+        binding = prep["plan"]+"#"+task
+        targets[binding, check["task_version"], row["head"]] = task
+        obs = get(frame, check["observation"], "task.observation")["content"]
+        if obs.get("attachment"):
+            tests[obs["attachment"]] = task
+    for op, row in frame["operations"].items():
+        if row["kind"] != "attachment":
+            continue
+        link = row["content"]
+        if op in tests:
+            yield tests[op], link
+        elif link["purpose"] in ("review", "report", "result", "mandate"):
+            for key, version in link["bindings"].items():
+                task = targets.get((key, version, row["head"]))
+                if task:
+                    yield task, link
+
+
+def _verify_materials(frame, files, bindings):
+    for task, link in _attachment_pins(frame, bindings):
+        require(files.get(link["path"]) == link["version_id"], "STALE_EVIDENCE",
+                task=task, path=link["path"], commit=link["commit"])
+
+
 def _fresh(frame, tree, plan, bindings):
     """Propagate invalidation through small version pins, not ancestor reports or tests."""
     files = {f.path:f.oid for f in tree.files if f.mode in ("100644","100755")}
+    _verify_materials(frame, files, bindings)
     for key, pin in bindings.items():
         require(pin.get("files"), "STALE_EVIDENCE", task=key)
         for name, version in pin["files"].items():
@@ -73,7 +110,9 @@ def _source(frame, tree, plan, task, key, path, override):
         files = {}
         result = legacy(tree, path, report_path=file, expected=plan["external"][key]["report"], pins=files)
         require(result["task"] == key, "INVALID_HANDOFF", task=key)
-        return result, {key:dict(path=path, report_path=file, spec=result["spec"], digest=result["digest"], files=files)}
+        pins = {key:dict(path=path, report_path=file, spec=result["spec"], digest=result["digest"], files=files)}
+        _verify_materials(frame, {f.path:f.oid for f in tree.files if f.mode in ("100644","100755")}, pins)
+        return result, pins
     check = _last(frame, plan["batch"], key)
     require(check and check["status"] == "DONE", "PREDECESSOR_NOT_DONE", task=key,
             status=check["status"] if check else "PENDING")

@@ -1,0 +1,166 @@
+{
+  "commands": {
+    "scan": "scan",
+    "fragments": "fragments",
+    "extract": "extract",
+    "inspect": "inspect",
+    "restore": "restore",
+    "journal": "journal",
+    "export": "export",
+    "check": "check",
+    "snapshot": "query snapshot",
+    "lookup": "query lookup",
+    "effective": "query effective",
+    "trace": "query trace",
+    "diff": "query diff",
+    "activity": "query activity",
+    "impact": "query impact",
+    "eligibility": "query eligibility",
+    "context": "query context",
+    "preview": "query preview",
+    "resume": "work resume",
+    "save": "work save",
+    "get": "work get",
+    "seal": "work seal",
+    "collect": "work collect",
+    "learn": "work learn",
+    "materials": "work materials",
+    "propose": "work propose",
+    "change": "work change",
+    "clarify": "work clarify",
+    "decide": "work decide",
+    "assess": "work assess",
+    "resolve": "work resolve",
+    "rechecks": "work rechecks",
+    "plan": "work plan",
+    "plan-review": "work plan-review",
+    "plan-status": "work plan-status",
+    "spec": "work spec",
+    "lint-spec": "work lint-spec",
+    "attach": "work attach",
+    "artifacts": "work artifacts",
+    "mandate": "work mandate",
+    "mandate-check": "work mandate-check",
+    "mandate-review": "work mandate-review",
+    "mandate-status": "work mandate-status",
+    "mandate-revoke": "work mandate-revoke",
+    "handoff": "work handoff",
+    "prepare": "work prepare",
+    "observe": "work observe",
+    "report": "work report",
+    "gate": "work gate",
+    "criterion": "work criterion",
+    "outcome": "work outcome",
+    "outcomes": "work outcomes",
+    "issue": "work issue",
+    "issues": "work issues",
+    "retention": "work retention",
+    "cleanup": "work cleanup",
+    "audit": "work audit",
+    "review-path": "work review-path",
+    "package": "work package"
+  },
+  "skills": {
+    "collect": "skills/loreactor-collect/SKILL.md",
+    "extract": "skills/loreactor-extract/SKILL.md",
+    "review": "skills/loreactor-review/SKILL.md",
+    "propose": "skills/loreactor-propose/SKILL.md",
+    "query": "skills/loreactor-query/SKILL.md",
+    "plan": "skills/loreactor-plan/SKILL.md",
+    "sdd": "skills/loreactor-sdd/SKILL.md"
+  },
+  "guides": {
+    "records": "docs/m1/cli.md",
+    "reports": "docs/m1/README.md",
+    "extraction": "skills/loreactor-extract/references/format.md",
+    "analysis": "skills/loreactor-extract/references/analysis.md",
+    "queries": "docs/m2/query.md",
+    "workflow": "docs/m3/work.md"
+  },
+  "limits": {
+    "scope": "single_worktree",
+    "history": "complete_git",
+    "identity": "trusted_git",
+    "checks": "caller_supplied",
+    "delegation": "separate_grant",
+    "final": "pending_user",
+    "merge": "out_of_scope"
+  },
+  "issues": {
+    "M3-I01": {
+      "owner": "M3",
+      "task": "M3-03",
+      "impact": "旧提案保留创建时的 proposed，可能误认成当前候选。",
+      "next": "M3-04 已补 replaced_by 和 decided_by，确认前同时核对两项及活跃集合。"
+    },
+    "M3-I02": {
+      "owner": "M3",
+      "task": "M3-04",
+      "impact": "跨范围依赖成环、全局与局部重叠或误恢复已废弃项，会生成冲突决定。",
+      "next": "已修复。分开呈现重叠范围，恢复时明确以废弃版为依据做纠正。"
+    },
+    "M3-I03": {
+      "owner": "M3",
+      "task": "M3-05",
+      "impact": "纯定位变更可能误传到下游，已处理项可能再列为待核。",
+      "next": "已修复。核对原件语义和范围后才可用 relocate，按单条记录复查结案状态。"
+    },
+    "M3-I04": {
+      "owner": "M3",
+      "task": "M3-06",
+      "impact": "历史需求未逐条列出条件，uncovered 为空仍可能遗漏正文要求。",
+      "next": "逐条对照正文。单列技术验收和业务范围，待评估增加缺少条件的提示。"
+    },
+    "M3-I05": {
+      "owner": "M3",
+      "task": "M3-08",
+      "impact": "前驱资源互换或相对链接无效时，规格可能引用错误材料。",
+      "next": "已修复。换版后重查同一提交中的前驱路径、任务编号和输出名。"
+    },
+    "M3-I06": {
+      "owner": "M3",
+      "task": "M3-09",
+      "impact": "复核角色降级或旧版复核原件被替换会使移交依据失效。",
+      "next": "已修复。复查受托主体、复核意见和固定的 Git 原件。"
+    },
+    "M3-I07": {
+      "owner": "M3",
+      "task": "M3-10",
+      "impact": "未经复查复用旧版证据会误报新版条件达成。",
+      "next": "已修复。跨版复用必须核对单条复查凭证、版本和条件。"
+    },
+    "M3-I08": {
+      "owner": "M2",
+      "task": "M3-13",
+      "impact": "非 Git 来源可报 UNPINNED_SOURCE，可能被误读为丢失原话。",
+      "next": "沿 original 核对原文和摘要。待评估独立校验，缺原件仍保留缺口。"
+    },
+    "M3-I09": {
+      "owner": "M3",
+      "task": "M3-14",
+      "impact": "同名内部附件被替换会使技术移交失去原始依据。",
+      "next": "比对规格、报告、实测和复核原件，失配时阻止移交，核查固定提交的原件后重新评估。"
+    },
+    "M3-I10": {
+      "owner": "M3",
+      "task": "M3-14",
+      "impact": "M3-13 旧报告的 prepared_at 指 15:05:10 的直接报告预检查，误读会颠倒计划审批和准备顺序。",
+      "next": "按 2026-12-27 +08:00 的操作记录核对 15:09:09 已审计划转录、15:09:11 实际准备。M3-14 起用 checked_at 和 prepared_at 分列。"
+    }
+  },
+  "recovery": {
+    "commit": "26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+    "restore": "restore --ref HEAD",
+    "audit": {
+      "plan": "M3-plan",
+      "task": "M3-13"
+    },
+    "context": "query context R07 --scope M3-technical --purpose review",
+    "preview": "query preview R07 --scope M3-technical",
+    "policy": {
+      "required": {},
+      "results": []
+    }
+  },
+  "practice": "docs/m3/practice.json"
+}
