@@ -1,0 +1,334 @@
+{
+  "observed": {
+    "web": [
+      "policy",
+      "retire",
+      "test"
+    ],
+    "mobile": [
+      "policy",
+      "retire",
+      "split"
+    ],
+    "*": [
+      "policy",
+      "retire",
+      "split",
+      "test"
+    ]
+  },
+  "pages": {
+    "web": {
+      "version": "b845b2448b3170486511b72ba5cc9a56302c10389a7153033c4386d79e7a79ff",
+      "id": "R04",
+      "scope": "web",
+      "active": [
+        {
+          "op": "policy",
+          "change": "R09",
+          "kind": "proposal",
+          "reason": "shared",
+          "owner": "R09",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "policy",
+          "overlap": [
+            "policy"
+          ],
+          "scope": "web",
+          "by": []
+        },
+        {
+          "op": "retire",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "retire",
+          "overlap": [
+            "retire"
+          ],
+          "scope": "web",
+          "by": []
+        },
+        {
+          "op": "test",
+          "change": "test",
+          "kind": "task",
+          "reason": "linked",
+          "owner": "R09",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [
+            "policy"
+          ],
+          "before": null,
+          "after": null,
+          "status": "running",
+          "boundary": null,
+          "target": "exercise",
+          "overlap": [],
+          "scope": "web",
+          "by": []
+        }
+      ],
+      "closed": [
+        {
+          "op": "split",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "split",
+          "overlap": [
+            "split"
+          ],
+          "scope": "web",
+          "by": [
+            "decision"
+          ]
+        }
+      ],
+      "uncertain": [],
+      "gaps": [],
+      "rules": [
+        "base"
+      ],
+      "evidence_gaps": []
+    },
+    "mobile": {
+      "version": "b845b2448b3170486511b72ba5cc9a56302c10389a7153033c4386d79e7a79ff",
+      "id": "R04",
+      "scope": "mobile",
+      "active": [
+        {
+          "op": "policy",
+          "change": "R09",
+          "kind": "proposal",
+          "reason": "shared",
+          "owner": "R09",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "policy",
+          "overlap": [
+            "policy"
+          ],
+          "scope": "mobile",
+          "by": []
+        },
+        {
+          "op": "retire",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "retire",
+          "overlap": [
+            "retire"
+          ],
+          "scope": "mobile",
+          "by": []
+        },
+        {
+          "op": "split",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "split",
+          "overlap": [
+            "split"
+          ],
+          "scope": "mobile",
+          "by": []
+        }
+      ],
+      "closed": [],
+      "uncertain": [],
+      "gaps": [],
+      "rules": [
+        "base"
+      ],
+      "evidence_gaps": []
+    },
+    "*": {
+      "version": "b845b2448b3170486511b72ba5cc9a56302c10389a7153033c4386d79e7a79ff",
+      "id": "R04",
+      "scope": "*",
+      "active": [
+        {
+          "op": "policy",
+          "change": "R09",
+          "kind": "proposal",
+          "reason": "shared",
+          "owner": "R09",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "policy",
+          "overlap": [
+            "policy"
+          ],
+          "scope": "project",
+          "by": []
+        },
+        {
+          "op": "retire",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "retire",
+          "overlap": [
+            "retire"
+          ],
+          "scope": "project",
+          "by": []
+        },
+        {
+          "op": "split",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "split",
+          "overlap": [
+            "split"
+          ],
+          "scope": "project",
+          "by": []
+        },
+        {
+          "op": "test",
+          "change": "test",
+          "kind": "task",
+          "reason": "linked",
+          "owner": "R09",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [
+            "policy"
+          ],
+          "before": null,
+          "after": null,
+          "status": "running",
+          "boundary": null,
+          "target": "exercise",
+          "overlap": [],
+          "scope": "web",
+          "by": []
+        }
+      ],
+      "closed": [
+        {
+          "op": "split",
+          "change": "R04",
+          "kind": "proposal",
+          "reason": "direct",
+          "owner": "R04",
+          "branch": "codex/20261227-test-local",
+          "head": "c6d2ad66f4f868ef4e63c5c5956ca44a435b7f64",
+          "local": true,
+          "baseline": null,
+          "refs": [],
+          "before": null,
+          "after": null,
+          "status": "open",
+          "boundary": null,
+          "target": "split",
+          "overlap": [
+            "split"
+          ],
+          "scope": "web",
+          "by": [
+            "decision"
+          ]
+        }
+      ],
+      "uncertain": [],
+      "gaps": [],
+      "rules": [
+        "base"
+      ],
+      "evidence_gaps": []
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "task": "M2-05",
+  "spec": "ad5fe909b945441b827b51759bd31af0c8acfefb6e03af95da46a5505fbf0750",
+  "inputs": {
+    "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09",
+    "M2-03": "066b814f0dc4b0c7e1f62eb32ef69ff3f1d89d417fba891addabaa446ed8251c"
+  },
+  "revision": "c748698dd6cf8d9958bd3477c35fc914a89ef695ff3b77e1cfad0ee24613aafe",
+  "command": "python3 -B -S docs/m2/tdd/M2-05.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_partial — 同一变更的拆分确认只结束对应提案。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_shared — 仅带入共享配置和引用它的任务及边界。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_same_head — 相同 HEAD 的操作保留两条身份及基线、前后引用。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_archive — 归档保留现行目标、缺证和待验任务，范围缺失另列。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "R04 的 split 和 retire 仅采纳网页 split。web 活跃 policy、retire、test，mobile 活跃 policy、retire、split。查询全部保留 split 剩余范围和已结网页记录。R09 的 other 未进入。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "可逐项核实变更归属及退出原因。",
+    "outputs": {
+      "activity": "query activity R04 --scope web 或 loreactor.activity.activity(frame,id,scope)。active、closed、uncertain、rules、evidence_gaps 分列，reason、overlap、by 解释关联与退出。"
+    },
+    "limits": [
+      "共享目标按标识匹配，未认定业务冲突。project 通用项扣除已列出的局部处理范围。"
+    ]
+  },
+  "red": {
+    "task": "M2-05",
+    "phase": "red",
+    "revision": "94358c5dd5267907c5779ba95a9caed0b6903bce11a1eb8d446e28781702cf0d",
+    "at": "2026-12-27T13:40:48+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-05.py",
+    "test_file": "3179dc21f7eb3dc5c4530607aa6cb4675891c9e0cf39f5a82a7f08550527acad",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_partial",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_shared",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_same_head",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_archive",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "活跃聚合器尚不存在，四项均失败。"
+  },
+  "prepared_at": "2026-12-27T13:40:22+08:00",
+  "tested_at": "2026-12-27T13:41:52+08:00",
+  "test_file": "3179dc21f7eb3dc5c4530607aa6cb4675891c9e0cf39f5a82a7f08550527acad",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m2/evidence/M2-05.json"
+  ]
+}
