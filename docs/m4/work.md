@@ -36,3 +36,12 @@ three-way --merge "$MERGE"
 - `changes.left` 和 `changes.right` 只列已确认或已废弃修订的净变化。`base` 在顶层指 Git 共同提交，在修改项内指业务前版。`anchors` 保留共同修订和可追溯的 M1 事实。仅有历史观察的 `fact-…` 标为 `history=true`，须显式引用才能作为对照。提议、决定、分析和证据保留在操作中。按 `related`、`sources`、`base_sources` 回查修改依据及原依据，`evidence` 只列对应末版的证据 ID，证据通过与否仍须核对原记录。
 - 例如两端原为 30 天，甲在一次提交内依次确认网页 21 天和 7 天，乙只确认移动端 14 天。甲的 `lineage` 串起三版，`before` 和 `after` 是 30 和 7。乙只有移动端的 30 到 14。中间修订和未确认提议可查。局部修订覆盖一般规则时按 `scope` 和 `except_scopes` 识别剩余范围。
 - Git 起点不可得时，仅沿可验证的共同记录与明确前版追溯。缺片、缺前版、过期或不确定的替代关系见 `gaps`。用目标、范围、版本和记录位置补查，不能把空的净变化列表当作通过。命令只生成对照输入，业务冲突、旧分支补录复查和验收仍由后续流程核对。它不读取未封存的本地操作，不执行合并或写入权威记录。
+
+## 识别竞争和独立修改
+
+用 `compare-branches --left A --right B` 比较固定端点，或 `compare-branches --merge M` 核对双亲和实际合入的资料。两种调用都只读，必要时补 `--base`。先读 blocking，再查对应 key 和原因。
+
+- independent 按目标、字段、范围列出修改。一般范围 project 要扣除 except_scopes。相同值同时保留多个 claims 和确认来源。合并结果仍需核实，不能从某项独立推断整份资料通过。
+- conflicts 含共同字段值 before 和同处竞争的主张。用 claims 的 sources 回读固定原文和片段，origins 查批次，lineage 和 related 查依据。用 `query trace` 复查后，再请人裁决。废弃与同范围内容修改也要对照。
+- uncertain 保留缺失前版、未知范围、记录冲突或尚未复查的决定。materials 列出已知共同起点之后尚未登记、未处理或错版的原件，按上节补录。缺 Git 起点时还须单独核实资料。执行前必须处理所有适用限制。
+- proposals 和 evidence 是原始记录索引，含历史版本。按精确修订核对证据，不能拼成一次验收。Agent 核对术语、例外和不同文件组合后的含义，向负责人展示共同值、主张、影响和仍有疑义的位置。不同 target 之间的隐含语义关联仍需人工或 Agent 识别。
