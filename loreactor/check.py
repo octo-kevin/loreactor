@@ -170,7 +170,7 @@ def unbound(records, review, *, coverage=False):
     return sorted(k for k, row in records.items() if k not in connected and row["kind"] in required)
 
 
-def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False, _changes=None):
+def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False, _changes=None, _fixed=None):
     """Queries may separately inspect source drift on an otherwise valid intake.
 
     The original check and render commands always require all sources to match.
@@ -181,7 +181,10 @@ def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False, _chan
     snapshot = {"kind": "index" if staged else "commit", "commit": None, "tree": None}
     problems = []
     try:
-        if staged:
+        if _fixed is not None:
+            # Reuse the intake verifier on an already pinned tree without consulting the index.
+            entries,files,snapshot["tree"] = _fixed
+        elif staged:
             entries = index_entries(repo)
             algorithm = git(repo, "rev-parse", "--show-object-format").decode("ascii").strip()
             snapshot["tree"] = tree_oid(entries, algorithm)
@@ -202,7 +205,7 @@ def check(repo=".", *, ref=None, staged=False, batches=None, legacy=False, _chan
             if item.path.startswith(".loreactor/local/"):
                 problems.append({"code": "LOCAL_STATE_INCLUDED", "path": item.path})
         records = inspect(files)
-        if staged:
+        if staged and _fixed is None:
             problems.extend(check_selection(repo, records, files, batches))
         root = coverage_gate.active(records)
         if legacy and root:

@@ -58,3 +58,26 @@ three-way --merge "$MERGE"
 `loreactor.merge_state.status(frame)` 给出可重建的逐项状态。`pending(rows)` 可用于树检查，绕过凭据可由 `loreactor.resolution.verify_notice(repo, body)` 在 Git 中重验。
 
 三方对照的 `unchanged` 单列连续修订后回到共同值的末版。登记时它仍然是来源，和实际改动共同被新结果取代，不把恢复原状算成一个相反主张。曾经明确复查选择的字段有独立依据，即便上次沿用了某一方的值，后来只改标题，原参与方又有新主张时也要再次核对。真正的共同前版之前的裁决仅作为历史。
+
+## 检查提交内容
+
+项目选择材料范围和已核准的固定起点。默认对照空集检查全部 Git 原件，另有经核验的 M1 接管时沿用接管原件。`--watch` 可重复指定仓库内的文件或目录，匹配完整路径段，所有已登记来源和批次仍检查。`--base` 是已核准的完整提交号，须为接收方父提交或其祖先。不能随每次提交向前移动来跳过未处理文档。首次空树无需填 base。最小示例沿用本页工具前缀。
+
+```sh
+loreactor_cli() {
+    PYTHONPATH="$TOOL" python3 -P -B -S -m loreactor "$@"
+}
+loreactor_cli export --op-id decision-a --op-id revision-a
+loreactor_cli inspect-tree --staged --base "$BASE" --watch docs --batch "$BATCH"
+loreactor_cli inspect-tree --ref "$COMMIT" --base "$BASE" --watch docs
+```
+
+将示例的操作编号换成本次选择，按实际步骤分别执行。也可用 `work seal` 导出。确认输出清单及其每一片，再自行暂存所需完整批次。检查不代为导出或暂存。`--batch` 可重复。也可重复给出 `--op` 指定已封存操作，批次仍须完整。缺省不选新增本地批次，双亲已提交的批次由工具读取。一次提交只处理相关范围，未选草稿不被追加。先以 `resolution status` 核对已有争议和依据，再按本页相应步骤处理原件与决定。
+
+临时接入可让项目已有的 pre-commit 调用下列命令并传递失败状态。项目负责提供可信的工具路径、固定起点、监控范围和本次确实要提交的批次列表。示例用一个批次。无新批次时去掉末两项。不要由暂存内容反推本次选择。
+
+```sh
+PYTHONPATH="$TOOL" python3 -P -B -S -m loreactor inspect-tree --staged --base "$BASE" --watch docs --batch "$BATCH" || exit 1
+```
+
+`tree-check/1` 的 `tree_check` 只由树、父提交和相同规则输入计算。`loreactor.tree_check.committed(repo, ref, base=…, watch=…)` 无需本地库。`selection` 单独列出与当前树已选操作的差异。成功退出 0，失败非零。`TREE_CHECK_FAILED` 从标准错误的 `report` 看两处 problems。按 file、manifest、line 和 ops 查缺片、意外批次、引用、组合、原文及冲突。补齐分片应重新暂存清单指向的原片。多带批次先核实选择，历史批次不可改写。修正仅存在于工作区时仍以索引为准。用同一 base 和 watch 在提交后核对相同树。
