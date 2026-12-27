@@ -6,7 +6,7 @@ Loreactor 是一套以需求点为中心的轻量级项目知识管理规范与�
 
 ## 试用 M1
 
-M1 已完成两份隔离样本的接管演练，等待用户最终验收。正式入口保持不变。在仓库根目录使用 Python 标准库和 Git 即可运行。以下命令只读。
+M1.1–M1.5 已完成两份隔离样本的接管演练，等待用户最终验收。[M1.6 资料分析覆盖](docs/m1/coverage.md)已列入计划，待实现。正式入口保持不变。在仓库根目录使用 Python 标准库和 Git 即可运行。以下命令只读。
 
 ```sh
 python3 -B -m loreactor --help
@@ -26,5 +26,5 @@ python3 -B tools/m1_gate.py status
 - [模型验证](docs/research/domain-model-validation.md)用 Loreactor 的需求历史和 Git 工作树实验检查模型的适用边界。
 - [工程设计](docs/engineering-design.md)说明如何分批保存修改记录、按需求查询活跃内容、定位重叠修改和追溯文档来源。
 - [首版规划](docs/mvp.md)以 Loreactor 接管自身为目标，列出四个里程碑和 M1 的任务边界与验收标准。
-- [M1 任务图与执行规则](docs/m1/README.md)连接 13 份单任务 SDD，说明怎样检查前驱报告、执行本任务的 TDD 并留下验收结果。
+- [M1 任务图与执行规则](docs/m1/README.md)连接 21 份单任务 SDD，说明怎样检查前驱报告、执行本任务的 TDD 并留下验收结果。
 - [OpenSpec 调研](docs/research/openspec.md)对照主规格与交付行为，复盘五组并行变更实验。

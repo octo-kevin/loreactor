@@ -44,7 +44,7 @@ class GateTest(unittest.TestCase):
     def test_only_root_is_ready_without_reports(self):
         ready = [t for t in self.plan.order if self.plan.status(t)[0] == "READY"]
         self.assertEqual(ready, ["M1-01"])
-        self.assertEqual(len(self.plan.order), 13)
+        self.assertEqual(set(self.plan.order), {f"M1-{i:02}" for i in range(1, 22)})
         with self.assertRaises(ValueError):
             self.plan.prepare("M1-07")
 
@@ -53,7 +53,9 @@ class GateTest(unittest.TestCase):
         edges = re.findall(r'^    S(\d+)(?:\[.*?\])? --> S(\d+)', guide, re.M)
         self.assertEqual({(f"M1-{a}", f"M1-{b}") for a, b in edges},
                          {(p, t) for t, s in self.plan.specs.items() for p in s.needs})
-        self.assertEqual(set(self.plan.specs) - {f"M1-{a}" for a, _ in edges}, {"M1-13"})
+        self.assertEqual(set(self.plan.specs) - {f"M1-{a}" for a, _ in edges}, {"M1-21"})
+        first = {f"M1-{i:02}" for i in range(1, 14)}
+        self.assertEqual(first - {f"M1-{a}" for a, b in edges if f"M1-{b}" in first}, {"M1-13"})
 
     def test_red_and_unrun_evidence_stay_blocked(self):
         first = self.plan.prepare("M1-01")["report"]
@@ -86,6 +88,49 @@ class GateTest(unittest.TestCase):
         self.assertEqual(data["upstream"]["M1-06"]["outputs"]["extract"], "M1-06/extract")
         self.assertEqual(data["upstream"]["M1-02"]["result"], "delivered M1-02")
         self.assertEqual(data["upstream"]["M1-03"]["revision"], "fixture-v1")
+
+    def test_coverage_waits_for_handoff_and_both_analysis_paths(self):
+        for task in self.plan.order:
+            if task == "M1-13":
+                break
+            self.put(self.passed(task))
+        with self.assertRaisesRegex(ValueError, "M1-13=READY"):
+            self.plan.prepare("M1-14")
+        self.put(self.passed("M1-13"))
+        first = self.plan.prepare("M1-14")
+        self.assertEqual(set(first["upstream"]), {"M1-01", "M1-13"})
+        self.assertEqual(first["upstream"]["M1-13"]["outputs"]["recovery"], "M1-13/recovery")
+
+        red = self.passed("M1-14")
+        red["tdd"]["T01"].update(status="red", evidence="fragment missing")
+        self.put(red)
+        for task in ("M1-15", "M1-16"):
+            with self.assertRaisesRegex(ValueError, "M1-14=RED"):
+                self.plan.prepare(task)
+        self.put(self.passed("M1-14"))
+        self.put(self.passed("M1-16"))
+        self.assertEqual(self.plan.status("M1-17")[0], "BLOCKED")
+        self.assertEqual(self.plan.status("M1-18")[0], "READY")
+        self.put(self.passed("M1-18"))
+        with self.assertRaisesRegex(ValueError, "M1-17=BLOCKED"):
+            self.plan.prepare("M1-19")
+        self.put(self.passed("M1-15"))
+        self.put(self.passed("M1-17"))
+        self.assertEqual(set(self.plan.prepare("M1-19")["upstream"]), {"M1-09", "M1-17", "M1-18"})
+
+    def test_coverage_review_and_final_handoff_need_their_own_acceptance(self):
+        for task in self.plan.order:
+            report = self.passed(task)
+            if task in ("M1-18", "M1-21"):
+                for reviewer in ("tool", "delegated_agent"):
+                    self.put({**report, "reviewer_type": reviewer})
+                    self.assertEqual(self.plan.status(task)[0], "INVALID")
+            self.put(report)
+        self.assertEqual(self.plan.status("M1-21")[0], "DONE")
+        self.put({**self.passed("M1-15"), "revision": "updated lineage"})
+        self.assertEqual(self.plan.status("M1-17")[0], "INVALID")
+        self.assertEqual(self.plan.status("M1-18")[0], "DONE")
+        self.assertEqual(self.plan.status("M1-21")[0], "BLOCKED")
 
     def test_success_cannot_be_inferred_from_a_summary(self):
         for field, value in (("verdict", "pending"), ("tdd", {}), ("acceptance", {}),
@@ -172,6 +217,7 @@ class GateTest(unittest.TestCase):
         self.put(changed)
         self.assertEqual(self.plan.status("M1-07")[0], "INVALID")
         self.assertEqual(self.plan.status("M1-13")[0], "BLOCKED")
+        self.assertEqual(self.plan.status("M1-21")[0], "BLOCKED")
         self.assertEqual(self.plan.status("M1-08")[0], "DONE")
 
     def test_unreadable_reports_and_stale_spec_do_not_unlock(self):

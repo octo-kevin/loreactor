@@ -1,0 +1,644 @@
+{
+  "candidates": 24,
+  "changed_facts": 0,
+  "direct_facts": 85,
+  "markdown": {
+    "attachment": [
+      "docs/m1/specs/M1-01.md",
+      "docs/m1/specs/M1-02.md",
+      "docs/m1/specs/M1-03.md",
+      "docs/m1/specs/M1-04.md",
+      "docs/m1/specs/M1-05.md",
+      "docs/m1/specs/M1-06.md",
+      "docs/m1/specs/M1-07.md",
+      "docs/m1/specs/M1-08.md",
+      "docs/m1/specs/M1-09.md",
+      "docs/m1/specs/M1-10.md",
+      "docs/m1/specs/M1-11.md",
+      "docs/m1/specs/M1-12.md",
+      "docs/m1/specs/M1-13.md"
+    ],
+    "document": [
+      "docs/design-principles.md",
+      "docs/requirements.md"
+    ],
+    "reference": [
+      "README.md",
+      "docs/domain-model.md",
+      "docs/engineering-design.md",
+      "docs/m1/README.md",
+      "docs/m1/cli.md",
+      "docs/m1/review.md",
+      "docs/mvp.md",
+      "docs/research/domain-model-validation.md",
+      "docs/research/openspec.md",
+      "docs/sdd-tdd.md",
+      "skills/loreactor-extract/SKILL.md",
+      "skills/loreactor-extract/references/format.md"
+    ]
+  },
+  "source": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+  "source_roles": {
+    "attachment": 53,
+    "document": 2,
+    "reference": 14,
+    "script": 34
+  },
+  "status": "reconcile_only",
+  "supplements": [
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "两份样本属于隔离演练，正式入口未切换。",
+          "conditions": "项目试用说明",
+          "id": "README.md#9",
+          "inference": true,
+          "meaning": "a310017aa75ead2699873f8fcb9d173755a02c65fe3bdb459b88ceb6fc48b409",
+          "position": {
+            "end": 9,
+            "quote": "M1 已完成两份隔离样本的接管演练，等待用户最终验收。正式入口保持不变。在仓库根目录使用 Python 标准库和 Git 即可运行。以下命令只读。",
+            "start": 9
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R09",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "README.md",
+        "kind": "document",
+        "path": "README.md",
+        "state": "read",
+        "time": "known",
+        "version": "929f53f561ec4f842da41dae5ef0e591eda260f8629edba103e8c5826de75572"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "概览需要保留可能改变判断的例外。",
+          "conditions": "项目对观察尺度的说明，外部引文未访问",
+          "id": "docs/design-principles.md#14",
+          "inference": true,
+          "meaning": "ec4aec230c6d543628f1f9079a2c23b4741d4c79e17355180b591f5d417d7a27",
+          "position": {
+            "end": 14,
+            "quote": "- **在这个尺度上，哪些细节决定结果？** [《规模》英文版第 108–110 页](https://paradigms.oregonstate.edu/i/3801/scale-by-geoffrey-west.pdf#page=2)讨论了粗粒化和简化模型。项目概览可以省去实现细节，但足以改变判断的例外必须可见。",
+            "start": 14
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R06",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/design-principles.md",
+        "kind": "document",
+        "path": "docs/design-principles.md",
+        "state": "read",
+        "time": "known",
+        "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "接管只核对资料，任务验收需要另查报告和授权。",
+          "conditions": "本轮工具适用范围",
+          "id": "docs/m1/cli.md#55",
+          "inference": true,
+          "meaning": "4606179ea0b100809570430d2c405eeb41df998d638465c503e59254e2c3ce70",
+          "position": {
+            "end": 55,
+            "quote": "**任务验收另查。** `check` 检查资料还原、冲突与归属。任务附件只展示原报告中的声明。针对 Loreactor 自己，另在受验开发版本运行 `python3 -B tools/m1_gate.py check M1-13`，核对任务图、测试结果字段、证据和授权。通用接管不会自动执行被接管项目的测试脚本。",
+            "start": 55
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R05",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/m1/cli.md",
+        "kind": "document",
+        "path": "docs/m1/cli.md",
+        "state": "read",
+        "time": "known",
+        "version": "d126f91b3aaabd40960d7c245b4a1ba368f35e8b3f3ce44cdd2b6a42cd74ff14"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "本次受托放行随规格、受验版本和前驱输入确定。",
+          "conditions": "复核范围，不含合并授权",
+          "id": "docs/m1/review.md#13",
+          "inference": true,
+          "meaning": "411f840adb58777dfd511148ab6af0eb05bed08cb5d93ea23f144c4ca937fd02",
+          "position": {
+            "end": 13,
+            "quote": "三处由 [本次限时授权](reviews/mandate.json) 放行，只覆盖对应 SDD、受验版本与前驱输入。授权不代表对业务事实、产品场景或合并的批准。",
+            "start": 13
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R03",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/m1/review.md",
+        "kind": "document",
+        "path": "docs/m1/review.md",
+        "state": "read",
+        "time": "known",
+        "version": "23b5f029186257c4d69eef8db0ce508f1f5e9c985d43253618e48e9a7bdd2f25"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "本地没有冲突标记时仍须检查父分支对应版本。",
+          "conditions": "第三阶段隔离实验与建议",
+          "id": "docs/research/domain-model-validation.md#12",
+          "inference": true,
+          "meaning": "ad3405a9569e21e35144d7b2d0df4754adb5733bf6f3f44f75f5f24efec086b7",
+          "position": {
+            "end": 12,
+            "quote": "| 当前工作树没有冲突文件就放行 | 旧工作树的文件没有自动更新，但从该工作树能读到父分支后来提交的标记 | 从父分支查所用版本和范围的检查结果。结果未知时阻止相关操作，修正版本通过也不能放行旧版本 |",
+            "start": 12
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R07",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/research/domain-model-validation.md",
+        "kind": "reference",
+        "path": "docs/research/domain-model-validation.md",
+        "state": "read",
+        "time": "known",
+        "version": "88d189c71bc24f52102ff3664a7c79f5d854e94b5c252602aca803b724e28b60"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "长期规格和变更依据分别保留，可以为需求修订设计提供参考。",
+          "conditions": "OpenSpec 调研，不代表本项目已采纳",
+          "id": "docs/research/openspec.md#9",
+          "inference": true,
+          "meaning": "d989e9dcb0380cd82ec6759df7bf135bc3ad9aa866a896b762f03efb97e750b6",
+          "position": {
+            "end": 9,
+            "quote": "- **区分长期规格与一次变更。** [主规格](https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/concepts.md#L26-L76)按能力组织行为要求及场景。每次变更集中记录动机、规格增量、设计和任务。归档后仍可回看当时的依据。",
+            "start": 9
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R04",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/research/openspec.md",
+        "kind": "reference",
+        "path": "docs/research/openspec.md",
+        "state": "read",
+        "time": "known",
+        "version": "34ccfc502c58a4ed774b0e663d84fc8aa5d0b674ab07e9e83df032df21194df2"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "提取知识时不能代替用户决定采纳或修订。",
+          "conditions": "单版本提取流程",
+          "id": "skills/loreactor-extract/SKILL.md#10",
+          "inference": true,
+          "meaning": "8afafd1d5ab7b3fc5965daed67c0184bba432a2457ebee4b1a5a310dd4b2c499",
+          "position": {
+            "end": 10,
+            "quote": "3. 对每个相关需求，分别写出可核对的意思、条件和用途，引用完整原文行。明确区分用户原话、参考、脚本预期与有运行记录的观察。未知时间和推断只能供终点核对。提取不决定采纳、修订或任务验收。",
+            "start": 10
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R02",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "skills/loreactor-extract/SKILL.md",
+        "kind": "document",
+        "path": "skills/loreactor-extract/SKILL.md",
+        "state": "read",
+        "time": "known",
+        "version": "e3a1fb9df46678f677fcf7882c7700e651ffe8a8344a362ca144faaed0d77820"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "未访问和未解析的材料保留缺口，知识点为空。",
+          "conditions": "单资料协议 extract/1",
+          "id": "skills/loreactor-extract/references/format.md#11",
+          "inference": true,
+          "meaning": "3ec80f16133103ec43d5eb334c7fda5f935eebf0e96a866f329d09ed9fed52ec",
+          "position": {
+            "end": 11,
+            "quote": "| `source.state` | `read` 已读。其余均需说明 gap。`partial` 只提取有原文的部分。`unvisited` 未访问和 `unparsed` 未解析时 points 为空。不支持的二进制保留原始定位，可另引经授权的转写 |",
+            "start": 11
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R01",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "skills/loreactor-extract/references/format.md",
+        "kind": "document",
+        "path": "skills/loreactor-extract/references/format.md",
+        "state": "read",
+        "time": "known",
+        "version": "97f58eb9f442108069db7ebe0ccf2bfc06658e5965e0ef08ad741319b1d05b7c"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "已有项目沿主线复刻，空项目先建结构。",
+          "conditions": "新旧项目的接管方式",
+          "id": "docs/requirements.md#16",
+          "inference": true,
+          "meaning": "f9ac76a04f96ffd108c469e12c7776b5cb7843bda9864653133141288913a28e",
+          "position": {
+            "end": 16,
+            "quote": "- **面向新旧项目。** 开发者可以在本地使用，无需部署常驻服务。已有项目以现有文档为稳定态，沿主线从零复刻后接续管理。空项目先建立结构再接管。先用固定流程进行小范围内部验证。",
+            "start": 16
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R09",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "由人确认计划和边界，沿用现有 Git 协作机制。",
+          "conditions": "初期职责划分",
+          "id": "docs/requirements.md#22",
+          "inference": true,
+          "meaning": "204d9418911d7d4e0c4307375ccaa4760bd9cfde80fddfebb82395efbaa73971",
+          "position": {
+            "end": 22,
+            "quote": "初期沿用项目现有的 Git 协作机制，不另建权限系统。人类确认需求和计划、审阅任务边界、裁决分歧。Agent 整理依据、提出方案、解释差异和影响。工具按明确的规则检查记录、执行验证并呈现结果。",
+            "start": 22
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R03",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "必要条件无法核实时阻止相关后续操作。",
+          "conditions": "严格模式",
+          "id": "docs/requirements.md#24",
+          "inference": true,
+          "meaning": "08b80a5b589899e035ce9f067ac5e4da200661f03081f616312b2e7a5d754c1e",
+          "position": {
+            "end": 24,
+            "quote": "**工具采用严格模式。** 发现违规或无法确认必要条件已满足时，优先阻止受影响的后续操作，并说明原因。冲突的记录、处理和解除遵循 R10。",
+            "start": 24
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R10",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "核对加工时的资料、依赖和规则与当前版本的差异。",
+          "conditions": "版本比较",
+          "id": "docs/requirements.md#32",
+          "inference": true,
+          "meaning": "712d908a517820ea88757843c109f58d35ab54793b2d3d5516e04d2f5a572de5",
+          "position": {
+            "end": 32,
+            "quote": "| 加工依据与当前版本 | 与上次加工相比，哪些资料、依赖需求或加工规则的版本已变化，哪些成果需要复查 |",
+            "start": 32
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R08",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/requirements.md",
+        "kind": "document",
+        "path": "docs/requirements.md",
+        "state": "read",
+        "time": "known",
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "任务固定所依据的版本，工作范围和排除项跟着任务保存。",
+          "conditions": "任务建模",
+          "id": "docs/domain-model.md#16",
+          "inference": true,
+          "meaning": "f707a32b9a7c4298525f96aee6ed77ff1642cba787698a2d3d2588ff762cc916",
+          "position": {
+            "end": 16,
+            "quote": "| Task 任务点 | 需求修订、工作范围、排除项、共享约束和验证方式。任务边界随任务保存 | 拟订、确认计划与边界、执行、完成。每轮固定所依据的版本 |",
+            "start": 16
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R03",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "复验追加观察，原结论继续指向受验版本。",
+          "conditions": "成果建模",
+          "id": "docs/domain-model.md#17",
+          "inference": true,
+          "meaning": "fcf7169ca8667292ba7ec08ea0f20696e20b39998da6a5915ca4cce2c5adab20",
+          "position": {
+            "end": 17,
+            "quote": "| Outcome 成果 | 实际交付物及版本、逐项观察、证据和验收结论 | 记录、验证、归档。复验追加观察，保留原结论适用的版本 |",
+            "start": 17
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R05",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "历史采纳状态和当前受阻状态可以同时成立。",
+          "conditions": "跨分支冲突",
+          "id": "docs/domain-model.md#20",
+          "inference": true,
+          "meaning": "ec42010401bdd043ad38a0617d83a2ffa5037014d68933dd1cd0d350000a2eb2",
+          "position": {
+            "end": 20,
+            "quote": "另设独立的 **Conflict 冲突记录**。同一冲突可涉及多个需求、分支和工作树，记录竞争修改或被绕过的检查、受影响版本与范围、裁决和复查结果。待复查、存在冲突、操作受阻可以与已采纳或已交付同时成立。",
+            "start": 20
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R10",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/domain-model.md",
+        "kind": "document",
+        "path": "docs/domain-model.md",
+        "state": "read",
+        "time": "known",
+        "version": "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "各工作树独立保存操作，已提交批次支撑恢复。",
+          "conditions": "第四阶段讨论稿",
+          "id": "docs/engineering-design.md#24",
+          "inference": true,
+          "meaning": "41529df1ccaf95c120cc275e24c7f1ce6592e02e9abe6f4b98600b7324bac7ef",
+          "position": {
+            "end": 24,
+            "quote": "每个工作树独立维护 SQLite。CLI 把一次业务操作及其索引更新写入同一事务。提交前把尚未导出的操作写成 JSONL，每次导出创建一批新文件。父分支合入后，工具读取新增文件即可取得子分支的操作记录。已提交的 JSONL 是还原业务记录的依据，SQLite 中的派生索引可以重新计算。",
+            "start": 24
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R08",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "仅存在于本地库的操作无法从 Git 重建。",
+          "conditions": "恢复边界",
+          "id": "docs/engineering-design.md#33",
+          "inference": true,
+          "meaning": "46170d89ad64e60881146c5d2d6f58317ef40ca1eef74b27722c29bfe89e8c0c",
+          "position": {
+            "end": 33,
+            "quote": "**两种恢复边界。** Git 中的记录能重建已提交的业务历史和索引。仍只存在于 SQLite 的操作无法从 Git 恢复。因此人类确认、阶段性保存时也要落盘，提交前再补齐。写出失败应保留待导出操作并提示重试，不能声称已完成保存。重建索引和切换分支时先保护尚未提交的内容。",
+            "start": 33
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R08",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "旧分支无稳定编号时先登记差异和待整理项。",
+          "conditions": "兼容建议，仍需验证",
+          "id": "docs/engineering-design.md#100",
+          "inference": true,
+          "meaning": "4816d8063a34a2664c7c8f0deb3b974aad95d14b1e45b3fc2eb7ea512759c646",
+          "position": {
+            "end": 100,
+            "quote": "**旧分支缺少规则 ID 时先定位差异。** 有需求编号就比较章节和关联的验收场景。连需求编号也没有时，列出文件版本和变化片段，无法归属的内容进入待整理清单。Agent 核对后追加关联，修改权威事实仍需人类确认。相同来源版本、比较基线和位置的重复扫描复用已有处理结果。",
+            "start": 100
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R09",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/engineering-design.md",
+        "kind": "document",
+        "path": "docs/engineering-design.md",
+        "state": "read",
+        "time": "known",
+        "version": "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "已有文档提供终点对照，首次接管从空记录重建。",
+          "conditions": "已有项目",
+          "id": "docs/mvp.md#15",
+          "inference": true,
+          "meaning": "c8614be0b755edcb110d7f4e813272ec9c5ff42eb484d00ae1bde9eb44f043b0",
+          "position": {
+            "end": 15,
+            "quote": "**把现有文档视为项目已经达到的稳定态。** 首次接管要验证 Loreactor 从空白记录出发，能否按正常流程复刻出这个状态。原文保留作对照，不能直接转成权威结论。",
+            "start": 15
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R09",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "复刻遇到分歧保留双方，继续处理后续提交。",
+          "conditions": "首次接管",
+          "id": "docs/mvp.md#18",
+          "inference": true,
+          "meaning": "d000c266f76b5fb9a327911d2957f814cdf9eb447deae83955cf445db1860ddc",
+          "position": {
+            "end": 18,
+            "quote": "2. **连续复刻。** 结合 `git log` 和逐次差异，从最早可追溯的版本开始。每一步只用当时可见的材料，按资料、知识、分析、需求修订、任务与成果的流程整理。遇到分歧就保存双方依据并继续，依赖争议项的推断保持待核。全程无需人类中途确认。",
+            "start": 18
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R09",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "关键冲突阻止切换入口，恢复取决于处理后的重检。",
+          "conditions": "接管检查",
+          "id": "docs/mvp.md#20",
+          "inference": true,
+          "meaning": "264196612358ce650d51fb9e840209c1f1ad518b5e97bda085b2203ddb8534b8",
+          "position": {
+            "end": 20,
+            "quote": "4. **检查与接续。** 未解决的冲突使接管提交的 pre-commit 检查或 CI 失败。开发者与 Agent 根据报告处理，涉及业务裁决时由人决定。修正后重检，通过后才切换权威入口。没有冲突时无需额外安排人工审阅。",
+            "start": 20
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R10",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/mvp.md",
+        "kind": "document",
+        "path": "docs/mvp.md",
+        "state": "read",
+        "time": "known",
+        "version": "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "测试全绿之后仍须验收通过且移交完整，后继才能开始。",
+          "conditions": "M1 执行规则",
+          "id": "docs/m1/README.md#76",
+          "inference": true,
+          "meaning": "52b1591f0581fd105abffb544335485eca91a5f9b36c7d343acdce5f161f28c7",
+          "position": {
+            "end": 76,
+            "quote": "**完成条件**　所有 T 有绿灯证据、所有 A 通过、总评合格、验收主体正确、可用下文齐全且报告与本次输入一致。`GREEN` 仅代表测试全绿，不能解锁后继。失败、缺失或过期的报告阻止相关后继，不影响独立路径。最终用 `python3 -B tools/m1_gate.py check M1-13` 查看整个 M1 是否可交付。",
+            "start": 76
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R03",
+          "role": "inference",
+          "use": "reconcile_only"
+        },
+        {
+          "claim": "受托放行限定于开发和试验，用户保留最终验收。",
+          "conditions": "本轮限时授权",
+          "id": "docs/m1/README.md#84",
+          "inference": true,
+          "meaning": "1ce348d2b06c3784d88b0a72aa0efa5132138c5c719b61bbe22e13cb31cc4200",
+          "position": {
+            "end": 84,
+            "quote": "`DONE` 在此次授权下只允许后继开发和隔离试验。**最终验收仍由用户负责。** 工具检查记录间的一致性，授权来源和证据真实性由审阅者核对。未获授权的主观验收仍按原规则执行。",
+            "start": 84
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R05",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/m1/README.md",
+        "kind": "document",
+        "path": "docs/m1/README.md",
+        "state": "read",
+        "time": "known",
+        "version": "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e"
+      }
+    },
+    {
+      "gap": null,
+      "knowledge": [
+        {
+          "claim": "完整资料通过任务与具体需求版本关联。",
+          "conditions": "后续设计建议，尚未采纳为通用规则",
+          "id": "docs/sdd-tdd.md#23",
+          "inference": true,
+          "meaning": "2aac35bf5f421a6b947e60a2cf553eb0f3aa0f755b9c5c9bfba4aef5431ed4a5",
+          "position": {
+            "end": 23,
+            "quote": "**保留完整文件，在需求版本上挂可追溯的引用。** SDD、测试、开发复核、验收报告都服务于任务。同一份资料由多个需求共用时只保存一次，通过任务映射到各自的需求版本。在需求页展开“任务与成果”就能看到资料和证据，无需把每个文件加工成一串子需求。",
+            "start": 23
+          },
+          "purpose": "抽查编号章节外的需求依据",
+          "requirement": "R03",
+          "role": "inference",
+          "use": "reconcile_only"
+        }
+      ],
+      "rule": "extract/1",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "id": "docs/sdd-tdd.md",
+        "kind": "document",
+        "path": "docs/sdd-tdd.md",
+        "state": "read",
+        "time": "known",
+        "version": "21d0f07a07509a6d25cac455f4e18fd33a52632f53002ab0e4ba21a493e1357f"
+      }
+    }
+  ]
+}
