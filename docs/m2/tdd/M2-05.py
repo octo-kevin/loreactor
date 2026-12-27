@@ -49,6 +49,44 @@ class Contract(RepoCase):
                          [("config","shared"),("task-config","linked")])
         self.assertEqual(data[-1]["boundary"],["do not rewrite docs"])
 
+    def test_T02_shared_scopes(self):
+        for area in ("web", "mobile"):
+            save(self.book, "rule-" + area, id="R11", scope=area, target=area + "-policy")
+        save(self.book, "other", id="R22", kind="proposal", status="open",
+             scope="mobile", target="web-policy")
+        frame = snapshot(self.repo)
+        for scope in ("web", "mobile", "*", ["web", "mobile"]):
+            with self.subTest(scope=scope):
+                self.assertEqual(self.api.activity(frame, "R11", scope)["active"], [])
+
+        save(self.book, "policy", id="R22", kind="proposal", status="open",
+             scope=["web", "mobile"], target="web-policy")
+        save(self.book, "exercise", id="R22", kind="task", status="running",
+             scope="project", target="exercise", refs=["policy"])
+        for area in ("web", "mobile"):
+            save(self.book, "check-" + area, id="R22", kind="task", status="running",
+                 scope=area, target="check", refs=["exercise"])
+        frame = snapshot(self.repo)
+        expected = [("check-web", "web", "linked", []),
+                    ("exercise", "web", "linked", []),
+                    ("policy", "web", "shared", ["web-policy"])]
+        for scope in ("web", "mobile", "*", ["web", "mobile"]):
+            with self.subTest(scope=scope):
+                page = self.api.activity(frame, "R11", scope)
+                self.assertEqual([(r["op"], r["scope"], r["reason"], r["overlap"])
+                                  for r in page["active"]], [] if scope == "mobile" else expected)
+
+    def test_T02_shared_work_scopes(self):
+        save(self.book, "direct", id="R11", kind="proposal", status="open",
+             scope="web", target="feature", shared=["policy"])
+        save(self.book, "shared-change", id="R22", kind="proposal", status="open",
+             scope="project", target="policy")
+        save(self.book, "unrelated", id="R22", kind="task", status="running",
+             scope="mobile", target="test", refs=["direct", "shared-change"])
+        page = self.api.activity(snapshot(self.repo), "R11")
+        self.assertEqual([(r["op"], r["scope"], r["reason"]) for r in page["active"]],
+                         [("direct", "web", "direct"), ("shared-change", "web", "shared")])
+
     def test_T03_same_head(self):
         save(self.book,"v1",id="R04")
         for key in ("a","b"):
