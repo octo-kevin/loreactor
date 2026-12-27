@@ -1,0 +1,86 @@
+{
+  "task": "M1-16",
+  "spec": "c4dfb9fe4004b33e61f9c3afe9a522a7cc8804a8150a1361a964ad5ed9d903b9",
+  "inputs": {
+    "M1-06": "48cbb1fb5638be5d1d5f70e026583f609f20f0afa2fd8daba8231066d6a8e46d",
+    "M1-14": "b200b3e5e697a4642141c15944c864c0e0a7a68dabb66da56a08f68b4c30943a"
+  },
+  "revision": "e89625d1aa69e8932f6714e054d291fc6d976f58d9d17d28938c0560f91b0ab7",
+  "command": "python3 -B -S docs/m1/tdd/M1-16.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_partial_and_multiple_meanings — 同段可登记四项职责，未解问题保留。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_shared_sources_and_message_verification — 两个片段与澄清共用知识，多归属及错引受检。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_waiver_cannot_hide_members — 章级免提取需要成员清单，逐项保留复查状态。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_role_and_importance_survive_round_trip — 保留角色、重要性和不可读状态，无自动采纳。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "离线六段按 extract/link/reference/none/pending/dispute 输入 analyze，六段均已登记。前四段分析完成，末两段待处理，零项自动生效。前两段共同指向服务 R01、R03 的一条约束。替换引文得到 QUOTE_MISMATCH。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "每个片段都有可反查的处理状态，分析和生效分离。",
+    "outputs": {
+      "analysis": "analyze --ref <commit> 读取 JSON，返回逐段 items、knowledge 和 sources。协议见 skills/loreactor-extract/references/analysis.md，正反例见 docs/m1/tdd/M1-16.py。"
+    },
+    "limits": [
+      "结构校验不能决定语义是否充分。章级复查的真实性和结论一致性留给后续独立审阅。"
+    ]
+  },
+  "red": {
+    "task": "M1-16",
+    "phase": "red",
+    "revision": "0c11bfdb2fbe7989e6e53d1fcf1b240b2065401eff806b42f6463200ee589e28",
+    "at": "2026-12-27T12:53:01+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-16.py",
+    "test_file": "59ac2ebdbe3b686b321a48683b255099dabfc61c77501992a635ed58f2294912",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_partial_and_multiple_meanings",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_shared_sources_and_message_verification",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_waiver_cannot_hide_members",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_role_and_importance_survive_round_trip",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "0c11bfd 四项均因缺少 loreactor.analysis 失败。"
+  },
+  "prepared_at": "2026-12-27T12:52:12+08:00",
+  "tested_at": "2026-12-27T12:55:23+08:00",
+  "test_file": "59ac2ebdbe3b686b321a48683b255099dabfc61c77501992a635ed58f2294912",
+  "final": "pending_user"
+}
