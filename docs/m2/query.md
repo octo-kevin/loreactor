@@ -7,3 +7,9 @@
 - `snapshot` 输出仓库、分支与工作树、规则、批次、提交、操作清单、未提交项、核准依据和缺件。健康只说明材料一致，未核准项目的 binding 为空。
 - `snapshot --ref HEAD` 返回提交快照。后续跨页查询可用其完整 commit 和 version。历史查询不打开本地库。相同 Git 历史在新副本能重建。当前查询另外固定工作树路径和本地操作内容。
 - `healthy=false` 时查看 gaps 和 conflicts。保留同 ID 两种内容供核对，均不作为有效记录。缺件不会由其他工作树填补。只读查询不自动接管；已封存副本的恢复方法见 [M1.6 移交](../m1/handoff-16.md)。
+
+## 定位需求
+
+- `lookup --id R04` 精确找编号。`lookup --text 滚动更新` 按连续文字查标题、别名、规则、条件和片段，忽略大小写。`--tag` 可多次传入，所有过滤条件取交集。
+- `lookup --source docs/requirements.md --line 99` 按原位置查用途。也可用 `--fragment` 指定片段。返回 matched 命中字段、scope、status、sources 和可追踪的 ref。资料已登记却未关联时返回 unlinked，无匹配返回 no_match。
+- current 是当前可查候选，包括待核关联。history 是复刻过程或已退出的版本。多义保留全部，不能据排序选用。`--limit 10` 后原样重复条件并加 `--cursor <next>`，直到 next 为空。版本或条件变动返回 STALE_CURSOR。

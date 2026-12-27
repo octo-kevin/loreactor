@@ -1,4 +1,5 @@
 """One version boundary shared by the read-only query commands."""
+from .lookup import lookup
 from .query_snapshot import snapshot, describe
 
 
@@ -19,3 +20,12 @@ def install(commands):
     query=commands.add_parser("query",help="read a pinned knowledge snapshot")
     actions=query.add_subparsers(required=True)
     option(actions,"snapshot","list operations and input gaps",lambda data,_: describe(data))
+    find = option(actions, "lookup", "locate candidates without resolving them",
+                  lambda data, a: lookup(data, identifier=a.id, query=a.text, tags=a.tag,
+                                         source=a.source, fragment=a.fragment, line=a.line,
+                                         limit=a.limit, cursor=a.cursor))
+    for name in ("id", "text", "source", "fragment", "cursor"):
+        find.add_argument("--" + name)
+    find.add_argument("--tag", action="append", default=[])
+    find.add_argument("--line", type=int)
+    find.add_argument("--limit", type=int, default=30)
