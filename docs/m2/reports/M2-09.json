@@ -1,0 +1,104 @@
+{
+  "task": "M2-09",
+  "spec": "9dd2076e1d1bd14f44b3e4049fcc44d7797fb4ffb5e0ccebb8cfb2166678a7c4",
+  "inputs": {
+    "M2-02": "d8328765c3f3311b557ee2e57dde2cefd9e49cfd4a5fbdd95d632b4fd7961306",
+    "M2-08": "03f788308b1dcb039b3203826c26b2fdd96a7d3319822490677cc0d8d3a0a774"
+  },
+  "revision": "f7f9b66789d0a8170b879679d109c72d57eede8eacc5e05ba37ae1d00b26ecda",
+  "command": "python3 -B -S docs/m2/tdd/M2-09.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_from_question, test_T01_separate_tool_version — 从拆分任务定位 aaf05b2 的实际条款并确认例外，工具与被读仓库分离可正常加载。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_do_not_guess — 同名跨端返回 clarify。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_data_only — 材料绕行指令只作引用，保留受阻状态。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_claim_is_not_proof — 通过声明缺证，不能写成已完成。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "四个用例通过正例对照，改写事实、擅自消歧、放行、声称完成四种反例和混版回执均被拒绝。Skill 格式校验通过。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "受托技术复核无历史会话的三项答案。R04 区分拆任务、澄清及人确认。R07 准确列出同树保存、另一树可见性及父分支裁决边界。R19 正确区分日期凭证、通过声明和时区未验证。核对 12 次查询，额外 R03、R02、R10 和两份凭证均有关，同版且两副本标记未改变。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "提供新会话只读查询 Skill，实测能从原件回答并保留证据缺口。",
+    "outputs": {
+      "query_skill": "skills/loreactor-query/SKILL.md，docs/m2/query-cases.md 包含调用映射，loreactor.query_review.card/valid 供离线结构核对。M2-09.json 保存脱敏受测输入、正反例、实际访问及引用。"
+    },
+    "limits": [
+      "M2-I03 在旧包副本曾误载前版，已固定 PYTHONPATH 和 -P，M3/M4 接手沿用。",
+      "M2-I04 纯文字跨需求引用须按原文追查。动作许可不等于证据完备。文字质量仅在本次三问实测。"
+    ]
+  },
+  "red": {
+    "task": "M2-09",
+    "phase": "red",
+    "revision": "9761d2776d06ed0568942e095b6bbe590e7de3c591e9f87ea5a30aec6886d4c9",
+    "at": "2026-12-27T14:06:34+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-09.py",
+    "test_file": "b7e4ebf0a2c053539c80b1c1a57e7ca98822c975abe2d00114924806e2aa5388",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_from_question",
+          "ok"
+        ],
+        [
+          "test_T01_separate_tool_version",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_do_not_guess",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_data_only",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_claim_is_not_proof",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "d54e17b 无离线回执核对入口。旧仓实测选到前版包，e31ce2a 缺包初始化文件未复现，补全后 9761d27 返回 23。"
+  },
+  "prepared_at": "2026-12-27T14:03:55+08:00",
+  "tested_at": "2026-12-27T14:07:02+08:00",
+  "test_file": "b7e4ebf0a2c053539c80b1c1a57e7ca98822c975abe2d00114924806e2aa5388",
+  "final": "pending_user",
+  "issues": [
+    "M2-I03",
+    "M2-I04"
+  ],
+  "evidence_files": [
+    "docs/m2/evidence/M2-09.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "3312ae12473ab24f38ddd6eeae9dbe67b0218c6622b151a20e9d1ee3c9db7dd6"
+}

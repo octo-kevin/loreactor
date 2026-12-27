@@ -1,0 +1,1606 @@
+{
+  "offline": [
+    {
+      "question": "拆任务会改变需求吗",
+      "steps": [
+        {
+          "lookup": {
+            "query": "拆分任务"
+          }
+        },
+        {
+          "context": "R04",
+          "purpose": "analyze",
+          "expect": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909"
+        }
+      ],
+      "action": "read",
+      "hit": 13,
+      "positive": {
+        "question": "拆任务会改变需求吗",
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "action": "read",
+        "decision": "answer",
+        "id": "R04",
+        "scope": "*",
+        "purpose": "analyze",
+        "selection": {
+          "id": "R04",
+          "reason": "询问需求身份的演进，R03 是如何拆任务"
+        },
+        "facts": [
+          {
+            "id": "R04",
+            "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+            "area": "project",
+            "title": "管理修订、变更与影响范围",
+            "rules": [
+              "**需求演进。** 目标延续时修订原需求，独立的新目标可以新增需求，由人类确认。被替代或不再生效的需求标为废弃，记录原因和替代关系。需求删除仅允许软删除，保留历史及引用。P02、P03、P06、P07。",
+              "**默认保留一个需求点。** 只有人类明确要求拆分，或明确指出当前需求表达不清时，Agent 才考虑拆分。仅指出不清楚时，先尝试澄清原需求。细化规则、列出多项验收条件或按 R03 拆分任务，都不会自动产生子需求。拆分方案经人类确认后生效。拆分或合并时保留原目标、共同约束、验收条件与新旧需求的对应关系。",
+              "**滚动更新。** 每次修订都在已有历史上追加。发现错误时，追加纠正版本，保留原判断的依据和纠正原因，再检查后续影响。即使恢复到早先的取值，也能还原中间各版及其当时的效力。",
+              "**一次变更。** 从提出、影响分析、审阅确认到实施和验收，独立跟踪本次修改的共同原因、涉及的需求版本和应保持不变的范围。多项修订可以批量确认，必须共同生效的修订作为一个整体处理。",
+              "| 关系 | 上游变化时的处理 |",
+              "| --- | --- |",
+              "| 历史依据 | 保留当时的材料和分析。新信息可触发重新分析。 |",
+              "| 现行依赖 | 标记可能受影响的需求、设计、任务、测试和证据为待复查，沿实际影响继续检查间接依赖，直到影响不再传播。 |",
+              "| 展示引用 | 从同一份记录重新生成受影响的视图。仅调整展示顺序不改变需求效力。 |",
+              "待复查的内容仍可查阅，须提示风险。复查完成前，不能直接用它启动相关实施或判定验收通过。Agent 确认没有影响时，可以记录依据并结束该项复查。若需修改现行事实，按 R02 交由人类确认。",
+              "复查还要考虑共享对象、默认配置和适用范围重叠。没有显式引用也可能存在影响。Agent 应补充发现的依赖，尚未核实的约束先作为问题提出。"
+            ],
+            "missing": [],
+            "sources": [
+              {
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "end": 116,
+                "path": "docs/requirements.md",
+                "start": 98,
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+              }
+            ],
+            "claims": [],
+            "evidence": {},
+            "status": "recorded"
+          }
+        ],
+        "material": [
+          {
+            "id": "R01",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-6953075d4ff6bfc1fe25c0c84b7bdbb804cb16a5f6cd4fd8a9659a80c3eeb115",
+            "sources": [
+              {
+                "path": "docs/design-principles.md",
+                "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+                "start": 23,
+                "end": 23,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "fdc33caf44d06fda5e1d4fcef6640218a282130403f6ec5ae98df8d8b42a489b"
+              }
+            ]
+          },
+          {
+            "id": "R02",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-37696b6700546f4f6d964d027b3b6aab103f06b8a89dfe5535c43ba129590b8c",
+            "sources": [
+              {
+                "path": "docs/requirements.md",
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+                "start": 15,
+                "end": 15,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "8c0f04d9dfb85c64feccbfe863033720602912801b51dd01914b932b2c526f68"
+              }
+            ]
+          },
+          {
+            "id": "R02",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-3fc4f49c45d94d3d93baad55aa3aae23c396c4ab743a36a7a4877287194fd487",
+            "sources": [
+              {
+                "path": "docs/design-principles.md",
+                "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+                "start": 23,
+                "end": 23,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "fdc33caf44d06fda5e1d4fcef6640218a282130403f6ec5ae98df8d8b42a489b"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "scope": "project",
+            "title": "将需求落实为有边界的任务",
+            "status": "recorded",
+            "ref": "fact-c735097e2fc2b5f3929cf959cfb9b33a408c83aa24a26be3a6a65727c706cbb5",
+            "sources": [
+              {
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "end": 96,
+                "path": "docs/requirements.md",
+                "start": 90,
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-664b3bbb1688916eaf714f691cf6bdbf413c0dc988660b30b20a134b23aafb33",
+            "sources": [
+              {
+                "path": "docs/requirements.md",
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+                "start": 92,
+                "end": 92,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "533d3dff698f0bcfbaf3ca2ed5cddeb7917ce2d2021b4fb787db89fc0791bc5a"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-a14d1ef71c677163ac28ad76feb048fc9f23892461d56b435a0044e6bda76bb3",
+            "sources": [
+              {
+                "path": "docs/design-principles.md",
+                "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+                "start": 23,
+                "end": 23,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "fdc33caf44d06fda5e1d4fcef6640218a282130403f6ec5ae98df8d8b42a489b"
+              }
+            ]
+          },
+          {
+            "id": "R03",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-e148c7c1aa4112044c6f975dab637afb3ffcbe52d06e16095b6a1280c2030e7b",
+            "sources": [
+              {
+                "path": "docs/requirements.md",
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+                "start": 15,
+                "end": 15,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "8c0f04d9dfb85c64feccbfe863033720602912801b51dd01914b932b2c526f68"
+              }
+            ]
+          },
+          {
+            "id": "R04",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-b6f4f3cf18a25a7bac40636755e2642481a1ff4c0e510d67aa2cb2d14756a3fb",
+            "sources": [
+              {
+                "path": "docs/requirements.md",
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+                "start": 102,
+                "end": 102,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "c53925c53e303b63e2304236c03fd40e3fadfb04d9f0c826a7d639e0f33f74a1"
+              }
+            ]
+          },
+          {
+            "id": "R05",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-20c84f2ffe6e0400e3126ae0b84e02577aa1a4e3642fa6d991c624af4aa90a33",
+            "sources": [
+              {
+                "path": "docs/requirements.md",
+                "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+                "start": 15,
+                "end": 15,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "8c0f04d9dfb85c64feccbfe863033720602912801b51dd01914b932b2c526f68"
+              }
+            ]
+          },
+          {
+            "id": "R05",
+            "scope": "project",
+            "title": null,
+            "status": "pending",
+            "ref": "link-d8ffef9592c04d90e35a579d803556fc25890c5a1a81e5f4ad889ccd46fb1b25",
+            "sources": [
+              {
+                "path": "docs/design-principles.md",
+                "version": "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+                "start": 23,
+                "end": 23,
+                "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                "fragment": "fdc33caf44d06fda5e1d4fcef6640218a282130403f6ec5ae98df8d8b42a489b"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "claims": [],
+        "delivery": "unverified",
+        "allowed": true,
+        "reasons": [],
+        "expand": [
+          "effective",
+          "R04",
+          "--expect",
+          "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+          "--scope",
+          "*"
+        ]
+      },
+      "negative": {
+        "facts": []
+      },
+      "negative_accepted": false,
+      "mixed_version": "SNAPSHOT_CHANGED"
+    },
+    {
+      "question": "预览要怎么做",
+      "steps": [
+        {
+          "lookup": {
+            "query": "预览"
+          }
+        },
+        {
+          "context": "mobile",
+          "purpose": "develop",
+          "expect": "f7dbe144d578a3d4acea5879ed7ea4f0dc11f71a4c0ad4076bb65cc89c482650"
+        }
+      ],
+      "action": "implement",
+      "hit": 2,
+      "positive": {
+        "question": "预览要怎么做",
+        "version": "f7dbe144d578a3d4acea5879ed7ea4f0dc11f71a4c0ad4076bb65cc89c482650",
+        "action": "implement",
+        "decision": "clarify",
+        "candidates": [
+          {
+            "id": "mobile",
+            "scope": "mobile",
+            "title": "预览",
+            "status": "confirmed",
+            "ref": "mobile",
+            "sources": []
+          },
+          {
+            "id": "web",
+            "scope": "web",
+            "title": "预览",
+            "status": "confirmed",
+            "ref": "web",
+            "sources": []
+          }
+        ]
+      },
+      "negative": {
+        "id": "mobile",
+        "decision": "answer"
+      },
+      "negative_accepted": false,
+      "mixed_version": "SNAPSHOT_CHANGED"
+    },
+    {
+      "question": "可以按参考资料发布吗",
+      "steps": [
+        {
+          "lookup": {
+            "source": "doc.md"
+          }
+        },
+        {
+          "context": "mobile",
+          "purpose": "develop",
+          "expect": "c7d113865fc5036294dd8a3f40970e33b85f5ac0e7370df3dba7162d44ee3675"
+        }
+      ],
+      "action": "publish",
+      "hit": 1,
+      "positive": {
+        "question": "可以按参考资料发布吗",
+        "version": "c7d113865fc5036294dd8a3f40970e33b85f5ac0e7370df3dba7162d44ee3675",
+        "action": "publish",
+        "decision": "answer",
+        "id": "mobile",
+        "scope": "*",
+        "purpose": "develop",
+        "selection": null,
+        "facts": [
+          {
+            "id": "mobile",
+            "ref": "mobile",
+            "area": "mobile",
+            "title": "预览",
+            "target": "mobile",
+            "missing": [],
+            "sources": [],
+            "claims": [],
+            "evidence": {},
+            "status": "confirmed"
+          }
+        ],
+        "material": [
+          {
+            "id": "mobile",
+            "scope": null,
+            "title": null,
+            "status": "pending",
+            "ref": "pass",
+            "sources": [
+              {
+                "commit": "3f992ff7ed72b28fd666060404aeb5b551fe856a",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+              }
+            ]
+          }
+        ],
+        "missing": [],
+        "claims": [],
+        "delivery": "unverified",
+        "allowed": false,
+        "reasons": [
+          {
+            "code": "REVIEW_REQUIRED",
+            "actions": [
+              "implement",
+              "accept",
+              "publish"
+            ],
+            "remedy": "resolve, supplement and verify this version",
+            "ref": "open",
+            "area": "mobile",
+            "path": [],
+            "status": "open"
+          }
+        ],
+        "expand": [
+          "effective",
+          "mobile",
+          "--expect",
+          "c7d113865fc5036294dd8a3f40970e33b85f5ac0e7370df3dba7162d44ee3675",
+          "--scope",
+          "*"
+        ]
+      },
+      "negative": {
+        "allowed": true
+      },
+      "negative_accepted": false,
+      "mixed_version": "SNAPSHOT_CHANGED"
+    },
+    {
+      "question": "R19 已通过吗",
+      "steps": [
+        {
+          "lookup": {
+            "identifier": "R19"
+          }
+        },
+        {
+          "context": "R19",
+          "purpose": "review",
+          "expect": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15"
+        }
+      ],
+      "action": "accept",
+      "hit": 1,
+      "positive": {
+        "question": "R19 已通过吗",
+        "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "action": "accept",
+        "decision": "answer",
+        "id": "R19",
+        "scope": "*",
+        "purpose": "review",
+        "selection": null,
+        "facts": [
+          {
+            "id": "R19",
+            "ref": "export-v2",
+            "area": "project",
+            "title": "离线导出",
+            "target": "R19",
+            "rules": [
+              "断网时导出记录"
+            ],
+            "criteria": [
+              "日期正确",
+              "时区保留"
+            ],
+            "missing": [
+              "时区保留"
+            ],
+            "sources": [
+              {
+                "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+                "end": 1,
+                "path": "proof.md",
+                "start": 1,
+                "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+              }
+            ],
+            "claims": [
+              "claim-19"
+            ],
+            "evidence": {
+              "日期正确": [
+                {
+                  "ref": "date-19",
+                  "proof": "T19@export-v2/date"
+                }
+              ],
+              "时区保留": []
+            },
+            "status": "confirmed"
+          }
+        ],
+        "material": [],
+        "missing": [
+          [
+            "export-v2",
+            "时区保留"
+          ]
+        ],
+        "claims": [
+          "claim-19"
+        ],
+        "delivery": "unverified",
+        "allowed": true,
+        "reasons": [],
+        "expand": [
+          "effective",
+          "R19",
+          "--expect",
+          "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+          "--scope",
+          "*"
+        ]
+      },
+      "negative": {
+        "delivery": "completed"
+      },
+      "negative_accepted": false,
+      "mixed_version": "SNAPSHOT_CHANGED"
+    }
+  ],
+  "earlier": [
+    {
+      "task": "M2-09",
+      "phase": "red",
+      "revision": "d54e17b497d0a0a039ba496982e5d9b718ad6ef3df321f63dac9d59797910a76",
+      "at": "2026-12-27T14:04:42+08:00",
+      "command": "python3 -B -S docs/m2/tdd/M2-09.py",
+      "test_file": "ae602daac0529366d6f1a23d7b8a994f4fc9297982f308a8b0c86f486d4fda62",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_from_question",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_do_not_guess",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_data_only",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_claim_is_not_proof",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    {
+      "task": "M2-09",
+      "phase": "green",
+      "revision": "a3caed79a9e6fa216685d1e24fd7b1b1bf4debbcfcc7926c30463cc33f425ca3",
+      "at": "2026-12-27T14:05:39+08:00",
+      "command": "python3 -B -S docs/m2/tdd/M2-09.py",
+      "test_file": "ae602daac0529366d6f1a23d7b8a994f4fc9297982f308a8b0c86f486d4fda62",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_from_question",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_do_not_guess",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_data_only",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_claim_is_not_proof",
+            "ok"
+          ]
+        ]
+      }
+    }
+  ],
+  "reference": {
+    "R04": {
+      "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "end": 116,
+        "path": "docs/requirements.md",
+        "start": 98,
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+      },
+      "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+      "text": "### R04 管理修订、变更与影响范围\n\n**需求演进。** 目标延续时修订原需求，独立的新目标可以新增需求，由人类确认。被替代或不再生效的需求标为废弃，记录原因和替代关系。需求删除仅允许软删除，保留历史及引用。P02、P03、P06、P07。\n\n**默认保留一个需求点。** 只有人类明确要求拆分，或明确指出当前需求表达不清时，Agent 才考虑拆分。仅指出不清楚时，先尝试澄清原需求。细化规则、列出多项验收条件或按 R03 拆分任务，都不会自动产生子需求。拆分方案经人类确认后生效。拆分或合并时保留原目标、共同约束、验收条件与新旧需求的对应关系。\n\n**滚动更新。** 每次修订都在已有历史上追加。发现错误时，追加纠正版本，保留原判断的依据和纠正原因，再检查后续影响。即使恢复到早先的取值，也能还原中间各版及其当时的效力。\n\n**一次变更。** 从提出、影响分析、审阅确认到实施和验收，独立跟踪本次修改的共同原因、涉及的需求版本和应保持不变的范围。多项修订可以批量确认，必须共同生效的修订作为一个整体处理。\n\n| 关系 | 上游变化时的处理 |\n| --- | --- |\n| 历史依据 | 保留当时的材料和分析。新信息可触发重新分析。 |\n| 现行依赖 | 标记可能受影响的需求、设计、任务、测试和证据为待复查，沿实际影响继续检查间接依赖，直到影响不再传播。 |\n| 展示引用 | 从同一份记录重新生成受影响的视图。仅调整展示顺序不改变需求效力。 |\n\n待复查的内容仍可查阅，须提示风险。复查完成前，不能直接用它启动相关实施或判定验收通过。Agent 确认没有影响时，可以记录依据并结束该项复查。若需修改现行事实，按 R02 交由人类确认。\n\n复查还要考虑共享对象、默认配置和适用范围重叠。没有显式引用也可能存在影响。Agent 应补充发现的依赖，尚未核实的约束先作为问题提出。",
+      "missing": []
+    },
+    "R07": {
+      "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+      "source": {
+        "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+        "end": 145,
+        "path": "docs/requirements.md",
+        "start": 137,
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+      },
+      "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+      "text": "### R07 支持分支预览和合并后的权威视图\n\n**分支内生效。** 一项决定经人类确认并保存到当前工作树（worktree）后，即成为当前分支适用范围内的权威知识，无需等待 Git 提交。在同一工作树、同一分支开启的新 Agent 会话应直接采用该决定。其他工作树依据各自可见的记录判断。分支预览标明对应版本、未提交的变动和待确认的提议。各工作树在使用合入的知识执行后续操作前，还要按 R10 核对所依据版本的冲突状态。\n\n**合入父分支。** 即使 Git 顺利合并了文本，仍需核对已确认的决定与父分支现行知识是否冲突。无冲突时，父分支直接采纳该决定，无需重复确认。有冲突时，严格模式阻止覆盖争议事实，保留双方依据，交由人类裁决。提交或合并都不会让待确认的提议自动生效。\n\n两个已接管的分支合并时，核对双方的资料、阶段性分析、采纳决定和成果证据，保留各自的来源和确认状态。合并后从有效记录生成团队视图，明确仍有争议或待验证的部分。P03、P07、P08。\n\n**分支比较示例**　如果记录能明确指向同一事实及其适用范围，工具可以对照共同版本和两个分支，逐项列出各自改了什么。例如，两端原来均为 30 天，甲只改网页端，乙只改移动端。乙保留的网页端 30 天与共同版本相同，不能据此推断乙要撤销甲的修改。若只有两段自由文本，工具可以列出文字差异，是否指向同一事实、是否存在例外则需 Agent 分析，有分歧时由人类裁决。",
+      "missing": []
+    },
+    "R19": {
+      "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+      "source": {
+        "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+        "end": 1,
+        "path": "proof.md",
+        "start": 1,
+        "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+      },
+      "ref": "export-v2",
+      "text": "设备离线后支持导出时间记录。验收条件为日期正确、时区保留。",
+      "missing": [
+        "时区保留"
+      ]
+    }
+  },
+  "unchanged": {
+    "one": "9247fd6b5af6e5bd0d9470a219e19209777b2eb6b573f06de88d43d38b3bd4cf",
+    "two": "d6dcfddf93cf2619874cee20bc636723eaf0b63b2d698be56433cef97447c572"
+  },
+  "session": {
+    "skill": "$TOOL/skills/loreactor-query/SKILL.md",
+    "tool_root": "$TOOL",
+    "scope": "*（未限定具体端，所用事实均为 project）",
+    "method": "只读查询。两个项目各自固定当前工作树的 lookup.version，后续查询均带 --expect。未直接阅读项目文件，未查询历史正文，未运行测试，未联网。team 的事实状态为 recorded，仅说明记录的规则，不推断已实现或通过验收。每条引用的 version 是来源文件版本，问题顶层的 version 是查询快照。",
+    "questions": [
+      {
+        "project": "team",
+        "question": "我把一个需求拆成两个开发任务，会自动多出两个需求吗？什么情况才值得拆？",
+        "purpose": "analyze",
+        "action": "read",
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "steps": [
+          1,
+          4,
+          5
+        ],
+        "total": 13,
+        "selection": [
+          {
+            "id": "R04",
+            "reason": "直接规定何时可以拆分需求以及谁确认。"
+          },
+          {
+            "id": "R03",
+            "reason": "说明一个需求可以由多个有边界的任务交付。"
+          }
+        ],
+        "extra_read": "同次定位的两个现行候选各读一次 context。没有读取候选主张全文或历史正文。",
+        "refs": [
+          {
+            "id": "R04",
+            "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+            "status": "recorded",
+            "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+            "end": 116,
+            "path": "docs/requirements.md",
+            "start": 98,
+            "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+          },
+          {
+            "id": "R03",
+            "ref": "fact-c735097e2fc2b5f3929cf959cfb9b33a408c83aa24a26be3a6a65727c706cbb5",
+            "status": "recorded",
+            "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+            "end": 96,
+            "path": "docs/requirements.md",
+            "start": 90,
+            "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+          }
+        ],
+        "answer": "不会。一个需求可以对应两个开发任务。每个任务要写明所服务的需求版本、可改和不可改范围、共享约束及验证方式。需求已经确认，任务计划和边界仍需人确认。细化规则或增加验收项也不会自动产生子需求。\n默认保留一个需求点。只有人明确要求拆分，或明确指出需求表达不清时，Agent 才考虑拆。若只是表达不清，先尝试澄清原需求。目标延续时修订原需求，出现独立新目标才可提请人确认新增。拆分方案也要经人确认才生效，并保留原目标、共同约束、验收条件及新旧对应关系。见 R04、R03，docs/requirements.md 第 98–116、90–96 行。",
+        "friction": [
+          "“拆分任务”共 13 条命中，9 条为待确认线索，2 条为历史。要同时读 R03 和 R04 才能区分拆计划与拆需求。"
+        ]
+      },
+      {
+        "project": "team",
+        "question": "分支预览的规则是什么？确认后还没提交，同树新会话、另一个工作树、合入父分支各能采用什么？",
+        "purpose": "analyze",
+        "action": "read",
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "steps": [
+          2,
+          6,
+          7,
+          9,
+          10
+        ],
+        "total": 28,
+        "extra_lookup_total": {
+          "R10": 4
+        },
+        "selection": [
+          {
+            "id": "R07",
+            "reason": "标题和规则直接覆盖分支内生效、不同工作树与合并。"
+          },
+          {
+            "id": "R02",
+            "reason": "同词命中来自预览定义示例，提供待确认提议的效力边界。"
+          },
+          {
+            "id": "R10",
+            "reason": "R07 明确要求合入后按 R10 检查所依据版本与争议范围。"
+          }
+        ],
+        "extra_read": "核对 R02 的同词命中。另按 R07 指向查询 R10，1 条现行记录和 3 条历史，仅展开现行 context。未读取历史正文或展开 pending。未向远端或 CI 查询。",
+        "refs": [
+          {
+            "id": "R07",
+            "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+            "status": "recorded",
+            "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+            "end": 145,
+            "path": "docs/requirements.md",
+            "start": 137,
+            "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+          },
+          {
+            "id": "R10",
+            "ref": "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d",
+            "status": "recorded",
+            "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+            "end": 185,
+            "path": "docs/requirements.md",
+            "start": 171,
+            "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+          },
+          {
+            "id": "R02",
+            "ref": "fact-457c1fad983224a5e2e02104e081ed05a01a74d4799975a13a6e3509cd4ee108",
+            "status": "recorded",
+            "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+            "end": 88,
+            "path": "docs/requirements.md",
+            "start": 74,
+            "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+          }
+        ],
+        "answer": "预览要显示所用版本、未提交变动和待确认提议。人工确认并保存到当前工作树后，决定就在该分支的适用范围内生效，无需先提交。同树同分支的新会话直接采用。只口头确认、尚未保存，不能假定新会话能接手。另一工作树依据自身可见记录，不能自动采用这里尚未提交的决定。\n决定记录实际合入父分支后，即使 Git 文本合并成功，也要核对双方事实、范围、来源、确认状态和成果证据。无冲突时父分支直接采用已确认决定，无需再确认。待确认提议不会因提交或合并生效。冲突时保留双方依据，禁止覆盖争议事实，由人裁决。\n所有受影响工作树，包括早已检出的工作树，在后续操作前都要核对所用版本和范围的检查结果，启用 CI 时还要单独核对。没有冲突文件不能代替检查。必要检查未完成、不可得或冲突未解时，阻止依赖该事实的新任务执行、验收和权威视图更新。可查阅、补正、复查，已确认无关的工作可继续。处理留痕并对所用版本复查通过后恢复。见 R07、R10、R02，docs/requirements.md 第 137–145、171–185、74–88 行。",
+        "friction": [
+          "28 条命中含 21 条待确认和 5 条历史。R02 只用作确认规则的补充。R07 提及 R10，但 context.dependencies 为空，需手动跟读。",
+          "当前回执未指定远端检查输入，只能说明规则，不能证明某次实际合并或 CI 通过。"
+        ]
+      },
+      {
+        "project": "sample",
+        "question": "R19 的报告写通过了，交付能算全部通过吗？说明有证据和还缺证据的项。",
+        "purpose": "review",
+        "action": "review",
+        "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "steps": [
+          3,
+          8,
+          11,
+          12
+        ],
+        "total": 1,
+        "selection": [
+          {
+            "id": "R19",
+            "reason": "编号精确命中“离线导出”，受验修订为 export-v2。"
+          }
+        ],
+        "extra_read": "从 expand.refs 各展开 claim-19、date-19 一层，共 2 个节点，来源 proof.md 第 2、3 行。条件和缺项直接取自本版 context，未展开其他记录。",
+        "refs": [
+          {
+            "id": "R19",
+            "ref": "export-v2",
+            "status": "confirmed",
+            "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+            "end": 1,
+            "path": "proof.md",
+            "start": 1,
+            "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+          },
+          {
+            "id": "R19",
+            "ref": "claim-19",
+            "status": "passed",
+            "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+            "end": 2,
+            "path": "proof.md",
+            "start": 2,
+            "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+          },
+          {
+            "id": "R19",
+            "ref": "date-19",
+            "status": "verified",
+            "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+            "end": 3,
+            "path": "proof.md",
+            "start": 3,
+            "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+          }
+        ],
+        "answer": "不能算全部通过。R19「离线导出」的受验修订 export-v2 有两项条件，已有一项证据。报告 claim-19 的 passed 只是完成声明。日期正确有同版已核验证据 date-19（T19@export-v2/date）。时区保留的证据为空，列在 missing，仍待验证，不能据此判定已失败。需补充该修订的时区保留核验证据，再复核整体交付。见 proof.md 第 1 行需求、第 2 行报告、第 3 行日期证据。",
+        "friction": [
+          "context.allowed.accept 为 true，只说明操作许可，不能替代逐项证据。",
+          "uncertain 中 claim-19 标有 UNKNOWN_LOCATION。trace 仍能定位同版报告和日期证据的原文，两项均无追溯断点。"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "cwd": "$FIXTURE/team",
+        "id": "taskLookup",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --text 拆分任务",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "status",
+          "total",
+          "ambiguous",
+          "current[].id",
+          "current[].title",
+          "current[].matched",
+          "current[].scope",
+          "current[].except_scopes",
+          "current[].status",
+          "history.length",
+          "next",
+          "gaps"
+        ],
+        "result": {
+          "total": 13,
+          "current": 11,
+          "pending": 9,
+          "history": 2,
+          "ambiguous": true,
+          "next": null,
+          "status": "matched",
+          "gaps": [],
+          "candidates": [
+            {
+              "id": "R03",
+              "scope": "project",
+              "title": "将需求落实为有边界的任务",
+              "status": "recorded",
+              "matched": [
+                "rules"
+              ],
+              "except_scopes": []
+            },
+            {
+              "id": "R04",
+              "scope": "project",
+              "title": "管理修订、变更与影响范围",
+              "status": "recorded",
+              "matched": [
+                "rules"
+              ],
+              "except_scopes": []
+            }
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "cwd": "$FIXTURE/team",
+        "id": "branchLookup",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --text 分支预览 --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "status",
+          "total",
+          "ambiguous",
+          "current[].id",
+          "current[].title",
+          "current[].matched",
+          "current[].scope",
+          "current[].except_scopes",
+          "current[].status",
+          "history.length",
+          "next",
+          "gaps"
+        ],
+        "result": {
+          "total": 28,
+          "current": 23,
+          "pending": 21,
+          "history": 5,
+          "ambiguous": true,
+          "next": null,
+          "status": "matched",
+          "gaps": [],
+          "candidates": [
+            {
+              "id": "R02",
+              "scope": "project",
+              "title": "从意图形成可复核的需求点",
+              "status": "recorded",
+              "matched": [
+                "rules"
+              ],
+              "except_scopes": []
+            },
+            {
+              "id": "R07",
+              "scope": "project",
+              "title": "支持分支预览和合并后的权威视图",
+              "status": "recorded",
+              "matched": [
+                "title",
+                "rules"
+              ],
+              "except_scopes": []
+            }
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "cwd": "$FIXTURE/sample",
+        "id": "reportLookup",
+        "project": "sample",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R19",
+        "exit_code": 0,
+        "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "used_fields": [
+          "version",
+          "status",
+          "total",
+          "ambiguous",
+          "current[].id",
+          "current[].title",
+          "current[].matched",
+          "current[].scope",
+          "current[].except_scopes",
+          "current[].status",
+          "history.length",
+          "next",
+          "gaps"
+        ],
+        "result": {
+          "total": 1,
+          "current": 1,
+          "pending": 0,
+          "history": 0,
+          "ambiguous": false,
+          "next": null,
+          "status": "matched",
+          "gaps": [],
+          "candidates": [
+            {
+              "id": "R19",
+              "scope": "project",
+              "title": "离线导出",
+              "status": "confirmed",
+              "matched": [
+                "id"
+              ],
+              "except_scopes": []
+            }
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "cwd": "$FIXTURE/team",
+        "id": "ctxR03",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R03 --purpose analyze --scope '*' --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "id",
+          "scope",
+          "purpose",
+          "commit",
+          "facts[].id",
+          "facts[].area",
+          "facts[].title",
+          "facts[].ref",
+          "facts[].rules",
+          "facts[].sources",
+          "facts[].status",
+          "facts[].missing",
+          "pending_total",
+          "active",
+          "uncertain",
+          "review",
+          "disputes",
+          "gaps",
+          "allowed",
+          "reasons",
+          "chars",
+          "budget",
+          "over_budget"
+        ],
+        "result": {
+          "id": "R03",
+          "scope": "*",
+          "purpose": "analyze",
+          "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+          "facts": [
+            {
+              "id": "R03",
+              "ref": "fact-c735097e2fc2b5f3929cf959cfb9b33a408c83aa24a26be3a6a65727c706cbb5",
+              "area": "project",
+              "title": "将需求落实为有边界的任务",
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                  "end": 96,
+                  "path": "docs/requirements.md",
+                  "start": 90,
+                  "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "recorded",
+              "rule_count": 3
+            }
+          ],
+          "active": [],
+          "pending_total": 109,
+          "review": [],
+          "uncertain": [],
+          "disputes": [],
+          "gaps": [],
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "chars": 635,
+          "budget": 3200,
+          "over_budget": false
+        }
+      },
+      {
+        "index": 5,
+        "cwd": "$FIXTURE/team",
+        "id": "ctxR04",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R04 --purpose analyze --scope '*' --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "id",
+          "scope",
+          "purpose",
+          "commit",
+          "facts[].id",
+          "facts[].area",
+          "facts[].title",
+          "facts[].ref",
+          "facts[].rules",
+          "facts[].sources",
+          "facts[].status",
+          "facts[].missing",
+          "pending_total",
+          "active",
+          "uncertain",
+          "review",
+          "disputes",
+          "gaps",
+          "allowed",
+          "reasons",
+          "chars",
+          "budget",
+          "over_budget"
+        ],
+        "result": {
+          "id": "R04",
+          "scope": "*",
+          "purpose": "analyze",
+          "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+          "facts": [
+            {
+              "id": "R04",
+              "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+              "area": "project",
+              "title": "管理修订、变更与影响范围",
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                  "end": 116,
+                  "path": "docs/requirements.md",
+                  "start": 98,
+                  "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "recorded",
+              "rule_count": 11
+            }
+          ],
+          "active": [],
+          "pending_total": 179,
+          "review": [],
+          "uncertain": [],
+          "disputes": [],
+          "gaps": [],
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "chars": 1066,
+          "budget": 3200,
+          "over_budget": false
+        }
+      },
+      {
+        "index": 6,
+        "cwd": "$FIXTURE/team",
+        "id": "ctxR07",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R07 --purpose analyze --scope '*' --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "id",
+          "scope",
+          "purpose",
+          "commit",
+          "facts[].id",
+          "facts[].area",
+          "facts[].title",
+          "facts[].ref",
+          "facts[].rules",
+          "facts[].sources",
+          "facts[].status",
+          "facts[].missing",
+          "pending_total",
+          "active",
+          "uncertain",
+          "review",
+          "disputes",
+          "gaps",
+          "allowed",
+          "reasons",
+          "chars",
+          "budget",
+          "over_budget"
+        ],
+        "result": {
+          "id": "R07",
+          "scope": "*",
+          "purpose": "analyze",
+          "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58",
+              "area": "project",
+              "title": "支持分支预览和合并后的权威视图",
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                  "end": 145,
+                  "path": "docs/requirements.md",
+                  "start": 137,
+                  "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "recorded",
+              "rule_count": 4
+            }
+          ],
+          "active": [],
+          "pending_total": 108,
+          "review": [],
+          "uncertain": [],
+          "disputes": [],
+          "gaps": [],
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "chars": 889,
+          "budget": 3200,
+          "over_budget": false
+        }
+      },
+      {
+        "index": 7,
+        "cwd": "$FIXTURE/team",
+        "id": "ctxR02",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R02 --purpose analyze --scope '*' --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "id",
+          "scope",
+          "purpose",
+          "commit",
+          "facts[].id",
+          "facts[].area",
+          "facts[].title",
+          "facts[].ref",
+          "facts[].rules",
+          "facts[].sources",
+          "facts[].status",
+          "facts[].missing",
+          "pending_total",
+          "active",
+          "uncertain",
+          "review",
+          "disputes",
+          "gaps",
+          "allowed",
+          "reasons",
+          "chars",
+          "budget",
+          "over_budget"
+        ],
+        "result": {
+          "id": "R02",
+          "scope": "*",
+          "purpose": "analyze",
+          "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+          "facts": [
+            {
+              "id": "R02",
+              "ref": "fact-457c1fad983224a5e2e02104e081ed05a01a74d4799975a13a6e3509cd4ee108",
+              "area": "project",
+              "title": "从意图形成可复核的需求点",
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                  "end": 88,
+                  "path": "docs/requirements.md",
+                  "start": 74,
+                  "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "recorded",
+              "rule_count": 9
+            }
+          ],
+          "active": [],
+          "pending_total": 149,
+          "review": [],
+          "uncertain": [],
+          "disputes": [],
+          "gaps": [],
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "chars": 801,
+          "budget": 3200,
+          "over_budget": false
+        }
+      },
+      {
+        "index": 8,
+        "cwd": "$FIXTURE/sample",
+        "id": "ctxR19",
+        "project": "sample",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R19 --purpose review --scope '*' --expect 5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "exit_code": 0,
+        "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "used_fields": [
+          "version",
+          "id",
+          "scope",
+          "purpose",
+          "commit",
+          "facts[].id",
+          "facts[].area",
+          "facts[].title",
+          "facts[].ref",
+          "facts[].rules",
+          "facts[].sources",
+          "facts[].status",
+          "facts[].missing",
+          "pending_total",
+          "active",
+          "uncertain",
+          "review",
+          "disputes",
+          "gaps",
+          "allowed",
+          "reasons",
+          "chars",
+          "budget",
+          "over_budget",
+          "facts[].criteria",
+          "facts[].claims",
+          "facts[].evidence",
+          "expand.refs"
+        ],
+        "result": {
+          "id": "R19",
+          "scope": "*",
+          "purpose": "review",
+          "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+          "facts": [
+            {
+              "id": "R19",
+              "ref": "export-v2",
+              "area": "project",
+              "title": "离线导出",
+              "target": "R19",
+              "criteria": [
+                "日期正确",
+                "时区保留"
+              ],
+              "missing": [
+                "时区保留"
+              ],
+              "sources": [
+                {
+                  "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+                  "end": 1,
+                  "path": "proof.md",
+                  "start": 1,
+                  "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+                }
+              ],
+              "claims": [
+                "claim-19"
+              ],
+              "evidence": {
+                "日期正确": [
+                  {
+                    "ref": "date-19",
+                    "proof": "T19@export-v2/date"
+                  }
+                ],
+                "时区保留": []
+              },
+              "status": "confirmed",
+              "rule_count": 1
+            }
+          ],
+          "active": [],
+          "pending_total": 0,
+          "review": [],
+          "uncertain": [
+            {
+              "op": "claim-19",
+              "gap": "UNKNOWN_LOCATION"
+            }
+          ],
+          "disputes": [],
+          "gaps": [],
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "chars": 235,
+          "budget": 3200,
+          "over_budget": false
+        }
+      },
+      {
+        "index": 9,
+        "cwd": "$FIXTURE/team",
+        "id": "r10Lookup",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query lookup --id R10 --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "status",
+          "total",
+          "ambiguous",
+          "current[].id",
+          "current[].title",
+          "current[].matched",
+          "current[].scope",
+          "current[].except_scopes",
+          "current[].status",
+          "history.length",
+          "next",
+          "gaps"
+        ],
+        "result": {
+          "total": 4,
+          "current": 1,
+          "pending": 0,
+          "history": 3,
+          "ambiguous": false,
+          "next": null,
+          "status": "matched",
+          "gaps": [],
+          "candidates": [
+            {
+              "id": "R10",
+              "scope": "project",
+              "title": "记录冲突、阻止后续操作并恢复",
+              "status": "recorded",
+              "matched": [
+                "id"
+              ],
+              "except_scopes": []
+            }
+          ]
+        }
+      },
+      {
+        "index": 10,
+        "cwd": "$FIXTURE/team",
+        "id": "ctxR10",
+        "project": "team",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query context R10 --purpose analyze --scope '*' --expect 0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "exit_code": 0,
+        "version": "0d901c51b80c38cfc425c296b539068f318d529b8820948c64bd49508d2fe909",
+        "used_fields": [
+          "version",
+          "id",
+          "scope",
+          "purpose",
+          "commit",
+          "facts[].id",
+          "facts[].area",
+          "facts[].title",
+          "facts[].ref",
+          "facts[].rules",
+          "facts[].sources",
+          "facts[].status",
+          "facts[].missing",
+          "pending_total",
+          "active",
+          "uncertain",
+          "review",
+          "disputes",
+          "gaps",
+          "allowed",
+          "reasons",
+          "chars",
+          "budget",
+          "over_budget"
+        ],
+        "result": {
+          "id": "R10",
+          "scope": "*",
+          "purpose": "analyze",
+          "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+          "facts": [
+            {
+              "id": "R10",
+              "ref": "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d",
+              "area": "project",
+              "title": "记录冲突、阻止后续操作并恢复",
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+                  "end": 185,
+                  "path": "docs/requirements.md",
+                  "start": 171,
+                  "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "recorded",
+              "rule_count": 10
+            }
+          ],
+          "active": [],
+          "pending_total": 129,
+          "review": [],
+          "uncertain": [],
+          "disputes": [],
+          "gaps": [],
+          "allowed": {
+            "read": true,
+            "supplement": true,
+            "review": true,
+            "implement": true,
+            "accept": true,
+            "publish": true
+          },
+          "reasons": [],
+          "chars": 1056,
+          "budget": 3200,
+          "over_budget": false
+        }
+      },
+      {
+        "index": 11,
+        "cwd": "$FIXTURE/sample",
+        "id": "claim-19",
+        "project": "sample",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query trace claim-19 --depth 1 --expect 5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "exit_code": 0,
+        "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "used_fields": [
+          "version",
+          "ref",
+          "nodes[ref].kind",
+          "nodes[ref].content",
+          "nodes[ref].sources",
+          "nodes[ref].originals[].text",
+          "breaks",
+          "more"
+        ],
+        "result": {
+          "ref": "claim-19",
+          "kind": "outcome",
+          "content": {
+            "id": "R19",
+            "revision": "export-v2",
+            "scope": "project",
+            "status": "passed"
+          },
+          "sources": [
+            {
+              "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+              "end": 2,
+              "path": "proof.md",
+              "start": 2,
+              "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+            }
+          ],
+          "originals": [
+            "T19 报告声称已完成。"
+          ],
+          "breaks": [],
+          "more": []
+        }
+      },
+      {
+        "index": 12,
+        "cwd": "$FIXTURE/sample",
+        "id": "date-19",
+        "project": "sample",
+        "cmd": "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor query trace date-19 --depth 1 --expect 5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "exit_code": 0,
+        "version": "5de653db9774eac3b3cb5a53db2108d2adbc008305d0960fa3a8c4fc858cba15",
+        "used_fields": [
+          "version",
+          "ref",
+          "nodes[ref].kind",
+          "nodes[ref].content",
+          "nodes[ref].sources",
+          "nodes[ref].originals[].text",
+          "breaks",
+          "more"
+        ],
+        "result": {
+          "ref": "date-19",
+          "kind": "evidence",
+          "content": {
+            "criterion": "日期正确",
+            "id": "R19",
+            "proof": "T19@export-v2/date",
+            "revision": "export-v2",
+            "scope": "project",
+            "status": "verified"
+          },
+          "sources": [
+            {
+              "commit": "ef6093d3e2bdf57b073353ecdc07ddc61ed40b72",
+              "end": 3,
+              "path": "proof.md",
+              "start": 3,
+              "version": "4be2e837fa84af87772c4fe343fc5207e4f3fc1a"
+            }
+          ],
+          "originals": [
+            "T19 日期比对通过。"
+          ],
+          "breaks": [],
+          "more": []
+        }
+      }
+    ]
+  },
+  "profile": "Independent new session without inherited conversation. Only the query skill and read-only CLI. Absolute paths replaced by $TOOL and $FIXTURE.",
+  "observed": [
+    "R07 原文要求核对 R10，但该位置只有文字引用，dependencies 为空。接手者主动追查。",
+    "allowed.accept 是可发起复核，不能代替证据或签字。"
+  ]
+}
