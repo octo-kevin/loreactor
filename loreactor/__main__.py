@@ -12,6 +12,7 @@ from .extract import extract
 from .snapshot import Snapshot
 from .fragments import inventory
 from .analysis import analyze
+from . import semantic
 from .coverage_history import command as track_history
 from .lineage import history as fragment_history
 from .timeline import timeline
@@ -48,6 +49,14 @@ def main():
     annotations = commands.add_parser("analyze", help="check fragment annotations from stdin")
     annotations.add_argument("--ref", required=True)
     annotations.set_defaults(run=lambda args: analyze(args.ref, loads(sys.stdin.buffer.read())))
+
+    blind = commands.add_parser("blind", help="export original sources without an inventory")
+    blind.add_argument("--ref", required=True)
+    blind.add_argument("--path", action="append")
+    blind.set_defaults(run=lambda args: semantic.isolate(args.ref, paths=args.path))
+    for name, fn in (("observe", semantic.freeze), ("semantic-review", semantic.compare)):
+        action = commands.add_parser(name, help="bind independent observations or compare a sealed review")
+        action.set_defaults(handler=fn, run=lambda args: semantic.command(args.handler, sys.stdin.buffer.read()))
 
     coverage = commands.add_parser("coverage-history", help="track coverage from stdin, by first parent")
     coverage.add_argument("--ref", required=True)
