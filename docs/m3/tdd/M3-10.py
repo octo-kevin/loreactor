@@ -101,6 +101,22 @@ class Contract(RepoCase):
         self.assertEqual(self.entry()["status"],"passed")
         self.assertNotIn("task",[r["kind"] for r in self.work.book.all()])
 
+    def test_T03_implicit_reuse_of_one_proof(self):
+        self.rev(criteria=["范围"])
+        self.rule()
+        self.deliver()
+        self.rev("new",criteria=["范围"],supersedes=["r"])
+        self.rule("v2",revision="new")
+        self.deliver("implicit","v2",proof="results/day",error="RECHECK_REQUIRED")
+        checks=self.cli("work","assess",data=dict(op="assess",expect=self.work.frame()["version"],
+            before="r",after="new",reason="确认区间不变",id="R07",scope="web"))["checks"]
+        item=next(c for c in checks if c["subject"]=="day#evidence")
+        self.cli("work","resolve",data=dict(op="review",expect=self.work.frame()["version"],check=item["ref"],
+            version=item["version"],scope="web",actor="reviewer",proof="已核对同一时间区间",decision="reuse"))
+        out=self.deliver("copy","v2",reuse="day#evidence",clearance="review",proof="results/day")
+        self.assertEqual(out["status"],"passed")
+        self.assertIn("review",self.work.frame()["operations"]["copy"]["refs"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
