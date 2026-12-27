@@ -4,6 +4,7 @@ from .effective import effective
 from .trace import trace, diff
 from .activity import activity
 from .impact import impact
+from .eligibility import eligibility, read_checks
 from .query_snapshot import snapshot, describe
 
 
@@ -54,3 +55,8 @@ def install(commands):
     why.add_argument("before")
     why.add_argument("after", nargs="?")
     why.add_argument("--scope", default="*")
+    gate = option(actions, "eligibility", "explain restrictions and repair actions",
+                  lambda data, a: eligibility(data, a.id, a.scope, policy=read_checks(a.checks)))
+    gate.add_argument("id")
+    gate.add_argument("--scope", default="*")
+    gate.add_argument("--checks", help="JSON input file, or - to read stdin")

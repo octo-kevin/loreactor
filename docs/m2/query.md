@@ -38,3 +38,13 @@ decision 在同一变更中引用提议并指定目标和范围，或在处理�
 `impact <旧ref> [新ref] --scope web` 沿 refs 和 depends 反查，路径每段取适用范围的交集。review 是待复查项，stale 仅说明证据需要重核。历史、废弃和 supersedes 在 stops 中解释。display 只列入 redraw。缺少显式引用的共同目标列在 possible，由 Agent 核查。visited 是实际扩展的对象与范围对数，inspected 是本次构造索引的记录数。
 
 只在 equivalence 操作有 before、after、适用范围、理由 reason 和 verified 结论时采用 relocate，保留原始位置。未核对内容时 certain 为假。影响清单本身不授予执行许可。
+
+## 动作限制
+
+`eligibility R04 --scope web [--checks 文件或-]` 返回 allowed、required、reasons 和解除建议。read、supplement、review 供查阅、补证及处理问题。implement、accept、publish 分别表示实施、验收和发布。缺现行依据、争议、受影响的未知状态及未复查的依赖默认限制后三项。即使通过也仍需任务审批和验收。
+
+默认检查仅包括本地快照及其依据。启用额外检查的项目须由接入层提供完整策略，例如下例。version 和 repository 必须取自同次 snapshot。results 只接受匹配规则、版本、仓库和适用范围的通过结果，多个匹配项都须合格。blocks 用于传入未决项。对应的 decision、proof、reviewed_version 和范围齐备后才可视为 reviewed。Python 调用可传 impacts 追加只读待核清单。此处不查询远端，也不验证输入提供方的身份。
+
+```json
+{"required":{"ci":"gate/1"},"results":[{"name":"ci","rule":"gate/1","repository":"<repository>","version":"<version>","scope":"web","status":"pending"}],"blocks":[]}
+```
