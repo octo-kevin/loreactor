@@ -120,6 +120,33 @@ class Recovery(RepoCase):
             with self.subTest(rule=key),self.assertRaises(ValueError):
                 check(record,dict(rule,**{key:value}))
 
+    def test_observation_phase_is_separate_from_the_test_file(self):
+        prep = dict(op="prepare",plan="plan",task="task",task_version="version")
+        use = dict(plan="plan",task="task",revision="request")
+        command = "python3 -B -S docs/check.py"
+        for phase,opposite in (("red","green"),("green","red")):
+            obs = dict(phase=phase,task="task",preparation="prepare",revision="commit",command=command)
+            att = dict(commit="commit",purpose="test",uses=[use],bindings={"plan#task":"version"},
+                       path="docs/check.py")
+            def verify(record,attachment):
+                rounds["test_origin"](phase,record,attachment,prep,"request",command)
+            with self.subTest(phase=phase):
+                try:
+                    for purpose in ("test",phase,"observation"):
+                        verify(obs,dict(att,purpose=purpose))
+                except ValueError as error:
+                    self.assertEqual(str(error),"bootstrap: test provenance")
+                    self.fail("a valid test attachment must follow its recorded execution phase")
+                for key,value in (("purpose",opposite),("purpose","report"),("commit","earlier"),
+                                  ("bindings",{"plan#task":"old"}),("path","docs/other.py"),
+                                  ("uses",[dict(use,revision="old")]),("uses",[dict(use,task="other")])):
+                    with self.subTest(key=key),self.assertRaisesRegex(ValueError,"test provenance"):
+                        verify(obs,dict(att,**{key:value}))
+                for key,value in (("phase",opposite),("task","other"),("preparation","other"),
+                                  ("command","python3 -B -S docs/other.py")):
+                    with self.subTest(key=key),self.assertRaisesRegex(ValueError,"test provenance"):
+                        verify(dict(obs,**{key:value}),att)
+
     def test_partial_carry_over_is_not_a_fresh_round(self):
         observed = dict(revisions=["new"],conflicts=[],gaps=[],status="pending",
                         conditions=[dict(status="pending",current=[],evidence=[],criterion=name)

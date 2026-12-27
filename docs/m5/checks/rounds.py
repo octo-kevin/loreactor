@@ -42,6 +42,14 @@ def fixed(repo, commit):
     return frame
 
 
+def test_origin(phase, obs, att, prep, revision, command):
+    """Check the attachment and the observation at the same point in the approved plan."""
+    need(phase==att["purpose"]==obs["phase"] and att["commit"]==obs["revision"]
+         and obs["preparation"]==prep["op"] and obs["command"]==command
+         and any(u["revision"]==revision and u["task"]==prep["task"] and u["plan"]==prep["plan"]
+                 for u in att["uses"]),"test provenance")
+
+
 def delivery(repo, claim):
     """Extract the witness from Git, including the matching source and original reviewed version."""
     tip, report, source = claim["commit"],claim["report"],claim["source"]
@@ -97,10 +105,8 @@ def delivery(repo, claim):
     def observation(op,phase):
         obs = raw(op,"task.observation")
         att = raw(obs["attachment"],"attachment")
-        need(phase==att["purpose"]==obs["phase"] and att["commit"]==obs["revision"]
-             and obs["preparation"]==entry["preparation"] and obs["command"]==body["command"]
-             and any(u["revision"]==revision and u["task"]==name and u["plan"]==prep["plan"]
-                     for u in att["uses"]),"test provenance")
+        need(prep["op"]==entry["preparation"] and prep["task"]==name,"bound preparation")
+        test_origin(phase,obs,att,prep,revision,body["command"])
         script = Snapshot.scan(obs["revision"],repo).read(att["path"],att["version_id"])
         need(sha256(script).hexdigest()==att["sha256"],"test blob")
         log = claim[phase]
