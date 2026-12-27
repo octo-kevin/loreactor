@@ -101,3 +101,18 @@
 2. 获准后编写自己的测试。运行并观察再执行 `work observe`。例如 `{"op":"red1","expect":"<version>","at":"2026-12-27T16:02:00+08:00","preparation":"prep1","phase":"red","revision":"<完整提交>","command":"python3 test_p1.py","exit":1,"observed":"未提交标记缺失","tests":{"T01":"fail"}}`。可使用 attachment 关联同提交的测试。环境问题用 environment，不能算红灯。实现后用同一 preparation、新 op 和 green 记录实测。退出码须为 0，各编号都须 pass。此入口只登记，不执行任何命令。
 3. `work report` 给出 preparation、最新 observation 和 Git 内报告 path，或直接给 report 对象。沿用 [M1 报告](../m1/README.md) 的 task、spec、inputs、revision、command、tdd、acceptance、verdict、reviewer_type、reviewer、handoff。受托人另传 review 操作编号，授权、输入、受验对象、时间和逐项意见必须吻合。拒绝、待核、环境错误和已绿待验都不得解锁。
 4. `work gate` 以 plan 和 task 查询。正常写入报告只表示已记录，以返回的 status 判定。DONE 仅可技术移交，最终验收保留 pending_user。修改上游后依赖它的记录可能变为 STALE。重新准备受影响任务，追加当次证据，不覆盖旧版。报告和检查结论分别保存在 task.report 和 task.check。
+
+### 读取一份跨里程碑移交
+
+用 `PYTHONPATH=/工具根目录 python3 -P -B -S -m loreactor work handoff` 从标准输入提交 JSON。下例核对 M2-01 与 M1-21 的实际交接。
+
+```json
+{"path":"docs/m2/specs/M2-01.md","inputs":{"M1-21":"bdd38b49d034400808748de87b31a309b695e4d2bf28d65d61a830fd094d4b46"}}
+```
+
+- `path` 指向当前 Git 快照中的 SDD，`report_path` 缺省取同里程碑的 `reports/<任务>.json`。可用 `expect` 锁定工作区快照。
+- 已审计划锁定该报告时，可传 `expected` 指定报告原始字节的 SHA-256。未锁定时须传独立核准的直接前驱报告摘要 `inputs`，根任务传 `{}`。两者都传则都核对。只读取指定报告、SDD 和必要的授权与复核原件，既不展开更早的报告，也不加载或运行测试。
+- 成功返回 `version`、`task`、`spec`、`digest`、`revision`、`result`、`outputs`、`limits`。报告不合格返回 `INVALID_HANDOFF` 和具体原因。摘要按原始文件计算，包括空白与换行。
+- 受托报告按摘要读取 `mandates/<摘要>.json` 或历史 `reviews/mandate.json`，与 `reviews/<任务>.json` 校对任务、规格、输入、版本、主体、逐项意见及复核发生时间。授权起点含、终点不含。该核对只支持开发移交，保留用户终验，不认证作者身份或证据真实性。
+
+传递失效时只比对依赖路径的 Git 对象编号和已登记的报告版本。即便报告未改，替换外部授权或复核原件也会使依赖它的移交失效。

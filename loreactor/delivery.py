@@ -118,7 +118,7 @@ def _authorized(read, root, paths, decl, report):
     return True
 
 
-def legacy(tree, path, *, report_path=None, inputs=None, expected=None):
+def legacy(tree, path, *, report_path=None, inputs=None, expected=None, pins=None):
     """With a pinned report digest, do not fetch its ancestors. Otherwise require independent inputs."""
     paths = {entry.path: entry.oid for entry in tree.files}
 
@@ -126,6 +126,8 @@ def legacy(tree, path, *, report_path=None, inputs=None, expected=None):
         name = str(source)
         require(name in paths, "MISSING_FILE", path=name)
         raw = tree.read(name, paths[name])
+        if pins is not None:
+            pins[name] = paths[name]
         require(fingerprint is None or sha256(raw).hexdigest() == fingerprint, "DIGEST_MISMATCH", path=name)
         return raw
 

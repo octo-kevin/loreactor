@@ -48,11 +48,11 @@ def _basis(frame, tree, plan, key, *, policy=None):
 
 def _fresh(frame, tree, plan, bindings):
     """Propagate invalidation through small version pins, not ancestor reports or tests."""
+    files = {f.path:f.oid for f in tree.files if f.mode in ("100644","100755")}
     for key, pin in bindings.items():
-        require(sha256(_read(tree, pin["path"])).hexdigest() == pin["spec"], "STALE_SPEC", task=key)
-        if pin.get("report_path"):
-            require(sha256(_read(tree, pin["report_path"])).hexdigest() == pin["digest"],
-                    "STALE_REPORT", task=key)
+        require(pin.get("files"), "STALE_EVIDENCE", task=key)
+        for name, version in pin["files"].items():
+            require(files.get(name) == version, "STALE_EVIDENCE", task=key, path=name)
         if key in plan["external"]:
             require(plan["external"][key]["report"] == pin["digest"], "STALE_REPORT", task=key)
         else:
@@ -67,9 +67,10 @@ def _fresh(frame, tree, plan, bindings):
 def _source(frame, tree, plan, task, key, path, override):
     if key in plan["external"]:
         file = override or posixpath.join(posixpath.dirname(posixpath.dirname(path)), "reports", key+".json")
-        result = legacy(tree, path, report_path=file, expected=plan["external"][key]["report"])
+        files = {}
+        result = legacy(tree, path, report_path=file, expected=plan["external"][key]["report"], pins=files)
         require(result["task"] == key, "INVALID_HANDOFF", task=key)
-        return result, {key:dict(path=path, report_path=file, spec=result["spec"], digest=result["digest"])}
+        return result, {key:dict(path=path, report_path=file, spec=result["spec"], digest=result["digest"], files=files)}
     check = _last(frame, plan["batch"], key)
     require(check and check["status"] == "DONE", "PREDECESSOR_NOT_DONE", task=key,
             status=check["status"] if check else "PENDING")
@@ -209,6 +210,8 @@ def submit(work, data):
     require(isinstance(report,dict), "INVALID_REPORT")
     authorized = _authorized(frame,prep,report,data.get("review"),obs["at"],data["at"])
     state = evaluate(prep["declaration"],prep["inputs"],report,authorized=authorized)
+    if data.get("review") and report.get("reviewer_type") != "delegated_agent":
+        state = dict(status="BLOCKED", reasons=[*state["reasons"],"REVIEWER_MISMATCH"])
     if (obs["revision"] != report.get("revision") or obs["command"] != report.get("command")
             or state["status"] == "DONE" and (obs["status"] != "GREEN" or not obs["red"])):
         state = dict(status="BLOCKED",reasons=[*state["reasons"],"OBSERVATION_MISMATCH"])
@@ -219,7 +222,8 @@ def submit(work, data):
     body = dict(body=report,digest=fingerprint,task=key,at=data["at"],preparation=prep["op"],
                 observation=obs["op"],review=data.get("review"),path=data.get("path"))
     bindings = dict(prep["bindings"])
-    bindings[key] = dict(path=prep["path"],spec=prep["spec"],digest=fingerprint,
+    files = {f.path:f.oid for f in tree.files if f.path in (prep["path"], data.get("path"))}
+    bindings[key] = dict(path=prep["path"],spec=prep["spec"],digest=fingerprint,files=files,
                          report_path=data.get("path"))
     check = dict(state, task=key, task_version=prep["task_version"], batch=prep["batch"],
                  digest=fingerprint,report=op, path=prep["path"],bindings=bindings,
