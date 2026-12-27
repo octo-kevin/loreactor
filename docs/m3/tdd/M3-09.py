@@ -199,6 +199,38 @@ class Contract(RepoCase):
         self.assertEqual(self.submit(q,self.report(q),"actual")["status"],"DONE")
         self.assertFalse((self.repo/"tests/__pycache__").exists())
 
+    def test_T03_mismatched_role_must_not_bypass_review(self):
+        self.graph()
+        p=self.prepare("a")
+        self.light(p,"red")
+        self.light(p,"green")
+        check=self.api.submit(self.work,dict(expect=self.work.frame()["version"],op="downgrade",
+            preparation=p["op"],observation="green"+p["op"],report=self.report(p),
+            review="yes",at="2026-12-27T16:05:00+08:00"))
+        self.assertNotEqual(check["status"],"DONE")
+
+    def test_T04_external_review_is_a_required_input(self):
+        import hashlib
+        import json
+        upstream=ROOT/"docs/m3"
+        report=(upstream/"reports/M3-06.json").read_bytes()
+        digest=hashlib.sha256(report).hexdigest()
+        grant=json.loads(report)["mandate"]
+        for name in ("specs/M3-06.md","reports/M3-06.json","reviews/M3-06.json",
+                     "mandates/"+grant+".json"):
+            self.put("m3/"+name,(upstream/name).read_bytes())
+        self.review(self.plan("p",[self.unit("a",inputs={"M3-06":["plan"]})],
+                    external={"M3-06":dict(outputs=["plan"],report=digest)}))
+        payload=dict(plan="p",task="a",red_green=[dict(id="T01",red="wrong result",green="exact")],
+                     acceptance=[dict(id="A01",condition="verify")],outputs={"out-a":"resource"},
+                     links={"M3-06":"../m3/specs/M3-06.md"})
+        self.put("specs/a.md",spec(self.work,payload)["markdown"])
+        self.head=self.commit()
+        self.pass_task("a")
+        self.put("m3/reviews/M3-06.json","{}\n")
+        self.commit()
+        self.assertEqual(self.status("a")["status"],"STALE")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
