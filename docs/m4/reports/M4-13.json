@@ -1,0 +1,129 @@
+{
+  "task": "M4-13",
+  "spec": "baaf2c15a29b5ecf62acc54181566f15a71abd012421329603eff86ce9884f98",
+  "inputs": {
+    "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+    "M4-07": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917",
+    "M4-11": "0d79c5d0ecc5a93503b0cc1b6c545a4af3f7e5aa8119ae688fc20a08108f00b3",
+    "M4-12": "9115169779d5b4454d1b58d4e076514b9080c1cb10ffb540675af2088f09dd31"
+  },
+  "revision": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+  "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_completion_claim_requires_frozen_plan_authority_and_real_history, test_T01_input_review_excludes_later_tasks_but_keeps_cross_task_findings — 按冻结的 M3 记录逐项核对提交、计划、直接输入、操作时间、授权和问题。局部检查只排除明确留给第 13 项的影响。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_actual_incoming_documents_and_managed_branches, test_T02_require_the_actual_receiver_and_job_for_the_checked_document — 真实隔离 Git 样本同时测试旧资料的接入和两组竞争，核对原件路径、作业、重检版本及局部解除。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history, test_T03_copied_screenshots_and_wrong_commit_greens_do_not_prove_handoff, test_T03_read_publications_back_before_claiming_recovery — 真实平台的三个固定版本逐一对应本地检查和归档，12 个改写反例均受阻。逐次读回发布和无索引恢复文件。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_technical_result_cannot_close_the_product_or_merge — 有缺口则阻止，局部检查保持 in_progress。技术通过不改变独立自举、用户验收和合并状态。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "受托独立复核 A01。真实旧接管记录加 R10 例外，重复采纳 0，漏暂存受阻，复查后仅 R10 变化，10 页冷恢复一致。独立分页样本处理两处竞争、两项独立修改与候选。另核对私有分支 3 次有效检查和 57 个动作，环境失败分列。逐项证据、核对脚本及输入版本见 handoff.md。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "受托复核 A02。独立按 b598b2e 之前及该提交的完整记录回查 13 项准备、12 项交付、526 条冻结 M3 逐笔计算、10 条来源导入及投影、110 次权限校验和 15 个反例。6e1d18e 重查 12 项 DONE 和共享影响，逐项核对 M4-13 授权、测试和三项关闭。终项报告随封存后再读。已列明 I01 索引、补记时序和两件错误样本，不代用户终验。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "协作工具、离线复核入口与独立演练输入已经交付。真实平台只使用私有测试分支。技术结论以本项封存后的完整核验为准。",
+    "outputs": {
+      "collaboration_handoff": "6e1d18e 的 loreactor、skills、tools/m4_trial.py、tools/m4_handoff.py。参照 docs/m4/work.md、docs/m4/ci/README.md、docs/m4/ci/actions/README.md 及 docs/m4/evidence/M4-11.json。详见 docs/m4/handoff.md。",
+      "acceptance_inputs": "从 docs/m4/handoff.md 定位 M4-13-report 封存版本，在完整干净副本执行 python3 -I -B -S tools/m4_handoff.py。按 docs/m2-m4.md 与 docs/requirements.md 单独核对新需求和 23 个场景。自用证据索引见 docs/m4/evidence/M4-13.json 和 docs/m4/execution.md。"
+    },
+    "limits": [
+      "M4-technical 仅限本批技术范围。外部平台是受托私有分支的历史 push，不代表新版本已有通过结果。",
+      "复核依赖完整历史、原始说明和项目身份。仅归档历史不能认证操作者。I01、I05、I19、I27 留待后续。",
+      "本项不做计划外需求和整体验收，不推送研发分支，不合并。用户终验仍待办。"
+    ]
+  },
+  "red": {
+    "task": "M4-13",
+    "phase": "red",
+    "revision": "d50a8c5c09a7b6f170a35090862a5ac68f8e8a83cdd178ec57b94c76446d2a63",
+    "at": "2026-12-27T18:25:43+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+    "test_file": "4b11f3f656a3baa2bc563de31652d1379f66b014fd3a754b9ac9f17d97cb1d70",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_completion_claim_requires_frozen_plan_authority_and_real_history",
+          "ok"
+        ],
+        [
+          "test_T01_input_review_excludes_later_tasks_but_keeps_cross_task_findings",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_actual_incoming_documents_and_managed_branches",
+          "ok"
+        ],
+        [
+          "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history",
+          "ok"
+        ],
+        [
+          "test_T03_copied_screenshots_and_wrong_commit_greens_do_not_prove_handoff",
+          "ok"
+        ],
+        [
+          "test_T03_read_publications_back_before_claiming_recovery",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_technical_result_cannot_close_the_product_or_merge",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "8e23648 四组缺失移交实现。2a70414 实测 9 个失败子断言，演练误认错仓库或作业的报告及未写入的输出。d50a8c5 局部检查误计 I28 与 I29，实际得到两个关闭记录缺失提示。"
+  },
+  "prepared_at": "2026-12-27T18:07:43+08:00",
+  "tested_at": "2026-12-27T18:27:22+08:00",
+  "test_file": "4b11f3f656a3baa2bc563de31652d1379f66b014fd3a754b9ac9f17d97cb1d70",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T18:07:35+08:00",
+  "preparation": "M4-13-prepare",
+  "issues": [
+    "M4-I01",
+    "M4-I05",
+    "M4-I19",
+    "M4-I27",
+    "M4-I28",
+    "M4-I29",
+    "M4-I30"
+  ],
+  "evidence_files": [
+    "docs/m4/handoff.md",
+    "docs/m4/execution.md",
+    "docs/m4/evidence/M4-13.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "8e280fd3ba7fe4da6d5dd49fb7bc9cdab9539c2cf33e225119011b79fd603718"
+}

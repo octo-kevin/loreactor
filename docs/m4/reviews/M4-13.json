@@ -1,0 +1,25 @@
+{
+  "task": "M4-13",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+  "inputs": {
+    "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+    "M4-07": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917",
+    "M4-11": "0d79c5d0ecc5a93503b0cc1b6c545a4af3f7e5aa8119ae688fc20a08108f00b3",
+    "M4-12": "9115169779d5b4454d1b58d4e076514b9080c1cb10ffb540675af2088f09dd31"
+  },
+  "spec": "baaf2c15a29b5ecf62acc54181566f15a71abd012421329603eff86ce9884f98",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T18:28:30+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "受托独立复核 A01。真实旧接管记录加 R10 例外，重复采纳 0，漏暂存受阻，复查后仅 R10 变化，10 页冷恢复一致。独立分页样本处理两处竞争、两项独立修改与候选。另核对私有分支 3 次有效检查和 57 个动作，环境失败分列。逐项证据、核对脚本及输入版本见 handoff.md。",
+    "A02": "受托复核 A02。独立按 b598b2e 之前及该提交的完整记录回查 13 项准备、12 项交付、526 条冻结 M3 逐笔计算、10 条来源导入及投影、110 次权限校验和 15 个反例。6e1d18e 重查 12 项 DONE 和共享影响，逐项核对 M4-13 授权、测试和三项关闭。终项报告随封存后再读。已列明 I01 索引、补记时序和两件错误样本，不代用户终验。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m4/handoff.md",
+    "docs/m4/execution.md",
+    "docs/m4/evidence/M4-13.json"
+  ]
+}

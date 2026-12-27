@@ -1,0 +1,3627 @@
+{
+  "task": "M4-13",
+  "product": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+  "scope": "本项技术交接。独立自举与用户终验另行记录。无合并。",
+  "system": {
+    "git": "2.53.0",
+    "python": "3.14.4",
+    "manager": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+    "tree": "d4a56064bb89cf3d6c900ed3e6a38c60b9a0a749efca79170b3059513222b37d",
+    "identical": [
+      "git diff --exit-code b598b2e HEAD -- loreactor skills docs/m4/ci",
+      "git diff --exit-code cae5d8f HEAD -- tools/m4_trial.py"
+    ]
+  },
+  "initial": {
+    "red": {
+      "task": "M4-13",
+      "phase": "red",
+      "revision": "8e2364854c3a8d4576ad318aa8727bb33bedca841c63d469c78b353561761c72",
+      "at": "2026-12-27T18:10:48+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "test_file": "c69b97c35bb8bc1a56ef18b97365e42b888dcbd267119516cf3cdcb1ab47253e",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_completion_claim_requires_frozen_plan_authority_and_real_history",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_actual_incoming_documents_and_managed_branches",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_copied_screenshots_and_wrong_commit_greens_do_not_prove_handoff",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_technical_result_cannot_close_the_product_or_merge",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-13",
+      "phase": "green",
+      "revision": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+      "at": "2026-12-27T18:15:38+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "test_file": "c69b97c35bb8bc1a56ef18b97365e42b888dcbd267119516cf3cdcb1ab47253e",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_completion_claim_requires_frozen_plan_authority_and_real_history",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_actual_incoming_documents_and_managed_branches",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_copied_screenshots_and_wrong_commit_greens_do_not_prove_handoff",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_technical_result_cannot_close_the_product_or_merge",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "659dd3debaae704567abb131917e18ef936aa73da3cccf4b65befcdba76728ba",
+      "op": "M4-13-red-8e2364854c3a",
+      "preparation": "M4-13-prepare",
+      "phase": "red",
+      "revision": "8e2364854c3a8d4576ad318aa8727bb33bedca841c63d469c78b353561761c72",
+      "at": "2026-12-27T18:10:48+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-13-red-8e2364854c3a-file",
+      "observed": "AssertionError: missing implementation: tools.m4_handoff",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-13-red-8e2364854c3a",
+      "task": "M4-13"
+    },
+    "last-green": {
+      "expect": "ef08171cd37a92c0f12c403e1f23aefbf7d00f316e9a1a57895311ff226521de",
+      "op": "M4-13-green-677b83d36bea",
+      "preparation": "M4-13-prepare",
+      "phase": "green",
+      "revision": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+      "at": "2026-12-27T18:15:38+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-13-green-677b83d36bea-file",
+      "observed": "Ran 4 tests in 13.770s  OK",
+      "status": "GREEN",
+      "previous": "M4-13-red-8e2364854c3a",
+      "red": "M4-13-red-8e2364854c3a",
+      "task": "M4-13"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:07:39+08:00",
+        "version": "d4d4468e30a8dca4227fb6a231abc7a2c64831d6c5e3ff9b24415b9c18dfaead",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:07:41+08:00",
+        "version": "d4d4468e30a8dca4227fb6a231abc7a2c64831d6c5e3ff9b24415b9c18dfaead",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:11:00+08:00",
+        "version": "ee18244b612238a9e514af262263298f1209984610ea8e64506097ed1d3c451b",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:11:02+08:00",
+        "version": "ee18244b612238a9e514af262263298f1209984610ea8e64506097ed1d3c451b",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:15:57+08:00",
+        "version": "363c2914e44b5db567c0d7e94e5c5dd459ac8b4c6c5d5c2f03ca878f4c6f2aad",
+        "valid": true
+      }
+    ]
+  },
+  "intermediate": {
+    "red": {
+      "task": "M4-13",
+      "phase": "red",
+      "revision": "2a70414e5412057a92f75d463674bcfc6c9f752054bd578e874aa4219d382731",
+      "at": "2026-12-27T18:20:19+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "test_file": "c7cdf6ff836522a0e57b1233cfe7d87aa868ca4485c87549b108cdae6c000dd3",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_completion_claim_requires_frozen_plan_authority_and_real_history",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_actual_incoming_documents_and_managed_branches",
+            "ok"
+          ],
+          [
+            "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+            "FAIL"
+          ],
+          [
+            "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+            "FAIL"
+          ],
+          [
+            "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+            "FAIL"
+          ],
+          [
+            "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+            "FAIL"
+          ],
+          [
+            "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history",
+            "FAIL"
+          ],
+          [
+            "test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history",
+            "FAIL"
+          ],
+          [
+            "test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history",
+            "FAIL"
+          ],
+          [
+            "test_T03_copied_screenshots_and_wrong_commit_greens_do_not_prove_handoff",
+            "ok"
+          ],
+          [
+            "test_T03_read_publications_back_before_claiming_recovery",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_technical_result_cannot_close_the_product_or_merge",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-13",
+      "phase": "green",
+      "revision": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+      "at": "2026-12-27T18:22:27+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "test_file": "c7cdf6ff836522a0e57b1233cfe7d87aa868ca4485c87549b108cdae6c000dd3",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_completion_claim_requires_frozen_plan_authority_and_real_history",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_actual_incoming_documents_and_managed_branches",
+            "ok"
+          ],
+          [
+            "test_T02_require_the_actual_receiver_and_job_for_the_checked_document",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_archive_reader_does_not_accept_a_different_adapter_or_partial_history",
+            "ok"
+          ],
+          [
+            "test_T03_copied_screenshots_and_wrong_commit_greens_do_not_prove_handoff",
+            "ok"
+          ],
+          [
+            "test_T03_read_publications_back_before_claiming_recovery",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_technical_result_cannot_close_the_product_or_merge",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "e3f5f9ac63d1c084e9b007b835ff90bb354574fa147e10a4907075478a43ac01",
+      "op": "M4-13-red-2a70414e5412",
+      "preparation": "M4-13-prepare",
+      "phase": "red",
+      "revision": "2a70414e5412057a92f75d463674bcfc6c9f752054bd578e874aa4219d382731",
+      "at": "2026-12-27T18:20:19+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "exit": 1,
+      "tests": {
+        "T01": "pass",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "pass"
+      },
+      "attachment": "M4-13-red-2a70414e5412-file",
+      "observed": "AssertionError: [] is not true / AssertionError: 'publication.0b022aa0eab33caa57b1c33e4bc0a55b76ccb9e1' not found in []",
+      "status": "RED",
+      "previous": "M4-13-green-677b83d36bea",
+      "red": "M4-13-red-2a70414e5412",
+      "task": "M4-13"
+    },
+    "last-green": {
+      "expect": "90a23f8f9c6ba6c6546cf9f44268dc6619e17f6b814cb2895b673a655e3cd0d6",
+      "op": "M4-13-green-cae5d8fd89bd",
+      "preparation": "M4-13-prepare",
+      "phase": "green",
+      "revision": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+      "at": "2026-12-27T18:22:27+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-13-green-cae5d8fd89bd-file",
+      "observed": "Ran 7 tests in 25.931s  OK",
+      "status": "GREEN",
+      "previous": "M4-13-red-2a70414e5412",
+      "red": "M4-13-red-2a70414e5412",
+      "task": "M4-13"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:07:39+08:00",
+        "version": "d4d4468e30a8dca4227fb6a231abc7a2c64831d6c5e3ff9b24415b9c18dfaead",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:07:41+08:00",
+        "version": "d4d4468e30a8dca4227fb6a231abc7a2c64831d6c5e3ff9b24415b9c18dfaead",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:11:00+08:00",
+        "version": "ee18244b612238a9e514af262263298f1209984610ea8e64506097ed1d3c451b",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:11:02+08:00",
+        "version": "ee18244b612238a9e514af262263298f1209984610ea8e64506097ed1d3c451b",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:15:57+08:00",
+        "version": "363c2914e44b5db567c0d7e94e5c5dd459ac8b4c6c5d5c2f03ca878f4c6f2aad",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:20:36+08:00",
+        "version": "7ba5386525c1836e24bf2b21e1fe066601ee138a780f59821c1ec536415c3748",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:20:38+08:00",
+        "version": "7ba5386525c1836e24bf2b21e1fe066601ee138a780f59821c1ec536415c3748",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:22:44+08:00",
+        "version": "3b01406834c69940a8ccb8da11ea3dadd55139660adeac68229baa0e97ea5376",
+        "valid": true
+      }
+    ]
+  },
+  "explanation": "前两次红绿记录和授权随原批次留存。第二次 7 个方法包含多个失败子断言，实测汇总按方法与子测试行记录，不能相加充当 13 个独立功能。第三次仅 T01 的范围断言失败。产品包在三轮中相同。第二轮变动在移交核对工具，第三轮只调整问题过滤。正式完整报告需要等本项封存后在独立副本重查。",
+  "previous": {
+    "commit": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+    "gaps": [
+      "M4-I28 'M4-I28-closed'",
+      "M4-I29 'M4-I29-closed'"
+    ],
+    "technical": "blocked"
+  },
+  "inputs": {
+    "commit": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+    "technical": "in_progress",
+    "gaps": [],
+    "final": "pending_user",
+    "independent": "separate",
+    "merge": "not_performed",
+    "lineage": {
+      "tasks": {
+        "M4-01": {
+          "revision": "501a6c515ad7d99eeb921c2cac951603e941b47974cd79c9132c705a7f2c4b84",
+          "report": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+          "inputs": {
+            "M3-14": "a663b6dcd7d58811ed706151bb7d0e1fa34ddd8b3bd4500fa5c02e342dd5f026"
+          },
+          "prepared": "2026-12-27T15:22:58+08:00",
+          "submitted": "2026-12-27T15:27:49+08:00",
+          "delegated": true,
+          "observations": 2,
+          "evidence": "docs/m4/evidence/M4-01.json",
+          "issues": [
+            "M4-I01"
+          ]
+        },
+        "M4-02": {
+          "revision": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+          "report": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+          "inputs": {
+            "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de"
+          },
+          "prepared": "2026-12-27T15:28:13+08:00",
+          "submitted": "2026-12-27T15:42:04+08:00",
+          "delegated": false,
+          "observations": 6,
+          "evidence": "docs/m4/evidence/M4-02.json",
+          "issues": [
+            "M4-I02"
+          ]
+        },
+        "M4-03": {
+          "revision": "288857ddd0373034283d7857819588b5fb7c458920cd3b0f5d5bdd9dc7b6d2d7",
+          "report": "f3d13c0f8f7f5325c1b863278339bcf32d1b0673fa2124317d48ee5fe79cfdff",
+          "inputs": {
+            "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3"
+          },
+          "prepared": "2026-12-27T15:42:51+08:00",
+          "submitted": "2026-12-27T15:54:54+08:00",
+          "delegated": false,
+          "observations": 4,
+          "evidence": "docs/m4/evidence/M4-03.json",
+          "issues": [
+            "M4-I03",
+            "M4-I04",
+            "M4-I05"
+          ]
+        },
+        "M4-04": {
+          "revision": "c78d31989ee224b83cb895d24b027f131e147c0ecf3a42c0eda7a80a0e29a74c",
+          "report": "faef603a1e657f681bfaa84b012e5c189e6586a5766edb982fc74970cd593df7",
+          "inputs": {
+            "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3"
+          },
+          "prepared": "2026-12-27T15:42:31+08:00",
+          "submitted": "2026-12-27T15:58:48+08:00",
+          "delegated": false,
+          "observations": 4,
+          "evidence": "docs/m4/evidence/M4-04.json",
+          "issues": [
+            "M4-I06"
+          ]
+        },
+        "M4-05": {
+          "revision": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+          "report": "11a8672ab13ee4001ea7ed83679482b6c9f2862152f10c8128415bc81fd12a3a",
+          "inputs": {
+            "M4-03": "f3d13c0f8f7f5325c1b863278339bcf32d1b0673fa2124317d48ee5fe79cfdff",
+            "M4-04": "faef603a1e657f681bfaa84b012e5c189e6586a5766edb982fc74970cd593df7"
+          },
+          "prepared": "2026-12-27T15:59:17+08:00",
+          "submitted": "2026-12-27T16:07:46+08:00",
+          "delegated": true,
+          "observations": 4,
+          "evidence": "docs/m4/evidence/M4-05.json",
+          "issues": [
+            "M4-I07"
+          ]
+        },
+        "M4-06": {
+          "revision": "62151333ca9cc9c38709573620e76eae519af7da0632b9344f14731bd1aac1bd",
+          "report": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8",
+          "inputs": {
+            "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+            "M4-05": "11a8672ab13ee4001ea7ed83679482b6c9f2862152f10c8128415bc81fd12a3a"
+          },
+          "prepared": "2026-12-27T16:08:28+08:00",
+          "submitted": "2026-12-27T16:24:03+08:00",
+          "delegated": false,
+          "observations": 6,
+          "evidence": "docs/m4/evidence/M4-06.json",
+          "issues": [
+            "M4-I08",
+            "M4-I09",
+            "M4-I10"
+          ]
+        },
+        "M4-07": {
+          "revision": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+          "report": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917",
+          "inputs": {
+            "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+            "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8"
+          },
+          "prepared": "2026-12-27T16:24:43+08:00",
+          "submitted": "2026-12-27T16:40:36+08:00",
+          "delegated": false,
+          "observations": 4,
+          "evidence": "docs/m4/evidence/M4-07.json",
+          "issues": [
+            "M4-I11",
+            "M4-I12"
+          ]
+        },
+        "M4-08": {
+          "revision": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+          "report": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+          "inputs": {
+            "M4-07": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917"
+          },
+          "prepared": "2026-12-27T16:41:10+08:00",
+          "submitted": "2026-12-27T16:51:48+08:00",
+          "delegated": false,
+          "observations": 5,
+          "evidence": "docs/m4/evidence/M4-08.json",
+          "issues": [
+            "M4-I13",
+            "M4-I14",
+            "M4-I15"
+          ]
+        },
+        "M4-09": {
+          "revision": "f9baf3518a505aab6a686589af3f8b0d7ab524f4f65ed5e352e3403ec6b58d4a",
+          "report": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e",
+          "inputs": {
+            "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+            "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8",
+            "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521"
+          },
+          "prepared": "2026-12-27T16:52:27+08:00",
+          "submitted": "2026-12-27T17:09:51+08:00",
+          "delegated": false,
+          "observations": 5,
+          "evidence": "docs/m4/evidence/M4-09.json",
+          "issues": [
+            "M4-I05",
+            "M4-I16",
+            "M4-I17",
+            "M4-I18"
+          ]
+        },
+        "M4-10": {
+          "revision": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+          "report": "5e128599b65297ea0714eeb0f916b3ac1122863abf1e55408ae02252a7536c5b",
+          "inputs": {
+            "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+            "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e"
+          },
+          "prepared": "2026-12-27T17:10:27+08:00",
+          "submitted": "2026-12-27T17:19:15+08:00",
+          "delegated": true,
+          "observations": 2,
+          "evidence": "docs/m4/evidence/M4-10.json",
+          "issues": [
+            "M4-I19"
+          ]
+        },
+        "M4-11": {
+          "revision": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+          "report": "0d79c5d0ecc5a93503b0cc1b6c545a4af3f7e5aa8119ae688fc20a08108f00b3",
+          "inputs": {
+            "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+            "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e",
+            "M4-10": "5e128599b65297ea0714eeb0f916b3ac1122863abf1e55408ae02252a7536c5b"
+          },
+          "prepared": "2026-12-27T17:20:01+08:00",
+          "submitted": "2026-12-27T17:45:35+08:00",
+          "delegated": false,
+          "observations": 9,
+          "evidence": "docs/m4/evidence/M4-11.json",
+          "issues": [
+            "M4-I19",
+            "M4-I20",
+            "M4-I21",
+            "M4-I22"
+          ]
+        },
+        "M4-12": {
+          "revision": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+          "report": "9115169779d5b4454d1b58d4e076514b9080c1cb10ffb540675af2088f09dd31",
+          "inputs": {
+            "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+            "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8",
+            "M4-09": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e"
+          },
+          "prepared": "2026-12-27T17:46:23+08:00",
+          "submitted": "2026-12-27T18:06:34+08:00",
+          "delegated": false,
+          "observations": 5,
+          "evidence": "docs/m4/evidence/M4-12.json",
+          "issues": [
+            "M4-I23",
+            "M4-I24",
+            "M4-I25",
+            "M4-I26"
+          ]
+        }
+      },
+      "issues": {
+        "M4-I01": {
+          "status": "deferred",
+          "affected": [
+            "M4-01",
+            "M4-11",
+            "M4-13"
+          ],
+          "evidence": "docs/m4/evidence/M4-01.json",
+          "missing_from_task_index": [
+            "M4-11"
+          ],
+          "original": "M4-I01-observed",
+          "latest": "M4-I01-observed"
+        },
+        "M4-I02": {
+          "status": "resolved",
+          "affected": [
+            "M4-02"
+          ],
+          "evidence": "docs/m4/evidence/M4-02.json",
+          "missing_from_task_index": [],
+          "original": "M4-I02-observed",
+          "latest": "M4-I02-closed"
+        },
+        "M4-I03": {
+          "status": "resolved",
+          "affected": [
+            "M4-03"
+          ],
+          "evidence": "docs/m4/evidence/M4-03.json",
+          "missing_from_task_index": [],
+          "original": "M4-I03-observed",
+          "latest": "M4-I03-closed"
+        },
+        "M4-I04": {
+          "status": "resolved",
+          "affected": [
+            "M4-03"
+          ],
+          "evidence": "docs/m4/evidence/M4-03.json",
+          "missing_from_task_index": [],
+          "original": "M4-I04-observed",
+          "latest": "M4-I04-closed"
+        },
+        "M4-I05": {
+          "status": "deferred",
+          "affected": [
+            "M4-03",
+            "M4-09"
+          ],
+          "evidence": "docs/m4/evidence/M4-03.json",
+          "missing_from_task_index": [],
+          "original": "M4-I05-observed",
+          "latest": "M4-I05-observed"
+        },
+        "M4-I06": {
+          "status": "resolved",
+          "affected": [
+            "M4-04"
+          ],
+          "evidence": "docs/m4/evidence/M4-04.json",
+          "missing_from_task_index": [],
+          "original": "M4-I06-observed",
+          "latest": "M4-I06-closed"
+        },
+        "M4-I07": {
+          "status": "resolved",
+          "affected": [
+            "M4-05"
+          ],
+          "evidence": "docs/m4/evidence/M4-05.json",
+          "missing_from_task_index": [],
+          "original": "M4-I07-observed",
+          "latest": "M4-I07-closed"
+        },
+        "M4-I08": {
+          "status": "resolved",
+          "affected": [
+            "M4-06"
+          ],
+          "evidence": "docs/m4/evidence/M4-06.json",
+          "missing_from_task_index": [],
+          "original": "M4-I08-observed",
+          "latest": "M4-I08-closed"
+        },
+        "M4-I09": {
+          "status": "resolved",
+          "affected": [
+            "M4-06"
+          ],
+          "evidence": "docs/m4/evidence/M4-06.json",
+          "missing_from_task_index": [],
+          "original": "M4-I09-observed",
+          "latest": "M4-I09-closed"
+        },
+        "M4-I10": {
+          "status": "resolved",
+          "affected": [
+            "M4-06"
+          ],
+          "evidence": "docs/m4/evidence/M4-06.json",
+          "missing_from_task_index": [],
+          "original": "M4-I10-observed",
+          "latest": "M4-I10-closed"
+        },
+        "M4-I11": {
+          "status": "resolved",
+          "affected": [
+            "M4-07"
+          ],
+          "evidence": "docs/m4/evidence/M4-07.json",
+          "missing_from_task_index": [],
+          "original": "M4-I11-observed",
+          "latest": "M4-I11-closed"
+        },
+        "M4-I12": {
+          "status": "resolved",
+          "affected": [
+            "M4-07"
+          ],
+          "evidence": "docs/m4/evidence/M4-07.json",
+          "missing_from_task_index": [],
+          "original": "M4-I12-observed",
+          "latest": "M4-I12-closed"
+        },
+        "M4-I13": {
+          "status": "resolved",
+          "affected": [
+            "M4-08"
+          ],
+          "evidence": "docs/m4/evidence/M4-08.json",
+          "missing_from_task_index": [],
+          "original": "M4-I13-observed",
+          "latest": "M4-I13-closed"
+        },
+        "M4-I14": {
+          "status": "resolved",
+          "affected": [
+            "M4-08"
+          ],
+          "evidence": "docs/m4/evidence/M4-08.json",
+          "missing_from_task_index": [],
+          "original": "M4-I14-observed",
+          "latest": "M4-I14-closed"
+        },
+        "M4-I15": {
+          "status": "resolved",
+          "affected": [
+            "M4-08"
+          ],
+          "evidence": "docs/m4/evidence/M4-08.json",
+          "missing_from_task_index": [],
+          "original": "M4-I15-observed",
+          "latest": "M4-I15-closed"
+        },
+        "M4-I16": {
+          "status": "resolved",
+          "affected": [
+            "M4-09"
+          ],
+          "evidence": "docs/m4/evidence/M4-09.json",
+          "missing_from_task_index": [],
+          "original": "M4-I16-observed",
+          "latest": "M4-I16-closed"
+        },
+        "M4-I17": {
+          "status": "resolved",
+          "affected": [
+            "M4-09"
+          ],
+          "evidence": "docs/m4/evidence/M4-09.json",
+          "missing_from_task_index": [],
+          "original": "M4-I17-observed",
+          "latest": "M4-I17-closed"
+        },
+        "M4-I18": {
+          "status": "resolved",
+          "affected": [
+            "M4-09"
+          ],
+          "evidence": "docs/m4/evidence/M4-09.json",
+          "missing_from_task_index": [],
+          "original": "M4-I18-observed",
+          "latest": "M4-I18-closed"
+        },
+        "M4-I19": {
+          "status": "deferred",
+          "affected": [
+            "M4-10",
+            "M4-11"
+          ],
+          "evidence": "docs/m4/evidence/M4-10.json",
+          "missing_from_task_index": [],
+          "original": "M4-I19-observed",
+          "latest": "M4-I19-observed"
+        },
+        "M4-I20": {
+          "status": "resolved",
+          "affected": [
+            "M4-11"
+          ],
+          "evidence": "docs/m4/evidence/M4-11.json",
+          "missing_from_task_index": [],
+          "original": "M4-I20-observed",
+          "latest": "M4-I20-closed"
+        },
+        "M4-I21": {
+          "status": "resolved",
+          "affected": [
+            "M4-11"
+          ],
+          "evidence": "docs/m4/evidence/M4-11.json",
+          "missing_from_task_index": [],
+          "original": "M4-I21-observed",
+          "latest": "M4-I21-closed"
+        },
+        "M4-I22": {
+          "status": "resolved",
+          "affected": [
+            "M4-11"
+          ],
+          "evidence": "docs/m4/evidence/M4-11.json",
+          "missing_from_task_index": [],
+          "original": "M4-I22-observed",
+          "latest": "M4-I22-closed"
+        },
+        "M4-I23": {
+          "status": "resolved",
+          "affected": [
+            "M4-12"
+          ],
+          "evidence": "docs/m4/evidence/M4-12.json",
+          "missing_from_task_index": [],
+          "original": "M4-I23-observed",
+          "latest": "M4-I23-closed"
+        },
+        "M4-I24": {
+          "status": "resolved",
+          "affected": [
+            "M4-12"
+          ],
+          "evidence": "docs/m4/evidence/M4-12.json",
+          "missing_from_task_index": [],
+          "original": "M4-I24-observed",
+          "latest": "M4-I24-closed"
+        },
+        "M4-I25": {
+          "status": "resolved",
+          "affected": [
+            "M4-12"
+          ],
+          "evidence": "docs/m4/evidence/M4-12.json",
+          "missing_from_task_index": [],
+          "original": "M4-I25-observed",
+          "latest": "M4-I25-closed"
+        },
+        "M4-I26": {
+          "status": "resolved",
+          "affected": [
+            "M4-12"
+          ],
+          "evidence": "docs/m4/evidence/M4-12.json",
+          "missing_from_task_index": [],
+          "original": "M4-I26-observed",
+          "latest": "M4-I26-closed"
+        }
+      },
+      "gaps": [],
+      "manager": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+      "commit": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46"
+    },
+    "audits": {
+      "M4-01": {
+        "status": "DONE",
+        "revision": "501a6c515ad7d99eeb921c2cac951603e941b47974cd79c9132c705a7f2c4b84",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": true,
+        "observations": 2,
+        "attachments": 6,
+        "outcomes": 4
+      },
+      "M4-02": {
+        "status": "DONE",
+        "revision": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 6,
+        "attachments": 9,
+        "outcomes": 3
+      },
+      "M4-03": {
+        "status": "DONE",
+        "revision": "288857ddd0373034283d7857819588b5fb7c458920cd3b0f5d5bdd9dc7b6d2d7",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 4,
+        "attachments": 7,
+        "outcomes": 4
+      },
+      "M4-04": {
+        "status": "DONE",
+        "revision": "c78d31989ee224b83cb895d24b027f131e147c0ecf3a42c0eda7a80a0e29a74c",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 4,
+        "attachments": 7,
+        "outcomes": 4
+      },
+      "M4-05": {
+        "status": "DONE",
+        "revision": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": true,
+        "observations": 4,
+        "attachments": 8,
+        "outcomes": 5
+      },
+      "M4-06": {
+        "status": "DONE",
+        "revision": "62151333ca9cc9c38709573620e76eae519af7da0632b9344f14731bd1aac1bd",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 6,
+        "attachments": 9,
+        "outcomes": 5
+      },
+      "M4-07": {
+        "status": "DONE",
+        "revision": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 4,
+        "attachments": 7,
+        "outcomes": 4
+      },
+      "M4-08": {
+        "status": "DONE",
+        "revision": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 5,
+        "attachments": 8,
+        "outcomes": 4
+      },
+      "M4-09": {
+        "status": "DONE",
+        "revision": "f9baf3518a505aab6a686589af3f8b0d7ab524f4f65ed5e352e3403ec6b58d4a",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 5,
+        "attachments": 8,
+        "outcomes": 3
+      },
+      "M4-10": {
+        "status": "DONE",
+        "revision": "ddaebf52eb86ebc95cd9160cb442359bce930f4cd8da02e463c4eb6823a43cc1",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": true,
+        "observations": 2,
+        "attachments": 6,
+        "outcomes": 4
+      },
+      "M4-11": {
+        "status": "DONE",
+        "revision": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 9,
+        "attachments": 12,
+        "outcomes": 4
+      },
+      "M4-12": {
+        "status": "DONE",
+        "revision": "6076538474bce88aa212ebc6a7f57b10175103edbb2de35d8a5c1bae83ff3d3a",
+        "gaps": [],
+        "final": "pending_user",
+        "delegated": false,
+        "observations": 5,
+        "attachments": 8,
+        "outcomes": 6
+      }
+    },
+    "platform": {
+      "runs": [
+        {
+          "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "run": 52089443736,
+          "job": 161064513082,
+          "status": "passed",
+          "digest": "1ca7d9b8cd142690ab1c1a094853e1c73c802d364bf4c0aaca760981bfe13466",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        },
+        {
+          "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "run": 52089616573,
+          "job": 161065059396,
+          "status": "failed",
+          "digest": "bfbd100c82d575e3e3ea54e913f9d459762e9a343a1f9264e5a0f443bc9a5bbf",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        },
+        {
+          "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "run": 52089777202,
+          "job": 161065580324,
+          "status": "passed",
+          "digest": "342617dc0fc175bf8707f48214c175725b9929cf0d1d93a950607c1ffcbdf9b1",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        }
+      ],
+      "gaps": [],
+      "scope": "archive_only"
+    },
+    "trial": {
+      "legacy": [
+        {
+          "commit": "e92076b70a8c329493395321a033a4f26d09137b",
+          "path": "docs/footnote.md",
+          "blob": "2dc7ea48ee3687a789aede4ec224e2cfdb06662b",
+          "key": "916a2f4825161f65d88b6b8ebecebf2e915c7dfeeee1512d89c8ecb66acd9fdf",
+          "status": "untracked",
+          "blocking": true,
+          "points": [],
+          "reviews": []
+        },
+        {
+          "commit": "e92076b70a8c329493395321a033a4f26d09137b",
+          "path": "docs/footnote.md",
+          "blob": "2dc7ea48ee3687a789aede4ec224e2cfdb06662b",
+          "key": "916a2f4825161f65d88b6b8ebecebf2e915c7dfeeee1512d89c8ecb66acd9fdf",
+          "status": "collected",
+          "blocking": true,
+          "points": [],
+          "reviews": []
+        },
+        {
+          "commit": "3e6774688c88a6ad1758c6aac80587451b368659",
+          "path": "docs/footnote.md",
+          "blob": "2dc7ea48ee3687a789aede4ec224e2cfdb06662b",
+          "key": "916a2f4825161f65d88b6b8ebecebf2e915c7dfeeee1512d89c8ecb66acd9fdf",
+          "status": "reviewed",
+          "blocking": false,
+          "points": [
+            "example-read"
+          ],
+          "reviews": [
+            "review-a29263333f3d04e8ad33f805f97e25c9ff60de8e20a5b84cad9e1d4f342ef8df"
+          ]
+        }
+      ],
+      "base": "c3640d14054069bc8220531cf14b64d2b8548fc0",
+      "ci": [
+        {
+          "schema": "ci/1",
+          "scope": "*",
+          "repository": "example/handbook",
+          "project": "7c47226a945c4322a92679368292e6c1",
+          "commit": "e92076b70a8c329493395321a033a4f26d09137b",
+          "name": "knowledge",
+          "rule": "5fb2b99c671e484b18956d4db63f2109b9ebbcecd299b8bf4a9ff97cc1ba612a",
+          "policy": {
+            "schema": "ci/1",
+            "tree": "tree-check/2",
+            "intake": "check/3",
+            "base": "c3640d14054069bc8220531cf14b64d2b8548fc0",
+            "watch": [
+              "docs"
+            ]
+          },
+          "reproduce": [
+            "python3",
+            "-P",
+            "-B",
+            "-S",
+            "-m",
+            "loreactor.ci",
+            "--repository",
+            "example/handbook",
+            "--commit",
+            "e92076b70a8c329493395321a033a4f26d09137b",
+            "--name",
+            "knowledge",
+            "--base",
+            "c3640d14054069bc8220531cf14b64d2b8548fc0",
+            "--watch=docs"
+          ],
+          "status": "failed",
+          "problems": [
+            {
+              "code": "UNREVIEWED_MATERIAL",
+              "path": "docs/footnote.md",
+              "key": "916a2f4825161f65d88b6b8ebecebf2e915c7dfeeee1512d89c8ecb66acd9fdf",
+              "missing": [
+                "capture",
+                "analysis",
+                "review"
+              ],
+              "fragments": [
+                "523682fab6f5b3e19de7c9aedb4203a70c52b8f3e34598900e74a36474a7581e"
+              ],
+              "ops": [],
+              "scope": "*",
+              "locations": []
+            }
+          ],
+          "tree_check": {
+            "rule": "tree-check/2",
+            "tree": "36c7d97af6fca58dc4ad26be7ca0aa531f784e2b",
+            "parents": [
+              "c3640d14054069bc8220531cf14b64d2b8548fc0",
+              "eb3acedc7299ec24cd0f6124483f77d41b0e71fd"
+            ],
+            "project": "7c47226a945c4322a92679368292e6c1",
+            "base": "c3640d14054069bc8220531cf14b64d2b8548fc0",
+            "watch": [
+              "docs"
+            ],
+            "operations": 3,
+            "problems": [
+              {
+                "code": "UNREVIEWED_MATERIAL",
+                "path": "docs/footnote.md",
+                "key": "916a2f4825161f65d88b6b8ebecebf2e915c7dfeeee1512d89c8ecb66acd9fdf",
+                "missing": [
+                  "capture",
+                  "analysis",
+                  "review"
+                ],
+                "fragments": [
+                  "523682fab6f5b3e19de7c9aedb4203a70c52b8f3e34598900e74a36474a7581e"
+                ],
+                "ops": [],
+                "scope": "*",
+                "locations": []
+              }
+            ],
+            "passed": false
+          },
+          "digest": "5f2a9b700e3961e40736a01169c77643309e7d8057d4e52dd9343313890eb3f0"
+        },
+        {
+          "schema": "ci/1",
+          "scope": "*",
+          "repository": "example/handbook",
+          "project": "7c47226a945c4322a92679368292e6c1",
+          "commit": "3e6774688c88a6ad1758c6aac80587451b368659",
+          "name": "knowledge",
+          "rule": "5fb2b99c671e484b18956d4db63f2109b9ebbcecd299b8bf4a9ff97cc1ba612a",
+          "policy": {
+            "schema": "ci/1",
+            "tree": "tree-check/2",
+            "intake": "check/3",
+            "base": "c3640d14054069bc8220531cf14b64d2b8548fc0",
+            "watch": [
+              "docs"
+            ]
+          },
+          "reproduce": [
+            "python3",
+            "-P",
+            "-B",
+            "-S",
+            "-m",
+            "loreactor.ci",
+            "--repository",
+            "example/handbook",
+            "--commit",
+            "3e6774688c88a6ad1758c6aac80587451b368659",
+            "--name",
+            "knowledge",
+            "--base",
+            "c3640d14054069bc8220531cf14b64d2b8548fc0",
+            "--watch=docs"
+          ],
+          "status": "passed",
+          "problems": [],
+          "tree_check": {
+            "rule": "tree-check/2",
+            "tree": "92b2dcc38a04a1e6f35f814d66fdcb5610f8a8a4",
+            "parents": [
+              "e92076b70a8c329493395321a033a4f26d09137b"
+            ],
+            "project": "7c47226a945c4322a92679368292e6c1",
+            "base": "c3640d14054069bc8220531cf14b64d2b8548fc0",
+            "watch": [
+              "docs"
+            ],
+            "operations": 8,
+            "problems": [],
+            "passed": true
+          },
+          "digest": "4374907a38c25986289682a0dc299dadf4495ea21f0c33dfa2c9f68b11c51900"
+        }
+      ],
+      "managed": [
+        {
+          "commit": "55d3bcc6ccd8de4a0c3d501dbb38e27f40892090",
+          "published": true,
+          "digest": "45f7a44ec0f4da03594f4af60b3eb9217bcb0a8b8caa639701b7d9364c562036",
+          "publication": {
+            "matches": true,
+            "sha256": "6fae626e85dcc488a2ba8598f5597f0c13b8c5f7164432317a8e7bbe8bb3fd78"
+          },
+          "blocking": [
+            "mobile",
+            "web"
+          ],
+          "web": {
+            "status": "held",
+            "selected": "3e6774688c88a6ad1758c6aac80587451b368659",
+            "publish": false,
+            "reasons": [
+              "NO_EFFECTIVE_VALUE",
+              "DISPUTE",
+              "MERGE_REVIEW_REQUIRED",
+              "PARENT_REVIEW_REQUIRED",
+              "PARENT_RESTRICTION"
+            ],
+            "rules": [
+              "30"
+            ],
+            "missing": [
+              "sample"
+            ]
+          },
+          "mobile": {
+            "status": "held",
+            "selected": "3e6774688c88a6ad1758c6aac80587451b368659",
+            "publish": false,
+            "reasons": [
+              "NO_EFFECTIVE_VALUE",
+              "DISPUTE",
+              "MERGE_REVIEW_REQUIRED",
+              "PARENT_REVIEW_REQUIRED",
+              "PARENT_RESTRICTION"
+            ],
+            "rules": [
+              "30"
+            ],
+            "missing": [
+              "sample"
+            ]
+          },
+          "other": {
+            "status": "current",
+            "selected": "55d3bcc6ccd8de4a0c3d501dbb38e27f40892090",
+            "publish": true,
+            "reasons": [],
+            "rules": [
+              "40"
+            ],
+            "missing": [
+              "sample"
+            ]
+          }
+        },
+        {
+          "commit": "3142579c28c1af5dd06371ae3a7a9c05f3cb4248",
+          "published": true,
+          "digest": "f01c6f3f868ccf69a114be33e677a09b19c86bfcd1097e54957a708d3f8dfc2a",
+          "publication": {
+            "matches": true,
+            "sha256": "77c9fa9c8c81ca66f9fa07265f7e3bd0ea4fda94ebedc4f19a8bd3ffc69e38cd"
+          },
+          "blocking": [
+            "mobile"
+          ],
+          "web": {
+            "status": "current",
+            "selected": "3142579c28c1af5dd06371ae3a7a9c05f3cb4248",
+            "publish": true,
+            "reasons": [],
+            "rules": [
+              "7"
+            ],
+            "missing": [
+              "sample"
+            ]
+          },
+          "mobile": {
+            "status": "held",
+            "selected": "3e6774688c88a6ad1758c6aac80587451b368659",
+            "publish": false,
+            "reasons": [
+              "NO_EFFECTIVE_VALUE",
+              "DISPUTE",
+              "MERGE_REVIEW_REQUIRED",
+              "PARENT_REVIEW_REQUIRED",
+              "PARENT_RESTRICTION"
+            ],
+            "rules": [
+              "30"
+            ],
+            "missing": [
+              "sample"
+            ]
+          },
+          "other": {
+            "status": "current",
+            "selected": "3142579c28c1af5dd06371ae3a7a9c05f3cb4248",
+            "publish": true,
+            "reasons": [],
+            "rules": [
+              "40"
+            ],
+            "missing": [
+              "sample"
+            ]
+          }
+        },
+        {
+          "commit": "34975f9d2973ef58f86bb92cb09d2c5302158f25",
+          "published": true,
+          "digest": "494f23449d594b6d87f9ae3210d90ab33e22e7e9ba634e7774c6ec63fecf248e",
+          "publication": {
+            "matches": true,
+            "sha256": "2a92034b4f70eba068009d85c19ecd768e67f2d726b5c9efd953d9abd098933d"
+          },
+          "blocking": [],
+          "web": {
+            "status": "current",
+            "selected": "34975f9d2973ef58f86bb92cb09d2c5302158f25",
+            "publish": true,
+            "reasons": [],
+            "rules": [
+              "7"
+            ],
+            "missing": [
+              "sample"
+            ]
+          },
+          "mobile": {
+            "status": "current",
+            "selected": "34975f9d2973ef58f86bb92cb09d2c5302158f25",
+            "publish": true,
+            "reasons": [],
+            "rules": [
+              "14"
+            ],
+            "missing": [
+              "sample"
+            ]
+          },
+          "other": {
+            "status": "current",
+            "selected": "34975f9d2973ef58f86bb92cb09d2c5302158f25",
+            "publish": true,
+            "reasons": [],
+            "rules": [
+              "40"
+            ],
+            "missing": [
+              "sample"
+            ]
+          }
+        }
+      ],
+      "recovery": [
+        {
+          "commit": "34975f9d2973ef58f86bb92cb09d2c5302158f25",
+          "digest": "494f23449d594b6d87f9ae3210d90ab33e22e7e9ba634e7774c6ec63fecf248e",
+          "index_before": true,
+          "publication": {
+            "matches": true,
+            "sha256": "2a92034b4f70eba068009d85c19ecd768e67f2d726b5c9efd953d9abd098933d"
+          },
+          "published": true
+        },
+        {
+          "commit": "34975f9d2973ef58f86bb92cb09d2c5302158f25",
+          "digest": "494f23449d594b6d87f9ae3210d90ab33e22e7e9ba634e7774c6ec63fecf248e",
+          "index_before": false,
+          "publication": {
+            "matches": true,
+            "sha256": "2a92034b4f70eba068009d85c19ecd768e67f2d726b5c9efd953d9abd098933d"
+          },
+          "published": true
+        }
+      ]
+    }
+  },
+  "received": {
+    "commit": "5a9822005e877bc7f5bad9bc83834e426876f8bf5a5b087178dc41064e0a141f",
+    "views": 15,
+    "changed": [
+      "R07/M4-technical"
+    ],
+    "status": "current",
+    "selected": "5a9822005e877bc7f5bad9bc83834e426876f8bf5a5b087178dc41064e0a141f",
+    "digest": "ec6af3f3a4580c9edbd32adb329c5d5a6c0dc4fc76e06607becad90c03e64841",
+    "journal": false,
+    "published": true,
+    "missing": [
+      [
+        "M4-13 scope"
+      ]
+    ],
+    "scopes": [
+      "R01/M4-technical",
+      "R02/M3-technical",
+      "R02/M4-technical",
+      "R03/M3-technical",
+      "R03/M4-technical",
+      "R04/M4-technical",
+      "R05/M3-technical",
+      "R05/M4-technical",
+      "R07/M3-technical",
+      "R07/M4-technical",
+      "R08/M3-technical",
+      "R08/M4-technical",
+      "R09/M4-technical",
+      "R10/M3-technical",
+      "R10/M4-technical"
+    ]
+  },
+  "old_project": {
+    "product": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+    "baseline": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "second_parent": "6c4739eaea7e1051bb3c9deadd8642913fc0d3126505872158520628c4ca5cb3",
+    "merge": "f706a8c274ea55eaecda25cb38523f7a3e42818c777adbdebe7565dc4bba5d9a",
+    "repaired": "87fbfaf42c7d04b315fa3fe3a7838273578e18777dbc2d59c930635bc8744333",
+    "source": "docs/requirements.md",
+    "source_blob": "accf97c49750c09ca5dca5ba15ded74491686a36f95f00d2190cf671eba6ade2",
+    "line": 179,
+    "input": "沿用 M4-03 的旧资料原件和真实接管记录。只在隔离副本模拟新增例外，工作树归属和提议版本重新计算。",
+    "op": "sample413-vote#offline",
+    "review": "review-9e33b2a937d0e9387f71a17cad8a3d474359d978416bf300c365aca5857ecf44",
+    "batch": "962a92b39a6a4773bc0052d31c0b31a2",
+    "missing_selection": "TREE_CHECK_FAILED",
+    "inspected_equal": true,
+    "ci": [
+      {
+        "commit": "f706a8c274ea55eaecda25cb38523f7a3e42818c777adbdebe7565dc4bba5d9a",
+        "status": "failed",
+        "codes": [
+          "UNREVIEWED_MATERIAL"
+        ],
+        "digest": "b79dafd40eec0a619cac7ef9ff3134b52ba6920d0e7baa686b44876b500371f9",
+        "unchanged": true
+      },
+      {
+        "commit": "87fbfaf42c7d04b315fa3fe3a7838273578e18777dbc2d59c930635bc8744333",
+        "status": "passed",
+        "codes": [],
+        "digest": "e4669b600b8690cf4042d68ea6bcae2958ffc9b507848f56e1e07cfd30e76ec7",
+        "unchanged": true
+      }
+    ],
+    "imported": 424,
+    "repeated_new": 0,
+    "unknown": [
+      "95d5cf6481c8f6080e4bfa22efa82e14086fe3a209e19d1b2d2218b9725848dd"
+    ],
+    "unapproved": [
+      "review"
+    ],
+    "reviewed": "reviewed",
+    "old_digest": "ea87918aad41edacfe9c240cf028ca8e53dc7f27350e9b6254826cffc6d75c3f",
+    "held": 10,
+    "unchanged_on_failure": true,
+    "changed": [
+      "R10"
+    ],
+    "corrected_digest": "6fbf639f545ff97aeb3eab57b6a4c1dc9164e4a791555555b0ef6e1e2b4df642",
+    "unindexed_copy": "6fbf639f545ff97aeb3eab57b6a4c1dc9164e4a791555555b0ef6e1e2b4df642",
+    "output_sha256": "e446a47ec0b0d8f2a3fe0617c32c350fbe47d24ad2c8828a5e0a284256575d2e",
+    "commands": [
+      {
+        "key": "start",
+        "seconds": 8.63
+      },
+      {
+        "key": "initial",
+        "seconds": 3.49
+      },
+      {
+        "key": "limited",
+        "seconds": 12.15
+      },
+      {
+        "key": "open",
+        "seconds": 6.05
+      },
+      {
+        "key": "scan",
+        "seconds": 4.44
+      },
+      {
+        "key": "capture",
+        "seconds": 16.16
+      },
+      {
+        "key": "repeat",
+        "seconds": 7.28
+      },
+      {
+        "key": "analysis",
+        "seconds": 10.4
+      },
+      {
+        "key": "proposal",
+        "seconds": 12.61
+      },
+      {
+        "key": "decision",
+        "seconds": 12.37
+      },
+      {
+        "key": "pending",
+        "seconds": 4.07
+      },
+      {
+        "key": "review",
+        "seconds": 14.25
+      },
+      {
+        "key": "after-review",
+        "seconds": 3.02
+      },
+      {
+        "key": "seal",
+        "seconds": 5.96
+      },
+      {
+        "key": "not-staged",
+        "seconds": 3.69
+      },
+      {
+        "key": "staged",
+        "seconds": 3.87
+      },
+      {
+        "key": "committed",
+        "seconds": 2.75
+      },
+      {
+        "key": "rescan",
+        "seconds": 3.95
+      },
+      {
+        "key": "accepted",
+        "seconds": 6.5
+      },
+      {
+        "key": "restored",
+        "seconds": 6.14
+      }
+    ]
+  },
+  "collaboration": {
+    "task": "M4-13 A01 / 受管多分支集成演练",
+    "tool": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+    "tool_archive_sha256": "44a96dbcbc14d426bef1d3393965843ede5c8833eaed528c571fcca46ef99105",
+    "method": "只导出固定提交的 loreactor Python 包。离线隔离 Git SHA-256 库，由 CLI 建空项目并在首提交前收录。三轮 collect、learn、propose、change、decide、seal，逐项取展示版本。左右独立树源自共同版，接收方先快进左侧再合右侧。旧树从分叉前保持原提交和一条未封存笔记。另由 Git bundle 克隆验证无本地索引恢复。",
+    "policy": {
+      "schema": "cross/1",
+      "parent": "refs/heads/codex/20261227-test-receiver",
+      "repository": "fixtures/paging",
+      "checks": []
+    },
+    "project": "f30f33be431442ee8f76da70f9297754",
+    "rules": [
+      "merge-candidates/1",
+      "resolution/1",
+      "tree-check/2",
+      "team/1"
+    ],
+    "scenario": {
+      "preflight": "6796ddfae7ddf1ec69e0a39f92bcdf3eebfbfde873a525ed290158c094c8d2b3",
+      "id": "R-PAGE",
+      "target": "rows",
+      "inputs": {
+        "seed": {
+          "web": 20,
+          "mobile": 20,
+          "csv": 500,
+          "print": 40
+        },
+        "left": {
+          "web": 24,
+          "mobile": 12,
+          "csv": 750
+        },
+        "right": {
+          "web": 32,
+          "mobile": 16,
+          "print": 45,
+          "csv": 999
+        }
+      },
+      "texts": {
+        "seed": "模拟输入 seed，每页行数 web=20, mobile=20, csv=500, print=40",
+        "left": "模拟输入 left，每页行数 web=24, mobile=12, csv=750",
+        "right": "模拟输入 right，每页行数 web=32, mobile=16, print=45, csv=999，其中 csv=999 仅供讨论。"
+      },
+      "chat_sha256": {
+        "left": "b83155ac17d936616d745d055d56564a8325db855546fe78683da65ce88a69fa",
+        "right": "ea05c56bfe7dc582d09cab33a19a3a371f1b7ef0322cf9c38a795b016fef8669",
+        "seed": "89682362702c43beea25b0ce05eb94c39b3ebecb0106eb73dd7272f16e261f38"
+      },
+      "candidate": "right-draft#csv 的 999 仅待核，未成为现行值。",
+      "choices": {
+        "web": "left-vote#web",
+        "mobile": "right-vote#mobile"
+      },
+      "cases": {
+        "web": "case-033a76f775e778b0e6b59d5710b10309a0fa1283d38f777f72797c7e9f731097",
+        "mobile": "case-6ceea07e09eaffc42054b6db7d52d0a1daccdb8eee3bb2957aa3d04d4d63b44d"
+      },
+      "comparison": "8484903f6604b3761b8e641edbb9509f2b926871f91fe790ab7d20801b3d774a"
+    },
+    "history": {
+      "seed": {
+        "commit": "20c3125e63cd0b3324f50085b77cc9d607ab5e8bef8584b98fc5eede00218303",
+        "tree": "67e8be624fafeabc07722b1a80982ff60ccef8895c534d0dbc4daf69280f2955",
+        "operations": 17,
+        "blocked": []
+      },
+      "left": {
+        "commit": "1a6a5293809583209e20c0ebc6497c0c9014d4f41da1689fac90f10b200f8d97",
+        "tree": "d935e00b413ae6160633f3882f5cf888cedf36544a01831a3a2fc4a346a5910f",
+        "operations": 31,
+        "blocked": []
+      },
+      "right": {
+        "commit": "a34cddb98b0f4c659dba137b436a7e2916f7d084a066a0b9150a4b4c05f3d79d",
+        "tree": "b1d059b5adbc725f8260b0d76654cefeb4afcc76d7ab1873782ff7aca93bfe6a",
+        "operations": 32,
+        "blocked": []
+      },
+      "merge": {
+        "commit": "9463dff538d7e372f342611fecd8e7b5d05784b3a133082b9e2cc87563f66483",
+        "tree": "37fdbfd7e25a033d2bebc97863f329e751a12752f254fa6f8bef9d09a4f403f0",
+        "operations": 46,
+        "blocked": [
+          "mobile",
+          "web"
+        ]
+      },
+      "web-vote": {
+        "commit": "178297bceb955afa991747f757a520ab0886695bf05b50c935ce9b2d1606abe6",
+        "tree": "2fcb532ee12b4b76e74f26f19edbed4e27e1c2b4cce683a33da9fc573f9af3ea",
+        "operations": 51,
+        "blocked": [
+          "mobile",
+          "web"
+        ]
+      },
+      "web-only": {
+        "commit": "8b874197976fe542692de4b3fcff713f6fe23e80ea68a181dec049c1bac7e129",
+        "tree": "cf62bd36485906a71fd93ab08da0c0581ec127f59b01d8c46820ba3f6068c0d3",
+        "operations": 53,
+        "blocked": [
+          "mobile"
+        ]
+      },
+      "resolved": {
+        "commit": "2b9a5d747c59b918ebc30ef73f3d49b308708fd1a8d0c59ef331b198a96b88ee",
+        "tree": "df89a55ab30661bb394f75337449cf77a38db89d6ddb9f2237b4c45c65348296",
+        "operations": 56,
+        "blocked": []
+      }
+    },
+    "observations": {
+      "seed": {
+        "digest": "5495e2cc977841bc385c75506a168379a105412b1e9eef90830c83a4a640d1e4",
+        "early": {
+          "web": [],
+          "mobile": [],
+          "csv": [],
+          "print": []
+        },
+        "view": {
+          "csv": [
+            "current",
+            500
+          ],
+          "mobile": [
+            "current",
+            20
+          ],
+          "print": [
+            "current",
+            40
+          ],
+          "web": [
+            "current",
+            20
+          ]
+        }
+      },
+      "merge": {
+        "digest": "d938a17c13e7a28a5c8db64f6b1e26040d6bcf422b92839bb9d82463d301c26d",
+        "early": {
+          "web": [
+            "PARENT_RESTRICTION"
+          ],
+          "mobile": [
+            "PARENT_RESTRICTION"
+          ],
+          "csv": [],
+          "print": []
+        },
+        "view": {
+          "csv": [
+            "current",
+            750
+          ],
+          "mobile": [
+            "held",
+            20
+          ],
+          "print": [
+            "current",
+            45
+          ],
+          "web": [
+            "held",
+            20
+          ]
+        }
+      },
+      "web-vote": {
+        "digest": "b00a8654865c731508a596c69c77b39183dd2a6f7f939a815140b3b5e76fcc6b",
+        "early": {
+          "web": [
+            "PARENT_RESTRICTION",
+            "PARENT_REVIEW_REQUIRED"
+          ],
+          "mobile": [
+            "PARENT_RESTRICTION",
+            "PARENT_REVIEW_REQUIRED"
+          ],
+          "csv": [],
+          "print": []
+        },
+        "view": {
+          "csv": [
+            "current",
+            750
+          ],
+          "mobile": [
+            "held",
+            20
+          ],
+          "print": [
+            "current",
+            45
+          ],
+          "web": [
+            "held",
+            20
+          ]
+        }
+      },
+      "web-only": {
+        "digest": "cd225659614fd9b96711b7b3de047eefc4868954d72a34a5e8e9bc12184999dd",
+        "early": {
+          "web": [],
+          "mobile": [
+            "PARENT_RESTRICTION",
+            "PARENT_REVIEW_REQUIRED"
+          ],
+          "csv": [],
+          "print": []
+        },
+        "view": {
+          "csv": [
+            "current",
+            750
+          ],
+          "mobile": [
+            "held",
+            20
+          ],
+          "print": [
+            "current",
+            45
+          ],
+          "web": [
+            "current",
+            24
+          ]
+        }
+      },
+      "resolved": {
+        "digest": "41791ed8790592470b0efe9c464a75f1d208907e036250466855ec64c2e35447",
+        "early": {
+          "web": [],
+          "mobile": [],
+          "csv": [],
+          "print": []
+        },
+        "view": {
+          "csv": [
+            "current",
+            750
+          ],
+          "mobile": [
+            "current",
+            16
+          ],
+          "print": [
+            "current",
+            45
+          ],
+          "web": [
+            "current",
+            24
+          ]
+        }
+      }
+    },
+    "interpretation": [
+      "每个快照的 early 按范围列出旧树收到的限制原因。空列表表示该树的 implement、accept、publish 都允许，非空则三项都拒绝，始终可读、补录和复查。核对时旧树 HEAD 和受检提交保持 seed，仅 tip 前移。旧树 query effective 保持 seed 的四个值，团队视图按接收方生成，文件与主树路径不同且内容相同。",
+      "view 的每项为状态与行数。held 的 selected 经核对为 seed 的共同值。current 绑定本次接收提交。仅发布受限 mobile 时被拒，原文件逐字节不变。全量发布允许独立范围更新。所有修订的实测条件保持 pending。",
+      "Git 文本无冲突，预比较与双亲比较的阻塞键一致。误用合入前版本登记返回 COMPARISON_CHANGED，未写入案件。第一次只给网页裁决，未复查时两处仍受阻。错范围与错票据分别返回 CASE_MISMATCH、DECISION_MISMATCH。网页复查后仅移动端仍阻塞。",
+      "7 份已提交快照的公共检查与对应暂存报告完全相等。索引条目不变。最后一次只暂存清单时真实分片已在工作区，仍报 MISSING_PART，补入该片后通过。"
+    ],
+    "incomplete_selection": {
+      "codes": [
+        "DISPUTE",
+        "MERGE_REVIEW_REQUIRED",
+        "MISSING_PART"
+      ],
+      "missing": [
+        "case-6ceea07e09eaffc42054b6db7d52d0a1daccdb8eee3bb2957aa3d04d4d63b44d#decision",
+        "case-6ceea07e09eaffc42054b6db7d52d0a1daccdb8eee3bb2957aa3d04d4d63b44d#review",
+        "case-6ceea07e09eaffc42054b6db7d52d0a1daccdb8eee3bb2957aa3d04d4d63b44d#revision"
+      ]
+    },
+    "cold": {
+      "imported": 56,
+      "repeat": 0,
+      "journal_equal_to_git": true,
+      "view_before_and_after_open": "41791ed8790592470b0efe9c464a75f1d208907e036250466855ec64c2e35447",
+      "published_file_sha256": "d293cd408c5730b7fd6ebd099a9fbab60ebff0cebd1d2d2dc98b494ebf5bd351",
+      "trace": [
+        "UNPINNED_SOURCE"
+      ],
+      "source_count": 3
+    },
+    "reproducibility": {
+      "command": "python3 -B -S replay.py TOOL_GIT FULL_COMMIT NEW_DIRECTORY",
+      "requires": "Python 3.11+、支持 SHA-256 的 Git。输出目录必须尚不存在。新项目及批次 ID 每轮不同，比较状态和值。固定样本核对可从 fixture.bundle 克隆接收分支并在 .git/loreactor/checks.json 写入 policy。",
+      "script_sha256": "4a10ff259be85f580215f594846d42dc572d619db1c022c72685682b18500c39",
+      "raw_jsonl_sha256": "9bec5d99a6301e3c9d093bf22fdc37609abc0e5b230507525bba8893f98ac624",
+      "bundle_sha256": "b95013c98c0b804c599ab9b99b11f5100e82721e9814cb06028f5edffb1b2197"
+    },
+    "limits": [
+      "虚构业务、时间、答复与 human 角色仅用于路径模拟，不能证明身份、用户验收或合并许可。接收样本为保留故障现场显式提交了三次受阻快照，未在真实项目绕过检查。",
+      "仅验证 checks 为空的父分支路径，无平台结论。未验证游离材料、全部产品场景及其他版本。",
+      "对话无 Git 文件版本，query trace 的 Git 读件报 UNPINNED_SOURCE。用 work materials 和 work get 回查已封存的 original，逐件重算 UTF-8 摘要，且与 trace 节点核对。旧树未封存的笔记不在副本。"
+    ]
+  },
+  "negative": {
+    "tool": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+    "entry": "tools/m4_trial.py",
+    "scope": "仅评估本地移交演练脚本，使用隔离样本库。未改产品与研发树。没有运行前驱测试。",
+    "evidence": {
+      "m4_trial.py": "6dce0b7a91aa16491c86d57e4a55c49ed82c8463e29acf3a9272810e05da20ae",
+      "check.py": "32ddfca460b6d6e68362bc45f512dcaf6c4a1617ba85c36770b64e784067b3d5",
+      "normal.json": "e96b75281cdc6df7cd5ec99f7583dd03ea0f19f585ecc71d0c6805be2c477162",
+      "no-write.json": "626cced587ba7641e8d8f5e0150baa915f3691ea17e638bea54cd84446ed9cac",
+      "alternate-ci.json": "759ad093e467e9513baa7b806077b6994be1729ea62d6a544ad414eebdb38bc1",
+      "audit.jsonl": "20b3c4d63615d4f9796be5f6ce6d10c2d7fce70030b7593e2552b3df10b738c7"
+    },
+    "findings": [
+      {
+        "lines": "115–125, 156–159, 195–200",
+        "cause": "发布和恢复均只核对返回对象，缺少实际文件验证。",
+        "observed": "正常对照四次落盘字节均匹配。隔离进程内模拟 _publish 不写文件，四次目标文件均不存在，differences 仍为空。",
+        "expected": "每次 rebuild 后回读并核对视图、摘要及阅读文本的完整落盘字节，缺写、异值判失败。"
+      },
+      {
+        "lines": "172–179",
+        "cause": "ci.valid 证实报告结构与内部一致性，仓库和检查名未与本次演练指定值对照。",
+        "observed": "对正常演练的真实复查 SHA 另行调用本地 ci.check_commit，把绿灯仓库改 unrelated/project 或名称改 unrelated-check，合法新报告替换后 differences 仍为空。",
+        "expected": "两份报告都应核对 repository、name、policy 和指向本次基线的父提交。"
+      },
+      {
+        "lines": "166–171",
+        "cause": "旧件中间状态没有与真实快照和原件路径对应。",
+        "observed": "单独把 captured.commit 设为空，或将 captured.path 改为 wrong.md，均未发现缺口。",
+        "expected": "三阶段路径须一致，首次采集提交须与首次扫描相同，复查对应随后独立提交。"
+      }
+    ],
+    "results": [
+      {
+        "mode": "normal",
+        "writes": [
+          {
+            "exists": true,
+            "correct": true
+          },
+          {
+            "exists": true,
+            "correct": true
+          },
+          {
+            "exists": true,
+            "correct": true
+          },
+          {
+            "exists": true,
+            "correct": true
+          }
+        ],
+        "gaps": [],
+        "swapped-repository": {
+          "was": "example/handbook",
+          "now": "unrelated/project",
+          "valid": true,
+          "gaps": []
+        },
+        "swapped-name": {
+          "was": "knowledge",
+          "now": "unrelated-check",
+          "valid": true,
+          "gaps": []
+        },
+        "capture-commit": {
+          "was": "0b967e1ab75d1404f053fdb3e85e9c5c384c1c58",
+          "now": "",
+          "gaps": []
+        },
+        "capture-path": {
+          "was": "docs/footnote.md",
+          "now": "wrong.md",
+          "gaps": []
+        }
+      },
+      {
+        "mode": "no-write",
+        "writes": [
+          {
+            "exists": false,
+            "correct": false
+          },
+          {
+            "exists": false,
+            "correct": false
+          },
+          {
+            "exists": false,
+            "correct": false
+          },
+          {
+            "exists": false,
+            "correct": false
+          }
+        ],
+        "gaps": []
+      }
+    ],
+    "replay": "在副本的 audit 目录运行 env -i PATH=\"$PATH\" HOME=\"$PWD\" TMPDIR=\"$PWD\" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=file PYTHONPATH=\"$PWD:$PWD/../tool\" LC_ALL=C.UTF-8 python3 -P -B -S check.py"
+  },
+  "rechecked": {
+    "task": "M4-13 移交脚本误报定向复核",
+    "tool": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+    "prior": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+    "loreactor_tree": "d4a56064bb89cf3d6c900ed3e6a38c60b9a0a749efca79170b3059513222b37d",
+    "method": "在隔离目录加载修订提交的 tools/m4_trial.py，逐文件比对原封存 loreactor 包和新提交。沿用原 check.py，使用真实本地 Git 演练重新生成同类反例。另在发布后、立即回读前注入两种文件故障。",
+    "control": {
+      "writes": 4,
+      "all_bytes_equal": true,
+      "gaps": []
+    },
+    "regressions": {
+      "swapped-repository": {
+        "before": [],
+        "now": [
+          "legacy.check"
+        ],
+        "input": "unrelated/project"
+      },
+      "swapped-name": {
+        "before": [],
+        "now": [
+          "legacy.check"
+        ],
+        "input": "unrelated-check"
+      },
+      "capture-commit": {
+        "before": [],
+        "now": [
+          "legacy"
+        ],
+        "input": ""
+      },
+      "capture-path": {
+        "before": [],
+        "now": [
+          "legacy"
+        ],
+        "input": "wrong.md"
+      },
+      "no-write": {
+        "before": [],
+        "now": [
+          "publication.58919bb1c7bf43893a6e98f1a2e2312df10fe12e",
+          "publication.c5ee27730798e04788091223a2bffc690a2386f2",
+          "publication.67a9696fccdcfaa64998e1a01e97164d2b089c5a",
+          "recovery"
+        ]
+      }
+    },
+    "additional": [
+      {
+        "mode": "middle-missing",
+        "input": "只移走第二次发布文件，保留其余三次正确落盘。最终恢复文件与受验末版相同。",
+        "gaps": [
+          "publication.0618c72e491df4004569d324a7f62d730ca398f2"
+        ],
+        "observed": {
+          "sequence": 2,
+          "repo": "sample",
+          "exists": false,
+          "correct": false,
+          "commit": "0618c72e491df4004569d324a7f62d730ca398f2",
+          "expected": "16e53746ceb1f54a77feef6bad16c15edd32deaba913a000bece178f2166a6ce",
+          "saved": null
+        }
+      },
+      {
+        "mode": "recovered-modified",
+        "input": "只改写新副本的 reading 文本，JSON 仍可解析。受验提交、内存摘要、结构化 view 保持相同。",
+        "gaps": [
+          "recovery"
+        ],
+        "observed": {
+          "sequence": 4,
+          "repo": "recovered",
+          "exists": true,
+          "correct": false,
+          "commit": "30cf8ff9ad60bc9dd9098efcd856bb92d452f991",
+          "expected": "6c301b4ac4f06293ab3a3b36d59aa11f0bcf836ae95e764b6f66dc4e0ae4eeec",
+          "saved": "eb9f5fb004d7839ec639ba3df9bb3c40140adbdbde3d94b88db852ea0e225fea"
+        }
+      }
+    ],
+    "result": "正常对照通过。5 个既有反例与 2 个新增变体均被定位。中间漏件只报对应提交，恢复件异值只报 recovery。",
+    "limits": "仅验证隔离演练脚本，未重跑前驱测试或完整 CLI 演练。无真实平台、业务验收或合并结论。",
+    "original_sha256": {
+      "check.py": "32ddfca460b6d6e68362bc45f512dcaf6c4a1617ba85c36770b64e784067b3d5",
+      "audit.jsonl": "20b3c4d63615d4f9796be5f6ce6d10c2d7fce70030b7593e2552b3df10b738c7"
+    },
+    "files_sha256": {
+      "m4_trial.py": "ab57cd0d59e0534084c8419abb83b5f9a334e3ae3d8eae315d511246ca14bcd6",
+      "check.py": "32ddfca460b6d6e68362bc45f512dcaf6c4a1617ba85c36770b64e784067b3d5",
+      "variants.py": "28b72e64d23d68d0f0b511a1df2312eaf3f89291d819708c2b237025925a848d",
+      "checks.jsonl": "f645815d68fe4dc93e8850d819fbf2c49c8bdab89ef91c7cb1e21ddce2af0e57",
+      "variants.jsonl": "97b321f2e6b4f557a175378066145b6ed524fa101b208c1c692ffd0d1f5ea8eb",
+      "normal.json": "b37cf377d112ebc18ae5a910505bb7daa9316776328ec9acf623e7b4ce872961",
+      "alternate-ci.json": "ee19a6a6b0e810141c34a3a955684f6249ce803c2b8810db75767cbbb4d688de",
+      "no-write.json": "5b6eb6919c5509e99a3f415e6352a6f0f7072225f868b7c0c070e2f29a1dbff7",
+      "middle-missing.json": "68d89f83bbcac3c9c36860b7b4affa5ddf9cd0175d11f4ffe7fb4e49daab4f54",
+      "recovered-modified.json": "13c8ead325ec5852f90dec4e6b2000fd607efaf4802db00c756b7b83b8b606c0"
+    },
+    "reproduce": "以只含验证脚本的隔离副本为当前目录，依次把 SCRIPT 替换为 check.py 和 variants.py。env -i PATH=\"$PATH\" HOME=\"$PWD\" TMPDIR=\"$PWD\" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=file PYTHONPATH=\"$PWD:$PWD/../product/tool\" LC_ALL=C.UTF-8 python3 -P -B -S SCRIPT"
+  },
+  "github": {
+    "archive_action_checks": 39,
+    "archive_cases": 13,
+    "branch": "codex/20261227-test-loreactor-ci",
+    "bundle_sha256": "9bcadac1b5bcd93617340f2c3f376385f960adb1e9bb9c6481f8172bee8cad5c",
+    "bundle_source": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+    "details_dir": "run-cae5d8fd89-cb80a81k/detail",
+    "details_sha256": "ddc28bff35b9f3f670c80446d6fb96fe19443c399b860a09c929dc3ccf8f6956",
+    "deviations": [],
+    "effective": "S1 web limit 30 → 7 与 14 竞争且无生效值，docs/orphan.md 范围未知 → 9 显式替代两者，撤回游离文件。",
+    "evidence_product": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+    "extra_action_checks": 18,
+    "extra_cases": 6,
+    "fixture_sha256": "4eee33c571b90fc7c0ba487ce689b254e58ed87165142acef4614c206e8636ec",
+    "generation": [
+      {
+        "branch": "develop",
+        "event": "push",
+        "field": "after",
+        "input": "push",
+        "kept": [
+          "compile",
+          "lint"
+        ],
+        "plan": [
+          "proposed",
+          "unchanged"
+        ]
+      },
+      {
+        "branch": "release/ready",
+        "event": "integration-completed",
+        "field": "target.result",
+        "input": "integration",
+        "kept": [
+          "smoke"
+        ],
+        "plan": [
+          "proposed",
+          "unchanged"
+        ]
+      },
+      {
+        "branch": "codex/20261227-test-loreactor-ci",
+        "event": "push",
+        "field": "after",
+        "input": "actions/push",
+        "kept": [],
+        "mode": "真实推送归档及离线重放",
+        "plan": [
+          "proposed",
+          "unchanged"
+        ],
+        "result": "精确接收提交，忽略非目标，缺提交拒绝",
+        "yaml_sha256": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+      },
+      {
+        "branch": "preview/approved+v2",
+        "event": "pull_request",
+        "field": "pull_request.merge_commit_sha",
+        "input": "actions/merged",
+        "kept": [
+          "build"
+        ],
+        "mode": "离线已合并事件样例",
+        "plan": [
+          "proposed",
+          "unchanged"
+        ],
+        "result": "精确接收提交，忽略非目标，缺提交拒绝",
+        "yaml_sha256": "7731342bc4e19bd918ce440b81612b9dd369888ddbdb773cc6279cfcf06f2c94"
+      }
+    ],
+    "git": "git version 2.53.0",
+    "historical_clock": [
+      "2026-12-27T17:43:26+08:00",
+      "2026-12-27T17:43:31+08:00",
+      "2026-12-27T17:43:35+08:00"
+    ],
+    "infra": {
+      "cause": "checkout SHA-1/SHA-256 冲突 3 次。检查跳过，无业务报告。下一提交只更换 checkout 固定版本。",
+      "commit": "43e87a0ffb7e7931e558039fdcb652438d9996822ed52b9f206ace675e51931b",
+      "job": 161061929359,
+      "run": 52088656292
+    },
+    "integrity": "6 次业务重算及全部 cross-check 组前后未改变检出树文件、索引、HEAD、引用、检查策略和输入状态。",
+    "limitations": [
+      "归档报告重建单行日志，平台两读记录来自 M4-11。未独立联网，不证明实时状态、日志完整性或引用快照之间的瞬态。连接器未返回 head/attempt，依赖精确提交过滤及唯一运行、作业。",
+      "仅隔离推送实跑，PR 和通用集成事件未上平台。精简包限 docs、无基线、无外部引用的确认修订。无权限扩大或真实操作。",
+      "历史回放只在隔离子进程固定状态读取时钟到原复核时刻，observed_at 和 900 秒策略原样保留。实际时钟已过期，当前动作须重新取证。",
+      "原例只有 web，mobile 缺有效规则的对照无法证明两套独立有效规则的放行。受限动作只检查资格。"
+    ],
+    "matrix": [
+      [
+        "wall-clock-expired",
+        "final",
+        "final",
+        "web",
+        "stale",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-1-1",
+        "first",
+        "first",
+        "web",
+        "unavailable",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-1-2",
+        "first",
+        "first",
+        "web",
+        "pending",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-1-3",
+        "first",
+        "first",
+        "web",
+        "passed",
+        "000",
+        []
+      ],
+      [
+        "archive-2-1",
+        "problem",
+        "problem",
+        "web",
+        "unavailable",
+        "111",
+        [
+          "NO_EFFECTIVE_VALUE",
+          "DISPUTE",
+          "PARENT_RESTRICTION",
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-2-2",
+        "problem",
+        "problem",
+        "web",
+        "unavailable",
+        "111",
+        [
+          "NO_EFFECTIVE_VALUE",
+          "DISPUTE",
+          "PARENT_RESTRICTION",
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-2-3",
+        "problem",
+        "problem",
+        "web",
+        "failed",
+        "111",
+        [
+          "NO_EFFECTIVE_VALUE",
+          "DISPUTE",
+          "PARENT_RESTRICTION",
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-3-1",
+        "final",
+        "final",
+        "web",
+        "unavailable",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-3-2",
+        "final",
+        "final",
+        "web",
+        "pending",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-3-3",
+        "final",
+        "final",
+        "web",
+        "passed",
+        "000",
+        []
+      ],
+      [
+        "archive-new-only",
+        "final",
+        "problem",
+        "web",
+        "mismatch",
+        "111",
+        [
+          "NO_EFFECTIVE_VALUE",
+          "DISPUTE",
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-all-first",
+        "final",
+        "first",
+        "web",
+        "passed",
+        "000",
+        []
+      ],
+      [
+        "archive-all-problem",
+        "final",
+        "problem",
+        "web",
+        "failed",
+        "111",
+        [
+          "NO_EFFECTIVE_VALUE",
+          "DISPUTE",
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "archive-all-final",
+        "final",
+        "final",
+        "web",
+        "passed",
+        "000",
+        []
+      ],
+      [
+        "old-green-parent-dispute",
+        "problem",
+        "first",
+        "web",
+        "passed",
+        "111",
+        [
+          "PARENT_RESTRICTION"
+        ]
+      ],
+      [
+        "old-green-new-only",
+        "final",
+        "first",
+        "web",
+        "mismatch",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "fixed-old-only",
+        "final",
+        "final",
+        "web",
+        "mismatch",
+        "111",
+        [
+          "CHECK_NOT_PASSED"
+        ]
+      ],
+      [
+        "fixed-undeclared-mobile",
+        "final",
+        "final",
+        "mobile",
+        "passed",
+        "111",
+        [
+          "NO_EFFECTIVE_VALUE"
+        ]
+      ],
+      [
+        "fixed-exact",
+        "final",
+        "final",
+        "web",
+        "passed",
+        "000",
+        []
+      ]
+    ],
+    "matrix_columns": [
+      "case",
+      "tip",
+      "worktree",
+      "scope",
+      "source",
+      "three_exits",
+      "reasons"
+    ],
+    "matrix_legend": "first、problem、final 对应 runs 顺序。3 个退出码依次为 implement、accept、publish。0 允许，1 拒绝。查询、补证、复查始终可用。",
+    "modules": 20,
+    "product": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+    "project": "b7d80a45e00f4516a6bb5ba0fafa15be",
+    "protected_refs": "5b61e39b5fe6b9bd9d99fcd225800b2f5c784ea64864f7cbc59c900deb88b7ef",
+    "python": "3.14.4",
+    "replay": "每个提交用当前完整工具各从对应树和不同 HEAD 复算，逐字节比对标准输出摘要、归档报告、问题、树、父提交及退出码。读端从归档双读数据复核 3 个终态、6 个中间态。3 组错报告、作业漂移、工作流不符均不可用。",
+    "repository": "octo-kevin/loreactor",
+    "reproduce": "python3 -I -B -S verify.py cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f [完整本地 M4 仓库]，同目录需要 fixture.pack，输出在新建 run-* 目录。",
+    "review_script_sha256": "5df32a8e277b1144ff4e4ad1384f7b0370135ed831259d078cd216506b31f46f",
+    "rule": "281e8719d203b748cecf2327665214dee1cfc2a1abb0bea4c1ff6f1504f24771",
+    "runs": [
+      {
+        "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+        "digest": "1ca7d9b8cd142690ab1c1a094853e1c73c802d364bf4c0aaca760981bfe13466",
+        "exit": 0,
+        "findings": [],
+        "job": 161064513082,
+        "observed_at": "2026-12-27T09:40:23+00:00",
+        "preceding": [
+          "unavailable",
+          "pending"
+        ],
+        "run": 52089443736,
+        "status": "passed",
+        "stdout_sha256": "27b0aa19636f1adf4e904ca6c489615d7d6273f6fb08193640216d1ff96ee1bc",
+        "tree": "d4cf36abc22937530031ebf0b79558d15298a213e40b199b78cb04f4b1127e66"
+      },
+      {
+        "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+        "digest": "bfbd100c82d575e3e3ea54e913f9d459762e9a343a1f9264e5a0f443bc9a5bbf",
+        "exit": 1,
+        "findings": [
+          "DISPUTE",
+          "UNREVIEWED_MATERIAL"
+        ],
+        "job": 161065059396,
+        "observed_at": "2026-12-27T09:41:51+00:00",
+        "preceding": [
+          "unavailable",
+          "unavailable"
+        ],
+        "run": 52089616573,
+        "status": "failed",
+        "stdout_sha256": "a63babe66a90b7673b81c0dc55102d991cd2ac8597121dce8c980f4803c626fd",
+        "tree": "684902bcfda22db25b892760bda1e5044de3c8f4f7b1ee0598f8d0d9e243ab46"
+      },
+      {
+        "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+        "digest": "342617dc0fc175bf8707f48214c175725b9929cf0d1d93a950607c1ffcbdf9b1",
+        "exit": 0,
+        "findings": [],
+        "job": 161065580324,
+        "observed_at": "2026-12-27T09:43:20+00:00",
+        "preceding": [
+          "unavailable",
+          "pending"
+        ],
+        "run": 52089777202,
+        "status": "passed",
+        "stdout_sha256": "36c2a794489bde3b7b8dc9c8ff01ec07d472db07f44296a0fe9f36f949db5687",
+        "tree": "d00686ec09e674405f49e2aaa05a15af83b783cea9694a009c32878389b28166"
+      }
+    ],
+    "scope": "M4-13 A01 离线集成复核，仅历史结果，不代表实时状态、人工验收或发布。",
+    "source": "docs/m4/evidence/M4-11.json",
+    "source_sha256": "8748e96800c0855377840a7dc9035ea967617258292043f761fb76d6b2c88ea2",
+    "wall_clock": "2026-12-27T10:22:41.254761+00:00",
+    "workflow": ".github/workflows/loreactor-example.yml",
+    "workflow_id": 470130842,
+    "writeback": "两份 YAML 与生成物逐字节相同。仅 contents:read，禁存凭据，完整历史，精确事件检出和检查，无写回步骤。四次引用前后仅测试分支移至所推提交，main 和 develop 保持原值。"
+  },
+  "archive": {
+    "accepted_report_sha256": "0d79c5d0ecc5a93503b0cc1b6c545a4af3f7e5aa8119ae688fc20a08108f00b3",
+    "actual": {
+      "gaps": [],
+      "runs": [
+        {
+          "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "digest": "1ca7d9b8cd142690ab1c1a094853e1c73c802d364bf4c0aaca760981bfe13466",
+          "job": 161064513082,
+          "run": 52089443736,
+          "status": "passed",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        },
+        {
+          "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "digest": "bfbd100c82d575e3e3ea54e913f9d459762e9a343a1f9264e5a0f443bc9a5bbf",
+          "job": 161065059396,
+          "run": 52089616573,
+          "status": "failed",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        },
+        {
+          "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "digest": "342617dc0fc175bf8707f48214c175725b9929cf0d1d93a950607c1ffcbdf9b1",
+          "job": 161065580324,
+          "run": 52089777202,
+          "status": "passed",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        }
+      ],
+      "scope": "archive_only"
+    },
+    "archive_sha256": "8748e96800c0855377840a7dc9035ea967617258292043f761fb76d6b2c88ea2",
+    "binding": {
+      "bundle_source": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d",
+      "current_full_replay": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+      "initial_workflow": "8a7192a052116a4742e79622044094aea6a8693fe5e0ffd33498142f2a7badc9",
+      "note": "初始 YAML 未变。归档读取器后续加强双读及来源核对。当前 cross.py 已换版，按现有工具复核旧状态。",
+      "verified_adapter": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11"
+    },
+    "directory": "handoff-cae5d8fd89-lwcs48ku",
+    "entry_sha256": "ce922b585a4a6500cd12abaf6f2c7e165e49dad5f6bb24245f14edcabe1e0c89",
+    "evidence_revision": "c90f193fa1f5d02f8f09f3bb2cf76159dc3cab94808fc98bbbc8d09140d08b11",
+    "limitation": "仅复核 platform(data)、受验入口读取的原件和固定版本。变体单独比较入口摘要前置条件，未执行完整移交或前驱测试。",
+    "product": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+    "script_sha256": "d2a9ecec2865bae857b4ce63f3755dc21cf58fb59d671dd13fc1c4e84c7f6440",
+    "test_cases": {
+      "action_before": {
+        "changed_archive_sha256": "04512c1007b4a98e4d682fb55838a98c8951bd3d9b354d83d2886cb342275c16",
+        "platform_gaps": [
+          "platform event 1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "changed_snapshot": {
+        "changed_archive_sha256": "9969b61e056c9ca44bae08f25afa891574cda917e06dd3720f4b9cb12a6eca82",
+        "platform_gaps": [
+          "platform run 52089777202"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "missing_old_tree": {
+        "changed_archive_sha256": "b5b0b522ffa585a1e4a41914ef3392e2078961df86da7c6a8a2ee3593665e3f3",
+        "platform_gaps": [
+          "platform different M4-11 archive"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "old_receipt": {
+        "changed_archive_sha256": "2a217ae9da9814982dc9f03a12a3bebf64e5804aa7e6ca80243cf964c8d814b3",
+        "platform_gaps": [
+          "platform event 1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "omitted_platform": {
+        "changed_archive_sha256": "5e1a293f852d645a6ffc6b868434ce4f6508d8d176da67a1c89da069f721b1fb",
+        "platform_gaps": [
+          "platform zip() argument 2 is longer than argument 1"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "unknown_run": {
+        "changed_archive_sha256": "823a76020c790bf226b4b578d9bedc20fe3e6ac6cdf9eb90de98d6f7b2212663",
+        "platform_gaps": [
+          "platform run 52089777202"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "workflow_alias": {
+        "changed_archive_sha256": "725ef25bc1f6035d8b6cefd72a6e1c8a4eda46539f260d665062721f2b246068",
+        "platform_gaps": [
+          "platform different M4-11 archive"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "wrong_adapter": {
+        "changed_archive_sha256": "50e20dff96c403f94db006f3bde2c7d32ddcfb6dc48f5574bf774b22b50bea52",
+        "platform_gaps": [
+          "platform different M4-11 archive"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "wrong_job": {
+        "changed_archive_sha256": "7ddad6d9fdf4d49a93663c9b2a73b115a9b7853b30e3ac12d0f26400016629d8",
+        "platform_gaps": [
+          "platform run 52089777202"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "wrong_job_log": {
+        "changed_archive_sha256": "8e2c38ae88565f1963e33168d7dda40187e6b73c624a80adff12f0c76fd3207d",
+        "platform_gaps": [
+          "platform different M4-11 archive"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "wrong_redundant_commit": {
+        "changed_archive_sha256": "cbb59253333dc900b85f5a476d33e79482c88c4767154e81be417fed0560a5a8",
+        "platform_gaps": [
+          "platform different M4-11 archive"
+        ],
+        "would_match_pinned_receipt": false
+      },
+      "wrong_revision": {
+        "changed_archive_sha256": "447a60eef7694e0feeef8358b82edc009abf764487243c1a552b1d0926e07c10",
+        "platform_gaps": [
+          "platform different M4-11 archive"
+        ],
+        "would_match_pinned_receipt": false
+      }
+    },
+    "workflow_sha256": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+  },
+  "original_variants": {
+    "after": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+    "before": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+    "cases": [
+      {
+        "after": [
+          "platform event 1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        "before": [
+          "platform event 1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        "case": "action_before",
+        "fixture_sha256": "04512c1007b4a98e4d682fb55838a98c8951bd3d9b354d83d2886cb342275c16"
+      },
+      {
+        "after": [
+          "platform run 52089777202"
+        ],
+        "before": [
+          "platform run 52089777202"
+        ],
+        "case": "changed_snapshot",
+        "fixture_sha256": "9969b61e056c9ca44bae08f25afa891574cda917e06dd3720f4b9cb12a6eca82"
+      },
+      {
+        "after": [
+          "platform different M4-11 archive"
+        ],
+        "before": [],
+        "case": "missing_old_tree",
+        "fixture_sha256": "b5b0b522ffa585a1e4a41914ef3392e2078961df86da7c6a8a2ee3593665e3f3"
+      },
+      {
+        "after": [
+          "platform event 1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        "before": [
+          "platform event 1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c"
+        ],
+        "case": "old_receipt",
+        "fixture_sha256": "2a217ae9da9814982dc9f03a12a3bebf64e5804aa7e6ca80243cf964c8d814b3"
+      },
+      {
+        "after": [
+          "platform zip() argument 2 is longer than argument 1"
+        ],
+        "before": [
+          "platform zip() argument 2 is longer than argument 1"
+        ],
+        "case": "omitted_platform",
+        "fixture_sha256": "5e1a293f852d645a6ffc6b868434ce4f6508d8d176da67a1c89da069f721b1fb"
+      },
+      {
+        "after": [
+          "platform run 52089777202"
+        ],
+        "before": [
+          "platform run 52089777202"
+        ],
+        "case": "unknown_run",
+        "fixture_sha256": "823a76020c790bf226b4b578d9bedc20fe3e6ac6cdf9eb90de98d6f7b2212663"
+      },
+      {
+        "after": [
+          "platform different M4-11 archive"
+        ],
+        "before": [],
+        "case": "workflow_alias",
+        "fixture_sha256": "725ef25bc1f6035d8b6cefd72a6e1c8a4eda46539f260d665062721f2b246068"
+      },
+      {
+        "after": [
+          "platform different M4-11 archive"
+        ],
+        "before": [],
+        "case": "wrong_adapter",
+        "fixture_sha256": "f34f55e8c858125e4c975bbe39f24c1182fc757f6a1ad778a22e4e443a25f42b"
+      },
+      {
+        "after": [
+          "platform run 52089777202"
+        ],
+        "before": [
+          "platform run 52089777202"
+        ],
+        "case": "wrong_job",
+        "fixture_sha256": "7ddad6d9fdf4d49a93663c9b2a73b115a9b7853b30e3ac12d0f26400016629d8"
+      },
+      {
+        "after": [
+          "platform different M4-11 archive"
+        ],
+        "before": [],
+        "case": "wrong_job_log",
+        "fixture_sha256": "8e2c38ae88565f1963e33168d7dda40187e6b73c624a80adff12f0c76fd3207d"
+      },
+      {
+        "after": [
+          "platform different M4-11 archive"
+        ],
+        "before": [],
+        "case": "wrong_redundant_commit",
+        "fixture_sha256": "cbb59253333dc900b85f5a476d33e79482c88c4767154e81be417fed0560a5a8"
+      },
+      {
+        "after": [
+          "platform different M4-11 archive"
+        ],
+        "before": [],
+        "case": "wrong_revision",
+        "fixture_sha256": "5b69b17c3ebce8433d64d14c4ca4ac7894108dc81b05b273391187e2ad248c24"
+      }
+    ],
+    "fixture_origin": "handoff-677b83d36b-8fnty4rn",
+    "note": "直接从受验版本加载 platform，逐字节读取修订前保存的相同 12 个变体。无缺口的原归档在两版均能重现三条历史结论。以 gaps 判断拒绝，不能以 runs 非空判断通过。",
+    "observations": "paired-yzc6lfl6",
+    "rejected": [
+      6,
+      12
+    ],
+    "script_sha256": "e9f664df2e8c39ea58763b145dff145643cd1e0991fc3782b55424cc09a47aa1",
+    "unchanged_archive_sha256": "8748e96800c0855377840a7dc9035ea967617258292043f761fb76d6b2c88ea2",
+    "valid_archive": {
+      "gaps": [],
+      "runs": [
+        {
+          "commit": "17f4fe31eaf44e12262af4db00b42f46f2c3d4f8b6730cec56d4de384ca53ace",
+          "digest": "1ca7d9b8cd142690ab1c1a094853e1c73c802d364bf4c0aaca760981bfe13466",
+          "job": 161064513082,
+          "run": 52089443736,
+          "status": "passed",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        },
+        {
+          "commit": "ec1a1b72e8bfcde19ecd7195d33c4a9eb666920c3314ddf53ed82ef3a5b6376c",
+          "digest": "bfbd100c82d575e3e3ea54e913f9d459762e9a343a1f9264e5a0f443bc9a5bbf",
+          "job": 161065059396,
+          "run": 52089616573,
+          "status": "failed",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        },
+        {
+          "commit": "1d28db9ec45091edc71bbe3521ddf7a436a3a79a081414990e3902fbde78988c",
+          "digest": "342617dc0fc175bf8707f48214c175725b9929cf0d1d93a950607c1ffcbdf9b1",
+          "job": 161065580324,
+          "run": 52089777202,
+          "status": "passed",
+          "workflow": "8efa4d3283fe373034268f067b568627ba28f33e33aa7536148f11e499cdaea0"
+        }
+      ],
+      "scope": "archive_only"
+    }
+  },
+  "management": {
+    "subject": "b598b2e73acda2879fde431ec34fe347887dda7434b141b877155b417515cad4",
+    "review": "M4-13 A02 独立技术核对",
+    "decision": "前 12 项技术记录可追溯。13 已准备，四份直接前驱报告可用。尚无本项报告，未计入完成数。",
+    "final": "pending_user",
+    "reviewer_type": "delegated_agent",
+    "original_plan": "a56666a225b0179fa16447f98a868c688dec30812f43a5c13673a0aa422439c8",
+    "plan": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+    "entry": "f92864a09807b3b169d718393a7b1a12c4f959177e0bef7b6b5fc33a8617c3fc",
+    "manager": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+    "manager_files": 76,
+    "audit_script": {
+      "audit.py": "90f51250400310ae82a97f0127b47dcf354e731b94de7cf41957cd1e7b111238",
+      "replay.py": "d7f3f8320e48398fc6d3be0227b1f9abd91d7b8c06acfac584b7f482d9f7c51b"
+    },
+    "private_index_sha256": "ec070db63163907499d442c5280dc259c0389b3bff24504f2b280b5aca248550",
+    "method": [
+      "完整本地 Git 副本。逐字节检查 M3 受验与封存文件。审阅脚本只导入冻结包，未执行 M4 代码或前驱测试。",
+      "逐笔重建提交、未封存记录及操作前版本，核对时点、分支、授权主体、期限和文件原件。首批直接导入的需求投影另按源文件行段核对。其余动作以冻结 M3 逻辑计算，将内存候选与已归档完整事件对比，不写业务库。",
+      "按任务核实 prepare 的直接报告和输出、历史 mandate-check、红灯单独封存、相同测试文件、最后绿灯、报告与复核。静态解析测试名，按案例抽核观察数据。按授权区分代理技术意见和工具结论。",
+      "逐项读取 M3 的 gate、audit、handoff、artifacts、issues、retention 和 outcomes。按 Git 提交、blob 与原始 SHA-256 检查来源及附件。反例仅操作内存副本。"
+    ],
+    "coverage": {
+      "commits": 125,
+      "events": 536,
+      "initial_import": 10,
+      "event_groups": 342,
+      "replayed": 341,
+      "replayed_events": 526,
+      "authored_times": 293,
+      "sources": 189,
+      "direct_dependencies": 26,
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "tasks_ready": 13,
+      "tasks_done": 12,
+      "test_groups": 48,
+      "acceptance": 16,
+      "scope_only": 34,
+      "subjects": [
+        "M4-01",
+        "M4-05",
+        "M4-10"
+      ],
+      "rights": 110,
+      "red": 30,
+      "green": 26,
+      "methods": 112,
+      "attachments": 98,
+      "invalid_fixture_attachments": [
+        "M4-07-red-d504d54e9288-file",
+        "M4-12-red-3066cb51b515-file"
+      ],
+      "observations": 56,
+      "issue_events": 49,
+      "issue_totals": {
+        "deferred": 3,
+        "resolved": 23
+      },
+      "negatives": 15
+    },
+    "task_index": {
+      "M4-01": {
+        "prepare": "f92864a09807",
+        "at": "15:22:58",
+        "needs": [
+          "M3-14"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "scope": 2,
+        "status": "DONE",
+        "revision": "501a6c515ad7",
+        "report": "bd9c76888a83",
+        "seal": "667d42b6244d",
+        "report_sha256": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+        "evidence_sha256": "90c8a427e031093f77cd3173971deb944ba97422bd2c3b2f70183e5cd59c6702",
+        "role": "delegated_agent",
+        "red": 1,
+        "green": 1,
+        "cases": 4,
+        "grants": 5,
+        "attachments": 6,
+        "issues": [
+          "M4-I01"
+        ],
+        "sample": "9 组拒绝，26 条直接依赖与原规格一致。"
+      },
+      "M4-02": {
+        "prepare": "18a364f60933",
+        "at": "15:28:13",
+        "needs": [
+          "M4-01"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 2,
+        "status": "DONE",
+        "revision": "625252f4a854",
+        "report": "48616e370988",
+        "seal": "cf0a85684e8e",
+        "report_sha256": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+        "evidence_sha256": "bf43ebb6a7b908f4263269fd75b34c9e8e31675b36b17814eabf88e4d7bc52c5",
+        "role": "tool",
+        "red": 3,
+        "green": 3,
+        "cases": 10,
+        "grants": 11,
+        "attachments": 9,
+        "issues": [
+          "M4-I02"
+        ],
+        "sample": "两树决定隔离，重建 11 条。原始与复验分别留存 96、94 条命令。"
+      },
+      "M4-03": {
+        "prepare": "50b4a6f7fbb8",
+        "at": "15:42:51",
+        "needs": [
+          "M4-02"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 3,
+        "status": "DONE",
+        "revision": "288857ddd037",
+        "report": "e726fe0bb368",
+        "seal": "c183adba4f6c",
+        "report_sha256": "f3d13c0f8f7f5325c1b863278339bcf32d1b0673fa2124317d48ee5fe79cfdff",
+        "evidence_sha256": "09713e6ed3595b6da2e8eba80cc674d2b6d938713d94a5d949a954bb1cdd3323",
+        "role": "tool",
+        "red": 2,
+        "green": 2,
+        "cases": 8,
+        "grants": 8,
+        "attachments": 7,
+        "issues": [
+          "M4-I03",
+          "M4-I04",
+          "M4-I05"
+        ],
+        "sample": "第 179 行影响 R10，重复补录写入数从 3 降到 0，17 项对照成立。"
+      },
+      "M4-04": {
+        "prepare": "8f598e3c311f",
+        "at": "15:42:31",
+        "needs": [
+          "M4-02"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 3,
+        "status": "DONE",
+        "revision": "c78d31989ee2",
+        "report": "e9da618c1158",
+        "seal": "1a127362b4aa",
+        "report_sha256": "faef603a1e657f681bfaa84b012e5c189e6586a5766edb982fc74970cd593df7",
+        "evidence_sha256": "fe81c85de8beaf0db6c53c45f86e5cf618ebb20f4b27d0e2c604dbf888575ff3",
+        "role": "tool",
+        "red": 2,
+        "green": 2,
+        "cases": 7,
+        "grants": 8,
+        "attachments": 7,
+        "issues": [
+          "M4-I06"
+        ],
+        "sample": "11 组从 7 项失败至全过，复用 03 隔离样本定位 R10。"
+      },
+      "M4-05": {
+        "prepare": "3673575eb5a2",
+        "at": "15:59:17",
+        "needs": [
+          "M4-03",
+          "M4-04"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "scope": 3,
+        "status": "DONE",
+        "revision": "cfa1e0c86e83",
+        "report": "ab4ae45225ff",
+        "seal": "9aca753d0a43",
+        "report_sha256": "11a8672ab13ee4001ea7ed83679482b6c9f2862152f10c8128415bc81fd12a3a",
+        "evidence_sha256": "7eab063cf2965169a5583834fb964530754c13c30eff4835412c4521ea20dedd",
+        "role": "delegated_agent",
+        "red": 2,
+        "green": 2,
+        "cases": 8,
+        "grants": 8,
+        "attachments": 8,
+        "issues": [
+          "M4-I07"
+        ],
+        "sample": "独立 23、竞争 4、待查 5。人工口径保留待决。"
+      },
+      "M4-06": {
+        "prepare": "caa693d76d49",
+        "at": "16:08:28",
+        "needs": [
+          "M4-01",
+          "M4-05"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 4,
+        "status": "DONE",
+        "revision": "62151333ca9c",
+        "report": "4eedbd772ffe",
+        "seal": "bbb282a5ec21",
+        "report_sha256": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8",
+        "evidence_sha256": "608e9158c9b30b6a9243645383560c5c103d9fd5e0c6d588d7316f8e5682390e",
+        "role": "tool",
+        "red": 3,
+        "green": 3,
+        "cases": 15,
+        "grants": 11,
+        "attachments": 9,
+        "issues": [
+          "M4-I08",
+          "M4-I09",
+          "M4-I10"
+        ],
+        "sample": "6 份副本一致，21 次破坏及 19 项证据、16 项归属反例受限。"
+      },
+      "M4-07": {
+        "prepare": "b4086c34649d",
+        "at": "16:24:43",
+        "needs": [
+          "M4-02",
+          "M4-06"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 3,
+        "status": "DONE",
+        "revision": "c57d08357fe9",
+        "report": "5e53d50eb4d0",
+        "seal": "e20fb7782880",
+        "report_sha256": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917",
+        "evidence_sha256": "7598cdb9203868886ca54498f5c88566422afe5f7b717d2b70c4b8a00a380b74",
+        "role": "tool",
+        "red": 2,
+        "green": 2,
+        "cases": 11,
+        "grants": 8,
+        "attachments": 8,
+        "issues": [
+          "M4-I11",
+          "M4-I12"
+        ],
+        "sample": "真实临时钩子前 6 次拦截未移 HEAD，补全后提交成功。错误样本未入账。"
+      },
+      "M4-08": {
+        "prepare": "e6aa082acfa8",
+        "at": "16:41:10",
+        "needs": [
+          "M4-07"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 3,
+        "status": "DONE",
+        "revision": "e32b9e2f6584",
+        "report": "5a41926808c9",
+        "seal": "af79c040f750",
+        "report_sha256": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521",
+        "evidence_sha256": "461be1dbb8d4e302b81da48b86767d4107991f0e55f28d172a3f135e782631a2",
+        "role": "tool",
+        "red": 3,
+        "green": 2,
+        "cases": 10,
+        "grants": 10,
+        "attachments": 8,
+        "issues": [
+          "M4-I13",
+          "M4-I14",
+          "M4-I15"
+        ],
+        "sample": "12 份可重放，4 过、7 拦、1 不可用。48 份历史观察无意外。"
+      },
+      "M4-09": {
+        "prepare": "d36b60aa7c89",
+        "at": "16:52:27",
+        "needs": [
+          "M4-01",
+          "M4-06",
+          "M4-08"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 2,
+        "status": "DONE",
+        "revision": "f9baf3518a50",
+        "report": "438b90b883b1",
+        "seal": "4197688044cf",
+        "report_sha256": "fb876fefd400c3089f485690fea299fef996cae25de678f0d7a9ae7b2884818e",
+        "evidence_sha256": "f324dacd4a11d56667b6cfcc78b790de3a533dc5ccee88f704b26e0eb161f005",
+        "role": "tool",
+        "red": 3,
+        "green": 2,
+        "cases": 11,
+        "grants": 10,
+        "attachments": 8,
+        "issues": [
+          "M4-I05",
+          "M4-I16",
+          "M4-I17",
+          "M4-I18"
+        ],
+        "sample": "复核 77 个范围或版本样例，19 项判定变化。平台部分为离线样本。"
+      },
+      "M4-10": {
+        "prepare": "e3ce81de55cd",
+        "at": "17:10:27",
+        "needs": [
+          "M4-08",
+          "M4-09"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "scope": 2,
+        "status": "DONE",
+        "revision": "ddaebf52eb86",
+        "report": "5a585ed08b0b",
+        "seal": "bf543fb3f207",
+        "report_sha256": "5e128599b65297ea0714eeb0f916b3ac1122863abf1e55408ae02252a7536c5b",
+        "evidence_sha256": "842803792a59cd868caa3c61dfc830b806142d2d002d0e79e63bd06c71772a6b",
+        "role": "delegated_agent",
+        "red": 1,
+        "green": 1,
+        "cases": 4,
+        "grants": 5,
+        "attachments": 6,
+        "issues": [
+          "M4-I19"
+        ],
+        "sample": "两个项目各 24 项缺失检查，复现退出码 0、1、0、1。第三项目仅受托技术复核。"
+      },
+      "M4-11": {
+        "prepare": "75afe97cf603",
+        "at": "17:20:01",
+        "needs": [
+          "M4-08",
+          "M4-09",
+          "M4-10"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "scope": 2,
+        "status": "DONE",
+        "revision": "c90f193fa1f5",
+        "report": "b3a535bdc0e8",
+        "seal": "41c3ebe0f6ed",
+        "report_sha256": "0d79c5d0ecc5a93503b0cc1b6c545a4af3f7e5aa8119ae688fc20a08108f00b3",
+        "evidence_sha256": "8748e96800c0855377840a7dc9035ea967617258292043f761fb76d6b2c88ea2",
+        "role": "tool",
+        "red": 5,
+        "green": 4,
+        "cases": 11,
+        "grants": 16,
+        "attachments": 12,
+        "issues": [
+          "M4-I01",
+          "M4-I19",
+          "M4-I20",
+          "M4-I21",
+          "M4-I22"
+        ],
+        "sample": "4 次隔离 push 归档，检出故障单列。3 份报告重算一致，核对 13 组旧树状态、39 项动作。"
+      },
+      "M4-12": {
+        "prepare": "0a199417f0ce",
+        "at": "17:46:23",
+        "needs": [
+          "M4-02",
+          "M4-06",
+          "M4-09"
+        ],
+        "criteria": [
+          "A01"
+        ],
+        "scope": 5,
+        "status": "DONE",
+        "revision": "6076538474bc",
+        "report": "6d7589a7bc76",
+        "seal": "5a9822005e87",
+        "report_sha256": "9115169779d5b4454d1b58d4e076514b9080c1cb10ffb540675af2088f09dd31",
+        "evidence_sha256": "7b6bb1538dd4ac83ded6454dca24d7f683e309f1254d4ef29bd8c9e27262e97d",
+        "role": "tool",
+        "red": 3,
+        "green": 2,
+        "cases": 13,
+        "grants": 10,
+        "attachments": 9,
+        "issues": [
+          "M4-I23",
+          "M4-I24",
+          "M4-I25",
+          "M4-I26"
+        ],
+        "sample": "两组独立观察均从 15/19 至 19/19，网页受限、移动端可用、自助机缺证据。错误样本未入账。"
+      },
+      "M4-13": {
+        "prepare": "b598b2e73acd",
+        "at": "18:07:43",
+        "needs": [
+          "M4-01",
+          "M4-07",
+          "M4-11",
+          "M4-12"
+        ],
+        "criteria": [
+          "A01",
+          "A02"
+        ],
+        "scope": 5,
+        "status": "READY / PENDING"
+      }
+    },
+    "issues": {
+      "blocking": [],
+      "deferred": {
+        "M4-I01": [
+          "M4-01",
+          "M4-11",
+          "M4-13"
+        ],
+        "M4-I05": [
+          "M4-03",
+          "M4-09"
+        ],
+        "M4-I19": [
+          "M4-10",
+          "M4-11"
+        ]
+      },
+      "index_differences": {
+        "M4-11": {
+          "missing": [
+            "M4-I01"
+          ],
+          "extra": []
+        }
+      },
+      "registered_after_green": [
+        "M4-I04"
+      ],
+      "registered_after_red_before_green": [
+        "M4-I12",
+        "M4-I15",
+        "M4-I18"
+      ],
+      "open_and_close_same_commit": [
+        "M4-I04",
+        "M4-I12",
+        "M4-I15",
+        "M4-I18"
+      ]
+    },
+    "findings": [
+      "I04 于 15:53:16 补录，晚于 15:51:41 绿灯，15:53:22 关闭，均早于报告。I12、I15、I18 于相应红灯后、绿灯前登记。上述四项未留下单独提交的未决状态，技术报告前均可核对版本、复核、关闭与顺序。",
+      "I01 明列影响 01、11、13，11 报告 issues 未列 I01。M3 总表可追溯，11 实测仍按原授权隔离。I05 限制亦见 12 的 handoff.limits。以登记的问题影响范围和报告限制共同核对。",
+      "07 d504d54、12 3066cb5 两件错误样本只作附件留存，未列为有效实测。改正后分别于 4569081、1a5e592 取得红灯。",
+      "01 读取 M3-14，03/04 各自只依赖 02。13 按 01、07、11、12 直接移交。I22 撤去关闭记录或错绑 12 实测附件，13 准备均受阻。"
+    ],
+    "negatives": [
+      {
+        "change": "移除含首版计划的分片",
+        "observed": "MISSING_PART"
+      },
+      {
+        "change": "等长改变首个批次的范围",
+        "observed": "PART_MISMATCH"
+      },
+      {
+        "change": "M4-11 mandate=missing",
+        "observed": "MISSING_REFERENCE"
+      },
+      {
+        "change": "M4-11 at=2026-12-27T20:00:00+08:00",
+        "observed": "OUTSIDE_MANDATE"
+      },
+      {
+        "change": "M4-11 action=merge",
+        "observed": "NON_DELEGABLE"
+      },
+      {
+        "change": "M4-11 action=final_acceptance",
+        "observed": "NON_DELEGABLE"
+      },
+      {
+        "change": "M4-11 actor=unlisted",
+        "observed": "INVALID_DELEGATE"
+      },
+      {
+        "change": "M4-11 spec=0000000000000000000000000000000000000000000000000000000000000000",
+        "observed": "SPEC_MISMATCH"
+      },
+      {
+        "change": "M4-11 plan_version=0000000000000000000000000000000000000000000000000000000000000000",
+        "observed": "MANDATE_SCOPE"
+      },
+      {
+        "change": "漏报直接依赖 09",
+        "observed": "BLOCKED"
+      },
+      {
+        "change": "以技术验收代终验",
+        "observed": "BLOCKED"
+      },
+      {
+        "change": "13 准备时撤去 I22 关闭记录",
+        "observed": "TASK_BLOCKED"
+      },
+      {
+        "change": "13 准备时错绑 12 实测附件",
+        "observed": "TASK_BLOCKED"
+      },
+      {
+        "change": "使用错误摘要读取 12 的移交",
+        "observed": "INVALID_HANDOFF"
+      },
+      {
+        "change": "13 仅准备时尝试取得完成审计",
+        "observed": "NO_REPORT"
+      }
+    ],
+    "limits": [
+      "冻结 M3 复算与归档一致，无法独立认证每次原始进程、操作者身份或聊天原话。仅核已留痕动作，Git 单一作者标识不构成身份认证。",
+      "未访问远程。11 的平台观察只按离线归档核对，不能证明当前状态、未记录的外部动作或未发生写入。真实平台仅验证隔离 push。合并事件是离线样本。",
+      "M4-technical 的 scope 只对照原规格摘要，不能替代产品条件。技术通过不等于用户验收、23 场景独立验收或合并授权。"
+    ]
+  },
+  "issues": [
+    {
+      "initial": {
+        "op": "M4-I27-observed",
+        "issue": "M4-I27",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "b663d50aacaa4648392bb15c60509f73d8a01e7fcbae623b8865d3a55b735eec",
+        "severity": "improvement",
+        "breach": false,
+        "status": "deferred",
+        "reproduce": "交叉核对 M4-I01 的 affected 和 M4-11 报告索引。M4-11 evidence 单列平台授权，report.issues 没有列出该条跨任务问题。",
+        "impact": "只读某个报告的问题编号，会遗漏授权边界的上游提醒。实际委托、证据和平台操作相符。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "交付索引从 M3 问题总表核对每条影响，展示报告索引差异。在后续批次改进自动反查。",
+        "refs": [
+          "M4-13-prepare"
+        ]
+      }
+    },
+    {
+      "initial": {
+        "op": "M4-I28-observed",
+        "issue": "M4-I28",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+        "severity": "defect",
+        "breach": true,
+        "status": "open",
+        "reproduce": "离线验收替换重检报告。相同提交使用另一仓库或作业重算，单份报告格式有效，旧版 differences 没有指出身份错配。中间收录版本与路径亦未核。",
+        "impact": "演练可能把无关的通过结果看作本次资料补录成功。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "增加仓库、作业、规则、资料身份和接收版本的反向核验，复核归档版本。",
+        "refs": [
+          "M4-13-prepare"
+        ]
+      },
+      "resolved": {
+        "op": "M4-I28-closed",
+        "issue": "M4-I28",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+        "severity": "defect",
+        "breach": true,
+        "status": "resolved",
+        "reproduce": "离线验收替换重检报告。相同提交使用另一仓库或作业重算，单份报告格式有效，旧版 differences 没有指出身份错配。中间收录版本与路径亦未核。",
+        "impact": "演练可能把无关的通过结果看作本次资料补录成功。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "在后续入口核对受影响版本和规则。",
+        "refs": [
+          "M4-13-green-6e1d18efe0c6"
+        ],
+        "prior": "M4-I28-observed",
+        "fix": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+        "reviews": {
+          "M4-13": "受验版本仅调整范围过滤，与 cae5d8f 的演练逻辑相同。交换仓库、作业、路径和版本均被识别，12 份伪归档全部受阻，3 条合法历史结论相同。"
+        }
+      }
+    },
+    {
+      "initial": {
+        "op": "M4-I29-observed",
+        "issue": "M4-I29",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "677b83d36bea326613a6b63d03be2e44a5709ba26bc1bf900f9a1e24d45c50d6",
+        "severity": "defect",
+        "breach": true,
+        "status": "open",
+        "reproduce": "在隔离进程中用不落盘的故障替身替换团队发布操作，四次目标都未生成，先前演练只读返回值，仍判断恢复一致。",
+        "impact": "无法证明文件实际发布，属于 M4-13 复核入口的证据缺口。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "逐次回读实际文件，缺失、损坏或与渲染不符时必须失败，恢复比较加入文件摘要。",
+        "refs": [
+          "M4-13-prepare"
+        ]
+      },
+      "resolved": {
+        "op": "M4-I29-closed",
+        "issue": "M4-I29",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+        "severity": "defect",
+        "breach": true,
+        "status": "resolved",
+        "reproduce": "在隔离进程中用不落盘的故障替身替换团队发布操作，四次目标都未生成，先前演练只读返回值，仍判断恢复一致。",
+        "impact": "无法证明文件实际发布，属于 M4-13 复核入口的证据缺口。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "在后续入口核对受影响版本和规则。",
+        "refs": [
+          "M4-13-green-6e1d18efe0c6"
+        ],
+        "prior": "M4-I29-observed",
+        "fix": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+        "reviews": {
+          "M4-13": "逐次核对四份发布及恢复。独立复核原 5 例和仅缺中间文件、仅改恢复阅读文本共 7 例均按目标报错。8 个本任务方法全部通过。"
+        }
+      }
+    },
+    {
+      "initial": {
+        "op": "M4-I30-observed",
+        "issue": "M4-I30",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "cae5d8fd89bd4f37091cb47a1f86e0f40da47b8ee1cb1f8a491d4a3e545dd01f",
+        "severity": "defect",
+        "breach": true,
+        "status": "open",
+        "reproduce": "在 cae5d8f 执行 tools/m4_handoff.py --through 12。M3 逐项 audit 均 DONE，初次诊断却把只影响第 13 项、尚待记录复核的 M4-I28 和 M4-I29 当成前 12 项缺口。",
+        "impact": "复查直接输入时误阻，完整移交仍应需要两项关闭记录。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "按实际受影响的任务过滤问题，在仍关联前 12 项时继续限制。",
+        "refs": [
+          "M4-13-prepare"
+        ]
+      },
+      "resolved": {
+        "op": "M4-I30-closed",
+        "issue": "M4-I30",
+        "id": "R05",
+        "scope": "M4-technical",
+        "tasks": [
+          "M4-13"
+        ],
+        "found": "M4",
+        "owner": "M4",
+        "version": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+        "severity": "defect",
+        "breach": true,
+        "status": "resolved",
+        "reproduce": "在 cae5d8f 执行 tools/m4_handoff.py --through 12。M3 逐项 audit 均 DONE，初次诊断却把只影响第 13 项、尚待记录复核的 M4-I28 和 M4-I29 当成前 12 项缺口。",
+        "impact": "复查直接输入时误阻，完整移交仍应需要两项关闭记录。",
+        "evidence": "docs/m4/evidence/M4-13.json",
+        "frequency": "repeated",
+        "cost": "low",
+        "next": "在后续入口核对受影响版本和规则。",
+        "refs": [
+          "M4-13-green-6e1d18efe0c6"
+        ],
+        "prior": "M4-I30-observed",
+        "fix": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+        "reviews": {
+          "M4-13": "实际执行 --through 12 得到 in_progress、空缺口、12 次 DONE 及 26 条既有问题。完整复查仍拒绝缺少关闭记录，追加影响 M4-11 的反向测试能阻止局部复查。"
+        }
+      }
+    }
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:07:39+08:00",
+        "version": "d4d4468e30a8dca4227fb6a231abc7a2c64831d6c5e3ff9b24415b9c18dfaead",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:07:41+08:00",
+        "version": "d4d4468e30a8dca4227fb6a231abc7a2c64831d6c5e3ff9b24415b9c18dfaead",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:11:00+08:00",
+        "version": "ee18244b612238a9e514af262263298f1209984610ea8e64506097ed1d3c451b",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:11:02+08:00",
+        "version": "ee18244b612238a9e514af262263298f1209984610ea8e64506097ed1d3c451b",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:15:57+08:00",
+        "version": "363c2914e44b5db567c0d7e94e5c5dd459ac8b4c6c5d5c2f03ca878f4c6f2aad",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:20:36+08:00",
+        "version": "7ba5386525c1836e24bf2b21e1fe066601ee138a780f59821c1ec536415c3748",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:20:38+08:00",
+        "version": "7ba5386525c1836e24bf2b21e1fe066601ee138a780f59821c1ec536415c3748",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:22:44+08:00",
+        "version": "3b01406834c69940a8ccb8da11ea3dadd55139660adeac68229baa0e97ea5376",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T18:25:56+08:00",
+        "version": "de884d91b34f9354f6ae2fdc571612748af5bb958d981db788991f6eab6bc311",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T18:25:58+08:00",
+        "version": "de884d91b34f9354f6ae2fdc571612748af5bb958d981db788991f6eab6bc311",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T18:27:38+08:00",
+        "version": "4934d29596126c4ad636e8a3e21c2c630fe174f9e9a862e76e88c2f302b41652",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "7ffc67c0de50c1c425626b493994f1c51b2374e22eec3cc6a7328bd45b146437",
+      "op": "M4-13-red-d50a8c5c09a7",
+      "preparation": "M4-13-prepare",
+      "phase": "red",
+      "revision": "d50a8c5c09a7b6f170a35090862a5ac68f8e8a83cdd178ec57b94c76446d2a63",
+      "at": "2026-12-27T18:25:43+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-13-red-d50a8c5c09a7-file",
+      "observed": "AssertionError: Lists differ: [\"M4-I28 'M4-I28-closed'\", \"M4-I29 'M4-I29-closed'\"] != []",
+      "status": "RED",
+      "previous": "M4-13-green-cae5d8fd89bd",
+      "red": "M4-13-red-d50a8c5c09a7",
+      "task": "M4-13"
+    },
+    "last-green": {
+      "expect": "5b9ff19dc09ab9a5142bd6c1167300fdc3940341d9bcfe7246ef3e173b17db03",
+      "op": "M4-13-green-6e1d18efe0c6",
+      "preparation": "M4-13-prepare",
+      "phase": "green",
+      "revision": "6e1d18efe0c6b36611ee1b3227e784a19757cef1b5a3ca9e5e69250c4fc07e46",
+      "at": "2026-12-27T18:27:22+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-13.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-13-green-6e1d18efe0c6-file",
+      "observed": "Ran 8 tests in 27.148s  OK",
+      "status": "GREEN",
+      "previous": "M4-13-red-d50a8c5c09a7",
+      "red": "M4-13-red-d50a8c5c09a7",
+      "task": "M4-13"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "df0cbc1d946c8ba2a8aa60a90dedd41c7e1065ce274a1b3cdaf65b3ddbe2310e",
+      "at": "2026-12-27T18:07:43+08:00",
+      "inputs": {
+        "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+        "M4-07": "3491b4a79e27cf0292e320c7ba80c7f351d56a471ee4eaab00b397213ae7b917",
+        "M4-11": "0d79c5d0ecc5a93503b0cc1b6c545a4af3f7e5aa8119ae688fc20a08108f00b3",
+        "M4-12": "9115169779d5b4454d1b58d4e076514b9080c1cb10ffb540675af2088f09dd31"
+      },
+      "op": "M4-13-prepare",
+      "commit": "5a9822005e877bc7f5bad9bc83834e426876f8bf5a5b087178dc41064e0a141f"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
