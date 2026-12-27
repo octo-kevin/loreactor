@@ -18,3 +18,13 @@
 ```
 
 `learn` 示例为 `{"op":"read-1","use":"chat-1","expect":"<version>","at":"2026-12-27T13:01:00+08:00","position":"原话第 1 行","claim":"缩短显示区间","conditions":"首次打开，暂待澄清","requirements":["R07"]}`。`materials` 输入 `{"use":"chat-1"}` 返回收录和后续解析，`get` 按 original 找原文或原件定位。
+
+## 候选变更
+
+[分析 Skill](../../skills/loreactor-propose/SKILL.md) 约定提问、展示和澄清步骤。`work propose` 从指定来源和当前规则生成候选。after 按字段替换，省略的条件和例外沿用。每个 key 唯一，同 group 的项需共同确认。按变更号保留跨轮次关系，prior 指向上一呈现版本。仅保存提议不会改变现行要求。
+
+```json
+{"op":"draft-1","change":"range","expect":"<version>","goal":"缩短首次显示范围","summary":"一周口径未定","sources":["chat-1"],"constraints":["手机不变"],"questions":["自然周还是滚动七天"],"ideas":["以后导出"],"items":[{"key":"range","id":"R07","scope":"web","target":"period","after":{"rules":["一周待定"],"criteria":["固定日期核对首尾"]},"keep":["已有手选区间"],"options":["自然周","滚动七天"],"impact":"网页默认值","reason":"缩短首屏"}]}
+```
+
+`work change` 输入 `{"op":"draft-1"}`，取得原件、分析、逐项差异、proposal_version 和各项 version。`work clarify` 记录原答复的来源与被拒选项。答复不能自动批准尚未呈现的改稿。

@@ -4,6 +4,7 @@ import sys
 from .analysis import require
 from .codec import fields, loads
 from .materials import collect, learn, materials
+from .proposal import propose, change, clarify
 from .workspace import Workspace, get, save, resume
 
 
@@ -20,6 +21,8 @@ def _seal(work, data):
 ACTIONS = {"save": save, "resume": resume, "get": _get, "seal": _seal}
 
 ACTIONS.update({"collect": collect, "learn": learn, "materials": materials})
+
+ACTIONS.update({"propose": propose, "change": change, "clarify": clarify})
 
 
 def command(args):
