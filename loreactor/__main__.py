@@ -10,6 +10,7 @@ from .codec import loads
 from .errors import LoreactorError
 from .extract import extract
 from .snapshot import Snapshot
+from .fragments import inventory
 from .timeline import timeline
 from .journal import Journal
 from .batches import export
@@ -28,6 +29,10 @@ def main():
     scan = commands.add_parser("scan", help="list files in a committed snapshot")
     scan.add_argument("--ref", required=True)
     scan.set_defaults(run=lambda args: Snapshot.scan(args.ref).as_dict())
+
+    pieces = commands.add_parser("fragments", help="partition an immutable source snapshot")
+    pieces.add_argument("--ref", required=True)
+    pieces.set_defaults(run=lambda args: inventory(args.ref))
 
     check = commands.add_parser("extract", help="validate one Agent extraction from stdin")
     check.set_defaults(run=lambda args: extract(loads(sys.stdin.buffer.read())))
