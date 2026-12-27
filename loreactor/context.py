@@ -6,7 +6,7 @@ from .activity import activity
 from .analysis import require
 from .codec import text
 from .effective import effective, overlaps
-from .eligibility import eligibility
+from .cross import guarded
 from .impact import ENDED, HISTORIC, impact, reverse
 from .recheck import unregistered
 from .trace import catalog
@@ -110,7 +110,7 @@ def context(frame, identifier, *, scope="*", purpose="develop", budget=3200, pol
     busy = activity(frame, identifier, scope)
     nodes = catalog(frame)
     deps, pages = _related(frame, state, nodes)
-    gate = eligibility(frame, identifier, scope, policy=policy, state=state, impacts=pages)
+    gate = guarded(frame, identifier, scope, policy=policy, state=state, impacts=pages)
     facts = [{k: r[k] for k in FIELDS if k in r} for r in state["effective"]]
     pending = [dict(ref=r["ref"], status=r.get("status")) for r in state["pending"][:4]]
     review = [x for page in pages for x in page["review"]]

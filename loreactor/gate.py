@@ -6,7 +6,7 @@ import re
 from .analysis import require
 from .codec import digest, fields, loads, text
 from .delivery import evaluate, legacy
-from .eligibility import eligibility
+from .cross import guarded
 from .errors import LoreactorError
 from .mandate import review_status
 from .issue_state import blockers
@@ -36,15 +36,19 @@ def _last(frame, batch, key):
     return get(frame, op, "task.check")["content"] if op else None
 
 
-def _basis(frame, tree, plan, key, *, policy=None):
+def _basis(frame, tree, plan, key, *, policy=None, action="implement", previous=None):
     require(text(key) and key in plan["tasks"], "UNKNOWN_TASK", task=key)
     task = plan["tasks"][key]
     require(task["ready"], "PLAN_NOT_READY", task=key, gaps=task["gaps"], waits=task["blocked_by"])
-    if policy is not None:
-        for owner in task["criteria"]:
-            check = eligibility(frame, owner["id"], owner["scope"], policy=policy)
-            require(check["allowed"]["implement"], "ACTION_RESTRICTED", reasons=check["reasons"])
-    return task
+    controls = []
+    for owner in task["criteria"]:
+        check = guarded(frame, owner["id"], owner["scope"], policy=policy, required=bool(previous))
+        require(check["allowed"][action], "ACTION_RESTRICTED", action=action, reasons=check["reasons"])
+        if "cross" in check:
+            controls.append(check["cross"])
+    if previous:
+        require([r["config"] for r in controls]==[r["config"] for r in previous], "POLICY_CHANGED")
+    return dict(task,controls=controls)
 
 
 def _attachment_pins(frame, bindings):
@@ -157,11 +161,13 @@ def prepare(work, data):
     body = dict(data, batch=plan["batch"], task_version=task["task_version"], plan_version=plan["plan_version"],
                 inputs={p:u["digest"] for p,u in upstream.items()}, bindings=pins, spec=decl["version"],
                 declaration=decl, upstream=upstream, status="READY", commit=tree.commit)
+    if task["controls"]:
+        body["controls"] = task["controls"]
     work.append([event(data["op"],"task.prepare",body,refs=refs)],expect=data["expect"])
     return body
 
 
-def _prepared(work, data):
+def _prepared(work, data, action="implement"):
     frame = work.frame(data["expect"])
     tree = Snapshot.scan(frame["commit"], work.repo)
     prep = get(frame, data["preparation"], "task.prepare")["content"]
@@ -170,7 +176,7 @@ def _prepared(work, data):
     if prep.get("policy"):
         require(isinstance(policy,dict) and policy.get("required") == prep["policy"]["required"]
                 and policy.get("blocks",[]) == prep["policy"].get("blocks",[]), "POLICY_CHANGED")
-    task = _basis(frame,tree,plan,prep["task"],policy=policy)
+    task = _basis(frame,tree,plan,prep["task"],policy=policy,action=action,previous=prep.get("controls"))
     require(instant(data["at"]) >= instant(prep["at"]), "TIME_ORDER")
     require(task["task_version"] == prep["task_version"]
             and sha256(_read(tree, prep["path"])).hexdigest() == prep["spec"], "STALE_SPEC")
@@ -238,7 +244,7 @@ def submit(work, data):
     keys = ("op","expect","preparation","observation","at")
     require(fields(data, keys, ("report","path","review","policy")) and all(text(data[k]) for k in keys)
             and ("report" in data) != ("path" in data), "INVALID_SUBMISSION")
-    frame, tree, prep = _prepared(work,data)
+    frame, tree, prep = _prepared(work,data,"accept")
     key, op = prep["task"], data["op"]
     obs = get(frame, data["observation"], "task.observation")["content"]
     require(obs["preparation"] == prep["op"] and _head(frame,"task.observation",preparation=prep["op"])
@@ -289,7 +295,9 @@ def gate(work, data):
     tree = Snapshot.scan(frame["commit"],work.repo)
     check = _last(frame,page["batch"],data["task"])
     try:
-        _basis(frame,tree,page,data["task"],policy=data.get("policy"))
+        prior = get(frame,check["preparation"],"task.prepare")["content"] if check else {}
+        _basis(frame,tree,page,data["task"],policy=data.get("policy"),action="accept" if check else "implement",
+               previous=prior.get("controls"))
         if check and check["status"] == "DONE":
             _fresh(frame,tree,page,check["bindings"])
     except LoreactorError as error:

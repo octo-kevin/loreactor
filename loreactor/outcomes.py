@@ -6,6 +6,7 @@ from .analysis import require
 from .codec import digest, fields, text
 from .effective import effective, _covers
 from .gate import gate
+from .cross import guarded
 from .materials import instant
 from .projection import requirements
 from .workspace import event, get
@@ -79,6 +80,8 @@ def outcome(work, data):
     frame = work.frame(data["expect"])
     rule = get(frame,data["rule"],"criterion")["content"]
     _current(frame,rule)
+    check = guarded(frame,rule["id"],rule["scope"])
+    require(check["allowed"]["accept"],"ACTION_RESTRICTED",reasons=check["reasons"])
     require(instant(data["at"]) >= instant(rule["at"]), "TIME_ORDER")
     if rule["mode"] == "objective":
         require("actual" in data and "verdict" not in data, "OBJECTIVE_VALUE_REQUIRED")

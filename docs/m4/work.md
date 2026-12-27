@@ -99,3 +99,24 @@ PYTHONPATH="$TOOL" python3 -P -B -S -m loreactor.ci \
 - 退出 0 为 `passed`，1 为 `failed`，2 为 `unavailable`。缺历史、参数错误、非正常退出、无报告或身份不符时均不能放行。`loreactor.ci.valid` 只验证结构和内容一致性，摘要不能证明来源。项目还需从受信状态源核对仓库、项目、提交、检查名、规则和实际运行结果。保留旧报告，补录与裁决在本地完成，修正提交单独检查。测试样本见 [M4-08 验收记录](evidence/M4-08.json)。
 
 `tree-check/2` 增加对历史项目标记、已登记原件和在途影响复查的核对。对所有父分支逐一比较受检树，按原始字节补回缺片的当次即可重检。`REVIEW_REQUIRED` 需要对绑定版本执行 `work resolve` 并提交复查。`unavailable` 可能来自 Git 对象不全，须把固定来源提交和原件放入只读副本后重试。仅拉取 squash 后的接收分支，即便未设置浅历史，也可能缺少原始提交。不要用本次检查补拉远端来掩盖缺件。`ci/1` 同时绑定公共树规则，升级后不能沿用 `tree-check/1` 的通过结果。
+
+## 旧工作树与接收分支
+
+在任一关联工作树中以 `git rev-parse --path-format=absolute --git-common-dir` 找到 Git 公共目录。由项目管理者在该目录的 `loreactor/` 里维护两个机读文件。它们和业务分支隔离，不提交。工具不联网，也不执行项目提供的适配器。只有能更新受信配置和状态源的主体可以维护这两个文件。
+
+`checks.json` 声明接收分支和必需检查。`parent` 给出本机可见的完整 Git 引用。引用由项目更新。`repository` 取平台仓库身份。`rule` 取已审查的 `ci.policy` 的稳定摘要，在独立环境核对规则，不能照抄待验证的结果。此例的摘要和提交变量为占位符，`max_age` 由项目按秒设定。
+
+```json
+{"schema":"cross/1","parent":"refs/heads/integration","repository":"team/project","checks":[{"name":"knowledge","rule":"<digest>","max_age":300}]}
+```
+
+`status.json` 是适配器按本次实际查询写出的观察快照。先从受信平台按仓库、受检提交、检查名和规则读取最新运行，再用同目录临时文件原子替换。`observed_at` 是实际读到该状态的时刻，须带时区。读取失败应更新为不可用，不能只更新时间保留旧结果。以一次重新查询替换同一绑定的旧运行，在平台保留历史。下面示例是等待状态。
+
+```json
+{"schema":"observations/1","runs":[{"repository":"team/project","project":"<Git 项目标识>","commit":"<接收方已检出基线>","name":"knowledge","rule":"<digest>","observed_at":"2026-12-27T08:00:00Z","run":"123","status":"pending"}]}
+```
+
+- 用 `cross-check R07 --scope web` 只读查看 `cross.tip`、`cross.commit`、`checks`、`reasons` 及动作。`--ref` 选定提交，排除本地操作。`--action implement`、`--action accept`、`--action publish` 任选其一，受阻时非零。实际基线是接收分支第一父链中本树已含的最近一次提交。父分支也要读取最新可见的标记和逐项复查。新版本通过不会放行旧基线。
+- 状态可为 `pending`、`failed`、`cancelled`、`unavailable`、`passed`。通过必须携带原 `ci/1` 对象作为 `report`，并匹配平台身份、项目、提交、检查名和规则。失败缺可信报告时整项限制。有完整报告且所有问题可证无关时独立动作继续。可用 `targets` 为单项检查声明已审定的适用范围，例如 `[{"id":"R07","scope":"web"}]`。省略即全局，作用范围不明时从严处理。过期、重复、缺失、未来时间及数据不符均不能作为通过依据。
+- 只从父分支取证时显式配置 `checks: []`。未设共享目录的单树项目仍可按 M3 使用。显式 `cross-check` 缺项目接入则受阻。已配置时 `query eligibility`、`query context`、`work resume`、准备、测试观察、报告和验收都会读取项目要求。外部传入 `policy` 只能增加约束。仍可查阅、补录和复查。先处理精确版本的争议或补证，重检对应提交再重试。受检版本本身存在未解分歧时需要接续修正提交。
+- 在另一克隆或更换本机时重新接入。共同目录仅在本克隆内共享，不能证明远端引用或平台本身最新。项目接入层负责同步引用和每次受限动作前刷新状态。`max_age` 是拒绝陈旧结果的末道检查。

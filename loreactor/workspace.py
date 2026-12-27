@@ -4,7 +4,7 @@ import sqlite3
 from .analysis import require
 from .batches import export
 from .codec import digest, fields, text
-from .eligibility import eligibility
+from .cross import guarded
 from .errors import LoreactorError
 from .journal import Journal, insert
 from .projection import cleaned_drafts
@@ -118,7 +118,7 @@ def resume(work, data):
     frame = work.frame()
     result = work.status(frame)
     if "id" in data or "expect" in data or "policy" in data:
-        gate = eligibility(frame, data.get("id"), data.get("scope", "*"), policy=data.get("policy"))
+        gate = guarded(frame, data.get("id"), data.get("scope", "*"), policy=data.get("policy"))
         if data.get("expect", frame["version"]) != frame["version"]:
             gate["reasons"].append(dict(code="SNAPSHOT_CHANGED", expected=data["expect"],
                                         observed=frame["version"], remedy="read current context"))

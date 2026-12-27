@@ -9,6 +9,7 @@ import sys
 from .codec import loads
 from .query_cli import install as install_queries
 from .work_cli import install as install_work
+from .cross import install as install_cross
 from .staged import install as install_staged
 from .resolution import install as install_resolution
 from .merge_candidates import install as install_merge_candidates
@@ -40,6 +41,7 @@ def main():
     commands = cli.add_subparsers(required=True)
     install_queries(commands)
     install_work(commands)
+    install_cross(commands)
     install_staged(commands)
     install_resolution(commands)
     install_merge_candidates(commands)
