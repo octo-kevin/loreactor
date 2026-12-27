@@ -1,0 +1,116 @@
+{
+  "task": "M4-05",
+  "spec": "3b37251ee6c8f330308412f9b6e3530309aa442429dfc85ee604d64bbfe156f1",
+  "inputs": {
+    "M4-03": "f3d13c0f8f7f5325c1b863278339bcf32d1b0673fa2124317d48ee5fe79cfdff",
+    "M4-04": "faef603a1e657f681bfaa84b012e5c189e6586a5766edb982fc74970cd593df7"
+  },
+  "revision": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+  "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_nonoverlap_and_same_value_preserve_provenance — 网页与移动端分别保留 7、14 天，调换次序后来源与结果对应。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_distinct_files_text_merge_clean_business_values_compete, test_T02_same_local_name_in_two_requirements_is_not_a_shared_fact — 不同文档共同基线 30 天。网页两个修改都能回查，同名的其他需求另列。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_old_evidence_and_proposals_stay_out_of_confirmed_claims — 确认、提议与旧验收能分别追到各自修订。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_a_record_free_material_remains_an_independent_block, test_T04_distinct_fields_and_global_exception, test_T04_retirement_competes_with_an_edit_to_another_field, test_T04_split_partial_intersection_and_stop_on_unknown — 交集、独立剩余范围、未知范围和缺失基线分列。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "正反、合入、命令入口共 21 次。按去重逻辑项计，独立 23、冲突 4、待查 5，复测均无漏报和误报。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "授权技术复核与独立新会话均从原件第 2 行确认 R07 保留 7 天与可查 14 天可能在第 8–14 天矛盾，需负责人说明是否另有归档。R08 仅确认 7 天，14 天为提议，30 天旧证据不能沿用。未选值。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "可按需求、目标、字段和范围找出并列修改、竞争与缺口，附决定及可定位的原始依据。",
+    "outputs": {
+      "merge_candidates": "docs/m4/work.md 的 compare-branches 和 loreactor.merge_candidates.compare。按 key 取候选，按 version 核对输入，阻塞项交后续处理。"
+    },
+    "limits": [
+      "语义近似、跨需求的隐含共同约束交 Agent 分析。versions 排序不表示 Git 父序，决定及对话可按操作 ID 在批次中回查。"
+    ]
+  },
+  "red": {
+    "task": "M4-05",
+    "phase": "red",
+    "revision": "3c7c96b5379c4e2fe02b418f8df4d3164fd1725e579d4286a8c0acb989dc883a",
+    "at": "2026-12-27T16:03:39+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+    "test_file": "e17dba52d8cf2aa82f98967af8661afa33cf9575e9390fa5827f58318574ca07",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_nonoverlap_and_same_value_preserve_provenance",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_distinct_files_text_merge_clean_business_values_compete",
+          "ok"
+        ],
+        [
+          "test_T02_same_local_name_in_two_requirements_is_not_a_shared_fact",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_old_evidence_and_proposals_stay_out_of_confirmed_claims",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_a_record_free_material_remains_an_independent_block",
+          "ok"
+        ],
+        [
+          "test_T04_distinct_fields_and_global_exception",
+          "ok"
+        ],
+        [
+          "test_T04_retirement_competes_with_an_edit_to_another_field",
+          "ok"
+        ],
+        [
+          "test_T04_split_partial_intersection_and_stop_on_unknown",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "首轮没有比较入口。独立样本再现同名字段污染，补测在 f50af34 未能隔离两个需求。"
+  },
+  "prepared_at": "2026-12-27T15:59:17+08:00",
+  "tested_at": "2026-12-27T16:04:47+08:00",
+  "test_file": "e17dba52d8cf2aa82f98967af8661afa33cf9575e9390fa5827f58318574ca07",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T15:59:11+08:00",
+  "preparation": "M4-05-prepare",
+  "issues": [
+    "M4-I07"
+  ],
+  "evidence_files": [
+    "docs/m4/evidence/M4-05.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "cdbab2b3f8f34bb876dcbe9df5c53cac532d01b3dcf6b5a4d5122fc90ecaa438"
+}

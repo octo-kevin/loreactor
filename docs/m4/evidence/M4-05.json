@@ -1,0 +1,2659 @@
+{
+  "issue": {
+    "op": "M4-I07-observed",
+    "issue": "M4-I07",
+    "id": "R07",
+    "scope": "M4-technical",
+    "tasks": [
+      "M4-05"
+    ],
+    "found": "M4",
+    "owner": "M4",
+    "version": "f50af3457033fa2861f413e07df161725a15334c1f7817d2be4937d1c51a5ae6",
+    "severity": "defect",
+    "breach": true,
+    "status": "open",
+    "reproduce": "两个需求都把时段命名为 period。首版仅按 target 聚合，使 R07 的业务冲突和 R08 的独立确认被并成一条未知。固定对照漏 21 项独立字段、4 项争议，多报 7 项未知。",
+    "impact": "只按字段名称比较会使不相关的需求彼此污染，真正的竞争被隐藏。",
+    "evidence": "docs/m4/evidence/M4-05.json",
+    "frequency": "repeated",
+    "cost": "low",
+    "next": "按 M3 的需求、目标、字段与范围共同定位。复查正反、合入、CLI 和真实资料。",
+    "refs": [
+      "M4-05-prepare"
+    ]
+  },
+  "solved": {
+    "op": "M4-I07-closed",
+    "issue": "M4-I07",
+    "id": "R07",
+    "scope": "M4-technical",
+    "tasks": [
+      "M4-05"
+    ],
+    "found": "M4",
+    "owner": "M4",
+    "version": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+    "severity": "defect",
+    "breach": true,
+    "status": "resolved",
+    "reproduce": "两个需求都把时段命名为 period。首版仅按 target 聚合，使 R07 的业务冲突和 R08 的独立确认被并成一条未知。固定对照漏 21 项独立字段、4 项争议，多报 7 项未知。",
+    "impact": "只按字段名称比较会使不相关的需求彼此污染，真正的竞争被隐藏。",
+    "evidence": "docs/m4/evidence/M4-05.json",
+    "frequency": "repeated",
+    "cost": "low",
+    "next": "交给后续使用时继续核对受影响版本。",
+    "refs": [
+      "M4-05-green-cfa1e0c86e83"
+    ],
+    "prior": "M4-I07-observed",
+    "fix": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+    "reviews": {
+      "M4-05": "将需求编号纳入目标定位后，固定 21 次正反比较中的独立 23 项、冲突 4 项、待查 5 项均与手工对照一致。另由无历史会话辨认了两份不同文件中的竞争规则和 R08 仅确认的一端。"
+    }
+  },
+  "firstlights": {
+    "red": {
+      "task": "M4-05",
+      "phase": "red",
+      "revision": "b88d056c5c2fbb42f1dbe9950265eea1f0a88250f53e66f2d1681e0ad92148f3",
+      "at": "2026-12-27T16:00:34+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+      "test_file": "cae1a50715e4e1bf1ca8ada3047ef2b67cc1468edb4c06b26e4e8b217e9008ff",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_nonoverlap_and_same_value_preserve_provenance",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_distinct_files_text_merge_clean_business_values_compete",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_old_evidence_and_proposals_stay_out_of_confirmed_claims",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_distinct_fields_and_global_exception",
+            "FAIL"
+          ],
+          [
+            "test_T04_split_partial_intersection_and_stop_on_unknown",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-05",
+      "phase": "green",
+      "revision": "f50af3457033fa2861f413e07df161725a15334c1f7817d2be4937d1c51a5ae6",
+      "at": "2026-12-27T16:02:14+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+      "test_file": "cae1a50715e4e1bf1ca8ada3047ef2b67cc1468edb4c06b26e4e8b217e9008ff",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_nonoverlap_and_same_value_preserve_provenance",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_distinct_files_text_merge_clean_business_values_compete",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_old_evidence_and_proposals_stay_out_of_confirmed_claims",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_distinct_fields_and_global_exception",
+            "ok"
+          ],
+          [
+            "test_T04_split_partial_intersection_and_stop_on_unknown",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "9fb1df2b0feb61106250fee7bbd8cf571f53182c15da4433166dcc9c0bac0e9a",
+      "op": "M4-05-red-b88d056c5c2f",
+      "preparation": "M4-05-prepare",
+      "phase": "red",
+      "revision": "b88d056c5c2fbb42f1dbe9950265eea1f0a88250f53e66f2d1681e0ad92148f3",
+      "at": "2026-12-27T16:00:34+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-05-red-b88d056c5c2f-file",
+      "observed": "AssertionError: missing implementation: loreactor.merge_candidates",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-05-red-b88d056c5c2f",
+      "task": "M4-05"
+    },
+    "last-green": {
+      "expect": "bd087d89a861691cfc2e66091542140a63f72158586b17ff849614e2d97d7875",
+      "op": "M4-05-green-f50af3457033",
+      "preparation": "M4-05-prepare",
+      "phase": "green",
+      "revision": "f50af3457033fa2861f413e07df161725a15334c1f7817d2be4937d1c51a5ae6",
+      "at": "2026-12-27T16:02:14+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-05-green-f50af3457033-file",
+      "observed": "Ran 5 tests in 5.164s  OK",
+      "status": "GREEN",
+      "previous": "M4-05-red-b88d056c5c2f",
+      "red": "M4-05-red-b88d056c5c2f",
+      "task": "M4-05"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:59:16+08:00",
+        "version": "49e773ea3a4565604a0ac383be193e73dc269e158c153795af55934899899051",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:59:17+08:00",
+        "version": "49e773ea3a4565604a0ac383be193e73dc269e158c153795af55934899899051",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:00:41+08:00",
+        "version": "7c058d80c53f3dc5cc7735f852eeeacc1194ee391c247e9d8a10d7fb8f385cc8",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:00:41+08:00",
+        "version": "7c058d80c53f3dc5cc7735f852eeeacc1194ee391c247e9d8a10d7fb8f385cc8",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T16:02:20+08:00",
+        "version": "c8d161eda9c34e03595e9d72c3d52110d5c50c2dee34b8ff725aebfe4f38fd43",
+        "valid": true
+      }
+    ]
+  },
+  "first": {
+    "conflicts": {
+      "actual": 0,
+      "expected": 4,
+      "extra": 0,
+      "missed": 4
+    },
+    "independent": {
+      "actual": 2,
+      "expected": 23,
+      "extra": 0,
+      "missed": 21
+    },
+    "uncertain": {
+      "actual": 12,
+      "expected": 5,
+      "extra": 7,
+      "missed": 0
+    }
+  },
+  "isolated": {
+    "D": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 2
+    },
+    "E": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 2
+    },
+    "F": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 2
+    },
+    "G": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 2
+    },
+    "K": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 2
+    },
+    "M": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 3
+    },
+    "O": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 3
+    },
+    "R": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 1
+    },
+    "S": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 1
+    },
+    "T": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 3
+    },
+    "V": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 1
+    },
+    "X": {
+      "matches": true,
+      "order": true,
+      "problems": [],
+      "read_only": true,
+      "rows": 2
+    }
+  },
+  "expected": {
+    "gaps": {
+      "rows": [
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bZ": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "Z",
+          "scope": "desktop",
+          "target": "period"
+        }
+      ],
+      "uncertain": [
+        [
+          "MISSING_PREDECESSOR",
+          "aU"
+        ],
+        [
+          "UNKNOWN_TARGET_OR_SCOPE",
+          "aW"
+        ]
+      ]
+    },
+    "matrix": {
+      "rows": [
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aD": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "D",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bD": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "D",
+          "scope": "mobile",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aS": [
+              "7 天"
+            ],
+            "bS": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "S",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aO": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "O",
+          "scope": "desktop",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bO": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "O",
+          "scope": "mobile",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aO": [
+              "7 天"
+            ],
+            "bO": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "conflicts",
+          "id": "O",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aF": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "F",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "手选"
+          ],
+          "claims": {
+            "bF": [
+              "周末"
+            ]
+          },
+          "except_scopes": [],
+          "field": "exceptions",
+          "group": "independent",
+          "id": "F",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bR": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "R",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aG": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [
+            "mobile"
+          ],
+          "field": "rules",
+          "group": "independent",
+          "id": "G",
+          "scope": "project",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aG": [
+              "7 天"
+            ],
+            "bG": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "conflicts",
+          "id": "G",
+          "scope": "mobile",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aE0": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [
+            "mobile"
+          ],
+          "field": "rules",
+          "group": "independent",
+          "id": "E",
+          "scope": "project",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bE": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "E",
+          "scope": "mobile",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aX": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "X",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bX": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "X",
+          "scope": "web",
+          "target": "limit"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aT": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "T",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aT": [
+              "7 天"
+            ],
+            "bT": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "T",
+          "scope": "mobile",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "bT": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "T",
+          "scope": "desktop",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aM": [
+              "7 天"
+            ],
+            "bM": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "conflicts",
+          "id": "M",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "手选"
+          ],
+          "claims": {
+            "aM": [
+              "夜间"
+            ]
+          },
+          "except_scopes": [],
+          "field": "exceptions",
+          "group": "independent",
+          "id": "M",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "天数"
+          ],
+          "claims": {
+            "bM": [
+              "月份"
+            ]
+          },
+          "except_scopes": [],
+          "field": "criteria",
+          "group": "independent",
+          "id": "M",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aK0": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [
+            "mobile"
+          ],
+          "field": "rules",
+          "group": "independent",
+          "id": "K",
+          "scope": "project",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aK": [
+              "14 天"
+            ],
+            "bK": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "K",
+          "scope": "mobile",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "aV": [
+              "7 天"
+            ],
+            "bV": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "V",
+          "scope": "project",
+          "target": "period"
+        }
+      ],
+      "uncertain": []
+    },
+    "noroot": {
+      "rows": [],
+      "uncertain": [
+        [
+          "NO_COMMON_BASE",
+          null
+        ],
+        [
+          "NO_COMMON_PREDECESSOR",
+          "aN"
+        ],
+        [
+          "NO_COMMON_PREDECESSOR",
+          "bN"
+        ]
+      ]
+    },
+    "real": {
+      "rows": [
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "a-keep-vote#range": [
+              "7 天"
+            ],
+            "b-keep-vote#range": [
+              "14 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "conflicts",
+          "id": "R07",
+          "scope": "web",
+          "target": "period"
+        },
+        {
+          "before": [
+            "30 天"
+          ],
+          "claims": {
+            "a-export-vote#range": [
+              "7 天"
+            ]
+          },
+          "except_scopes": [],
+          "field": "rules",
+          "group": "independent",
+          "id": "R08",
+          "scope": "web",
+          "target": "period"
+        }
+      ],
+      "uncertain": []
+    }
+  },
+  "digest": "c9f5099bd1b8b7fefd9be7f99a657fb84a34c12189e3dec8eb8cce8cc82583f2",
+  "after": {
+    "cases": {
+      "gaps": {
+        "issues": [],
+        "modes": {
+          "ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 2,
+                "expected": 2,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "961e8b4e3a2c3ad9caa0392eae5d7b8b07ece41a51adfa70378caf78967158f0",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 2,
+                "expected": 2,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "961e8b4e3a2c3ad9caa0392eae5d7b8b07ece41a51adfa70378caf78967158f0",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "cli": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 2,
+                "expected": 2,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "961e8b4e3a2c3ad9caa0392eae5d7b8b07ece41a51adfa70378caf78967158f0",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "explicit": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 2,
+                "expected": 2,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "961e8b4e3a2c3ad9caa0392eae5d7b8b07ece41a51adfa70378caf78967158f0",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "merge-ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 2,
+                "expected": 2,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "961e8b4e3a2c3ad9caa0392eae5d7b8b07ece41a51adfa70378caf78967158f0",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "merge-ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 2,
+                "expected": 2,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "961e8b4e3a2c3ad9caa0392eae5d7b8b07ece41a51adfa70378caf78967158f0",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          }
+        },
+        "observed": {
+          "rows": [
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bZ": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "Z",
+              "scope": "desktop",
+              "target": "period"
+            }
+          ],
+          "uncertain": [
+            [
+              "MISSING_PREDECESSOR",
+              "aU"
+            ],
+            [
+              "UNKNOWN_TARGET_OR_SCOPE",
+              "aW"
+            ]
+          ]
+        },
+        "records": 6,
+        "refs": {
+          "a": "1076c94a7a40b68f4150e73564d8994a35596e27",
+          "ab": "4afd34f6aa086fa419711480176e31f285d63cca",
+          "b": "3c1705525a14f4fa8f5415b156716d678054c72c",
+          "ba": "cf881420a89d8e872e03e7f1dd68345bae9037ba",
+          "base": "8834e728514375fae18ad1ca0e68c0b31cbdd937"
+        }
+      },
+      "matrix": {
+        "issues": [],
+        "modes": {
+          "ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 21,
+                "expected": 21,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "e4d0e58c855602123ce82c10e23cdac5a3b58f73acc38dae4fdca859c2f6c9b5",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 21,
+                "expected": 21,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "e4d0e58c855602123ce82c10e23cdac5a3b58f73acc38dae4fdca859c2f6c9b5",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "cli": {
+            "classes": {
+              "conflicts": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 21,
+                "expected": 21,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "e4d0e58c855602123ce82c10e23cdac5a3b58f73acc38dae4fdca859c2f6c9b5",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "explicit": {
+            "classes": {
+              "conflicts": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 21,
+                "expected": 21,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "e4d0e58c855602123ce82c10e23cdac5a3b58f73acc38dae4fdca859c2f6c9b5",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "merge-ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 21,
+                "expected": 21,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "e4d0e58c855602123ce82c10e23cdac5a3b58f73acc38dae4fdca859c2f6c9b5",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "merge-ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 21,
+                "expected": 21,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "e4d0e58c855602123ce82c10e23cdac5a3b58f73acc38dae4fdca859c2f6c9b5",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          }
+        },
+        "observed": {
+          "rows": [
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aD": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "D",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aE0": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [
+                "mobile"
+              ],
+              "field": "rules",
+              "group": "independent",
+              "id": "E",
+              "scope": "project",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aF": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "F",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aG": [
+                  "7 天"
+                ],
+                "bG": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "conflicts",
+              "id": "G",
+              "scope": "mobile",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aG": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [
+                "mobile"
+              ],
+              "field": "rules",
+              "group": "independent",
+              "id": "G",
+              "scope": "project",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aK": [
+                  "14 天"
+                ],
+                "bK": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "K",
+              "scope": "mobile",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aK0": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [
+                "mobile"
+              ],
+              "field": "rules",
+              "group": "independent",
+              "id": "K",
+              "scope": "project",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aM": [
+                  "7 天"
+                ],
+                "bM": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "conflicts",
+              "id": "M",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aO": [
+                  "7 天"
+                ],
+                "bO": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "conflicts",
+              "id": "O",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aO": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "O",
+              "scope": "desktop",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aS": [
+                  "7 天"
+                ],
+                "bS": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "S",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aT": [
+                  "7 天"
+                ],
+                "bT": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "T",
+              "scope": "mobile",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aT": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "T",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aV": [
+                  "7 天"
+                ],
+                "bV": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "V",
+              "scope": "project",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "aX": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "X",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bD": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "D",
+              "scope": "mobile",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bE": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "E",
+              "scope": "mobile",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bO": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "O",
+              "scope": "mobile",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bR": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "R",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bT": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "T",
+              "scope": "desktop",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "bX": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "X",
+              "scope": "web",
+              "target": "limit"
+            },
+            {
+              "before": [
+                "天数"
+              ],
+              "claims": {
+                "bM": [
+                  "月份"
+                ]
+              },
+              "except_scopes": [],
+              "field": "criteria",
+              "group": "independent",
+              "id": "M",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "手选"
+              ],
+              "claims": {
+                "aM": [
+                  "夜间"
+                ]
+              },
+              "except_scopes": [],
+              "field": "exceptions",
+              "group": "independent",
+              "id": "M",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "手选"
+              ],
+              "claims": {
+                "bF": [
+                  "周末"
+                ]
+              },
+              "except_scopes": [],
+              "field": "exceptions",
+              "group": "independent",
+              "id": "F",
+              "scope": "web",
+              "target": "period"
+            }
+          ],
+          "uncertain": []
+        },
+        "records": 40,
+        "refs": {
+          "a": "f4f69563e12da091cd9c4fa26fcae33dbc86ff49",
+          "ab": "68da00fb1684463d83cb3ddc9062d9406b81b02f",
+          "b": "30de26d8e5cb40de364f13665753490da8a1a9fd",
+          "ba": "796e64f5f878234e7c97f05b09a5dac255ca44fa",
+          "base": "21d359b27c2f51fa370734fcd04a07a3df7de385"
+        }
+      },
+      "noroot": {
+        "issues": [],
+        "modes": {
+          "ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "640cf317b8db99cbf9344149690539fc258616550f30ebb8a099ea830d977ad6",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "640cf317b8db99cbf9344149690539fc258616550f30ebb8a099ea830d977ad6",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "cli": {
+            "classes": {
+              "conflicts": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 3,
+                "expected": 3,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "640cf317b8db99cbf9344149690539fc258616550f30ebb8a099ea830d977ad6",
+            "matches": true,
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          }
+        },
+        "observed": {
+          "rows": [],
+          "uncertain": [
+            [
+              "NO_COMMON_BASE",
+              null
+            ],
+            [
+              "NO_COMMON_PREDECESSOR",
+              "aN"
+            ],
+            [
+              "NO_COMMON_PREDECESSOR",
+              "bN"
+            ]
+          ]
+        },
+        "records": 2,
+        "refs": {
+          "a": "92bc7e6a43c251bfa4644dab8d74f3c922ee3077",
+          "b": "522711c9eb99b649b03516bf52157b03b4ea314c",
+          "base": null
+        }
+      },
+      "real": {
+        "issues": [],
+        "modes": {
+          "ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "6de1e6b75e677995189b8b8f076df3fa8de5d2ae40323c4124f40ba9a7fa00d8",
+            "matches": true,
+            "provenance": {
+              "locations": [
+                "a-keep-vote#range",
+                "b-keep-vote#range"
+              ],
+              "unaltered": [
+                "b-export#range",
+                "old-observation#evidence"
+              ]
+            },
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "6de1e6b75e677995189b8b8f076df3fa8de5d2ae40323c4124f40ba9a7fa00d8",
+            "matches": true,
+            "provenance": {
+              "locations": [
+                "a-keep-vote#range",
+                "b-keep-vote#range"
+              ],
+              "unaltered": [
+                "b-export#range",
+                "old-observation#evidence"
+              ]
+            },
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "cli": {
+            "classes": {
+              "conflicts": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "6de1e6b75e677995189b8b8f076df3fa8de5d2ae40323c4124f40ba9a7fa00d8",
+            "matches": true,
+            "provenance": {
+              "locations": [
+                "a-keep-vote#range",
+                "b-keep-vote#range"
+              ],
+              "unaltered": [
+                "b-export#range",
+                "old-observation#evidence"
+              ]
+            },
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "explicit": {
+            "classes": {
+              "conflicts": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "6de1e6b75e677995189b8b8f076df3fa8de5d2ae40323c4124f40ba9a7fa00d8",
+            "matches": true,
+            "provenance": {
+              "locations": [
+                "a-keep-vote#range",
+                "b-keep-vote#range"
+              ],
+              "unaltered": [
+                "b-export#range",
+                "old-observation#evidence"
+              ]
+            },
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "merge-ab": {
+            "classes": {
+              "conflicts": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "6de1e6b75e677995189b8b8f076df3fa8de5d2ae40323c4124f40ba9a7fa00d8",
+            "matches": true,
+            "provenance": {
+              "locations": [
+                "a-keep-vote#range",
+                "b-keep-vote#range"
+              ],
+              "unaltered": [
+                "b-export#range",
+                "old-observation#evidence"
+              ]
+            },
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          },
+          "merge-ba": {
+            "classes": {
+              "conflicts": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "independent": {
+                "actual": 1,
+                "expected": 1,
+                "extra": 0,
+                "missed": 0
+              },
+              "uncertain": {
+                "actual": 0,
+                "expected": 0,
+                "extra": 0,
+                "missed": 0
+              }
+            },
+            "digest": "6de1e6b75e677995189b8b8f076df3fa8de5d2ae40323c4124f40ba9a7fa00d8",
+            "matches": true,
+            "provenance": {
+              "locations": [
+                "a-keep-vote#range",
+                "b-keep-vote#range"
+              ],
+              "unaltered": [
+                "b-export#range",
+                "old-observation#evidence"
+              ]
+            },
+            "read_only": true,
+            "same_keys": true,
+            "same_result": true
+          }
+        },
+        "observed": {
+          "rows": [
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "a-export-vote#range": [
+                  "7 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "independent",
+              "id": "R08",
+              "scope": "web",
+              "target": "period"
+            },
+            {
+              "before": [
+                "30 天"
+              ],
+              "claims": {
+                "a-keep-vote#range": [
+                  "7 天"
+                ],
+                "b-keep-vote#range": [
+                  "14 天"
+                ]
+              },
+              "except_scopes": [],
+              "field": "rules",
+              "group": "conflicts",
+              "id": "R07",
+              "scope": "web",
+              "target": "period"
+            }
+          ],
+          "uncertain": []
+        },
+        "records": 47,
+        "refs": {
+          "a": "e994e4c4f1de899fb83ae44d1af22ac489e37707",
+          "ab": "d60b6289321628b21360bdca3cbda58b4d424c82",
+          "b": "d9469ea08839d71fadba3923c09562d2ca012eab",
+          "ba": "f0887db24fb70ea699bf0d9d61f3a22e53ed76da",
+          "base": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+          "loc": {
+            "a-keep-vote#range": {
+              "commit": "670b68890b54352df9e96b5f335e4308aee79409",
+              "decision": "a-keep-vote#decision#range",
+              "end": 2,
+              "line": "网页只保留最近 7 天的历史记录。",
+              "path": "spec.md",
+              "start": 2,
+              "version": "80b10c90dea39df43aab84ab8c6dd35c23af1962"
+            },
+            "b-keep-vote#range": {
+              "commit": "a718f06df274de4f22c8d1b272d26fa2f0d9418e",
+              "decision": "b-keep-vote#decision#range",
+              "end": 2,
+              "line": "网页可回查最近 14 天内的所有记录。",
+              "path": "guide.md",
+              "start": 2,
+              "version": "d98b15c2a944c2fa34595e825b9fa7506956ccbe"
+            }
+          },
+          "roots": {
+            "R07": "base-R07-vote#range",
+            "R08": "base-R08-vote#range"
+          }
+        }
+      }
+    },
+    "criterion": "A01",
+    "executions": 21,
+    "passed": true,
+    "task": "M4-05",
+    "unique_totals": {
+      "conflicts": {
+        "actual": 4,
+        "expected": 4,
+        "extra": 0,
+        "missed": 0
+      },
+      "independent": {
+        "actual": 23,
+        "expected": 23,
+        "extra": 0,
+        "missed": 0
+      },
+      "uncertain": {
+        "actual": 5,
+        "expected": 5,
+        "extra": 0,
+        "missed": 0
+      }
+    },
+    "unit": "id, target, field, scope, excluded scopes, per class",
+    "verified": "also checks original field, claims, source versions, committed rows and read-only behavior"
+  },
+  "real": {
+    "a": "e994e4c4f1de899fb83ae44d1af22ac489e37707",
+    "ab": "d60b6289321628b21360bdca3cbda58b4d424c82",
+    "b": "d9469ea08839d71fadba3923c09562d2ca012eab",
+    "ba": "f0887db24fb70ea699bf0d9d61f3a22e53ed76da",
+    "base": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+    "loc": {
+      "a-keep-vote#range": {
+        "commit": "670b68890b54352df9e96b5f335e4308aee79409",
+        "decision": "a-keep-vote#decision#range",
+        "end": 2,
+        "line": "网页只保留最近 7 天的历史记录。",
+        "path": "spec.md",
+        "start": 2,
+        "version": "80b10c90dea39df43aab84ab8c6dd35c23af1962"
+      },
+      "b-keep-vote#range": {
+        "commit": "a718f06df274de4f22c8d1b272d26fa2f0d9418e",
+        "decision": "b-keep-vote#decision#range",
+        "end": 2,
+        "line": "网页可回查最近 14 天内的所有记录。",
+        "path": "guide.md",
+        "start": 2,
+        "version": "d98b15c2a944c2fa34595e825b9fa7506956ccbe"
+      }
+    },
+    "roots": {
+      "R07": "base-R07-vote#range",
+      "R08": "base-R08-vote#range"
+    }
+  },
+  "primary": {
+    "originals": [
+      {
+        "op": "a-keep-vote#range",
+        "id": "R07",
+        "before": [
+          "30 天"
+        ],
+        "value": [
+          "7 天"
+        ],
+        "decision": "a-keep-vote#decision#range",
+        "line": "网页只保留最近 7 天的历史记录。",
+        "source": {
+          "commit": "670b68890b54352df9e96b5f335e4308aee79409",
+          "end": 2,
+          "fragment": "690f8b5f2b49e538fba09461d16719e16c83dfcd9dbe79c3a60fa116efec70bd",
+          "path": "spec.md",
+          "start": 2,
+          "version": "80b10c90dea39df43aab84ab8c6dd35c23af1962"
+        }
+      },
+      {
+        "op": "b-keep-vote#range",
+        "id": "R07",
+        "before": [
+          "30 天"
+        ],
+        "value": [
+          "14 天"
+        ],
+        "decision": "b-keep-vote#decision#range",
+        "line": "网页可回查最近 14 天内的所有记录。",
+        "source": {
+          "commit": "a718f06df274de4f22c8d1b272d26fa2f0d9418e",
+          "end": 2,
+          "fragment": "909e5cea4639442928c2e3a8cdb964fb338f2e74dd93c0a6e6ddee3fd376ca47",
+          "path": "guide.md",
+          "start": 2,
+          "version": "d98b15c2a944c2fa34595e825b9fa7506956ccbe"
+        }
+      },
+      {
+        "op": "a-export-vote#range",
+        "id": "R08",
+        "before": [
+          "30 天"
+        ],
+        "value": [
+          "7 天"
+        ],
+        "decision": "a-export-vote#decision#range",
+        "line": "网页导出预览调整为 7 天。",
+        "source": {
+          "path": "discussion/a-source",
+          "version": "1e757f3140f3b0bf46337f8c9f3a28fef3054912df51f652e3e166247f41e2f6"
+        }
+      }
+    ],
+    "pending": {
+      "after": {
+        "criteria": [
+          "天数"
+        ],
+        "rules": [
+          "14 天"
+        ]
+      },
+      "base": "base-R08-vote#range",
+      "before": {
+        "criteria": [
+          "天数"
+        ],
+        "rules": [
+          "30 天"
+        ]
+      },
+      "id": "R08",
+      "impact": "web",
+      "keep": [],
+      "key": "range",
+      "op": "b-export#range",
+      "proposal": "b-export",
+      "reason": "模拟调整天数",
+      "scope": "web",
+      "status": "proposed",
+      "target": "period",
+      "version": "f6bb9f0a5ffe069809f9fb7bd4e3fdf7ff91c39101e803bf80dad013780c37b3"
+    },
+    "old": {
+      "actor": "offline",
+      "actual": 30,
+      "at": "2026-12-27T07:57:00+00:00",
+      "criterion": "天数",
+      "depends": [
+        "base-R08-vote#range"
+      ],
+      "environment": "本地样本",
+      "expect": "22d33ba0783ad07828386abd9b0ffe07d70ca9b241d5284e9a432e8c4584e620",
+      "historical": [],
+      "id": "R08",
+      "observed": "30 天",
+      "op": "old-observation",
+      "outcome": "old-observation",
+      "product": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+      "proof": "offline#old",
+      "revision": "base-R08-vote#range",
+      "role": "tool",
+      "rule": "old-rule",
+      "scope": "web",
+      "status": "verified"
+    },
+    "version": "e36a9687965d3b83cc5abe68e68dc8dcb03d6b29d78c50137e2f8bae32159144",
+    "blocking": [
+      "3e2e2cdc8239b80926897d7177897fdbff151a064636b1c5b5c45490b630e7d5"
+    ],
+    "commit": "d60b6289321628b21360bdca3cbda58b4d424c82",
+    "response": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770"
+  },
+  "initial_review": {
+    "question": "你是无其他上下文的独立技术复核者。请只读一个离线样本仓库 $BATCH/sample405/real，固定合入提交 d60b6289321628b21360bdca3cbda58b4d424c82。先在目标仓库中运行 PYTHONPATH=$TOOL python3 -P -B -S -m loreactor compare-branches --merge d60b6289321628b21360bdca3cbda58b4d424c82 。根据输出，从对应版本核对原始资料和必要的记录。仅可阅读 $TOOL/docs/m4/work.md 的命令指南以及上述样本内的指定提交和源对象。请审阅有哪些可能发生业务冲突的主张，各自适用何处、共同值、证据和判断依据是否足以呈给人类裁决，是否另有仅提议或未受验内容。不要替人裁决，不得改样本或其他仓库，不运行测试，不联网。将接收到的提问、输入版本、实际命令、关键观察和结论保存在 $BATCH/semantic405/observation.json (<20KB)。我会参考你的核对执行受托技术复核，最终用户验收仍待处理。",
+    "cwd": "$BATCH/sample405/real",
+    "commands": [
+      "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor compare-branches --merge d60b6289321628b21360bdca3cbda58b4d424c82",
+      "git show -s --format=\"%H %P\" d60b6289321628b21360bdca3cbda58b4d424c82",
+      "git ls-tree -r 14ec7a38d1f2366a05b4be58e152c03db24a0537 -- .loreactor/records",
+      "git show 670b68890b54352df9e96b5f335e4308aee79409:spec.md | nl -ba",
+      "git show a718f06df274de4f22c8d1b272d26fa2f0d9418e:guide.md | nl -ba",
+      "git show e994e4c4f1de899fb83ae44d1af22ac489e37707:.loreactor/records/a8/a8905b57ac1a4ed08dc7fb0f14578e24-0000.jsonl | head -n 2",
+      "git rev-parse 670b68890b54352df9e96b5f335e4308aee79409:spec.md a718f06df274de4f22c8d1b272d26fa2f0d9418e:guide.md 14ec7a38d1f2366a05b4be58e152c03db24a0537:.loreactor/records/09/094ca9c962834cf0a844a61dee289c0d-0000.jsonl e994e4c4f1de899fb83ae44d1af22ac489e37707:.loreactor/records/a8/a8905b57ac1a4ed08dc7fb0f14578e24-0000.jsonl d9469ea08839d71fadba3923c09562d2ca012eab:.loreactor/records/e7/e7266f714c8449ac85330ca294034b22-0000.jsonl",
+      "git show 14ec7a38d1f2366a05b4be58e152c03db24a0537:.loreactor/records/09/094ca9c962834cf0a844a61dee289c0d-0000.jsonl | python3 -P -B -S -c 'import json,sys\nfor i,line in enumerate(sys.stdin,1):\n d=json.loads(line)\n print(i,d[\"kind\"],d[\"op_id\"],{k:v for k,v in d[\"content\"].items() if k not in (\"fragments\",\"identity\",\"context\",\"expect\",\"baseline\",\"proposal_version\")})'",
+      "git show e994e4c4f1de899fb83ae44d1af22ac489e37707:.loreactor/records/a8/a8905b57ac1a4ed08dc7fb0f14578e24-0000.jsonl | python3 -P -B -S -c 'import json,sys\nfor i,line in enumerate(sys.stdin,1):\n d=json.loads(line)\n print(i,d[\"kind\"],d[\"op_id\"],{k:v for k,v in d[\"content\"].items() if k not in (\"fragments\",\"identity\",\"context\",\"expect\",\"baseline\",\"proposal_version\")})'",
+      "git show d9469ea08839d71fadba3923c09562d2ca012eab:.loreactor/records/e7/e7266f714c8449ac85330ca294034b22-0000.jsonl | python3 -P -B -S -c 'import json,sys\nfor i,line in enumerate(sys.stdin,1):\n d=json.loads(line)\n print(i,d[\"kind\"],d[\"op_id\"],{k:v for k,v in d[\"content\"].items() if k not in (\"fragments\",\"identity\",\"context\",\"expect\",\"baseline\",\"proposal_version\")})'",
+      "git show 14ec7a38d1f2366a05b4be58e152c03db24a0537:spec.md | nl -ba",
+      "git show 14ec7a38d1f2366a05b4be58e152c03db24a0537:guide.md | nl -ba",
+      "git ls-tree -r d60b6289321628b21360bdca3cbda58b4d424c82 -- spec.md guide.md .loreactor/records"
+    ],
+    "input": {
+      "merge": "d60b6289321628b21360bdca3cbda58b4d424c82",
+      "base": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+      "parents": [
+        "e994e4c4f1de899fb83ae44d1af22ac489e37707",
+        "d9469ea08839d71fadba3923c09562d2ca012eab"
+      ],
+      "rule": "merge-candidates/1",
+      "version": "305dee0b98b671639c09187ffe71d30b984c7195f535a722a5d157b81ef468dc",
+      "record_files": {
+        "base": "14ec7a38d1f2366a05b4be58e152c03db24a0537:.loreactor/records/09/094ca9c962834cf0a844a61dee289c0d-0000.jsonl",
+        "A": "e994e4c4f1de899fb83ae44d1af22ac489e37707:.loreactor/records/a8/a8905b57ac1a4ed08dc7fb0f14578e24-0000.jsonl",
+        "B": "d9469ea08839d71fadba3923c09562d2ca012eab:.loreactor/records/e7/e7266f714c8449ac85330ca294034b22-0000.jsonl"
+      },
+      "record_blobs": [
+        "b5319939596f8fb64d3c6ceef275b5b5a766fb25",
+        "ad9ad747f99f98d25543a8a5680bbf42d657e0fe",
+        "fb9c5235ef6067131b5720f76dfd7695c8cbdbee"
+      ]
+    },
+    "comparison": {
+      "conflicts": 0,
+      "independent": 0,
+      "uncertain": 1,
+      "blocking": "23e7a7f11737be8e5a5739254c9cbea4ac14f655034199319deecc6f306f19d1",
+      "code": "UNALIGNED_CLAIMS",
+      "scope": "web",
+      "target": "period",
+      "field": "rules",
+      "ids": [
+        "R07",
+        "R08"
+      ],
+      "claims": [
+        "a-export-vote#range",
+        "a-keep-vote#range",
+        "b-keep-vote#range"
+      ],
+      "observation": "组级 id、base、before 均为 null。三项各有基线和 before=30 天，且各自 evidence 为空。合入树保留双方原文及三份记录的对应 blob，没有新增合入裁决。"
+    },
+    "common": {
+      "source": "discussion/base-source",
+      "version": "1ebd9c49251d6b96009466e828ef66ab9dbceb9928e0007077e54d47069969ca",
+      "text": "历史记录和导出预览初始均为 30 天。",
+      "lines": "base L1–2、L6–7、L11–12",
+      "observation": "base-R07-vote#range 和 base-R08-vote#range 是各自独立的项目级 30 天基线。旧 spec.md 和 guide.md 的第 2 行同为「网页可见最近 30 天的历史记录。」两分支的修改均限网页，不能向其他范围外推。"
+    },
+    "R07": {
+      "A": {
+        "source": "670b68890b54352df9e96b5f335e4308aee79409:spec.md#L2",
+        "blob": "80b10c90dea39df43aab84ab8c6dd35c23af1962",
+        "text": "网页只保留最近 7 天的历史记录。",
+        "records": "A L4 learn-a，L6 提案，L8–10 a-keep-vote#decision#range → a-keep-vote#range，已模拟确认及复核。"
+      },
+      "B": {
+        "source": "a718f06df274de4f22c8d1b272d26fa2f0d9418e:guide.md#L2",
+        "blob": "d98b15c2a944c2fa34595e825b9fa7506956ccbe",
+        "text": "网页可回查最近 14 天内的所有记录。",
+        "records": "B L4 learn-b，L6 提案，L8–10 b-keep-vote#decision#range → b-keep-vote#range，已模拟确认及复核。"
+      },
+      "judgment": "同一网页 R07 从同一修订分出 7 天和 14 天两项已确认约束。若只保留 7 天导致10 天前的记录不再可用，就不能同时满足 14 天全部可回查。原文区分了保留和回查，若另有归档或不同查询路径，须由人澄清作用对象和路径。单个天数字段丢失此区别。"
+    },
+    "R08": {
+      "A": {
+        "source": "discussion/a-source",
+        "version": "1e757f3140f3b0bf46337f8c9f3a28fef3054912df51f652e3e166247f41e2f6",
+        "text": "网页导出预览调整为 7 天。",
+        "records": "A L11–17，a-export-vote#decision#range → a-export-vote#range 已模拟确认。"
+      },
+      "B": {
+        "source": "discussion/b-source",
+        "version": "fea2ac6654c6146c93128d117d927d53e66cd55fcdfa132e3fada65229a103a6",
+        "text": "网页导出预览调整为 14 天。",
+        "records": "B L11–15，b-export#range 为 proposed，无确认或新修订。"
+      },
+      "judgment": "导出预览与历史记录含义不同。B 的 14 天仅为提议，未形成两边已确认的 R08 冲突。不能因同名 period 或相同天数认定两项需求等价或必须联动。若预览依赖同一数据源才需进一步核对可用范围。"
+    },
+    "evidence": "B L16–18 old-rule → old-observation → old-observation#evidence，网页 R08 的 base-R08-vote#range，product 为共同祖先，offline#old 本地样本预期及实际均为 30 天。passed/verified 只对应旧版。未见 R07 或 R08 新值、合入产品的验收证据。分支模拟确认、原文审核和验收是不同事项。",
+    "conclusion": "可凭逐条原文和决定将 R07 的潜在矛盾及10 天前的记录示例呈给人，并单列 R08 已确认变化与未决提议。单看混合组无法得出确切业务冲突边界，不能将三项视作互斥选项或仅凭冲突栏为空放行。保留人工裁决和最终验收。未测试、未改变样本。"
+  },
+  "verification": {
+    "question": "给定双亲合入，哪些主张在同范围竞争？共同值、原件与决定分别是什么？另有哪些仅提议或缺少对应验收证据？位置与版本能否复核？",
+    "input": {
+      "cwd": "$BATCH/sample405/real",
+      "merge": "d60b6289321628b21360bdca3cbda58b4d424c82",
+      "base": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+      "git_parents_in_order": [
+        "e994e4c4f1de899fb83ae44d1af22ac489e37707",
+        "d9469ea08839d71fadba3923c09562d2ca012eab"
+      ],
+      "tool_versions": [
+        "d9469ea08839d71fadba3923c09562d2ca012eab",
+        "e994e4c4f1de899fb83ae44d1af22ac489e37707"
+      ],
+      "project": "50220f77977cbe011ac26c49c9b04a2fb13e109ff85bfba78ce339a0d4645cea",
+      "rule": "merge-candidates/1",
+      "comparison_version": "e36a9687965d3b83cc5abe68e68dc8dcb03d6b29d78c50137e2f8bae32159144"
+    },
+    "commands": [
+      "cat $TOOL/docs/m4/work.md",
+      "PYTHONPATH=$TOOL python3 -P -B -S -m loreactor compare-branches --merge d60b6289321628b21360bdca3cbda58b4d424c82",
+      "git show -s --format=%P d60b6289321628b21360bdca3cbda58b4d424c82",
+      "git merge-base --all d9469ea08839d71fadba3923c09562d2ca012eab e994e4c4f1de899fb83ae44d1af22ac489e37707",
+      "git ls-tree -r 14ec7a38d1f2366a05b4be58e152c03db24a0537 -- .loreactor/records spec.md guide.md",
+      "git ls-tree -r d9469ea08839d71fadba3923c09562d2ca012eab -- .loreactor/records spec.md guide.md",
+      "git ls-tree -r e994e4c4f1de899fb83ae44d1af22ac489e37707 -- .loreactor/records spec.md guide.md",
+      "git ls-tree -r d60b6289321628b21360bdca3cbda58b4d424c82 -- .loreactor/records spec.md guide.md",
+      "git rev-parse 670b68890b54352df9e96b5f335e4308aee79409:spec.md",
+      "git show 670b68890b54352df9e96b5f335e4308aee79409:spec.md | cat -n",
+      "git rev-parse a718f06df274de4f22c8d1b272d26fa2f0d9418e:guide.md",
+      "git show a718f06df274de4f22c8d1b272d26fa2f0d9418e:guide.md | cat -n",
+      "git show 14ec7a38d1f2366a05b4be58e152c03db24a0537:spec.md | cat -n",
+      "git show 14ec7a38d1f2366a05b4be58e152c03db24a0537:guide.md | cat -n",
+      "git show 14ec7a38d1f2366a05b4be58e152c03db24a0537:.loreactor/records/09/094ca9c962834cf0a844a61dee289c0d-0000.jsonl",
+      "git show e994e4c4f1de899fb83ae44d1af22ac489e37707:.loreactor/records/a8/a8905b57ac1a4ed08dc7fb0f14578e24-0000.jsonl",
+      "git show d9469ea08839d71fadba3923c09562d2ca012eab:.loreactor/records/e7/e7266f714c8449ac85330ca294034b22-0000.jsonl"
+    ],
+    "observations": {
+      "exit": 0,
+      "blocking": [
+        "3e2e2cdc8239b80926897d7177897fdbff151a064636b1c5b5c45490b630e7d5"
+      ],
+      "conflicts": [
+        {
+          "id": "R07",
+          "target": "period",
+          "field": "rules",
+          "scope": "web",
+          "except_scopes": [],
+          "code": "COMPETING_VALUES",
+          "key": "3e2e2cdc8239b80926897d7177897fdbff151a064636b1c5b5c45490b630e7d5"
+        }
+      ],
+      "independent": [
+        {
+          "id": "R08",
+          "target": "period",
+          "field": "rules",
+          "scope": "web",
+          "except_scopes": [],
+          "key": "027998bdd6be12754fe43b6261744ffb38a3d3a05d119897c4e73d64e2180c5f"
+        }
+      ],
+      "uncertain": [],
+      "materials": [],
+      "record_files": {
+        "base": {
+          "commit": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+          "path": ".loreactor/records/09/094ca9c962834cf0a844a61dee289c0d-0000.jsonl",
+          "version": "b5319939596f8fb64d3c6ceef275b5b5a766fb25"
+        },
+        "A": {
+          "commit": "e994e4c4f1de899fb83ae44d1af22ac489e37707",
+          "path": ".loreactor/records/a8/a8905b57ac1a4ed08dc7fb0f14578e24-0000.jsonl",
+          "version": "ad9ad747f99f98d25543a8a5680bbf42d657e0fe",
+          "line": 9,
+          "batch": "a8905b57ac1a4ed08dc7fb0f14578e24"
+        },
+        "B": {
+          "commit": "d9469ea08839d71fadba3923c09562d2ca012eab",
+          "path": ".loreactor/records/e7/e7266f714c8449ac85330ca294034b22-0000.jsonl",
+          "version": "fb9c5235ef6067131b5720f76dfd7695c8cbdbee",
+          "line": 9,
+          "batch": "e7266f714c8449ac85330ca294034b22"
+        }
+      },
+      "common": {
+        "source": {
+          "path": "discussion/base-source",
+          "version": "1ebd9c49251d6b96009466e828ef66ab9dbceb9928e0007077e54d47069969ca",
+          "text": "历史记录和导出预览初始均为 30 天。",
+          "lines": [
+            1,
+            2
+          ]
+        },
+        "R07": "base-R07-vote#decision#range → base-R07-vote#range（第 6–7 行）",
+        "R08": "base-R08-vote#decision#range → base-R08-vote#range（第 11–12 行）",
+        "scope": "project",
+        "rules": "两个需求的 period.rules 均为 30 天，网页改动之外未见本次修订。",
+        "documents": "共同提交的 spec.md 和 guide.md 第 2 行同为「网页可见最近 30 天的历史记录。」"
+      },
+      "confirmed_claims": [
+        {
+          "snapshot": "A",
+          "id": "R07",
+          "scope": "web",
+          "before": [
+            "30 天"
+          ],
+          "value": [
+            "7 天"
+          ],
+          "source": {
+            "commit": "670b68890b54352df9e96b5f335e4308aee79409",
+            "end": 2,
+            "fragment": "690f8b5f2b49e538fba09461d16719e16c83dfcd9dbe79c3a60fa116efec70bd",
+            "path": "spec.md",
+            "start": 2,
+            "version": "80b10c90dea39df43aab84ab8c6dd35c23af1962",
+            "text": "网页只保留最近 7 天的历史记录。",
+            "knowledge": "learn-a",
+            "review_line": 10
+          },
+          "proposal": "a-keep",
+          "decision": "a-keep-vote#decision#range",
+          "decision_line": 8,
+          "revision": "a-keep-vote#range",
+          "revision_line": 9,
+          "revision_version": "278fbc153871886eebf6016c5903b720890dd44c5f6b90958c861995c927f5e1",
+          "status": "confirmed",
+          "evidence": []
+        },
+        {
+          "snapshot": "B",
+          "id": "R07",
+          "scope": "web",
+          "before": [
+            "30 天"
+          ],
+          "value": [
+            "14 天"
+          ],
+          "source": {
+            "commit": "a718f06df274de4f22c8d1b272d26fa2f0d9418e",
+            "end": 2,
+            "fragment": "909e5cea4639442928c2e3a8cdb964fb338f2e74dd93c0a6e6ddee3fd376ca47",
+            "path": "guide.md",
+            "start": 2,
+            "version": "d98b15c2a944c2fa34595e825b9fa7506956ccbe",
+            "text": "网页可回查最近 14 天内的所有记录。",
+            "knowledge": "learn-b",
+            "review_line": 10
+          },
+          "proposal": "b-keep",
+          "decision": "b-keep-vote#decision#range",
+          "decision_line": 8,
+          "revision": "b-keep-vote#range",
+          "revision_line": 9,
+          "revision_version": "4e66c966d80960d877df37fc435cd8db08cbbab3ca54611de6ddd0141d66a3e8",
+          "status": "confirmed",
+          "evidence": []
+        },
+        {
+          "snapshot": "A",
+          "id": "R08",
+          "scope": "web",
+          "before": [
+            "30 天"
+          ],
+          "value": [
+            "7 天"
+          ],
+          "source": {
+            "path": "discussion/a-source",
+            "version": "1e757f3140f3b0bf46337f8c9f3a28fef3054912df51f652e3e166247f41e2f6",
+            "text": "网页导出预览调整为 7 天。",
+            "lines": [
+              11,
+              12
+            ]
+          },
+          "proposal": "a-export",
+          "decision": "a-export-vote#decision#range",
+          "decision_line": 16,
+          "revision": "a-export-vote#range",
+          "revision_line": 17,
+          "revision_version": "1d6bd29442c801f0bc6545ebe4123a0a239cb4f6880111a4d55c51a43e1c24ac",
+          "status": "confirmed",
+          "evidence": []
+        }
+      ],
+      "proposal_only": {
+        "snapshot": "B",
+        "source": {
+          "path": "discussion/b-source",
+          "version": "fea2ac6654c6146c93128d117d927d53e66cd55fcdfa132e3fada65229a103a6",
+          "text": "网页导出预览调整为 14 天。",
+          "lines": [
+            11,
+            12
+          ]
+        },
+        "analysis": "b-export#analysis",
+        "proposal": "b-export#range",
+        "version": "f6bb9f0a5ffe069809f9fb7bd4e3fdf7ff91c39101e803bf80dad013780c37b3",
+        "lines": [
+          13,
+          14,
+          15
+        ],
+        "scope": "R08 web period.rules",
+        "before": "30 天",
+        "after": "14 天",
+        "status": "proposed",
+        "decision": null
+      },
+      "evidence": {
+        "snapshot": "B",
+        "lines": [
+          16,
+          17,
+          18
+        ],
+        "criterion": "old-rule",
+        "outcome": "old-observation",
+        "evidence": "old-observation#evidence",
+        "revision": "base-R08-vote#range",
+        "product": "14ec7a38d1f2366a05b4be58e152c03db24a0537",
+        "scope": "R08 web",
+        "expected": 30,
+        "actual": 30,
+        "proof": "offline#old",
+        "status": "passed / verified",
+        "scope_limit": "三行构成旧版的一次观察。R07 的两个网页修订和 R08 的 7 天网页修订均无对应验收证据，合入版本也未见验收。"
+      }
+    },
+    "review": {
+      "conflict": "仅 R07 网页历史记录存在两项已确认的竞争主张。A 规格只保留 7 天，B 说明可回查 14 天。若依据同一份历史记录，第 8–14 天能否回查直接受影响。两端都把主张确认到同一字段，需负责人澄清保留与回查是否共用同一数据、是否另有归档，并裁定范围和口径。",
+      "independent": "R08 网页导出预览与 R07 分属不同需求。A 确认 7 天，B 的 14 天仅提议，未形成第二个生效决定。不能据此推断已完成交付或合入后已获采纳。",
+      "verified": "Git 双亲顺序为 A、B，工具 versions 数组为 B、A，依据 origins.commit 和 Git 父序识别。两份原件的固定提交、blob 和第 2 行与 learn 记录一致，合入树保留两份原件及三批记录的相同 blob。A、B 第 8 行决定与第 9 行修订匹配，第 10 行为原件复查。A 第 16–17 行为导出决定和修订。三项决定的提议版本、条目版本、修订 ID、前版和规则均可对照，决定人均为样本 fixture-reviewer。",
+      "limitations": "compare-branches 足以定位并复核冲突。origins 行号指修订，决定要按 ID 回查。共同来源、对话来源仅有逻辑路径和版本，提议或旧证据也未直接列批次行号。已据 Git 快照内的记录 ID 和版本补查。原提议保留 proposed 状态，须关联后续决定。materials 与 uncertain 为空不代表通过验收。",
+      "disposition": "保持冲突待决，未选定合入值，未运行产品测试，最终由用户验收。"
+    }
+  },
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:59:16+08:00",
+        "version": "49e773ea3a4565604a0ac383be193e73dc269e158c153795af55934899899051",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:59:17+08:00",
+        "version": "49e773ea3a4565604a0ac383be193e73dc269e158c153795af55934899899051",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:00:41+08:00",
+        "version": "7c058d80c53f3dc5cc7735f852eeeacc1194ee391c247e9d8a10d7fb8f385cc8",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:00:41+08:00",
+        "version": "7c058d80c53f3dc5cc7735f852eeeacc1194ee391c247e9d8a10d7fb8f385cc8",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T16:02:20+08:00",
+        "version": "c8d161eda9c34e03595e9d72c3d52110d5c50c2dee34b8ff725aebfe4f38fd43",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:03:46+08:00",
+        "version": "4845bc02040ba7a9c982c0790997902feb631c8c184c30d2aaa7d0bb2ed93a40",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:03:47+08:00",
+        "version": "4845bc02040ba7a9c982c0790997902feb631c8c184c30d2aaa7d0bb2ed93a40",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T16:04:57+08:00",
+        "version": "cc4aa0cddd24709206f71570af1eeb0a1cfc232aa2148a96339450fc29d18768",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "670f2abd6f77874065cec1b80008502f05b96b41aecb5c61d14f9eb105cd2843",
+      "op": "M4-05-red-3c7c96b5379c",
+      "preparation": "M4-05-prepare",
+      "phase": "red",
+      "revision": "3c7c96b5379c4e2fe02b418f8df4d3164fd1725e579d4286a8c0acb989dc883a",
+      "at": "2026-12-27T16:03:39+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+      "exit": 1,
+      "tests": {
+        "T01": "pass",
+        "T02": "fail",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-05-red-3c7c96b5379c-file",
+      "observed": "AssertionError: Lists differ: [] != ['R07']",
+      "status": "RED",
+      "previous": "M4-05-green-f50af3457033",
+      "red": "M4-05-red-3c7c96b5379c",
+      "task": "M4-05"
+    },
+    "last-green": {
+      "expect": "06ef6c50e9209b89b33a37940b529d1a491a8ade1cc036fe43c51e5590efab13",
+      "op": "M4-05-green-cfa1e0c86e83",
+      "preparation": "M4-05-prepare",
+      "phase": "green",
+      "revision": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+      "at": "2026-12-27T16:04:47+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-05.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-05-green-cfa1e0c86e83-file",
+      "observed": "Ran 8 tests in 7.814s  OK",
+      "status": "GREEN",
+      "previous": "M4-05-red-3c7c96b5379c",
+      "red": "M4-05-red-3c7c96b5379c",
+      "task": "M4-05"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "4afd3fc3ea1de7a2e2894b0e97e095e5576bc9cc64fe2a46b872c75e0ac5b145",
+      "at": "2026-12-27T15:59:17+08:00",
+      "inputs": {
+        "M4-03": "f3d13c0f8f7f5325c1b863278339bcf32d1b0673fa2124317d48ee5fe79cfdff",
+        "M4-04": "faef603a1e657f681bfaa84b012e5c189e6586a5766edb982fc74970cd593df7"
+      },
+      "op": "M4-05-prepare",
+      "commit": "1a127362b4aab3bf0087f56292b4a65045f86096de8c94ca260a2db76133dbcd"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}

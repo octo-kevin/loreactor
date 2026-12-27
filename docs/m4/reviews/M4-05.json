@@ -1,0 +1,21 @@
+{
+  "task": "M4-05",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "cfa1e0c86e8319352b4afe9974f5e6334eca952846908eb047472d87551f1770",
+  "inputs": {
+    "M4-03": "f3d13c0f8f7f5325c1b863278339bcf32d1b0673fa2124317d48ee5fe79cfdff",
+    "M4-04": "faef603a1e657f681bfaa84b012e5c189e6586a5766edb982fc74970cd593df7"
+  },
+  "spec": "3b37251ee6c8f330308412f9b6e3530309aa442429dfc85ee604d64bbfe156f1",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T16:07:21+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "正反、合入、命令入口共 21 次。按去重逻辑项计，独立 23、冲突 4、待查 5，复测均无漏报和误报。",
+    "A02": "授权技术复核与独立新会话均从原件第 2 行确认 R07 保留 7 天与可查 14 天可能在第 8–14 天矛盾，需负责人说明是否另有归档。R08 仅确认 7 天，14 天为提议，30 天旧证据不能沿用。未选值。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m4/evidence/M4-05.json"
+  ]
+}
