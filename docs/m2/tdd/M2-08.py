@@ -78,6 +78,25 @@ class Contract(RepoCase):
         self.assertIn("boundary",[x["ref"] for x in new["review"]])
         self.assertFalse(new["allowed"]["implement"])
 
+    def test_T04_cross_channel_preview(self):
+        save(self.book,"both",id="R04",scope=["web","mobile"],rules=["30"])
+        save(self.book,"override",id="R04",scope="web",rules=["7"],supersedes=["both"])
+        for area in ("web","mobile"):
+            save(self.book,"check-"+area,id="R04",kind="test",target="test",status="open",
+                 scope=area,refs=["both"])
+        frame = snapshot(self.repo)
+        page = self.api.context(frame,"R04")
+        self.assertEqual([row["ref"] for row in page["review"]],["check-web"])
+        self.assertEqual([row["ref"] for row in page["dependencies"]],["check-mobile"])
+        self.assertFalse(page["allowed"]["implement"])
+        mobile = self.api.context(frame,"R04",scope="mobile")
+        self.assertFalse(mobile["review"])
+        self.assertTrue(mobile["allowed"]["implement"])
+        self.assertNotIn("check-web",str(mobile))
+        web = self.api.context(frame,"R04",scope="web")
+        self.assertEqual([row["ref"] for row in web["review"]],["check-web"])
+        self.assertNotIn("check-mobile",str(web))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
