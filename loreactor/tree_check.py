@@ -1,5 +1,6 @@
 """Shared, deterministic checks against immutable Git entries, independent of the local DB."""
 from hashlib import sha256
+import os
 from pathlib import PurePosixPath
 
 from .analysis import names, require
@@ -15,7 +16,7 @@ from .snapshot import Entry, Snapshot, git, pin
 from .tree_bindings import bindings
 from .tree_records import decode
 
-RULE = "tree-check/1"
+RULE = "tree-check/2"
 
 
 def _tree(repo, revision, path=None):
@@ -38,8 +39,24 @@ def _watch(paths):
     return sorted(paths)
 
 
+def _prior_objects(repo, parent, current, project, problems):
+    """Check past losses against the candidate tree so an exact restore works at once."""
+    if git(repo,"rev-parse","--is-shallow-repository").strip()==b"true":
+        problems.append(dict(code="SHALLOW_HISTORY"))
+        return
+    raw = git(repo,"log","--format=","--raw","--no-abbrev","--no-renames","--full-history",
+              "-m","-z","--diff-filter=DTM",parent,"--",DIRECTORY,PROJECT).split(b"\0")
+    for meta,name in zip(raw[::2],raw[1::2]):
+        path = os.fsdecode(name)
+        previous = meta.split()[2].decode("ascii")
+        if path==PROJECT:
+            if project!=decode_marker(git(repo,"cat-file","blob",previous)):
+                problems.append(dict(code="PROJECT_MARKER_CHANGED",path=path,parent=parent))
+        elif current.get(path)!=Entry(path,previous,"100644"):
+            problems.append(dict(code="MISSING_HISTORY",path=path,parent=parent,expected=previous))
+
+
 def _read(repo, entries, parents, problems):
-    from .retention import _history_gaps
     current = {e.path:e for e in entries}
     files, project = {}, None
     for e in entries:
@@ -66,7 +83,7 @@ def _read(repo, entries, parents, problems):
             for record in _tree(repo,parent,DIRECTORY):
                 if current.get(record.path)!=record:
                     problems.append(dict(code="SEALED_FILE_CHANGED",file=record.path,parent=parent))
-            problems.extend(_history_gaps(repo,parent))
+            _prior_objects(repo,parent,current,project,problems)
         except LoreactorError as exc:
             problems.append(dict(exc.as_dict(),parent=parent))
     return files,project
@@ -83,6 +100,38 @@ def _authority(repo, entries, rows, files, oid, problems):
             problems.append({k:v for k,v in issue.items() if k in (
                 "code","target","scope","rule","field","op_id","op_ids","reason","file","path","line")})
     return None
+
+
+def _reviews(rows, problems):
+    """Impact checks are distinct from intake rechecks carrying a decision."""
+    from .eligibility import _reviewed
+    cleared = set()
+    for uid,row in rows.items():
+        if row["kind"]!="clearance":
+            continue
+        data = row["content"]
+        key = data.get("check")
+        check = rows.get(key,{})
+        if check.get("kind")!="recheck":
+            continue
+        target = check["content"]
+        if (key in row["refs"] and _reviewed(data) and text(data.get("actor"))
+                and all(target.get(k)==data.get(k) for k in ("id","scope","subject","criterion","version"))):
+            cleared.add(key)
+        else:
+            problems.append(dict(code="INVALID_CLEARANCE",id=target.get("id"),
+                                 scope=target.get("scope","*"),ops=[uid,key]))
+    for key,row in rows.items():
+        body = row["content"]
+        if row["kind"]=="assessment":
+            for ref in body.get("checks",[]):
+                check = rows.get(ref,{})
+                if check.get("kind")!="recheck" or key not in check["refs"]:
+                    problems.append(dict(code="MISSING_RECHECK",ops=[key,ref],scope=body.get("scope","*"),
+                                         id=body.get("id")))
+        if row["kind"]=="recheck" and "decision" not in body and key not in cleared:
+            problems.append(dict(code="REVIEW_REQUIRED",id=body.get("id"),scope=body.get("scope","*"),
+                                 version=body.get("version"),target=body.get("target"),ops=[key]))
 
 
 def _actions(repo, frame, problems):
@@ -207,6 +256,7 @@ def evaluate(repo, entries, parents, *, base=None, watch=()):
         before = checked["commit"]
     frame = dict(operations=rows,checked=checked,version=oid,check_rule=INTAKE,gaps=[])
     _guard(problems,bindings,repo,rows)
+    _guard(problems,_reviews,rows)
     _guard(problems,_actions,repo,frame)
     _guard(problems,_materials,repo,before,entries,frame,watch)
     for p in problems:

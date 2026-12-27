@@ -1,5 +1,6 @@
 """Run exactly one immutable check. No staging, local database, network or checkout."""
 import argparse
+import os
 import re
 import sys
 
@@ -56,6 +57,22 @@ def _checked(tree, watch):
             and tree["passed"] is (not tree["problems"]),"MISSING_TREE_RESULT")
 
 
+_UNAVAILABLE = {"GIT_READ_FAILED","BLOB_UNAVAILABLE","REF_NOT_FOUND","SHALLOW_HISTORY",
+                "CHECK_INDETERMINATE","BYPASS_PROOF_UNAVAILABLE","INVALID_TREE_INPUT"}
+
+
+def _consistent(binding, tree):
+    commit,project,rules = binding["commit"],binding["project"],binding["policy"]
+    ids = [tree["tree"], *tree["parents"]]
+    if tree["base"]:
+        ids.append(tree["base"])
+    return (text(project) and (bool(re.fullmatch("[0-9a-f]{64}",project)) if tree["project"] is None
+            else tree["project"]==project and bool(re.fullmatch("[0-9a-f]{32}",project)))
+            and all(len(k)==len(commit) for k in ids) and commit not in tree["parents"]
+            and (not rules["base"] or bool(tree["parents"] and tree["base"]))
+            and not any(p["code"] in _UNAVAILABLE for p in tree["problems"]))
+
+
 def _report(binding, status, problems, tree=None):
     data = dict(binding, status=status, problems=problems, tree_check=tree)
     return dict(data, digest=digest(data))
@@ -78,6 +95,9 @@ def check_commit(repo, *, repository, commit, name=DEFAULT, base=None, watch=())
         tree = committed(repo,commit,base=base,watch=watch)
         _checked(tree,rules["watch"])
         require(tree["tree"]==git(repo,"rev-parse",commit+"^{tree}").decode().strip(),"TREE_MISMATCH")
+        if any(p["code"] in _UNAVAILABLE for p in tree["problems"]):
+            return _report(binding,"unavailable",tree["problems"])
+        require(_consistent(binding,tree),"INCONSISTENT_TREE_RESULT")
         if tree["passed"]:
             require(tree["project"] or tree["operations"],"PROJECT_NOT_INITIALIZED")
         return _report(binding,"passed" if tree["passed"] else "failed",tree["problems"],tree)
@@ -107,7 +127,7 @@ def valid(report):
             return tree is None and isinstance(report["problems"],list) and bool(report["problems"]) and all(
                 isinstance(p,dict) and text(p.get("code")) for p in report["problems"])
         _checked(tree,rules["watch"])
-        return (text(report["project"]) and tree["project"] in (None,report["project"])
+        return (_consistent(report,tree)
                 and (not tree["passed"] or bool(tree["operations"] or tree["project"]))
                 and report["status"]==("passed" if tree["passed"] else "failed")
                 and report["problems"]==tree["problems"])
@@ -122,6 +142,8 @@ def main():
     parser.add_argument("--name",default=DEFAULT)
     parser.add_argument("--base")
     parser.add_argument("--watch",action="append",default=[])
+    # A partial clone must not fetch on demand or populate the object database.
+    os.environ.update(GIT_NO_LAZY_FETCH="1",GIT_ALLOW_PROTOCOL="",GIT_OPTIONAL_LOCKS="0")
     result = check_commit(".",**vars(parser.parse_args()))
     sys.stdout.buffer.write(canonical(result)+b"\n")
     return EXIT[result["status"]]

@@ -55,10 +55,21 @@ def _knowledge(rows, row):
             for s in row["sources"]),"INVALID_KNOWLEDGE")
 
 
-def _source(rows, op, row):
+def _source(repo, rows, op, row):
     body = row["content"]
     original = body["original"]
     require(original in row["refs"] and rows.get(original,{}).get("kind")=="original","MISSING_ORIGINAL")
+    if body.get("origin")=="repo" and body.get("gap") not in ("unavailable","restricted","unread"):
+        path,oid = body["path"],body["version"]
+        matches = [s for s in row["sources"] if s.get("path")==path and s.get("version")==oid]
+        require(len(matches)==1 and text(matches[0].get("commit")),"MISSING_SOURCE",path=path)
+        fixed = matches[0]["commit"]
+        require(pin(fixed,repo)==fixed,"INVALID_ORIGINAL",path=path)
+        raw = git(repo,"ls-tree","-z","--full-tree",fixed,"--",":(literal)"+path).split(b"\0")
+        require(len(raw)==2 and Entry.parse(raw[0]) in (Entry(path,oid,"100644"),Entry(path,oid,"100755")),
+                "INVALID_ORIGINAL",path=path)
+        identity = sha256(git(repo,"cat-file","blob",oid,error="BLOB_UNAVAILABLE")).hexdigest()
+        require(identity==rows[original]["content"]["identity"],"INVALID_ORIGINAL",path=path)
     prior = body.get("prior")
     if not prior or body.get("origin")!="repo":
         return
@@ -155,7 +166,7 @@ def bindings(repo, rows, problems):
             if kind=="knowledge":
                 _knowledge(rows,row)
             if kind=="source":
-                _source(rows,key,row)
+                _source(repo,rows,key,row)
             if kind in ("decision","interpretation.review") and "conflict" not in data:
                 _vote(rows,key,row,sets,votes)
             if kind=="revision" and "decision" in data:
@@ -166,5 +177,7 @@ def bindings(repo, rows, problems):
                         and key==vote["content"]["op"]+"#"+vote["content"]["key"],"INVALID_DECISION")
         except (KeyError,ValueError,TypeError,AttributeError,LoreactorError) as exc:
             problem = exc.as_dict() if isinstance(exc,LoreactorError) else dict(code="INVALID_BINDING")
+            if kind in ("source","attachment") and text(data.get("path")):
+                problem.setdefault("path",data["path"])
             problems.append(dict(problem,ops=[key],scope=data.get("scope","*"),id=data.get("id")))
     problems.extend(_groups(sets,votes))
