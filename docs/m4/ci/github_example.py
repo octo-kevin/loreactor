@@ -8,7 +8,7 @@ import shlex
 from loreactor import ci
 from loreactor.analysis import require
 from loreactor.ci_guide import suggest
-from loreactor.codec import loads
+from loreactor.codec import canonical, loads
 from loreactor.errors import LoreactorError
 
 PATH = ".github/workflows/loreactor-example.yml"
@@ -292,7 +292,10 @@ def read_filtered(data, binding, tool_digest, get, at):
                 and binding["rule"] == plan["checks"]["checks"][0]["rule"], "BAD_REQUEST")
         requested = generate(data, tool_digest)
         require(requested and get("workflow", repo, PATH, sha) == yaml(requested), "WORKFLOW_CHANGED")
-        runs = get("runs", repo, sha, "push")
+        # A connector can reuse its response objects. Compare frozen bytes, including
+        # number types, and never use a mutable first response as evidence.
+        run_bytes = canonical(get("runs", repo, sha, "push"))
+        runs = loads(run_bytes)
         require(isinstance(runs, list) and len(runs) == 1, "UNBOUND_RUN")
         run, = runs
         require(_positive(run["id"]) and _positive(run["workflow_id"])
@@ -300,7 +303,8 @@ def read_filtered(data, binding, tool_digest, get, at):
                 and run.get("head_sha", sha) == sha and run.get("event", "push") == "push"
                 and run.get("head_branch", data["branch"]) == data["branch"]
                 and run.get("path", PATH) == PATH
-                and run.get("repository", {"full_name":repo})["full_name"] == repo, "WRONG_RUN")
+                and run.get("repository", {"full_name":repo})["full_name"] == repo
+                and run.get("head_repository", {"full_name":repo})["full_name"] == repo, "WRONG_RUN")
         key = str(run["id"])
         url = "https://github.com/" + repo + "/actions/runs/" + key
         record.update(run=key, location=url)
@@ -311,10 +315,13 @@ def read_filtered(data, binding, tool_digest, get, at):
         if run["conclusion"] == "cancelled":
             record.update(status="cancelled")
             return result
-        jobs = get("jobs", repo, run["id"])
+        job_bytes = canonical(get("jobs", repo, run["id"]))
+        jobs = loads(job_bytes)
         require(isinstance(jobs, list) and len(jobs) == 1, "UNBOUND_JOB")
         job, = jobs
         require(_positive(job["id"]) and _positive(job["run_id"]) and job["run_id"] == run["id"]
+                and _positive(job.get("workflow_id", run["workflow_id"]))
+                and job.get("workflow_id", run["workflow_id"]) == run["workflow_id"]
                 and job.get("head_sha", sha) == sha and job["name"] == binding["name"]
                 and job["status"] == "completed" and job["conclusion"] == run["conclusion"]
                 and job.get("workflow_name", run["name"]) == run["name"]
@@ -325,13 +332,14 @@ def read_filtered(data, binding, tool_digest, get, at):
         step, = [s for s in job["steps"] if s["name"] == "Inspect received commit"]
         require(step["status"] == "completed" and step["conclusion"] == job["conclusion"], "SKIPPED_CHECK")
         report = extract(get("logs", repo, job["id"]))
-        require(jobs == get("jobs", repo, run["id"]) and runs == get("runs", repo, sha, "push"),
+        require(job_bytes == canonical(get("jobs", repo, run["id"]))
+                and run_bytes == canonical(get("runs", repo, sha, "push")),
                 "PLATFORM_CHANGED")
         require(all(report[k] == binding[k] for k in IDENTITY)
                 and {"success": "passed", "failure": "failed"}[run["conclusion"]] == report["status"],
                 "WRONG_REPORT")
         suffix = "/job/" + str(job["id"])
         record.update(status=report["status"], run=key+suffix, location=url+suffix, report=report)
-    except (OSError, TypeError, KeyError, ValueError, AttributeError, LoreactorError):
+    except (OSError, TypeError, KeyError, ValueError, AttributeError, RecursionError, LoreactorError):
         pass
     return result
