@@ -1,0 +1,119 @@
+{
+  "task": "M4-02",
+  "spec": "135554d2a930069ca7fbbc3e92a778272fef76b7fb303625ed8647443904ed3b",
+  "inputs": {
+    "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de"
+  },
+  "revision": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+  "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_unborn_head_has_no_fake_fact — 无 HEAD 收录聊天和引用，没有发明决定、提交、验收，提交后同一项目可查。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_first_use_and_repeat_are_distinct, test_T02_preserve_explicit_ignore_rules_and_reject_exposed_index — 两次初始化保留原件，存量项目转接管，忽略规则不足拒建本地库。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_only_selected_history_and_valid_rules — 同基线两树独立恢复、重复导入为零，异版标记被拒。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_another_project_marker_is_not_a_local_identity, test_T04_hold_pending_across_switch_or_index_damage, test_T04_missing_index_with_unsealed_rows_is_not_clean, test_T04_readable_old_backup_does_not_erase_later_pending_rows, test_T04_reused_name_cannot_reclaim_pending_operations, test_T04_unborn_missing_store_also_blocks — 本地和已封存操作留归属。缺片、损坏、缺库、过旧备份均拦截。重建同名分支或换项目不能冒领。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "分别核对空仓库、已有文档、两个工作树，旧版来源经 prior 补录。提议与确认后 5 条在改名时留在原范围，复名并提交后重建 11 条，另一树看不到决定，原件摘要不变。独立 96 条探索、94 条复验指令，五项问题全部复验通过。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "新项目可从空状态收集，存量项目转接管。分支按所选批次接续，未交付记录留在原工作树。",
+    "outputs": {
+      "worktree": "loreactor.project.open_project(repo, action='init'|'open'|'before-switch') 与 project 同名命令，见 docs/m4/work.md。project、worktree、commit、branch 标识所见范围，local、held、safe 用于切换保护。identity.repository_id、snapshot 和 inspect_ref 可读固定身份和记录。"
+    },
+    "limits": [
+      "旧项目无显式标记时按 Git 根提交识别。早期未记归属或无分支日志时，无法完全区分重建的同名分支。切换前按 before-switch 指引封存。",
+      "Git 不恢复未提交资料。保留本地目录和原库，目录整体丢失时无法推知待办。忽略项与保留目录不参加存量资料分流。"
+    ]
+  },
+  "red": {
+    "task": "M4-02",
+    "phase": "red",
+    "revision": "71c81cd457c83c7d582f4c1e131c8062dfd7ed9f56d252ebd216140002a5b566",
+    "at": "2026-12-27T15:37:01+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+    "test_file": "8c53775790f4d4e734a6a0de7c13c4de7bb4c2b7afbc94eafccff7664146e540",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_unborn_head_has_no_fake_fact",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_first_use_and_repeat_are_distinct",
+          "ok"
+        ],
+        [
+          "test_T02_preserve_explicit_ignore_rules_and_reject_exposed_index",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_only_selected_history_and_valid_rules",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_another_project_marker_is_not_a_local_identity",
+          "ok"
+        ],
+        [
+          "test_T04_hold_pending_across_switch_or_index_damage",
+          "ok"
+        ],
+        [
+          "test_T04_missing_index_with_unsealed_rows_is_not_clean",
+          "ok"
+        ],
+        [
+          "test_T04_readable_old_backup_does_not_erase_later_pending_rows",
+          "FAIL"
+        ],
+        [
+          "test_T04_reused_name_cannot_reclaim_pending_operations",
+          "ok"
+        ],
+        [
+          "test_T04_unborn_missing_store_also_blocks",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "637f53d 四组缺入口，30d1532 暴露重名和换标记误用、索引丢失与忽略失效，71c81cd 复现可读旧库误报安全。三次均先由 M3 封存实测。"
+  },
+  "prepared_at": "2026-12-27T15:28:13+08:00",
+  "tested_at": "2026-12-27T15:40:29+08:00",
+  "test_file": "8c53775790f4d4e734a6a0de7c13c4de7bb4c2b7afbc94eafccff7664146e540",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T15:28:07+08:00",
+  "preparation": "M4-02-prepare",
+  "issues": [
+    "M4-I02"
+  ],
+  "evidence_files": [
+    "docs/m4/work.md",
+    "docs/m4/evidence/M4-02.json"
+  ]
+}

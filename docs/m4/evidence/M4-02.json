@@ -1,0 +1,3213 @@
+{
+  "scope": "M4-02 · 先独立检查空仓库和已有项目、首份资料、两树决定与重复打开，另加归属与丢失探针。所有决定均为临时样本。",
+  "at": "2026-12-27T15:41:17+08:00",
+  "original": {
+    "observations": [
+      "已通过：无 HEAD 重复初始化、首份 chat、普通未跟踪及 HEAD 旧资料分流、另一工作树从标记继续。未导出确认、已封存确认、首次提交前资料在不同名分支均不可读，原分支能接续。",
+      "已通过：损坏的 SQLite 内容与 0 字节索引均报告 INDEX_UNREADABLE 且未覆盖。仅剩 .gitignore 时缺失的索引却令 before-switch 返回 safe=true，未提示保留原件。",
+      "归属风险：main 在 A 留未提交确认后推进到 B，改名 renamed，从 side（A）另建 main 并空提交。新 main 从相同祖先读到原 main 未提交确认 yes#hellok。",
+      "身份混用：在原 main 上封存而未提交批次，仅提交来自另一项目的合法项目标记后 project open 已显示新 project ID，旧项目的全部 7 条仍为 visible/local。work get 读出旧 confirmed。",
+      "保护风险：birth 的 .loreactor/local/.gitignore 原本不忽略数据库，初始化保留原文却未预警，收录后 journal.sqlite3 可被 Git 意外暂存。",
+      "范围：保留目录资料及 Git 明确忽略文件均不触发接管，按既有 M1 边界单列。以上均为修正前观察。"
+    ],
+    "columns": [
+      "repo",
+      "input",
+      "exit",
+      "stdin",
+      "sha256(stdout+NUL+stderr)"
+    ],
+    "commands": [
+      [
+        "empty",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "a754e9b0f4b81e3e75daa0ec6d39c8997c4e1329cfcd9f05d959003a3875be02"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "a754e9b0f4b81e3e75daa0ec6d39c8997c4e1329cfcd9f05d959003a3875be02"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "a754e9b0f4b81e3e75daa0ec6d39c8997c4e1329cfcd9f05d959003a3875be02"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        1,
+        null,
+        "713c5eb48da390bc642a759675fde78b531a2a2c2c1a75bc6dafda2b8018ff8b"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work --help",
+        0,
+        null,
+        "0af668f1dbd33588d1d27a6876c31af9943e59290a28547e70749e2f04305386"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "a754e9b0f4b81e3e75daa0ec6d39c8997c4e1329cfcd9f05d959003a3875be02"
+      ],
+      [
+        "empty",
+        "find . -not -path \"./.git*\" -type f",
+        0,
+        null,
+        "016a24c4a9dbc120948e7c47077184bfdd602a984c89b1ebec04a20676394355"
+      ],
+      [
+        "empty",
+        "git status --short",
+        0,
+        null,
+        "c300e72e00d26956ac7593124eef33ac2b83be2ff081c373a4f82c2ce248e565"
+      ],
+      [
+        "old",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old",
+        "printf hello > business.md && git add . && git commit -qm init && mv business.md ../original.md",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "3584081f14e25d83b124c814289c7c934e009fa37847e7decfe6a2c0fd482973"
+      ],
+      [
+        "ignored",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "ignored",
+        "printf '*.md\\n' >> .git/info/exclude && printf hello > requirement.md",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "ignored",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "034290a7d25709c21befe4a99933e56cbdb5497e61d470f656ae01f94329b6c7"
+      ],
+      [
+        "old2",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old2",
+        "printf hello > business.md",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old2",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "b76dff893227b3ce9fc4cad95fd70fd959aeece3d891413de6eb8329509ac907"
+      ],
+      [
+        "old3",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old3",
+        "mkdir -p .loreactor && printf contents > .loreactor/notes.md",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old3",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "d387816784cced151867bc6f8aad3c961278e03b677a9968672917b5552908fc"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        1,
+        {
+          "kind": "conversation",
+          "text": "hello",
+          "source": "first",
+          "id": "A"
+        },
+        "713c5eb48da390bc642a759675fde78b531a2a2c2c1a75bc6dafda2b8018ff8b"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect --help",
+        0,
+        null,
+        "0af668f1dbd33588d1d27a6876c31af9943e59290a28547e70749e2f04305386"
+      ],
+      [
+        "unsupported",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "unsupported",
+        "printf hello > requirement.txt && git add . && git commit -qm init",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "unsupported",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "c86bc5702f7e888f16924bdfdcd7c0070c9f952d8aaabfe7281eeb9dcb835a4a"
+      ],
+      [
+        "code",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "code",
+        "printf hello > hello.py && git add . && git commit -qm init",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "code",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "53cdb5f3f59316bf1159f27faab0fea9812328433ea152aca3ad52ce85c16176"
+      ],
+      [
+        "old4",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old4",
+        "mkdir -p .loreactor && printf contents > .loreactor/notes.md && git add . && git commit -qm init",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "old4",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "7886fd93beb87e8b3a0745ac291b2d00f301fe048ec930fede67adb11a5ad1f5"
+      ],
+      [
+        "guard",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "guard",
+        "mkdir -p .loreactor/local && printf original > .loreactor/local/.gitignore && printf broken > .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "guard",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        1,
+        null,
+        "c86c340b028941b92869b6583e48ac2c1fde6a339744bb894b5400b729604fb2"
+      ],
+      [
+        "guard",
+        "find .loreactor -type f -exec head -c 100 {} \\;",
+        0,
+        null,
+        "4ae60df91f913fcd5e14d0a9bd8a86f5973a026170e226d0c2f1a86387c9df42"
+      ],
+      [
+        "empty",
+        "git add . && git commit -qm init && git branch alt && git worktree add -q ../alt alt",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "alt",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "e7d1eb4c1cd3921c66d4201e2afb54248f9ab8f911d075dfce9c5f265bac05c9"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "1b3e4fbc93df5a2a21948bb4ad707283662a9b1b2567a089e665649f6662e4e3"
+      ],
+      [
+        "empty",
+        "mv .loreactor/project.json ../marker",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        1,
+        null,
+        "333227ff4bb31e9f263de4c23260a3c87667fc7c3af325f8e340db9476ae3003"
+      ],
+      [
+        "empty",
+        "mv ../marker .loreactor/project.json",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "9328ebf0d193c58ce8f280ea76f3b5ddd83123c453e1be88b954896328589c28"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "m1",
+          "at": "2025-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "9b9a0c75d577a338065458cf223228f8ea86004a672b985129bd84a8422a61c9"
+        },
+        "2806b183865ad4103c855e948c36587d1acd88efa85f970c497820a86c0d16a1"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "04abce455f838833be4892042466ee5cf87a631238443315908f2bedf263da2a"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work propose",
+        0,
+        {
+          "op": "proposal",
+          "expect": "24afeda618063456b11e3ccc0e3fb8be2c5d666b2af008ab358ffe3abaf593b9",
+          "change": "x",
+          "goal": "board",
+          "summary": "board",
+          "sources": [
+            "m1"
+          ],
+          "constraints": [],
+          "questions": [],
+          "ideas": [],
+          "items": [
+            {
+              "key": "hellok",
+              "id": "R01",
+              "scope": "web",
+              "target": "period",
+              "after": {
+                "rules": [
+                  "hello"
+                ],
+                "criteria": [
+                  "world"
+                ]
+              },
+              "keep": [],
+              "options": [],
+              "impact": "web",
+              "reason": "hello"
+            }
+          ]
+        },
+        "7b8087a93b2676a255f26ca06f638b3f3be3161fd81dc109b6155d58cbdc447c"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work change",
+        0,
+        {
+          "op": "proposal"
+        },
+        "7b8087a93b2676a255f26ca06f638b3f3be3161fd81dc109b6155d58cbdc447c"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work decide",
+        0,
+        {
+          "op": "yes",
+          "expect": "b54ae7fb6e263558587dfd910e0a39413325712581defbc3eef99475d3b82544",
+          "proposal": "proposal",
+          "proposal_version": "d3f263f77eb1d97bfff3c3284dbdebecb2217e94329b11961478238869c13b67",
+          "kind": "requirement",
+          "actor": "lead",
+          "reply": "ok",
+          "at": "2025-12-01T12:00:00+00:00",
+          "choices": [
+            {
+              "key": "hellok",
+              "version": "a6f82ad6d96edc1150b0e6faf2cdc9d45d13d48f3faf833bc42c84b707915a66",
+              "action": "confirm",
+              "exceptions": []
+            }
+          ]
+        },
+        "09421acdac2e45127a4e78130c8717d94bc627a4529bf59df7eb4e79de11c199"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "2c0a5f08cb087d49cdd58914a0b11be8e1a8e9e8db9330897bdcc6db8308b105"
+      ],
+      [
+        "empty",
+        "git switch -q -c side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "dbeb88ac32299901d773aa28798b77304951049628cba0da17dca34fd7e74d06"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "c999c7322cca599f221c5f75a10f4d53dd2ff5776ae7ce50a72d818f8bb398c3"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes"
+        },
+        "e56ebdc2b9d609212b9ea99491a895892a7b240d603f884200957ea9f6453a7c"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work change",
+        1,
+        {
+          "op": "proposal"
+        },
+        "cf8466ede499442a18c504612bd23be0356f7e024c24a851f0a205042a389c26"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        0,
+        null,
+        "adb698019211f43c5ceb807c0fd7f0424b00d21727fb309d19d15fee2a8e7d8d"
+      ],
+      [
+        "empty",
+        "git status --short",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "git switch -q main",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "2c0a5f08cb087d49cdd58914a0b11be8e1a8e9e8db9330897bdcc6db8308b105"
+      ],
+      [
+        "empty",
+        "mv .loreactor/local/journal.sqlite3 ../intact && touch .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        1,
+        null,
+        "147caa6db9c09b61b8a416baac8c2b80845835342beb6bed3a5b3d208c1f5639"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        1,
+        null,
+        "147caa6db9c09b61b8a416baac8c2b80845835342beb6bed3a5b3d208c1f5639"
+      ],
+      [
+        "empty",
+        "ls -l .loreactor/local",
+        0,
+        null,
+        "b04eba56b586d749e04623a286580702c4a0503a2f907d75bee6d8ce77f9e905"
+      ],
+      [
+        "empty",
+        "mv .loreactor/local/journal.sqlite3 ../truncated-after-open && mv ../intact .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "git branch -m renamed",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "62e8f25dcabad2b179bc3f09317b001950547fea90ce283024ab04616bd653e8"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes#hellok"
+        },
+        "cdd59d1e6b3c4c5e2018c91f211f08067dcb16910c2606ee2e211fb34278a6f4"
+      ],
+      [
+        "empty",
+        "git branch -m main",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "git commit --allow-empty -qm shifted",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "fbda5cd0c919c388469ef1b3970ea39d5784db1db9d9413547ffb8b9bf40a54a"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "e0054885bf5aca9748fab28848e1e6b3f42426f02c2fa288331c21b9ed73892b"
+      ],
+      [
+        "empty",
+        "mv .loreactor/local/journal.sqlite3 ../intact",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "6efe9bb46f3ab31ee10aa7fc22fb6b50afac0edf125d33134111f670e8f3e371"
+      ],
+      [
+        "empty",
+        "ls -la .loreactor/local",
+        0,
+        null,
+        "31e3c1fa7433a33d43892f2ad559546bf8e55f2a755f5bf57c48e82930322048"
+      ],
+      [
+        "empty",
+        "mv .loreactor/local/journal.sqlite3 ../missing-after-open ; mv ../intact .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "fe64713ce536d45320957f806059acf75fcff74daddd40fa5c9b65a5fea8f625"
+      ],
+      [
+        "empty",
+        "git branch -m renamed && git switch -q -c main side && git commit --allow-empty -qm other",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "564e8d41cb0bdeab7cdcaa50eb7d28c8aaebe3c13ab77d70388fbe6e94ee84fd"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "5740ccb01d89c807b86425a55b2d104d21f44770eeba14618cea27333a111318"
+      ],
+      [
+        "empty",
+        "git branch -m other && git switch -q renamed && git branch -m main",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        0,
+        null,
+        "b349e7b0b0e72b6c8455404cc61f9035b24da6fcc6bce7046d839c60cc42ced1"
+      ],
+      [
+        "empty",
+        "git switch -q side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "f2f261feac4c50fb52ac65c7af94a1bcec0e1ce96922d3b56823a3d0e15a880a"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "c999c7322cca599f221c5f75a10f4d53dd2ff5776ae7ce50a72d818f8bb398c3"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes#hellok"
+        },
+        "cdd59d1e6b3c4c5e2018c91f211f08067dcb16910c2606ee2e211fb34278a6f4"
+      ],
+      [
+        "empty",
+        "git switch -q main && cat .loreactor/project.json && cp ../ignored/.loreactor/project.json .loreactor/project.json && git commit -qm differing-project .loreactor/project.json",
+        0,
+        null,
+        "4cbdd15675105778537ad362763f2d9307424384c6ccebab66b11c29b81f56f4"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "ae304ae99ec3cb0ee197a7f29ddb00df41d8672051fa7716b007164029a28c89"
+      ],
+      [
+        "empty",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "5740ccb01d89c807b86425a55b2d104d21f44770eeba14618cea27333a111318"
+      ],
+      [
+        "empty",
+        "git status --short",
+        0,
+        null,
+        "c7ee0e995373f5c3eabe335fa1981de742931b81d6dc1505d458637995693a1e"
+      ],
+      [
+        "birth",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "birth",
+        "mkdir -p .loreactor/local && printf original > .loreactor/local/.gitignore",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "birth",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "a8c9bb365223647d3122789bdb6a0b85f4a787119efcdceff4d1560c40c96815"
+      ],
+      [
+        "birth",
+        "cat .loreactor/local/.gitignore",
+        0,
+        null,
+        "105ae3c7f6425da7e89e74013c5fec1353270e5085621840a2f95039a5d6448b"
+      ],
+      [
+        "birth",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "first",
+          "at": "2026-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "35cf9b8c6dec315edacd71cc0e34b7723c6a4df5948ef846b448be9684bff1bb"
+        },
+        "b9c1a64d20eee450bcd648cb34e3de5c1e4499a9f3fb7ba1c10f1f4db15ebaf1"
+      ],
+      [
+        "birth",
+        "git status --short -uall",
+        0,
+        null,
+        "17de2e7acd2340a018db24ec171dc89b53fda2ecbd65bf186dc3bab816177ce9"
+      ],
+      [
+        "birth",
+        "git add .loreactor/project.json && git commit -qm marker && git switch -q -c sibling",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "birth",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "80029f2fe08e876f87c930e7a7d1ff99dbe4c6098ae9a8fadfd3fa9d6ebcbcd5"
+      ],
+      [
+        "birth",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "first"
+        },
+        "3ca6975339f4a9269be19522bb233bbf4473f0b7a26cab98383f5c4e69e00ddf"
+      ]
+    ]
+  },
+  "initial": {
+    "old": {
+      "branch": "codex/20261227-test-existing",
+      "commit": "10efed157e5a9baeae1a3c7937d781574b5c9fad",
+      "worktree": "existing",
+      "state": "intake_required",
+      "documents": [
+        "plan.txt"
+      ],
+      "project": null,
+      "safe": false,
+      "remedy": "M1 intake"
+    },
+    "empty": {
+      "branch": "codex/20261227-test-base",
+      "commit": null,
+      "worktree": "new",
+      "state": "empty",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "c8b9b7d300554f83ba3bf6da5894585f0d807595ad7f5a85ace34f1047943e93",
+      "visible": [],
+      "imported": 0,
+      "local": [],
+      "held": {},
+      "safe": false,
+      "gaps": [],
+      "remedy": "seal this branch and commit its marker and batches before switching"
+    },
+    "first": {
+      "branch": "codex/20261227-test-base",
+      "commit": "f64f1e0a6d3bae2927e02a917fd2b1a1430381f8",
+      "worktree": "new",
+      "state": "managed",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "c053e3f69f6bd834492536fe8a3a08ff9e75df660ba9d6be50b749fb12df6b3b",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "user"
+      ],
+      "imported": 0,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "peer": {
+      "branch": "codex/20261227-test-peer",
+      "commit": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+      "worktree": "other",
+      "state": "managed",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "2f11a81db4ab179ee89c360dc14f64ff85a7b325eca504f2251145191a1c0b67",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-ac7e88dca91c42f50660e2ff9547f35364071d6bce6e023e8239ea3e6627d921",
+        "pinned",
+        "user"
+      ],
+      "imported": 6,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "pending": {
+      "branch": "codex/20261227-test-base",
+      "commit": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+      "worktree": "new",
+      "state": "managed",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "450fabf93580114ace42f256cf503cebb8c383a8ad838d9ebe5311eeccd152bd",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-ac7e88dca91c42f50660e2ff9547f35364071d6bce6e023e8239ea3e6627d921",
+        "pinned",
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "user",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "imported": 0,
+      "local": [
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "held": {},
+      "safe": false,
+      "gaps": [],
+      "remedy": "seal this branch and commit its marker and batches before switching"
+    },
+    "held": {
+      "branch": "codex/20261227-test-renamed",
+      "commit": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+      "worktree": "new",
+      "state": "managed",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "704cb18e95fb6d3a33693ddfeb1726ef9f5b12d5167d94dcedbc21c474f85032",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-ac7e88dca91c42f50660e2ff9547f35364071d6bce6e023e8239ea3e6627d921",
+        "pinned",
+        "user"
+      ],
+      "imported": 0,
+      "local": [],
+      "held": {
+        "proposal#analysis": {
+          "branch": "codex/20261227-test-base",
+          "head": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+          "state": "pending"
+        },
+        "proposal#days": {
+          "branch": "codex/20261227-test-base",
+          "head": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+          "state": "pending"
+        },
+        "proposal": {
+          "branch": "codex/20261227-test-base",
+          "head": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+          "state": "pending"
+        },
+        "voted#decision#days": {
+          "branch": "codex/20261227-test-base",
+          "head": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+          "state": "pending"
+        },
+        "voted#days": {
+          "branch": "codex/20261227-test-base",
+          "head": "b80db99e4ccb75df4fd19e36bb795c0782dc5280",
+          "state": "pending"
+        }
+      },
+      "safe": false,
+      "gaps": [],
+      "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+    },
+    "renamed": {
+      "branch": "codex/20261227-test-renamed",
+      "commit": "46d6e90df8cd74bc3feeb870a15a75aa69521c2f",
+      "worktree": "new",
+      "state": "managed",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "1d919a39e6bbe01695f97752de1e720d3e28f153c34749f7a9bd06d3a9663869",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-ac7e88dca91c42f50660e2ff9547f35364071d6bce6e023e8239ea3e6627d921",
+        "pinned",
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "user",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "imported": 0,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "rebuilt": {
+      "branch": "codex/20261227-test-renamed",
+      "commit": "46d6e90df8cd74bc3feeb870a15a75aa69521c2f",
+      "worktree": "new",
+      "state": "managed",
+      "project": "0841a411f4ee4b6680411c75b593b38f",
+      "repository": "0841a411f4ee4b6680411c75b593b38f",
+      "version": "1d919a39e6bbe01695f97752de1e720d3e28f153c34749f7a9bd06d3a9663869",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-ac7e88dca91c42f50660e2ff9547f35364071d6bce6e023e8239ea3e6627d921",
+        "pinned",
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "user",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "imported": 11,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "tool": "3914369c05ac04e8b3bf23ca5b1a760b56120da2945b5b8a6f29c670b559a047",
+    "kept": "4ea7a2d88475a79ed9fbb7f876bf011ac665a5f0eeaf3b4c805f72d96a984669",
+    "unreadable": "INDEX_UNREADABLE",
+    "first_commit": "f64f1e0a6d3bae2927e02a917fd2b1a1430381f8",
+    "accepted_in_project": "46d6e90df8cd74bc3feeb870a15a75aa69521c2f",
+    "peer_has_no_decision": true,
+    "steps": [
+      "project init twice; M1 routing existing",
+      "work collect before and after HEAD with prior",
+      "work propose, decide in local branch",
+      "project before-switch, forced rename, return, seal, commit, rename",
+      "preserve original index, rebuild, retain broken bytes, reopen saved copy and query both worktrees"
+    ]
+  },
+  "first": {
+    "red": {
+      "task": "M4-02",
+      "phase": "red",
+      "revision": "637f53dad8d07af70436b7a1b2ba555f62c126ba1077e862286288032981a4ab",
+      "at": "2026-12-27T15:29:15+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "test_file": "79c585d55b838186b07c8352dee80c358e2a147965e051fe9fd35a648ed8305b",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_unborn_head_has_no_fake_fact",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_first_use_and_repeat_are_distinct",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_only_selected_history_and_valid_rules",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_hold_pending_across_switch_or_index_damage",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-02",
+      "phase": "green",
+      "revision": "3914369c05ac04e8b3bf23ca5b1a760b56120da2945b5b8a6f29c670b559a047",
+      "at": "2026-12-27T15:31:10+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "test_file": "79c585d55b838186b07c8352dee80c358e2a147965e051fe9fd35a648ed8305b",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_unborn_head_has_no_fake_fact",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_first_use_and_repeat_are_distinct",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_only_selected_history_and_valid_rules",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_hold_pending_across_switch_or_index_damage",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "079aea70934d555d7342632e495e74e1be7d0bbbbb90902e8fc48b3cc3d2384e",
+      "op": "M4-02-red-637f53dad8d0",
+      "preparation": "M4-02-prepare",
+      "phase": "red",
+      "revision": "637f53dad8d07af70436b7a1b2ba555f62c126ba1077e862286288032981a4ab",
+      "at": "2026-12-27T15:29:15+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-02-red-637f53dad8d0-file",
+      "observed": "AssertionError: missing implementation: loreactor.project",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-02-red-637f53dad8d0",
+      "task": "M4-02"
+    },
+    "last-green": {
+      "expect": "39ecc8a6cabdd16f383d240bcc4e6308e5a8e0fbe9b6df91bd6f083e47b5a4f9",
+      "op": "M4-02-green-3914369c05ac",
+      "preparation": "M4-02-prepare",
+      "phase": "green",
+      "revision": "3914369c05ac04e8b3bf23ca5b1a760b56120da2945b5b8a6f29c670b559a047",
+      "at": "2026-12-27T15:31:10+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-02-green-3914369c05ac-file",
+      "observed": "Ran 4 tests in 11.054s  OK",
+      "status": "GREEN",
+      "previous": "M4-02-red-637f53dad8d0",
+      "red": "M4-02-red-637f53dad8d0",
+      "task": "M4-02"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:28:12+08:00",
+        "version": "ccd585b9125138f129e3e9e403cfabf3d84f2553d9ea760e00fe0041161634b7",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:28:12+08:00",
+        "version": "ccd585b9125138f129e3e9e403cfabf3d84f2553d9ea760e00fe0041161634b7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:29:19+08:00",
+        "version": "e35adde87fc81bd120a163e8fd65e92683a2ada31b73cdb01acb36d45a232753",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:29:19+08:00",
+        "version": "e35adde87fc81bd120a163e8fd65e92683a2ada31b73cdb01acb36d45a232753",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:31:14+08:00",
+        "version": "46618337a66f4a5f535808fff923ab58e6e27e1a958b7075b776ff3b9116d0e7",
+        "valid": true
+      }
+    ]
+  },
+  "second": {
+    "red": {
+      "task": "M4-02",
+      "phase": "red",
+      "revision": "30d1532505c84c9d71bf9fa87388e98a4acd0b4806c8a5bd77d2edf54bf27180",
+      "at": "2026-12-27T15:33:46+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "test_file": "be709207d34ffaddc3fdce7496bb37a39e18a565e6a86943699f8af548900faa",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_unborn_head_has_no_fake_fact",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_first_use_and_repeat_are_distinct",
+            "ok"
+          ],
+          [
+            "test_T02_preserve_explicit_ignore_rules_and_reject_exposed_index",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_only_selected_history_and_valid_rules",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_another_project_marker_is_not_a_local_identity",
+            "FAIL"
+          ],
+          [
+            "test_T04_hold_pending_across_switch_or_index_damage",
+            "ok"
+          ],
+          [
+            "test_T04_missing_index_with_unsealed_rows_is_not_clean",
+            "FAIL"
+          ],
+          [
+            "test_T04_reused_name_cannot_reclaim_pending_operations",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-02",
+      "phase": "green",
+      "revision": "a513783ddd5750a51ad05b55246480cc91bd09f485c146214a9f942ebb6bdef7",
+      "at": "2026-12-27T15:36:06+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "test_file": "be709207d34ffaddc3fdce7496bb37a39e18a565e6a86943699f8af548900faa",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_unborn_head_has_no_fake_fact",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_first_use_and_repeat_are_distinct",
+            "ok"
+          ],
+          [
+            "test_T02_preserve_explicit_ignore_rules_and_reject_exposed_index",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_only_selected_history_and_valid_rules",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_another_project_marker_is_not_a_local_identity",
+            "ok"
+          ],
+          [
+            "test_T04_hold_pending_across_switch_or_index_damage",
+            "ok"
+          ],
+          [
+            "test_T04_missing_index_with_unsealed_rows_is_not_clean",
+            "ok"
+          ],
+          [
+            "test_T04_reused_name_cannot_reclaim_pending_operations",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "d83b798f70e33c8336a999f7cfc6e43f797cacd67ec97af8b2dde8902e1b71a6",
+      "op": "M4-02-red-30d1532505c8",
+      "preparation": "M4-02-prepare",
+      "phase": "red",
+      "revision": "30d1532505c84c9d71bf9fa87388e98a4acd0b4806c8a5bd77d2edf54bf27180",
+      "at": "2026-12-27T15:33:46+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "exit": 1,
+      "tests": {
+        "T01": "pass",
+        "T02": "fail",
+        "T03": "pass",
+        "T04": "fail"
+      },
+      "attachment": "M4-02-red-30d1532505c8-file",
+      "observed": "AssertionError: 0 == 0 : {\"branch\": \"codex/20261227-test-main\", \"commit\": null, \"worktree\": \"$SAMPLE/project\", \"state\": \"empty\", \"project\": \"396f437537314c5eb92081574d271ba3\", \"repository\": \"396f437537314c5eb92081574d271ba3\", \"version\": \"47643d790615ffcc1b50c7ea1076561fbe2800cf527d969f91b5a78abe4d10aa\", \"visible\": [], \"imported\": 0, \"local\": [], \"held\": {}, \"safe\": false, \"gaps\": [], \"remedy\": \"seal this branch and commit its marker and batches before switching\"} / AssertionError: 'idea' unexpectedly found in ['idea', 'original-a90f5d4d137c8ca4d",
+      "status": "RED",
+      "previous": "M4-02-green-3914369c05ac",
+      "red": "M4-02-red-30d1532505c8",
+      "task": "M4-02"
+    },
+    "last-green": {
+      "expect": "17ea75a45631a24c9f8fe036c8c808c0d738cc5dff5e39fe0023c572aad4a4b4",
+      "op": "M4-02-green-a513783ddd57",
+      "preparation": "M4-02-prepare",
+      "phase": "green",
+      "revision": "a513783ddd5750a51ad05b55246480cc91bd09f485c146214a9f942ebb6bdef7",
+      "at": "2026-12-27T15:36:06+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-02-green-a513783ddd57-file",
+      "observed": "Ran 8 tests in 17.365s  OK",
+      "status": "GREEN",
+      "previous": "M4-02-red-30d1532505c8",
+      "red": "M4-02-red-30d1532505c8",
+      "task": "M4-02"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:28:12+08:00",
+        "version": "ccd585b9125138f129e3e9e403cfabf3d84f2553d9ea760e00fe0041161634b7",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:28:12+08:00",
+        "version": "ccd585b9125138f129e3e9e403cfabf3d84f2553d9ea760e00fe0041161634b7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:29:19+08:00",
+        "version": "e35adde87fc81bd120a163e8fd65e92683a2ada31b73cdb01acb36d45a232753",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:29:19+08:00",
+        "version": "e35adde87fc81bd120a163e8fd65e92683a2ada31b73cdb01acb36d45a232753",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:31:14+08:00",
+        "version": "46618337a66f4a5f535808fff923ab58e6e27e1a958b7075b776ff3b9116d0e7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:33:49+08:00",
+        "version": "ac8a6e562ca44550ac6ec18806e432d7becc4cd81c43486317b73f0c3289df71",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:33:50+08:00",
+        "version": "ac8a6e562ca44550ac6ec18806e432d7becc4cd81c43486317b73f0c3289df71",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:36:13+08:00",
+        "version": "05de663d008082891e4af119265cedc1dcd4a7f08933e62bb4a79b0037eb1e7f",
+        "valid": true
+      }
+    ]
+  },
+  "current": {
+    "old": {
+      "branch": "codex/20261227-test-existing",
+      "commit": "671ee17dbc0eb12285986e2dc4367eb971d02605",
+      "worktree": "existing",
+      "state": "intake_required",
+      "documents": [
+        "plan.txt"
+      ],
+      "project": null,
+      "safe": false,
+      "remedy": "M1 intake"
+    },
+    "empty": {
+      "branch": "codex/20261227-test-base",
+      "commit": null,
+      "worktree": "new",
+      "state": "empty",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "2a40bcab7f3de926c78d0d24c6c86be64a204aa73b2350d79ffe87e4934ccda7",
+      "visible": [],
+      "imported": 0,
+      "local": [],
+      "held": {},
+      "safe": false,
+      "gaps": [],
+      "remedy": "seal this branch and commit its marker and batches before switching"
+    },
+    "first": {
+      "branch": "codex/20261227-test-base",
+      "commit": "5cb04edea7fdb41c1c87f3730a75ad97245553ed",
+      "worktree": "new",
+      "state": "managed",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "e8a7d16d8f2710f24ce7beef8b28a5b0b9503eb810f0b263d9741e0656d5f18f",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "user"
+      ],
+      "imported": 0,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "peer": {
+      "branch": "codex/20261227-test-peer",
+      "commit": "79339c7cc6d914df0545d47015089354738fae61",
+      "worktree": "other",
+      "state": "managed",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "329e3d2cd0486629c5dafc27b24f6f917fd246190398c1c1ff0a2d50f84ec3f7",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-e4beced5ab775b75426ef88ae7ab754e103c6d14bcd4770c6118ea10a99e8669",
+        "pinned",
+        "user"
+      ],
+      "imported": 6,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "pending": {
+      "branch": "codex/20261227-test-base",
+      "commit": "79339c7cc6d914df0545d47015089354738fae61",
+      "worktree": "new",
+      "state": "managed",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "8021276b4c00931ed596a10807a98705a3cc3a022e1abc27866dc2969ead9877",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-e4beced5ab775b75426ef88ae7ab754e103c6d14bcd4770c6118ea10a99e8669",
+        "pinned",
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "user",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "imported": 0,
+      "local": [
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "held": {},
+      "safe": false,
+      "gaps": [],
+      "remedy": "seal this branch and commit its marker and batches before switching"
+    },
+    "held": {
+      "branch": "codex/20261227-test-renamed",
+      "commit": "79339c7cc6d914df0545d47015089354738fae61",
+      "worktree": "new",
+      "state": "managed",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "76a7b953c18f196314c76cd5ea802390caac923000170b874ddc3bbb0136c596",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-e4beced5ab775b75426ef88ae7ab754e103c6d14bcd4770c6118ea10a99e8669",
+        "pinned",
+        "user"
+      ],
+      "imported": 0,
+      "local": [],
+      "held": {
+        "proposal#analysis": {
+          "branch": "codex/20261227-test-base",
+          "head": "79339c7cc6d914df0545d47015089354738fae61",
+          "state": "pending"
+        },
+        "proposal#days": {
+          "branch": "codex/20261227-test-base",
+          "head": "79339c7cc6d914df0545d47015089354738fae61",
+          "state": "pending"
+        },
+        "proposal": {
+          "branch": "codex/20261227-test-base",
+          "head": "79339c7cc6d914df0545d47015089354738fae61",
+          "state": "pending"
+        },
+        "voted#decision#days": {
+          "branch": "codex/20261227-test-base",
+          "head": "79339c7cc6d914df0545d47015089354738fae61",
+          "state": "pending"
+        },
+        "voted#days": {
+          "branch": "codex/20261227-test-base",
+          "head": "79339c7cc6d914df0545d47015089354738fae61",
+          "state": "pending"
+        }
+      },
+      "safe": false,
+      "gaps": [],
+      "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+    },
+    "renamed": {
+      "branch": "codex/20261227-test-renamed",
+      "commit": "5c9f7ccd23791bbc589015b9526ee4d3c1ab052a",
+      "worktree": "new",
+      "state": "managed",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "2b07213c51ddd9dc3cfe30d8c9374436c4bed737008628153bfbc938694e8682",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-e4beced5ab775b75426ef88ae7ab754e103c6d14bcd4770c6118ea10a99e8669",
+        "pinned",
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "user",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "imported": 0,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "rebuilt": {
+      "branch": "codex/20261227-test-renamed",
+      "commit": "5c9f7ccd23791bbc589015b9526ee4d3c1ab052a",
+      "worktree": "new",
+      "state": "managed",
+      "project": "d471668b268e44569e610ed30e32dbf3",
+      "repository": "d471668b268e44569e610ed30e32dbf3",
+      "version": "2b07213c51ddd9dc3cfe30d8c9374436c4bed737008628153bfbc938694e8682",
+      "visible": [
+        "from-doc",
+        "original-24f32c610940e712d9e32c46321cb071353a6b202a36cedca3f2039c976194ee",
+        "original-79a5ccca4edc304d95ba71b9e0a4f04b107a2ba1a4c96081fd12ce24729cd149",
+        "original-e4beced5ab775b75426ef88ae7ab754e103c6d14bcd4770c6118ea10a99e8669",
+        "pinned",
+        "proposal",
+        "proposal#analysis",
+        "proposal#days",
+        "user",
+        "voted#days",
+        "voted#decision#days"
+      ],
+      "imported": 11,
+      "local": [],
+      "held": {},
+      "safe": true,
+      "gaps": [],
+      "remedy": null
+    },
+    "tool": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+    "kept": "4ea7a2d88475a79ed9fbb7f876bf011ac665a5f0eeaf3b4c805f72d96a984669",
+    "unreadable": "INDEX_UNREADABLE",
+    "first_commit": "5cb04edea7fdb41c1c87f3730a75ad97245553ed",
+    "accepted_in_project": "5c9f7ccd23791bbc589015b9526ee4d3c1ab052a",
+    "peer_has_no_decision": true,
+    "steps": [
+      "project init twice; M1 routing existing",
+      "work collect before and after HEAD with prior",
+      "work propose, decide in local branch",
+      "project before-switch, forced rename, return, seal, commit, rename",
+      "preserve original index, rebuild, retain broken bytes, reopen saved copy and query both worktrees"
+    ]
+  },
+  "backup402": {
+    "red": {
+      "check": {
+        "branch": "codex/20261227-test-recovery",
+        "commit": "005b96acbde2ff907b72c5b310203f3c947b1eda",
+        "worktree": "$SAMPLE",
+        "state": "empty",
+        "project": "34f5673e66f144ce8b5d7bb0e526fc63",
+        "repository": "34f5673e66f144ce8b5d7bb0e526fc63",
+        "version": "6c4211c0fb3e33e72bf57882622ec4e18e07127b25a93539fc99ec97c679e1eb",
+        "visible": [],
+        "imported": 0,
+        "local": [],
+        "held": {},
+        "safe": true,
+        "gaps": [],
+        "remedy": null
+      },
+      "original_recovered": [
+        "undelivered"
+      ]
+    },
+    "green": {
+      "check": {
+        "code": "LOCAL_INDEX_INCOMPLETE"
+      },
+      "original_recovered": [
+        "undelivered"
+      ]
+    }
+  },
+  "reused402": {
+    "red": {
+      "before": "58cd5fe2d1b39e8dfaae4496cfd5ae7faa53316d699e577fc82e8c98e9cb1dca",
+      "renamed": {
+        "branch": "codex/20261227-test-renamed",
+        "commit": "36f6bce68b43a6a1b76de9d2523a404f85139c8a",
+        "worktree": "$SAMPLE",
+        "state": "empty",
+        "project": "9ee208b42e644cf3b64ece7bc4b762e1",
+        "repository": "9ee208b42e644cf3b64ece7bc4b762e1",
+        "version": "14a60fde9c540e834164efbc110af7cabce1259b920feab7c76b58a6e382cf34",
+        "visible": [],
+        "imported": 0,
+        "local": [],
+        "held": {
+          "only": {
+            "branch": "codex/20261227-test-working",
+            "head": "36f6bce68b43a6a1b76de9d2523a404f85139c8a",
+            "state": "pending"
+          }
+        },
+        "safe": false,
+        "gaps": [],
+        "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+      },
+      "recreated": {
+        "branch": "codex/20261227-test-working",
+        "commit": "36f6bce68b43a6a1b76de9d2523a404f85139c8a",
+        "worktree": "$SAMPLE",
+        "state": "managed",
+        "project": "9ee208b42e644cf3b64ece7bc4b762e1",
+        "repository": "9ee208b42e644cf3b64ece7bc4b762e1",
+        "version": "58cd5fe2d1b39e8dfaae4496cfd5ae7faa53316d699e577fc82e8c98e9cb1dca",
+        "visible": [
+          "only"
+        ],
+        "imported": 0,
+        "local": [
+          "only"
+        ],
+        "held": {},
+        "safe": false,
+        "gaps": [],
+        "remedy": "seal this branch and commit its marker and batches before switching"
+      }
+    },
+    "green": {
+      "before": "8f7dd0049cdc64c9aaca688d4d5678ad09b7f25cac49fb0e96ba0f703f210a3e",
+      "renamed": {
+        "branch": "codex/20261227-test-renamed",
+        "commit": "7138241a667f55690ae35a1e0e7a79fc3864ae45",
+        "worktree": "$SAMPLE",
+        "state": "empty",
+        "project": "8726e1f9f8f54b13bc6bdedad6e1f569",
+        "repository": "8726e1f9f8f54b13bc6bdedad6e1f569",
+        "version": "6fa6c2c8ae0307200601ff8d92bcda227281079410cd1b65f3740b9bdd4d7db8",
+        "visible": [],
+        "imported": 0,
+        "local": [],
+        "held": {
+          "only": {
+            "branch": "codex/20261227-test-working",
+            "head": "7138241a667f55690ae35a1e0e7a79fc3864ae45",
+            "state": "pending"
+          }
+        },
+        "safe": false,
+        "gaps": [],
+        "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+      },
+      "recreated": {
+        "branch": "codex/20261227-test-working",
+        "commit": "7138241a667f55690ae35a1e0e7a79fc3864ae45",
+        "worktree": "$SAMPLE",
+        "state": "empty",
+        "project": "8726e1f9f8f54b13bc6bdedad6e1f569",
+        "repository": "8726e1f9f8f54b13bc6bdedad6e1f569",
+        "version": "e6737d3a56af5dbec3a15a3654a25bdba7c0bf0d5ff7de1cd898d69f4f7d406d",
+        "visible": [],
+        "imported": 0,
+        "local": [],
+        "held": {
+          "only": {
+            "branch": "codex/20261227-test-working",
+            "head": "7138241a667f55690ae35a1e0e7a79fc3864ae45",
+            "state": "pending"
+          }
+        },
+        "safe": false,
+        "gaps": [],
+        "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+      }
+    }
+  },
+  "recheck": {
+    "observations": [
+      {
+        "case": "stale",
+        "detected": {
+          "project before-switch": "LOCAL_INDEX_INCOMPLETE",
+          "project open": "LOCAL_INDEX_INCOMPLETE",
+          "work get": "LOCAL_INDEX_INCOMPLETE",
+          "work resume": "LOCAL_INDEX_INCOMPLETE",
+          "work change": "LOCAL_INDEX_INCOMPLETE",
+          "project init": "LOCAL_INDEX_INCOMPLETE",
+          "work seal": "LOCAL_INDEX_INCOMPLETE"
+        }
+      },
+      {
+        "case": "stale",
+        "original_restored": {
+          "local": 7,
+          "visible": 7,
+          "revision": "confirmed",
+          "errors": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "case": "missing",
+        "detected": {
+          "project before-switch": "LOCAL_INDEX_MISSING",
+          "project open": "LOCAL_INDEX_MISSING",
+          "work get": "LOCAL_INDEX_MISSING",
+          "work resume": "LOCAL_INDEX_MISSING",
+          "work change": "LOCAL_INDEX_MISSING",
+          "project init": "LOCAL_INDEX_MISSING",
+          "work seal": "LOCAL_INDEX_MISSING"
+        }
+      },
+      {
+        "case": "missing",
+        "original_restored": {
+          "local": 7,
+          "visible": 7,
+          "revision": "confirmed",
+          "errors": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "case": "ignore",
+        "init": {
+          "code": "LOCAL_NOT_IGNORED",
+          "path": ".loreactor/local",
+          "remedy": "protect the entire local directory and remove it from the index"
+        },
+        "git_status_and_original": "?? .loreactor/local/.gitignore\noriginal"
+      },
+      {
+        "case": "ignore",
+        "after_manual_fix": "pending_export",
+        "git_status": "?? .loreactor/project.json\n"
+      },
+      {
+        "case": "renamed",
+        "detected": {
+          "project before-switch": {
+            "state": "empty",
+            "safe": false,
+            "visible": [],
+            "local": [],
+            "held": {
+              "original-60bca5fec0e517890660939061775f21b42fccf41ee90a2ec3a7e1dde2efb242": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "m1": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal#analysis": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "yes#decision#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "yes#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              }
+            },
+            "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+          },
+          "project open": {
+            "state": "empty",
+            "safe": false,
+            "visible": [],
+            "local": [],
+            "held": {
+              "original-60bca5fec0e517890660939061775f21b42fccf41ee90a2ec3a7e1dde2efb242": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "m1": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal#analysis": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "yes#decision#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "yes#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              }
+            },
+            "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+          },
+          "work get": "MISSING_REFERENCE",
+          "work resume": {
+            "state": "clean",
+            "local": []
+          },
+          "work change": "MISSING_REFERENCE",
+          "project init": {
+            "state": "empty",
+            "safe": false,
+            "visible": [],
+            "local": [],
+            "held": {
+              "original-60bca5fec0e517890660939061775f21b42fccf41ee90a2ec3a7e1dde2efb242": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "m1": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal#analysis": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "proposal": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "yes#decision#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              },
+              "yes#hellok": {
+                "branch": "main",
+                "head": "7fc930b318c0d58c0d3c344abef40920c045aeb6",
+                "state": "pending"
+              }
+            },
+            "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+          },
+          "work seal": {
+            "state": "clean",
+            "local": [],
+            "batches": []
+          }
+        }
+      },
+      {
+        "case": "renamed",
+        "original_restored": {
+          "local": 7,
+          "visible": 7,
+          "revision": "confirmed",
+          "errors": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "case": "marker",
+        "detected": {
+          "project before-switch": {
+            "state": "empty",
+            "safe": false,
+            "visible": [],
+            "local": [],
+            "held": {
+              "original-29b4aa937663080197fd8801773213fd73db9d6b9c482559afb04c5c31500ffc": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "m1": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal#analysis": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "yes#decision#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "yes#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              }
+            },
+            "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+          },
+          "project open": {
+            "state": "empty",
+            "safe": false,
+            "visible": [],
+            "local": [],
+            "held": {
+              "original-29b4aa937663080197fd8801773213fd73db9d6b9c482559afb04c5c31500ffc": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "m1": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal#analysis": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "yes#decision#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "yes#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              }
+            },
+            "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+          },
+          "work get": "MISSING_REFERENCE",
+          "work resume": {
+            "state": "clean",
+            "local": []
+          },
+          "work change": "MISSING_REFERENCE",
+          "project init": {
+            "state": "empty",
+            "safe": false,
+            "visible": [],
+            "local": [],
+            "held": {
+              "original-29b4aa937663080197fd8801773213fd73db9d6b9c482559afb04c5c31500ffc": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "m1": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal#analysis": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "proposal": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "yes#decision#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              },
+              "yes#hellok": {
+                "branch": "main",
+                "head": "d96b4ff8aa05e2058d4af3091d32bf609ab5c065",
+                "state": "sealed"
+              }
+            },
+            "remedy": "return to the original branch and base; undo a rename before sealing its local records"
+          },
+          "work seal": {
+            "state": "clean",
+            "local": [],
+            "batches": []
+          }
+        }
+      },
+      {
+        "case": "marker",
+        "original_restored": {
+          "local": 7,
+          "visible": 7,
+          "revision": "confirmed",
+          "errors": [
+            null,
+            null
+          ]
+        }
+      }
+    ],
+    "columns": [
+      "repo",
+      "input",
+      "exit",
+      "stdin",
+      "sha256(stdout+NUL+stderr)"
+    ],
+    "commands": [
+      [
+        "stale",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "789b1f7f693728a96c9a6832c533e77792bdd187c7845c19fb4ee413903cf2a7"
+      ],
+      [
+        "stale",
+        "git add .loreactor/project.json && git commit -qm marker && git branch side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "210eb8bda14634640958b6a5287dff06811734acc576aeca8b71ca1e72c2b211"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "m1",
+          "at": "2025-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "fd62c47ac9bb91ad8af65705f15b6bc0ede218f01ec345f9a7ebaf89fa0b9652"
+        },
+        "86b6c729d6875a935f02043a324cd9d31c1597bc7c967669279427e36f66d559"
+      ],
+      [
+        "stale",
+        "cp .loreactor/local/journal.sqlite3 ../stale-collect-only.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work propose",
+        0,
+        {
+          "op": "proposal",
+          "expect": "fb2b2df3b1c7fec883a579d28681036d9a9227e5f5b4bcd2362230033aa84e5e",
+          "change": "x",
+          "goal": "board",
+          "summary": "board",
+          "sources": [
+            "m1"
+          ],
+          "constraints": [],
+          "questions": [],
+          "ideas": [],
+          "items": [
+            {
+              "key": "hellok",
+              "id": "R01",
+              "scope": "web",
+              "target": "period",
+              "after": {
+                "rules": [
+                  "hello"
+                ],
+                "criteria": [
+                  "world"
+                ]
+              },
+              "keep": [],
+              "options": [],
+              "impact": "web",
+              "reason": "hello"
+            }
+          ]
+        },
+        "c88bc9d8acb2c8dccd3329a104e2247ca74d9909656fe534eafc2e6e5454e28f"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work decide",
+        0,
+        {
+          "op": "yes",
+          "expect": "3b625de9f1f3babf5f56cc560c4616921b765ffc9297d345f7125b3560a629bc",
+          "proposal": "proposal",
+          "proposal_version": "67a6ed78e753daa68e13f0b2d90e6c5f377ad76e6d53cb498a00e29f8baacac5",
+          "kind": "requirement",
+          "actor": "lead",
+          "reply": "ok",
+          "at": "2025-12-01T12:00:00+00:00",
+          "choices": [
+            {
+              "key": "hellok",
+              "version": "a6f82ad6d96edc1150b0e6faf2cdc9d45d13d48f3faf833bc42c84b707915a66",
+              "action": "confirm",
+              "exceptions": []
+            }
+          ]
+        },
+        "a8c7af387027add8f1cedc9d1b10b61abfec33f459042816426dd6c8b645794f"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "de5fa3705db3a6e4828ea4939c445c6437581ab03083dccc5a9ae6cc772040ed"
+      ],
+      [
+        "stale",
+        "mv .loreactor/local/journal.sqlite3 ../stale-complete.sqlite3 && sha256sum .loreactor/local/pending.json",
+        0,
+        null,
+        "28d101f9abb295e78abdf43786dcb92f4c08f5cb923c8b92d03aafc402056cc0"
+      ],
+      [
+        "stale",
+        "cp ../stale-collect-only.sqlite3 .loreactor/local/journal.sqlite3 && sha256sum .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "10132d773c3038722d30722d73a71dfdfdbfcfec898ce4c33918fcdfebad954a"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        1,
+        null,
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        1,
+        null,
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes#hellok"
+        },
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        1,
+        null,
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work change",
+        1,
+        {
+          "op": "proposal"
+        },
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        1,
+        null,
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        1,
+        null,
+        "4f92be38a9cf311faf221fd873a685fe32cfa80124420a8a2b38dc0b5930aa5b"
+      ],
+      [
+        "stale",
+        "ls -la .loreactor/local && sha256sum .loreactor/local/pending.json && if test -f .loreactor/local/journal.sqlite3; then sha256sum .loreactor/local/journal.sqlite3 && mv .loreactor/local/journal.sqlite3 ../stale-after.sqlite3; fi && mv ../stale-complete.sqlite3 .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "b9e3c1fb04b5ff4e763f95292db2f73f93f6a0c2fe6b2d1ac7188248e7aeb385"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "850e366b393eb953d49f795a49a5d609135b857ee61e8479254ec8fa6971b4d1"
+      ],
+      [
+        "stale",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "de5fa3705db3a6e4828ea4939c445c6437581ab03083dccc5a9ae6cc772040ed"
+      ],
+      [
+        "missing",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "c3e83a2b3ae5bd15a0a25ef1191e4b9a3d559bedc7e2f70e9ee3a3c243bb3200"
+      ],
+      [
+        "missing",
+        "git add .loreactor/project.json && git commit -qm marker && git branch side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "be3a8fe1c80bd77abbc3657fb067a391c83fd66b7d56791560f5d0926cb0f185"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "m1",
+          "at": "2025-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "38e447cc1bd87c68a285fa2aaf4706a4efd7a0da37f9e511909b2cd4dce4c20e"
+        },
+        "5a2e3e5a69abab3a9df2818309f1b667dbfbb79aa193e80ef05eac47ab1d74c2"
+      ],
+      [
+        "missing",
+        "cp .loreactor/local/journal.sqlite3 ../missing-collect-only.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work propose",
+        0,
+        {
+          "op": "proposal",
+          "expect": "d0e5f21ae04315efc234b9e3a554ec2e38bf39172ed62f5511930d6d6356f8b1",
+          "change": "x",
+          "goal": "board",
+          "summary": "board",
+          "sources": [
+            "m1"
+          ],
+          "constraints": [],
+          "questions": [],
+          "ideas": [],
+          "items": [
+            {
+              "key": "hellok",
+              "id": "R01",
+              "scope": "web",
+              "target": "period",
+              "after": {
+                "rules": [
+                  "hello"
+                ],
+                "criteria": [
+                  "world"
+                ]
+              },
+              "keep": [],
+              "options": [],
+              "impact": "web",
+              "reason": "hello"
+            }
+          ]
+        },
+        "16fb76a735a9d582f4f6da3c8a47f7725bc71c2a129e3e78de09d0f365bcb0b8"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work decide",
+        0,
+        {
+          "op": "yes",
+          "expect": "771915faebcaaa280f88e6c3f6ce754a6d85cc36172fb978de5c6ad5a07a2c10",
+          "proposal": "proposal",
+          "proposal_version": "395e5ef9f89d9225f8fc55dec527ac57b75c30a9551def2cdb0351ded601e5b8",
+          "kind": "requirement",
+          "actor": "lead",
+          "reply": "ok",
+          "at": "2025-12-01T12:00:00+00:00",
+          "choices": [
+            {
+              "key": "hellok",
+              "version": "a6f82ad6d96edc1150b0e6faf2cdc9d45d13d48f3faf833bc42c84b707915a66",
+              "action": "confirm",
+              "exceptions": []
+            }
+          ]
+        },
+        "c177992a884b45a1b36213ef0ae75e313610255ee01db86d526bef974f1b8a73"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "85c8e4123bac01fa1aa849d9fcd89349a1e937bb7bc82be3b2c44b32281fb6a9"
+      ],
+      [
+        "missing",
+        "mv .loreactor/local/journal.sqlite3 ../missing-complete.sqlite3 && sha256sum .loreactor/local/pending.json",
+        0,
+        null,
+        "51f1c0a86c2705387005c5aebec7e1d08870b22d6ea7052f027e6c97bd2d9212"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        1,
+        null,
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        1,
+        null,
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes#hellok"
+        },
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        1,
+        null,
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work change",
+        1,
+        {
+          "op": "proposal"
+        },
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        1,
+        null,
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        1,
+        null,
+        "eb5928fb91040ac13f127de183aacb203286674e535f7402f38585dd6d98cb11"
+      ],
+      [
+        "missing",
+        "ls -la .loreactor/local && sha256sum .loreactor/local/pending.json && if test -f .loreactor/local/journal.sqlite3; then sha256sum .loreactor/local/journal.sqlite3 && mv .loreactor/local/journal.sqlite3 ../missing-after.sqlite3; fi && mv ../missing-complete.sqlite3 .loreactor/local/journal.sqlite3",
+        0,
+        null,
+        "6e419fe629e06688d9ba2d718ccd1241e90ad2cd642a35c2f64719a08ee5c97f"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "b9715f09af9b557bb0bb7a5602ec854d33083e782fbdb0762310aba8c784f154"
+      ],
+      [
+        "missing",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "85c8e4123bac01fa1aa849d9fcd89349a1e937bb7bc82be3b2c44b32281fb6a9"
+      ],
+      [
+        "ignore",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "ignore",
+        "mkdir -p .loreactor/local && printf original > .loreactor/local/.gitignore",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "ignore",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        1,
+        null,
+        "3da57bcde69c95b080aa483c3a1bbb8b8e4aab2c37f2fd5c26493bce1ca5109b"
+      ],
+      [
+        "ignore",
+        "git status --short -uall && cat .loreactor/local/.gitignore",
+        0,
+        null,
+        "3cfff25026ae9560a6b38cc9f69a38903c1e9342e087b20219c9145f0d51ee0b"
+      ],
+      [
+        "ignore",
+        "cp .loreactor/local/.gitignore ../bad-ignore && printf \"*\\n\" > .loreactor/local/.gitignore",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "ignore",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "1cdc76204c437881b530ebb8587007a13d2f190192094ffe926d405c0f9d841c"
+      ],
+      [
+        "ignore",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "first",
+          "at": "2026-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "bf0c3a55e3f193a277ac27651f46d0277cae679de88619de05949e5732caf013"
+        },
+        "2608d2f5ccdca4bf58fc071a9516b330ec16e7fe4f04baf4d00cb5b39465e73c"
+      ],
+      [
+        "ignore",
+        "git status --short -uall",
+        0,
+        null,
+        "beefc0f33a281153c628a16b6c5094d45a2b156f438ff18a5f235b665a848ef2"
+      ],
+      [
+        "renamed",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "8b738c47869843b71573405e0a4ddaa14367058102edf2bfb694968e51f34c69"
+      ],
+      [
+        "renamed",
+        "git add .loreactor/project.json && git commit -qm marker && git branch side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "d48409140baa844d1bb71dcc87c9d0ee9d341d2623192a3a2c65c550be9d68e6"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "m1",
+          "at": "2025-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "1acc575911a09f189aaca66befd6ec07395917ce830b2ffc31460a769ba8cb16"
+        },
+        "c92b090c27d1ed8f2f7fac9111ef0a879d6d21d168416893ee777d00d28b8382"
+      ],
+      [
+        "renamed",
+        "cp .loreactor/local/journal.sqlite3 ../renamed-collect-only.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work propose",
+        0,
+        {
+          "op": "proposal",
+          "expect": "213159e61afb3793a52741b9ab7f9beb4b55761411a63355920ab8ca48666cbe",
+          "change": "x",
+          "goal": "board",
+          "summary": "board",
+          "sources": [
+            "m1"
+          ],
+          "constraints": [],
+          "questions": [],
+          "ideas": [],
+          "items": [
+            {
+              "key": "hellok",
+              "id": "R01",
+              "scope": "web",
+              "target": "period",
+              "after": {
+                "rules": [
+                  "hello"
+                ],
+                "criteria": [
+                  "world"
+                ]
+              },
+              "keep": [],
+              "options": [],
+              "impact": "web",
+              "reason": "hello"
+            }
+          ]
+        },
+        "634953af854cc335d07dddb71b68d7a07a0824d2299e84d6f50d5707884c6cce"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work decide",
+        0,
+        {
+          "op": "yes",
+          "expect": "a6588cec798c8f49d7025f6c2c13d4a730eb9b050a32dc0761bb0608bfe48e09",
+          "proposal": "proposal",
+          "proposal_version": "7380ae1942e6803ba892132cfd93c038fea72df5e56b6a3745239c288609460b",
+          "kind": "requirement",
+          "actor": "lead",
+          "reply": "ok",
+          "at": "2025-12-01T12:00:00+00:00",
+          "choices": [
+            {
+              "key": "hellok",
+              "version": "a6f82ad6d96edc1150b0e6faf2cdc9d45d13d48f3faf833bc42c84b707915a66",
+              "action": "confirm",
+              "exceptions": []
+            }
+          ]
+        },
+        "c2f630d18e0f22ea02f316e779b5aa2f1682085774f17d7ee177b476f7a651b2"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "f37d4845348a767037b28d236a301556b52ef663fce26cd8f284a92e4c625479"
+      ],
+      [
+        "renamed",
+        "git commit -q --allow-empty -m shifted && git branch -m renamed && git switch -q -c main side && git commit -q --allow-empty -m other",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "99eeb5b9c21e94c48d3d0b385677a945cf3d86baa15e76e06d5778514291e77c"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "99eeb5b9c21e94c48d3d0b385677a945cf3d86baa15e76e06d5778514291e77c"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes#hellok"
+        },
+        "cdd59d1e6b3c4c5e2018c91f211f08067dcb16910c2606ee2e211fb34278a6f4"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "ea97ebe6bc33d1853bf8ca1ac2304a884549cd3222e1a5cb7a5269cc565a2212"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work change",
+        1,
+        {
+          "op": "proposal"
+        },
+        "cf8466ede499442a18c504612bd23be0356f7e024c24a851f0a205042a389c26"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "99eeb5b9c21e94c48d3d0b385677a945cf3d86baa15e76e06d5778514291e77c"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        0,
+        null,
+        "81d7721b68a696f1d51ce3cf2f61f510c2f4965b0292ed9d008c9b0ca98abf59"
+      ],
+      [
+        "renamed",
+        "git branch -m other && git switch -q renamed && git branch -m main",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "2e8f86ee213a65738953c43458ae8e08caae1d4cf08bbe0bf6c125e3b6901517"
+      ],
+      [
+        "renamed",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "f37d4845348a767037b28d236a301556b52ef663fce26cd8f284a92e4c625479"
+      ],
+      [
+        "marker",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "65989c7cb0c2c18c6e6b4ba61ad77d21e0d1bec08fbfc6d8c3f921310398a979"
+      ],
+      [
+        "marker",
+        "git add .loreactor/project.json && git commit -qm marker && git branch side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "86af77687665bbb3a86470db1418267fcabf05f01363360aaf16062e31358dfa"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work collect",
+        0,
+        {
+          "op": "m1",
+          "at": "2025-12-01T11:00:00+00:00",
+          "origin": "chat",
+          "locator": "chat/1",
+          "text": "hello",
+          "purpose": "check",
+          "context": "here",
+          "expect": "6e5f950dc024fffcdadec59365cb6976c5b4aa806505e5a6ff0d54db21f68051"
+        },
+        "217be9775f78c0b9215bb0c158ec30e1d21a6bd46427d128f0cdf51cd94ac888"
+      ],
+      [
+        "marker",
+        "cp .loreactor/local/journal.sqlite3 ../marker-collect-only.sqlite3",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work propose",
+        0,
+        {
+          "op": "proposal",
+          "expect": "d55e9bca2ab6ac6819757721f645fde9c5a0be13049a98136caf3e71e9ad4738",
+          "change": "x",
+          "goal": "board",
+          "summary": "board",
+          "sources": [
+            "m1"
+          ],
+          "constraints": [],
+          "questions": [],
+          "ideas": [],
+          "items": [
+            {
+              "key": "hellok",
+              "id": "R01",
+              "scope": "web",
+              "target": "period",
+              "after": {
+                "rules": [
+                  "hello"
+                ],
+                "criteria": [
+                  "world"
+                ]
+              },
+              "keep": [],
+              "options": [],
+              "impact": "web",
+              "reason": "hello"
+            }
+          ]
+        },
+        "8e731b8e01f43cec4d56205bcd00020159ce2722dea4e632e6e2617d4344c4db"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work decide",
+        0,
+        {
+          "op": "yes",
+          "expect": "c93970afcce0bd3d8b4541e1bbae5d6199a7b949fbc9201e45a4cea759bdfad8",
+          "proposal": "proposal",
+          "proposal_version": "fb4786ec5286a472d86146f6cd4d33339fdace10ca79166b358e17019661d879",
+          "kind": "requirement",
+          "actor": "lead",
+          "reply": "ok",
+          "at": "2025-12-01T12:00:00+00:00",
+          "choices": [
+            {
+              "key": "hellok",
+              "version": "a6f82ad6d96edc1150b0e6faf2cdc9d45d13d48f3faf833bc42c84b707915a66",
+              "action": "confirm",
+              "exceptions": []
+            }
+          ]
+        },
+        "a894d668c2d03087a43c87ee504a1e3825b07f592f2c4006303fcf6261f3ee00"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "6ec8cf7643dfd148a8e3fabb0fe5d80671c42012a6234a97bba81b78000b7173"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        0,
+        null,
+        "20e74b5e2815e0fa33e72261658880ba497aa16a80d32f5460883a606814027e"
+      ],
+      [
+        "foreign",
+        "git init -q -b main && git config user.name Consistency && git config user.email consistency@example.org",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "foreign",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "75d00db3bd1995e3c79db9c83b12ced1309aff9b73331167124c8bef585a382a"
+      ],
+      [
+        "foreign",
+        "git add .loreactor/project.json && git commit -qm marker && git branch side",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "foreign",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "d67bc8eaaf2ec7e9958619e0b82f57357115b93a3eeed7e7e7d9438e42018df3"
+      ],
+      [
+        "marker",
+        "cp ../foreign/.loreactor/project.json .loreactor/project.json && git commit -qm different .loreactor/project.json",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project before-switch",
+        0,
+        null,
+        "a12888b4a30d994f02c4892a4ffd44bf63c06fa11fb18a754f67700734f98b4b"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "a12888b4a30d994f02c4892a4ffd44bf63c06fa11fb18a754f67700734f98b4b"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        1,
+        {
+          "op": "yes#hellok"
+        },
+        "cdd59d1e6b3c4c5e2018c91f211f08067dcb16910c2606ee2e211fb34278a6f4"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work resume",
+        0,
+        null,
+        "26a7b7196a5260e82e74c4430f6b349299fc206d7bed6fe7cd5f628fdce51f20"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work change",
+        1,
+        {
+          "op": "proposal"
+        },
+        "cf8466ede499442a18c504612bd23be0356f7e024c24a851f0a205042a389c26"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project init",
+        0,
+        null,
+        "a12888b4a30d994f02c4892a4ffd44bf63c06fa11fb18a754f67700734f98b4b"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work seal",
+        0,
+        null,
+        "f7096df105a1fb1262cf3911b8bdc0048fe21fff5fe6c2c8519ef3cba48e3827"
+      ],
+      [
+        "marker",
+        "git show HEAD^:.loreactor/project.json > .loreactor/project.json && git commit -qm restored .loreactor/project.json",
+        0,
+        null,
+        "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor project open",
+        0,
+        null,
+        "bf6db3ad72fc3f5903399a7b791dcfa81f693d639b6aeffcc389636748ee8840"
+      ],
+      [
+        "marker",
+        "env PYTHONPATH=$TOOL python3 -P -B -S -m loreactor work get",
+        0,
+        {
+          "op": "yes#hellok"
+        },
+        "6ec8cf7643dfd148a8e3fabb0fe5d80671c42012a6234a97bba81b78000b7173"
+      ]
+    ]
+  },
+  "issues": [
+    {
+      "op": "M4-I02-observed",
+      "issue": "M4-I02",
+      "id": "R09",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-02"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "3914369c05ac04e8b3bf23ca5b1a760b56120da2945b5b8a6f29c670b559a047",
+      "severity": "defect",
+      "breach": true,
+      "status": "open",
+      "reproduce": "同名分支被重建或换项目标记后仍可见原树决定。移走含待导出记录的 SQLite，检查误报可切换。失效的本地忽略文件也无法阻止生成可暂存索引。",
+      "impact": "作用范围可能串用或遗失，且本地资料有误入 Git 风险。",
+      "evidence": "docs/m4/evidence/M4-02.json",
+      "frequency": "repeated",
+      "cost": "medium",
+      "next": "增加本地归属和待导出存在性检查，复测恢复和历史隔离。",
+      "refs": [
+        "M4-02-prepare"
+      ]
+    },
+    {
+      "op": "M4-I02-closed",
+      "issue": "M4-I02",
+      "id": "R09",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-02"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "同名分支被重建或换项目标记后仍可见原树决定。移走含待导出记录的 SQLite，检查误报可切换。失效的本地忽略文件也无法阻止生成可暂存索引。",
+      "impact": "作用范围可能串用或遗失，且本地资料有误入 Git 风险。",
+      "evidence": "docs/m4/evidence/M4-02.json",
+      "frequency": "repeated",
+      "cost": "medium",
+      "next": "交给后续使用时继续核对受影响版本。",
+      "refs": [
+        "M4-02-green-625252f4a854"
+      ],
+      "prior": "M4-I02-observed",
+      "fix": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+      "reviews": {
+        "M4-02": "复验十项方法、两树实际确认及 94 条独立指令。新标记与重用旧名均隔离 7 项，丢失和过旧的库在七个入口被拒，原件复位后可读。"
+      }
+    }
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:28:12+08:00",
+        "version": "ccd585b9125138f129e3e9e403cfabf3d84f2553d9ea760e00fe0041161634b7",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:28:12+08:00",
+        "version": "ccd585b9125138f129e3e9e403cfabf3d84f2553d9ea760e00fe0041161634b7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:29:19+08:00",
+        "version": "e35adde87fc81bd120a163e8fd65e92683a2ada31b73cdb01acb36d45a232753",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:29:19+08:00",
+        "version": "e35adde87fc81bd120a163e8fd65e92683a2ada31b73cdb01acb36d45a232753",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:31:14+08:00",
+        "version": "46618337a66f4a5f535808fff923ab58e6e27e1a958b7075b776ff3b9116d0e7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:33:49+08:00",
+        "version": "ac8a6e562ca44550ac6ec18806e432d7becc4cd81c43486317b73f0c3289df71",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:33:50+08:00",
+        "version": "ac8a6e562ca44550ac6ec18806e432d7becc4cd81c43486317b73f0c3289df71",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:36:13+08:00",
+        "version": "05de663d008082891e4af119265cedc1dcd4a7f08933e62bb4a79b0037eb1e7f",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:37:06+08:00",
+        "version": "4ac2953b720ff0231f7959f57fb596051d388d0b95299e27c234b8cd3b595151",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:37:06+08:00",
+        "version": "4ac2953b720ff0231f7959f57fb596051d388d0b95299e27c234b8cd3b595151",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:40:36+08:00",
+        "version": "c33e0be97c3a6ac7cc9b266838fe898af6fae1b60fec3ec0d882b0e17d32d903",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "ace771496f7308a2f79e39f788278faadf8c7ab826226a9bc97b2911362ddab2",
+      "op": "M4-02-red-71c81cd457c8",
+      "preparation": "M4-02-prepare",
+      "phase": "red",
+      "revision": "71c81cd457c83c7d582f4c1e131c8062dfd7ed9f56d252ebd216140002a5b566",
+      "at": "2026-12-27T15:37:01+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "exit": 1,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "fail"
+      },
+      "attachment": "M4-02-red-71c81cd457c8-file",
+      "observed": "AssertionError: 0 == 0 : {\"branch\": \"codex/20261227-test-main\", \"commit\": \"7a53644faea3c0553caa1397fe577e07c6cb5349\", \"worktree\": \"/tmp/tmpzopmrejj/project\", \"state\": \"empty\", \"project\": \"373d294e82f541939a7fc6abf2a4d5b0\", \"repository\": \"373d294e82f541939a7fc6abf2a4d5b0\", \"version\": \"6f8da7af512829ed1d25d952cb3d7c64dcc7c4b5740704b07edb457c06fb4c2b\", \"visible\": [], \"imported\": 0, \"local\": [], \"held\": {}, \"safe\": true, \"gaps\": [], \"remedy\": null}",
+      "status": "RED",
+      "previous": "M4-02-green-a513783ddd57",
+      "red": "M4-02-red-71c81cd457c8",
+      "task": "M4-02"
+    },
+    "last-green": {
+      "expect": "9dd859cb114f780c372331ce57b27188c5cf503d355023eefd74490540979d99",
+      "op": "M4-02-green-625252f4a854",
+      "preparation": "M4-02-prepare",
+      "phase": "green",
+      "revision": "625252f4a85411ce249e9819bab067f16ca9bd1e5b4a590c88b01be3629649f0",
+      "at": "2026-12-27T15:40:29+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-02.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-02-green-625252f4a854-file",
+      "observed": "Ran 10 tests in 20.930s  OK",
+      "status": "GREEN",
+      "previous": "M4-02-red-71c81cd457c8",
+      "red": "M4-02-red-71c81cd457c8",
+      "task": "M4-02"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "06c966fdb97ac1d559128011702ffc0d78a295f3015604260c9b4f6eba91a994",
+      "at": "2026-12-27T15:28:13+08:00",
+      "inputs": {
+        "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de"
+      },
+      "op": "M4-02-prepare",
+      "commit": "667d42b6244ddf0da7bed4a19fd4c98196aad1b3db83beaf8811bb256e71a26b"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
