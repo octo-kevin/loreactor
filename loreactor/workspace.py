@@ -1,4 +1,7 @@
 """Atomic single-worktree additions. Export, staging and commit are distinct steps."""
+from contextlib import closing
+import os
+from pathlib import Path
 import sqlite3
 
 from .analysis import require
@@ -6,7 +9,8 @@ from .batches import export
 from .codec import digest, fields, text
 from .cross import guarded
 from .errors import LoreactorError
-from .journal import Journal, insert
+from .journal import Journal, insert, local_path
+from .snapshot import git
 from .projection import cleaned_drafts
 from .query_snapshot import snapshot
 
@@ -26,9 +30,16 @@ def get(frame, op, kind=None):
 
 
 class Workspace:
-    def __init__(self, repo="."):
-        self.book = Journal(repo)
-        self.repo = self.book.repo
+    def __init__(self, repo=".", *, defer=False):
+        self._book = None if defer else Journal(repo)
+        self.repo = (self._book.repo if self._book else
+                     Path(os.fsdecode(git(repo,"rev-parse","--show-toplevel").rstrip(b"\n"))))
+
+    @property
+    def book(self):
+        if self._book is None:
+            self._book = Journal(self.repo)
+        return self._book
 
     def frame(self, expect=None):
         return snapshot(self.repo, expect=expect)
@@ -73,9 +84,15 @@ class Workspace:
     def status(self, frame=None):
         frame = self.frame() if frame is None else frame
         ids = set(frame["local"])
-        pending = sorted(row["op_id"] for row in self.book.pending() if row["op_id"] in ids)
-        reserved = self.book.export_plan()
-        retry = reserved["batch"] if reserved else None
+        path = local_path(self.repo,"local","journal.sqlite3")
+        pending, retry = [], None
+        if path.is_file():
+            with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
+                db.execute("BEGIN")
+                pending = sorted(k for k, in db.execute(
+                    "SELECT op_id FROM operations WHERE batch IS NULL") if k in ids)
+                reserved = db.execute("SELECT batch FROM exports WHERE state='reserved'").fetchone()
+                retry = reserved[0] if reserved else None
         state = "pending_export" if pending or retry else "sealed" if ids else "clean"
         return dict(version=frame["version"], commit=frame["commit"], branch=frame["branch"],
                     local=sorted(ids), state=state, pending=pending, retry=retry,

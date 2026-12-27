@@ -19,10 +19,10 @@ def _problem(item):
     """Expose only bounded identifiers. Unknown scope must stay broad."""
     code = item["code"]
     result = dict(code=code if re.fullmatch(r"[A-Z][A-Z0-9_]{0,95}", code) else "CHECK_FAILED",
-                  scope="*")
+                  scope="unknown")
     for key in ("id", "target", "scope"):
         value = item.get(key)
-        if text(value) and re.fullmatch(r"[\w][\w./-]{0,127}", value):
+        if text(value) and value.isprintable() and len(value)<=128:
             result[key] = value
     return result
 

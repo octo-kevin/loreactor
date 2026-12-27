@@ -80,26 +80,63 @@ def _anchor(repo, parent, commit):
 
 
 def _dependencies(frame, state):
-    """Only live semantic references can widen scope. Older versions stay traceable."""
+    """Carry the consumer area through a shared fact, retaining explicit cross-area links."""
     nodes = catalog(frame)
     affected = {(state["id"],area) for area in scopes(state["scope"])}
-    todo = [r["ref"] for r in state["effective"]]
+    todo = [(r["ref"],r["area"]) for r in state["effective"]]
     seen = set()
     while todo:
-        ref = todo.pop()
-        if ref in seen or ref not in nodes:
+        ref,area = todo.pop()
+        if (ref,area) in seen or ref not in nodes:
             continue
-        seen.add(ref)
+        seen.add((ref,area))
         node = nodes[ref]
         for key,role in node["links"].items():
             if role not in ("refs","depends") or key not in nodes:
                 continue
             dep = nodes[key]
             body = dep["content"]
-            if dep["kind"] in ("fact","revision") and text(body.get("id")):
-                affected.update((body["id"],s) for s in scopes(body.get("scope")) or {"*"})
-            todo.append(key)
+            areas = scopes(body.get("scope"))
+            if not areas or areas & {"project","*"} or area in areas:
+                areas = {area}
+            for linked in areas:
+                if dep["kind"] in ("fact","revision") and text(body.get("id")):
+                    affected.add((body["id"],linked))
+                todo.append((key,linked))
     return affected
+
+
+def _older_rule(repo, frame, tip, case):
+    """A notice on a distinct later value must not revoke an earlier verified baseline."""
+    if case["type"] not in ("unknown","bypass"):
+        return False
+    version = case["version"]
+    for key in ("id","target","scope"):
+        if not _known(case.get(key)) or case[key] in ("*","project"):
+            return False
+    require(pin(version,repo)==version,"INVALID_NOTICE_VERSION")
+    git(repo,"merge-base","--is-ancestor",version,tip,error="UNRELATED_NOTICE")
+    if version==frame["commit"] or git(repo,"merge-base",version,frame["commit"]).decode().strip()==version:
+        return False
+    later = snapshot(repo,ref=version)
+    def active(snap):
+        state = effective(snap,case["id"],case["scope"])
+        if state["disputes"] or state["gaps"]:
+            return set()
+        return {r["ref"] for r in state["effective"] if (r.get("target") or r["id"])==case["target"]}
+    old,new = active(frame),active(later)
+    if not old or not new or not old.isdisjoint(new):
+        return False
+    # Distinct IDs alone do not show that a newer branch replaced an older rule.
+    from .projection import requirements
+    facts = requirements(later)
+    sources,stack = set(),list(new)
+    while stack:
+        key = stack.pop()
+        if key not in sources and key in facts:
+            sources.add(key)
+            stack.extend(facts[key].get("supersedes",[]))
+    return old<=sources and not (new & frame["operations"].keys())
 
 
 def _matches(record, affected):
@@ -122,7 +159,7 @@ def _parent(repo, frame, affected, tip):
             continue
         if case["type"]=="bypass":
             verify_notice(repo,case)
-        if case["missing"]:
+        if case["missing"] and not _older_rule(repo,frame,tip,case):
             yield dict(code="PARENT_REVIEW_REQUIRED",ref=ref,version=case["version"],area=case["scope"],
                        id=case["id"],missing=case["missing"],status=case["type"])
     for owner,scope in sorted(affected):
@@ -172,7 +209,9 @@ def guarded(frame, identifier, scope="*", *, repo=None, policy=None, impacts=(),
         info.update(parent=settings["parent"],repository=settings["repository"],config=digest(settings))
         tip,commit = _anchor(repo,settings["parent"],frame["commit"])
         info.update(tip=tip,commit=commit,project=frame["repository"])
+        require(_known(identifier) and all(map(_known,scopes(scope))),"UNKNOWN_ACTION_SCOPE")
         affected = _dependencies(frame,state)
+        require(all(_known(owner) and _known(area) for owner,area in affected),"UNKNOWN_DEPENDENCY_SCOPE")
         info["affected"] = sorted([dict(id=i,scope=s) for i,s in affected],key=lambda r:(r["id"],r["scope"]))
         for block in _parent(repo,frame,affected,tip):
             _stop(answer,block,info)
@@ -193,7 +232,9 @@ def guarded(frame, identifier, scope="*", *, repo=None, policy=None, impacts=(),
                                    policy=dict(required=required_checks,results=results))
             for problem in resolved["reasons"]:
                 if problem["code"]=="CHECK_NOT_PASSED":
-                    _stop(answer,problem,info)
+                    source = next(c for c in info["checks"] if c["name"]==problem["check"])
+                    _stop(answer,dict(problem,source_reason=source.get("reason"),
+                                      mismatch=problem["mismatch"] or source["status"]=="mismatch"),info)
         require(tip==pin(settings["parent"],repo) and settings==config(root)
                 and data==_input(root,settings) and (not frame["current"] or frame["commit"]==head(repo)),
                 "CHECK_INPUT_CHANGED")

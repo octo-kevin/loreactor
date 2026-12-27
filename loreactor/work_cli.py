@@ -59,7 +59,8 @@ ACTIONS.update({"audit": audit, "review-path": review_path, "package": package})
 def command(args):
     data = loads(sys.stdin.buffer.read() or b"{}")
     require(isinstance(data, dict), "INVALID_REQUEST")
-    return ACTIONS[args.action](Workspace(), data)
+    check = args.action in ("resume","plan-status","prepare","observe","report","outcome","gate","audit")
+    return ACTIONS[args.action](Workspace(defer=check), data)
 
 
 def install(commands):
