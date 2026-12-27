@@ -83,3 +83,17 @@ PYTHONPATH="$TOOL" python3 -P -B -S -m loreactor inspect-tree --staged --base "$
 `tree-check/1` 的 `tree_check` 只由树、父提交和相同规则输入计算。`loreactor.tree_check.committed(repo, ref, base=…, watch=…)` 无需本地库。`selection` 单独列出与当前树已选操作的差异。成功退出 0，失败非零。`TREE_CHECK_FAILED` 从标准错误的 `report` 看两处 problems。按 file、manifest、line 和 ops 查缺片、意外批次、引用、组合、原文及冲突。补齐分片应重新暂存清单指向的原片。多带批次先核实选择，历史批次不可改写。修正仅存在于工作区时仍以索引为准。用同一 base 和 watch 在提交后核对相同树。
 
 首次提交要连同 `project init` 生成的 `.loreactor/project.json` 一并暂存。`PROJECT_MARKER_CHANGED` 要先核对项目身份，不能用另一份标记补缺。旧项目沿用已有历史。`INCOMPLETE_GROUP` 和 `MISSING_REVISION` 分别核对 M3 共同生效组的全部决定与获准产物。`INVALID_ATTACHMENT` 检查原提交、附件内容、任务版本及其审阅。资料原件登记只解决入库问题。换版后遇到 `SOURCE_REVIEW_REQUIRED` 时，按 `work assess` 完成新旧资料的影响复查，或按旧分支接入流程完成对应的 `legacy review`，再暂存本次记录。
+
+## 按提交只读检查
+
+在隔离的完整 Git 副本根目录运行。使用受信工具、Python 3.11 或以上和本地 Git。固定接收方事件给出的完整提交号、仓库标识和项目核准的规则。排队时就保存这些输入。工具直接读取 Git 对象，无需切分支，不读选择清单和 SQLite，不执行受检项目代码。报告输出到标准输出，保存在仓库之外。
+
+```sh
+PYTHONPATH="$TOOL" python3 -P -B -S -m loreactor.ci \
+  --repository "$REPOSITORY" --name "$CHECK" --commit "$RECEIVED_COMMIT" \
+  --base "$APPROVED_BASE" --watch docs
+```
+
+- `--repository` 是受信事件给出的非敏感项目名或编号。`--commit` 只接受完整提交 SHA。`--base` 是已经核准的资料起点，沿用树检查的祖先约束。已有完整接管证据时，实际基线见 `tree_check.base`。`--watch` 可重复。两项都省略时从接管证据或空状态全查。声明监控范围之外的受管原件仍然核对。
+- `ci/1` 的 `repository` 为平台仓库，`project` 是记录标记或根提交集合摘要。`name` 是检查名。`policy` 包含树和接管规则、起点及排序后的监控清单。`rule` 取这份策略的稳定摘要。整次检查的 `scope` 为 `*`，各项诊断另给已知影响范围。`tree_check` 为公共结果，不含本地选择。`problems` 保留可定位的路径、批次、操作、目标和原因。`reproduce` 是用相同工具与环境在相同仓库执行的参数数组，请核对后调用，不要拼接成 shell。
+- 退出 0 为 `passed`，1 为 `failed`，2 为 `unavailable`。缺历史、参数错误、非正常退出、无报告或身份不符时均不能放行。`loreactor.ci.valid` 只验证结构和内容一致性，摘要不能证明来源。项目还需从受信状态源核对仓库、项目、提交、检查名、规则和实际运行结果。保留旧报告，补录与裁决在本地完成，修正提交单独检查。测试样本见 [M4-08 验收记录](evidence/M4-08.json)。
