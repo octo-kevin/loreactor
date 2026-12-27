@@ -148,8 +148,8 @@ def analyze(source, *, materials=()):
                 proposals[key] = rows[key]
                 result["uncertain"].append(_unknown(source,dict(code="LEGACY_REVIEW_REQUIRED",op_id=key)))
                 continue
-            grouped[change["target"]].append(change)
-    for target,changes in sorted(grouped.items()):
+            grouped[change["id"], change["target"]].append(change)
+    for _,changes in sorted(grouped.items()):
         for group,item in _slots(source,changes):
             result[group].append(item)
     for group in ("independent","conflicts","uncertain"):

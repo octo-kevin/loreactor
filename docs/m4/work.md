@@ -41,7 +41,7 @@ three-way --merge "$MERGE"
 
 用 `compare-branches --left A --right B` 比较固定端点，或 `compare-branches --merge M` 核对双亲和实际合入的资料。两种调用都只读，必要时补 `--base`。先读 blocking，再查对应 key 和原因。
 
-- independent 按目标、字段、范围列出修改。一般范围 project 要扣除 except_scopes。相同值同时保留多个 claims 和确认来源。合并结果仍需核实，不能从某项独立推断整份资料通过。
+- independent 按需求、目标、字段、范围列出修改。两个需求可以各自拥有一个 period，不能凭同名合并。一般范围 project 要扣除 except_scopes。相同值同时保留多个 claims 和确认来源。合并结果仍需核实，不能从某项独立推断整份资料通过。
 - conflicts 含共同字段值 before 和同处竞争的主张。用 claims 的 sources 回读固定原文和片段，origins 查批次，lineage 和 related 查依据。用 `query trace` 复查后，再请人裁决。废弃与同范围内容修改也要对照。
 - uncertain 保留缺失前版、未知范围、记录冲突或尚未复查的决定。materials 列出已知共同起点之后尚未登记、未处理或错版的原件，按上节补录。缺 Git 起点时还须单独核实资料。执行前必须处理所有适用限制。
 - proposals 和 evidence 是原始记录索引，含历史版本。按精确修订核对证据，不能拼成一次验收。Agent 核对术语、例外和不同文件组合后的含义，向负责人展示共同值、主张、影响和仍有疑义的位置。不同 target 之间的隐含语义关联仍需人工或 Agent 识别。
