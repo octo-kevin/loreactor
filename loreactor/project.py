@@ -1,0 +1,117 @@
+"""Adopt empty worktrees without modifying user documents, branches or the index."""
+from contextlib import closing
+import os
+from pathlib import Path
+import sqlite3
+from uuid import uuid4
+
+from .analysis import require
+from .batches import SCHEMA
+from .codec import canonical, loads
+from .errors import LoreactorError
+from .identity import FORMAT, PROJECT, decode_marker, head, marker, repository_id
+from .journal import Journal, local_path, validate
+from .query_snapshot import _branch, snapshot
+from .restore import files_at, inspect, manifest
+from .retention import _history_gaps
+from .snapshot import git
+
+
+def _pending(root):
+    path = local_path(root,"local","journal.sqlite3")
+    if not path.exists():
+        return {}, set()
+    try:
+        require(path.is_file() and path.stat().st_size, "INDEX_UNREADABLE", path=str(path))
+        with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True)) as db:
+            db.execute("BEGIN")
+            require(db.execute("PRAGMA quick_check").fetchall() == [("ok",)],"INDEX_UNREADABLE")
+            rows = db.execute("""SELECT raw, e.state FROM operations o LEFT JOIN exports e USING(batch)
+                                WHERE o.batch IS NULL OR e.state IN ('sealed','reserved')""")
+            pending = {}
+            for raw,state in rows:
+                row = loads(raw)
+                validate(row)
+                pending[row["op_id"]] = (row,state or "pending")
+            known = set()
+            for raw, in db.execute("SELECT manifest FROM exports WHERE state IN ('sealed','reserved')"):
+                plan = loads(raw)
+                known.update([plan["manifest"],*(p["file"] for p in plan["parts"])])
+            return pending,known
+    except (sqlite3.Error, LoreactorError, KeyError, TypeError) as exc:
+        raise LoreactorError("INDEX_UNREADABLE", path=str(path),
+                             remedy="preserve local files and recover in a separate checkout") from exc
+
+
+def _names(root, *opts):
+    return {os.fsdecode(name) for name in git(root,"ls-files","-z",*opts).split(b"\0") if name}
+
+
+def _inputs(root, commit):
+    files = files_at(commit,root) if commit else {}
+    records = inspect(files)
+    if commit:
+        gaps = _history_gaps(root,commit)
+        require(not gaps, "HISTORY_INCOMPLETE", gaps=gaps)
+    return files, records
+
+
+def open_project(repo=".", *, action="open"):
+    """Only the checked-out revision can supply shared batches. Never reset a journal."""
+    require(action in ("init","open","before-switch"), "INVALID_REQUEST")
+    root = Path(os.fsdecode(git(repo,"rev-parse","--show-toplevel").rstrip(b"\n"))).resolve()
+    commit, branch = head(root), _branch(root)
+    path = local_path(root,"project.json")
+    fixed = marker(root,commit)
+    local = decode_marker(path.read_bytes()) if path.is_file() else None
+    require(not fixed or fixed == local, "PROJECT_MARKER_CHANGED", path=PROJECT)
+    files, records = _inputs(root,commit)
+    pending,known = _pending(root)
+    paths = _names(root,"--cached","--others","--exclude-standard")
+    orphans = {p for p in paths if p.startswith(".loreactor/records/")} - set(files) - known
+    require(not orphans,"UNINDEXED_BATCH",paths=sorted(orphans),
+            remedy="preserve local batches and inspect the original worktree before switching")
+    documents = sorted(p for p in paths if not p.startswith(".loreactor/"))
+    if commit:
+        documents = sorted(set(documents) | {os.fsdecode(p) for p in
+            git(root,"ls-tree","--name-only","-rz",commit).split(b"\0") if p and not p.startswith(b".loreactor/")})
+    base = dict(branch=branch,commit=commit,worktree=str(root))
+    if not (fixed or local or records or pending):
+        if documents or action != "init":
+            return dict(base, state="intake_required" if documents else "uninitialized", documents=documents,
+                        project=None, safe=not documents, remedy="M1 intake" if documents else "project init")
+        local_path(root,"records").mkdir(parents=True,exist_ok=True)
+        with path.open("xb") as out:
+            local = uuid4().hex
+            out.write(canonical(dict(schema=FORMAT,records=SCHEMA,id=local))+b"\n")
+    require(head(root)==commit and _branch(root)==branch,"SNAPSHOT_CHANGED")
+    count = 0
+    if action != "before-switch":
+        plans = [manifest(name,raw) for name,raw in files.items() if name.endswith(".json")]
+        count = Journal(root).import_records(records.values(),committed=plans)
+    frame = snapshot(root)
+    require(frame["commit"] == commit and frame["branch"] == branch, "SNAPSHOT_CHANGED")
+    held = {}
+    visible = frame["operations"]
+    for key,(row,state) in pending.items():
+        if key not in visible or row != visible[key]:
+            held[key] = dict(branch=row["branch"],head=row["head"],state=state)
+    safe = not (held or frame["local"] or frame["gaps"] or (local and not fixed))
+    if held:
+        remedy = "return to the original branch and base; undo a rename before sealing its local records"
+    elif frame["gaps"]:
+        remedy = "resolve the reported gaps before switching"
+    elif not safe:
+        remedy = "seal this branch and commit its marker and batches before switching"
+    else:
+        remedy = None
+    return dict(base, state="managed" if visible or documents else "empty",
+                project=local or repository_id(root,commit), repository=frame["repository"],
+                version=frame["version"],visible=sorted(visible), imported=count, local=frame["local"],
+                held=held, safe=safe, gaps=frame["gaps"],remedy=remedy)
+
+
+def install(commands):
+    parser = commands.add_parser("project",help="initialize, open or protect a worktree")
+    parser.add_argument("action",choices=("init","open","before-switch"))
+    parser.set_defaults(run=lambda args:open_project(action=args.action))

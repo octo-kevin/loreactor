@@ -30,6 +30,8 @@ def _capture(root, frame, data):
         return None, None, None, "restricted"
     if origin == "repo":
         require("text" not in data, "AMBIGUOUS_ORIGINAL")
+        if frame["commit"] is None:
+            return None, version, None, "unavailable"
         tree = Snapshot.scan(frame["commit"], root)
         entry = next((e for e in tree.files if e.path == locator), None)
         if entry is None or entry.mode not in ("100644", "100755"):

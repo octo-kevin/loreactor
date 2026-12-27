@@ -10,6 +10,7 @@ from .errors import LoreactorError
 from .journal import local_path, validate
 from .restore import files_at, inspect
 from .snapshot import git, pin
+from .identity import head, repository_id
 
 RULE = "snapshot/1"
 
@@ -50,12 +51,12 @@ def snapshot(repo=".", *, ref=None, expect=None):
     root=Path(os.fsdecode(git(repo,"rev-parse","--show-toplevel").rstrip(b"\n"))).resolve()
     current=ref is None
     branch=_branch(root) if current else None
-    commit=pin("HEAD" if current else ref,root)
-    repository=digest(sorted(git(root,"rev-list","--max-parents=0",commit).decode().split()))
+    commit=head(root) if current else pin(ref,root)
+    repository=repository_id(root,commit)
     gaps, conflicts, local, files, records = [], {}, [], {}, {}
     state=None
     try:
-        files=files_at(commit,root)
+        files=files_at(commit,root) if commit else {}
         records=inspect(files)
         if any(r["kind"] in ("review","coverage.receipt") for r in records.values()):
             state=check(root,ref=commit)
@@ -80,6 +81,8 @@ def snapshot(repo=".", *, ref=None, expect=None):
                     gaps.append(gap("OP_ID_CONFLICT",row))
                 continue
             base=row["head"]
+            if base and not commit:
+                attached[base]=False
             if base and base not in attached:
                 try:
                     git(root,"merge-base","--is-ancestor",base,commit)
@@ -91,7 +94,7 @@ def snapshot(repo=".", *, ref=None, expect=None):
                 continue
             local.append(uid)
             records[uid]=row
-        if branch!=_branch(root) or commit!=pin("HEAD",root):
+        if branch!=_branch(root) or commit!=head(root):
             raise LoreactorError("SNAPSHOT_CHANGED",commit=commit)
     for op in records.values():
         for target in op["refs"]:
