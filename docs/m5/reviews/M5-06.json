@@ -1,0 +1,20 @@
+{
+  "task": "M5-06",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "9b880a757eb349fc1e1328699c915e0425119cd1b152a995c195cae24f0757c0",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "spec": "d3ada8d16a530bea18beb03470531e51d3ff252cbdc4b2fb8341c4cd45cd9d3e",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T23:27:28+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "空仓与已接管样本均实跑，首录后暂未复核仍受限。补齐原件并完成复核后可继续，暂存和提交树与本地 CI 一致。",
+    "A02": "独立复测 5 项附加检查。撤件、提前提取、未复核引用和未实际提交仍受限。索引放回恢复，已提交记录无需复制到旧分支。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-06.json"
+  ]
+}

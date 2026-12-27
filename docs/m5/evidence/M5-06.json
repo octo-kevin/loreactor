@@ -1,0 +1,157 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-06",
+  "red": {
+    "task": "M5-06",
+    "phase": "red",
+    "revision": "c9987f92a308f751291241fec94891b853cf54ef173868d53e746b1e26169380",
+    "at": "2026-12-27T23:17:50+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-06.py",
+    "test_file": "8b062e6012b0370542f5862c885bfe00eeedad4cc47e1f2bdc575befeac30ea0",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_index_reference_then_pin_analyze_and_review_the_commit",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_exact_path_blob_and_kind_are_rechecked_before_commit",
+          "FAIL"
+        ],
+        [
+          "test_T02_wrong_blob_or_link_is_rejected_without_pending_work",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+          "FAIL"
+        ],
+        [
+          "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_committed_batch_cannot_excuse_a_new_unsealed_record",
+          "FAIL"
+        ],
+        [
+          "test_T04_committed_utf8_batch_survives_immediate_switch_to_older_branch",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 6,
+    "failures": 7,
+    "failed_methods": {
+      "T01": [
+        "test_T01_index_reference_then_pin_analyze_and_review_the_commit"
+      ],
+      "T02": [
+        "test_T02_exact_path_blob_and_kind_are_rechecked_before_commit",
+        "test_T02_wrong_blob_or_link_is_rejected_without_pending_work"
+      ],
+      "T03": [
+        "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation"
+      ],
+      "T04": [
+        "test_T04_committed_batch_cannot_excuse_a_new_unsealed_record",
+        "test_T04_committed_utf8_batch_survives_immediate_switch_to_older_branch"
+      ]
+    },
+    "log_sha256": "119d4caa55843f9614ea870e71e936e5af55c2ab824fbf20a88df0fcc00e567d"
+  },
+  "green": {
+    "task": "M5-06",
+    "phase": "green",
+    "revision": "9b880a757eb349fc1e1328699c915e0425119cd1b152a995c195cae24f0757c0",
+    "at": "2026-12-27T23:27:18+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-06.py",
+    "test_file": "8b062e6012b0370542f5862c885bfe00eeedad4cc47e1f2bdc575befeac30ea0",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_index_reference_then_pin_analyze_and_review_the_commit",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_exact_path_blob_and_kind_are_rechecked_before_commit",
+          "ok"
+        ],
+        [
+          "test_T02_wrong_blob_or_link_is_rejected_without_pending_work",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_committed_batch_cannot_excuse_a_new_unsealed_record",
+          "ok"
+        ],
+        [
+          "test_T04_committed_utf8_batch_survives_immediate_switch_to_older_branch",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 6,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "T04": []
+    },
+    "log_sha256": "fb5ed0f76f3b65d17377ce803d67465479751c6aacdefc44be45ba072b2aaef3"
+  },
+  "controls": [
+    {
+      "command": "python3 -B -S docs/m5/checks/intake.py",
+      "test": "test_cannot_review_or_learn_from_a_pending_reference",
+      "status": "ok"
+    },
+    {
+      "command": "python3 -B -S docs/m5/checks/intake.py",
+      "test": "test_missing_index_after_publication_needs_no_blank_replacement",
+      "status": "ok"
+    },
+    {
+      "command": "python3 -B -S docs/m5/checks/intake.py",
+      "test": "test_removed_document_leaves_the_batch_unbound",
+      "status": "ok"
+    },
+    {
+      "command": "python3 -B -S docs/m5/checks/intake.py",
+      "test": "test_sealed_but_never_committed_work_stays_held_after_switch",
+      "status": "ok"
+    },
+    {
+      "command": "python3 -B -S docs/m5/checks/intake.py",
+      "test": "test_snapshot_tracks_only_unreviewed_additions_until_the_exact_review",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    "额外检查在修正首版复现撤件仍通过、首次提交尚未复核却显示安全，补查暂存身份和接续后的来源缺口后通过。",
+    "M4-02 T04 的缺失与过旧索引两种输入均由本任务独立重放。"
+  ],
+  "limits": [
+    "只绑定索引中新增的普通文件。未固定前不能代替已提交原件。原分支缺失或内容无法核对时保持受限。"
+  ],
+  "final": "pending_user"
+}

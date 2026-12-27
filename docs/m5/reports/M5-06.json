@@ -1,0 +1,112 @@
+{
+  "task": "M5-06",
+  "spec": "d3ada8d16a530bea18beb03470531e51d3ff252cbdc4b2fb8341c4cd45cd9d3e",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "revision": "9b880a757eb349fc1e1328699c915e0425119cd1b152a995c195cae24f0757c0",
+  "command": "python3 -B -S docs/m5/tdd/M5-06.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_index_reference_then_pin_analyze_and_review_the_commit — 暂存新原件只形成带缺口的引用，提交后固定并分析。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_exact_path_blob_and_kind_are_rechecked_before_commit, test_T02_wrong_blob_or_link_is_rejected_without_pending_work — 原始路径、blob 与普通文件模式必须匹配。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation — 索引缺失和过期均明确拒绝，无新空库，放回可接续。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_committed_batch_cannot_excuse_a_new_unsealed_record, test_T04_committed_utf8_batch_survives_immediate_switch_to_older_branch — 已封存并在原分支提交的 UTF-8 记录可以识别，新增待办仍受约束。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "空仓与已接管样本均实跑，首录后暂未复核仍受限。补齐原件并完成复核后可继续，暂存和提交树与本地 CI 一致。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "独立复测 5 项附加检查。撤件、提前提取、未复核引用和未实际提交仍受限。索引放回恢复，已提交记录无需复制到旧分支。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "严格预提交下允许精确首录，本地接续不会把损坏的待封存索引误判为干净。",
+    "outputs": {
+      "safe_resume": "见 docs/m5/intake.md 的首录流程和 docs/m5/checks/intake.py 的换件与恢复控制。"
+    },
+    "limits": [
+      "只绑定索引中新增的普通文件。未固定前不能代替已提交原件。原分支缺失或内容无法核对时保持受限。"
+    ]
+  },
+  "red": {
+    "task": "M5-06",
+    "phase": "red",
+    "revision": "c9987f92a308f751291241fec94891b853cf54ef173868d53e746b1e26169380",
+    "at": "2026-12-27T23:17:50+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-06.py",
+    "test_file": "8b062e6012b0370542f5862c885bfe00eeedad4cc47e1f2bdc575befeac30ea0",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_index_reference_then_pin_analyze_and_review_the_commit",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_exact_path_blob_and_kind_are_rechecked_before_commit",
+          "FAIL"
+        ],
+        [
+          "test_T02_wrong_blob_or_link_is_rejected_without_pending_work",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+          "FAIL"
+        ],
+        [
+          "test_T03_missing_and_stale_indexes_cannot_hide_a_pending_operation",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_committed_batch_cannot_excuse_a_new_unsealed_record",
+          "FAIL"
+        ],
+        [
+          "test_T04_committed_utf8_batch_survives_immediate_switch_to_older_branch",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "6 个方法出现 7 处断言失败。首录摘要、错误对象、索引误报及切换分支后待办判断均有偏差。"
+  },
+  "prepared_at": "2026-12-27T23:14:06+08:00",
+  "tested_at": "2026-12-27T23:27:18+08:00",
+  "test_file": "8b062e6012b0370542f5862c885bfe00eeedad4cc47e1f2bdc575befeac30ea0",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:14:02+08:00",
+  "preparation": "M5-06-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-06.json",
+    "sha256": "ce6a36ad23452c311a0c12f126813dbab617663bdbe774b3f3561a7fd77e7924"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-06.json"
+  ],
+  "mandate": "39c475b5fa8b0d414cda5169c0650aecebb700e88529f41b746998f43b31ec2b",
+  "review": "ae0b1a1fceafcffec94f8d89d2a5faed2ba65feeb4987deee3037a5ba38661d2"
+}
