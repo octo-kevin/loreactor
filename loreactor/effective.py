@@ -5,6 +5,8 @@ from .analysis import names, require
 from .codec import text
 from .projection import attachments, requirements
 
+_GENERAL = {"*", "project"}
+
 
 def scopes(value):
     if text(value):
@@ -14,7 +16,33 @@ def scopes(value):
 
 def overlaps(left, right):
     a, b = scopes(left), scopes(right)
-    return bool(a and b and (a & b or {"*", "project"} & (a | b)))
+    return bool(a and b and (a & b or _GENERAL & (a | b)))
+
+
+def _covers(value, area):
+    """A project-wide record covers web, but a web record cannot cover the project."""
+    domains = scopes(value)
+    return area in domains or bool(domains & _GENERAL)
+
+
+def _areas(scope, identifier, eligible, pending_scopes):
+    areas = scopes(scope)
+    if not areas & _GENERAL:
+        return areas
+    areas.update(pending_scopes)
+    keep_project = False
+    for row in eligible:
+        domains = scopes(row["scope"])
+        areas.update(domains)
+        # A shared exception applies in each concrete area. A general requirement
+        # or criterion also needs its own result for the remaining project scope.
+        if domains & _GENERAL and ((row.get("target") or identifier) == identifier
+                                  or row.get("criteria")):
+            keep_project = True
+    areas -= _GENERAL
+    if keep_project or not areas:
+        areas.add("project")
+    return areas
 
 
 def _evidence(frame, row, area):
@@ -23,7 +51,7 @@ def _evidence(frame, row, area):
     for uid, op in sorted(frame["operations"].items()):
         data = op["content"]
         if (data.get("revision") != row["ref"] or data.get("id") != row["id"]
-                or not overlaps(data.get("scope"), area)):
+                or not _covers(data.get("scope"), area)):
             continue
         if op["kind"] == "outcome":
             claims.append(uid)
@@ -68,6 +96,7 @@ def effective(frame, identifier, scope="*"):
                      key=lambda r: r["ref"])
     chosen, pending, inactive, disputes, gaps = [], [], [], [], []
     eligible = []
+    pending_scopes = set()
     for row in records:
         if row.get("scope") and not overlaps(row["scope"], scope):
             continue
@@ -79,6 +108,7 @@ def effective(frame, identifier, scope="*"):
             eligible.append(row)
         else:
             pending.append(row)
+            pending_scopes.update(scopes(row["scope"]))
     for link in attachments(frame):
         if link["id"] != identifier:
             continue
@@ -89,33 +119,33 @@ def effective(frame, identifier, scope="*"):
             eligible.append(dict(link, scope=link.get("applies", "project"), rules=[link["claim"]]))
         else:
             pending.append(link)
-    areas = scopes(scope)
-    if areas & {"*", "project"}:
-        areas = {s for row in eligible for s in scopes(row["scope"]) if s not in {"*", "project"}}
-        if not areas or any(scopes(r["scope"]) & {"*", "project"} for r in eligible
-                            if r.get("target", identifier) == identifier):
-            areas.add("project")
-    for area in sorted(areas):
+    for area in sorted(_areas(scope, identifier, eligible, pending_scopes)):
         groups = defaultdict(dict)
         for row in eligible:
-            domains = scopes(row["scope"])
-            if area in domains or domains & {"*", "project"}:
+            if _covers(row["scope"], area):
                 target = row.get("target") or identifier
                 if not text(target):
                     gaps.append(dict(code="UNKNOWN_TARGET", ref=row["ref"], scope=area))
                     continue
                 groups[target][row["ref"]] = row
+        active, retired = [], []
         for target, rows in sorted(groups.items()):
             winner, dispute = _resolve(rows)
             if dispute:
                 disputes.append(dict(dispute, area=area, target=target,
                                      candidates=[rows[k] for k in dispute["heads"]]))
-            elif winner["status"] != "retired":
-                chosen.append(_evidence(frame, winner, area))
+            elif winner["status"] == "retired":
+                retired.append(winner["ref"])
+            else:
+                active.append(_evidence(frame, winner, area))
             for r in rows.values():
                 if r["status"] == "retired" or (winner and r != winner):
                     inactive.append(dict(r, area=area))
-    if not chosen:
-        gaps.append(dict(code="NO_EFFECTIVE_VALUE", target=identifier, scope=scope))
+        chosen.extend(active)
+        if not active:
+            gaps.append(dict(code="NO_EFFECTIVE_VALUE", target=identifier, scope=area))
+        elif retired:
+            gaps.extend(dict(code="INCOMPLETE_SCOPE", target=identifier, scope=area, ref=ref)
+                        for ref in retired)
     return dict(id=identifier, version=frame["version"], scope=scope, effective=chosen,
                 pending=pending, inactive=inactive, disputes=disputes, gaps=frame["gaps"]+gaps)
