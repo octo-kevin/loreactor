@@ -11,15 +11,28 @@ from .projection import attachments, requirements
 from .snapshot import Snapshot, git
 
 
+def _relations(body):
+    """Group explicit roles by target, strongest first for single-role consumers."""
+    roles = {}
+    for rel in ("depends", "supersedes", "historical", "display"):
+        targets = body.get(rel)
+        if isinstance(targets, list):
+            for target in targets:
+                if text(target):
+                    labels = roles.setdefault(target, [])
+                    if rel not in labels:
+                        labels.append(rel)
+    return roles
+
+
 def catalog(frame):
     """Return a version graph. Replay edges use the saved run order, never Git dates."""
     nodes = {}
     for uid, row in frame["operations"].items():
         body = row["content"]
         links = {ref: "refs" for ref in row["refs"]}
-        for rel in ("supersedes", "depends", "display", "historical"):
-            if isinstance(body.get(rel), list):
-                links.update({k: rel for k in body[rel] if text(k)})
+        # A generic reference is the fallback when no explicit role is present.
+        links.update((ref, labels[0]) for ref, labels in _relations(body).items())
         nodes[uid] = dict(kind=row["kind"], content=body, links=links,
                           sources=row["sources"], baseline=row["baseline"], rule=body.get("rule"))
     facts = requirements(frame)
@@ -89,8 +102,11 @@ def trace(frame, ref, *, repo=None, depth=12):
         originals = [_read(repo, current, source) for source in node["sources"]]
         nodes[key] = dict(node, originals=originals)
         breaks.extend(dict(ref=key, **src) for src in originals if "error" in src)
+        roles = _relations(node["content"]) if key in frame["operations"] else {}
         for target, rel in sorted(node["links"].items()):
-            edges.append(dict(ref=key, target=target, relation=rel))
+            # Emit every role but traverse a shared target only once.
+            for label in roles.get(target, (rel,)):
+                edges.append(dict(ref=key, target=target, relation=label))
             if target in seen:
                 revisited.append([key, target])
             elif level == depth:
