@@ -3,6 +3,7 @@ import sys
 
 from .analysis import require
 from .codec import fields, loads
+from .materials import collect, learn, materials
 from .workspace import Workspace, get, save, resume
 
 
@@ -17,6 +18,8 @@ def _seal(work, data):
 
 
 ACTIONS = {"save": save, "resume": resume, "get": _get, "seal": _seal}
+
+ACTIONS.update({"collect": collect, "learn": learn, "materials": materials})
 
 
 def command(args):
