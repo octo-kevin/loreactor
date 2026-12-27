@@ -1,0 +1,86 @@
+{
+  "task": "M1-15",
+  "spec": "563d29260f0c3974905653f67d0ba2f047ef4e09373268c4800fa12fad3b4988",
+  "inputs": {
+    "M1-02": "b02b66020a7d33c69089cecccbfee3b275f721feedbdd709ea7af258e5d8c005",
+    "M1-14": "b200b3e5e697a4642141c15944c864c0e0a7a68dabb66da56a08f68b4c30943a"
+  },
+  "revision": "e42002124ab3728b100a7b546e0cd57aa4b63369c59605d74210aefc7d693326",
+  "command": "python3 -B -S docs/m1/tdd/M1-15.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_move_insert_and_replay — 唯一重命名和插行保留身份与内容版本，旧行号仍在。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_never_arbitrarily_pair_identical_text — 重复段落不任意配对，保留全部候选身份。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_character_conservation_and_multi_parent_history — 按字符拆分再合并，丢字、重复、空区间和无理由全部拒绝。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_versions_change_only_where_needed — 表头或标题变化触发上下文复查，改规则标记全部受影响项，删除保留原记录。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "另在临时仓库建立 5 个提交。重命名并换标题后，两处同文均保留两条候选，未任意继承。最后移除 1 段，另一文件 5 次身份一致。逐步逆序文件和片段枚举，完整输出相同。拆成 [0,3) 与 [3,5) 再合并可还原原件，Git 无改动。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "给定第一父链可追查片段身份、原位置、上下文版本与不确定继承。",
+    "outputs": {
+      "lineage": "loreactor.lineage.history(ref, repo) 按步输出，advance(previous, snapshot) 可从相邻清单计算。CLI lineage --ref <版本> [--path <路径>]。每步 fragments 和 removed 区分 identity、revision、change、parents、candidates、review。adjust(frame, ids, spans, reason, repo) 在同版相邻原文上使用 LF 规范化后的 Unicode 字符绝对半开区间，连续无漏不重叠，adjustments 留存前版与理由。"
+    },
+    "limits": [
+      "多处相同段落和成批改写保守列候选。结构配对不作语义等价或采纳判断。"
+    ]
+  },
+  "red": {
+    "task": "M1-15",
+    "phase": "red",
+    "revision": "11ccc3cfa4872312e456b053948a5edf98100aec4a97683eeea6ed9f84f0c526",
+    "at": "2026-12-27T12:50:57+08:00",
+    "command": "python3 -B -S docs/m1/tdd/M1-15.py",
+    "test_file": "2ef8956290c8ba59bed322847df3bba0d27dbe51bd91e1be15d6ed74d28d120f",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_move_insert_and_replay",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_never_arbitrarily_pair_identical_text",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_character_conservation_and_multi_parent_history",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_versions_change_only_where_needed",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "11ccc3c 的四组行为测试均无法载入尚未实现的 loreactor.lineage，尚无可调用的演进接口。"
+  },
+  "prepared_at": "2026-12-27T12:50:01+08:00",
+  "tested_at": "2026-12-27T12:51:48+08:00",
+  "test_file": "2ef8956290c8ba59bed322847df3bba0d27dbe51bd91e1be15d6ed74d28d120f",
+  "final": "pending_user"
+}
