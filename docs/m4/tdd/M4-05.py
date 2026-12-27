@@ -122,6 +122,41 @@ class Contract(RepoCase):
         whole=next(p for p in result["independent"] if p["scope"]=="project")
         self.assertEqual(whole["except_scopes"],["web"])
 
+    def test_T02_same_local_name_in_two_requirements_is_not_a_shared_fact(self):
+        base=self.rule("r8","30","project",prior=None)
+        base["content"]["id"]="R08"
+        self.root=self.add([base])
+        other=self.rule("first","7",prior="r8")
+        other["content"]["id"]="R08"
+        left=self.add([other,self.rule("web","7")])
+        self.switch()
+        pending=event("different","proposal",dict(id="R08",target="days",scope="web",
+                      status="proposed",after=dict(rules=["14"])))
+        right=self.add([self.rule("alternative","14"),pending])
+        result=self.compare(left,right)
+        self.assertEqual([r["id"] for r in result["conflicts"]],["R07"])
+        self.assertEqual([r["id"] for r in result["independent"]],["R08"])
+        self.assertFalse(result["uncertain"])
+        self.assertIn("different",result["proposals"])
+
+    def test_T04_a_record_free_material_remains_an_independent_block(self):
+        left=self.add([self.rule("web","7")])
+        self.switch()
+        self.put("new-notes.md","operator exception\n")
+        result=self.compare(left,self.commit())
+        self.assertEqual(result["materials"][0]["new"]["path"],"new-notes.md")
+        self.assertIn(result["materials"][0]["key"],result["blocking"])
+        self.assertEqual(len(result["independent"]),1)
+
+    def test_T04_retirement_competes_with_an_edit_to_another_field(self):
+        stop=self.rule("end","30")
+        stop["content"]["status"]="retired"
+        left=self.add([stop])
+        self.switch()
+        right=self.add([self.rule("edit","30",exceptions=["manual"])])
+        row,=self.compare(left,right)["conflicts"]
+        self.assertEqual({c["status"] for c in row["claims"]},{"retired","confirmed"})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
