@@ -1,0 +1,22 @@
+{
+  "task": "M4-01",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "501a6c515ad7d99eeb921c2cac951603e941b47974cd79c9132c705a7f2c4b84",
+  "inputs": {
+    "M3-14": "a663b6dcd7d58811ed706151bb7d0e1fa34ddd8b3bd4500fa5c02e342dd5f026"
+  },
+  "spec": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T15:27:28+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "独立副本运行九次脚本，九组越权与错版样本同时核对 review-path 和 mandate-check。另换规格并提交到样本，保留原审阅记录，当前动作被拒。13 份规格逐件核对。",
+    "A02": "受托复查原文和授权期限，结合独立只读核对。13 份 SDD、39 项边界、26 条直接依赖与 a56666a 一致。M3-14 交付和问题已签收。外部授权另限私库独立测试分支，保留用户终验。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m4/execution.md",
+    "tools/m4_batch.py",
+    "docs/m4/evidence/M4-01.json"
+  ]
+}

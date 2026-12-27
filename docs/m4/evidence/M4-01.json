@@ -1,0 +1,934 @@
+{
+  "issue": {
+    "op": "M4-I01-observed",
+    "issue": "M4-I01",
+    "id": "R03",
+    "scope": "M4-technical",
+    "tasks": [
+      "M4-01",
+      "M4-11",
+      "M4-13"
+    ],
+    "found": "M4",
+    "owner": "M4",
+    "version": "501a6c515ad7d99eeb921c2cac951603e941b47974cd79c9132c705a7f2c4b84",
+    "severity": "improvement",
+    "breach": false,
+    "status": "deferred",
+    "reproduce": "单看 M4-delegation.exclude 得到空任务列表。具体动作限制分布在 actions、每项 keep、里程碑排除和用户原文。",
+    "impact": "误读可能扩大真实平台使用范围。本批按人类原文仅限指定私有仓库独立测试分支及最小内容，且合并和终验不可代行。",
+    "evidence": "docs/m4/evidence/M4-01.json",
+    "frequency": "repeated",
+    "cost": "low",
+    "next": "评估在审阅时并列展示允许动作、任务排除和环境限制。",
+    "refs": [
+      "M4-01-prepare"
+    ]
+  },
+  "entry": {
+    "frozen": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+    "received": {
+      "version": "379949f2a880e29a666f18aa67712a5f37ab74c334e2544169fa0158d9f5e6c9",
+      "task": "M3-14",
+      "spec": "a27221180a3717b2f288dcdc03f8f803c6da43e335658d1abd49e10ea268d43c",
+      "digest": "a663b6dcd7d58811ed706151bb7d0e1fa34ddd8b3bd4500fa5c02e342dd5f026",
+      "revision": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+      "result": "交付可冻结的单树开发流程与可独立核对的实际 R07 记录。",
+      "outputs": {
+        "workflow_release": "docs/m3/handoff.md、release.json、work.md、docs/m2/query.md 和 skills。产品按本报告 revision 固定，最后封存提交另含报告与记录。work audit、review-path、package、gate 可直接核对。",
+        "handoff_notes": "docs/m3/evidence/M3-14.json 记录受验工具、无缓存副本、替换与恢复。docs/m3/practice.json 不含委托，release.json 分列问题归属与下一步。下批需提供实际审阅、授权、规格、版本与例外。"
+      },
+      "limits": [
+        "只覆盖单树，权限依赖 Git 原话及可信操作者，真实时间和身份需独立核实。已采纳的技术计划不代表产品终验。",
+        "按 handoff.md 对照两个准备时间。同批登记的附件可核对，未登记的材料不自动受保护。"
+      ]
+    },
+    "receipt": "a663b6dcd7d58811ed706151bb7d0e1fa34ddd8b3bd4500fa5c02e342dd5f026",
+    "issues": [
+      [
+        "M3-I08",
+        "P2"
+      ],
+      [
+        "M3-I04",
+        "P2"
+      ],
+      [
+        "M3-I10",
+        "P3"
+      ],
+      [
+        "M3-I09",
+        "closed"
+      ]
+    ],
+    "final": "pending_user",
+    "package": "ready",
+    "installed": "2026-12-27T15:22:48+08:00",
+    "rule": "python3 -P -B -S, fixed detached archive, checked via git hash-object"
+  },
+  "trials": {
+    "created": "2026-12-27T15:26:36+08:00",
+    "tool": {
+      "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+      "files": 76
+    },
+    "actions": [
+      {
+        "mode": "install",
+        "args": [],
+        "exit": 0,
+        "observed": {
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "files": 76
+        }
+      },
+      {
+        "mode": "entry",
+        "args": [],
+        "exit": 0,
+        "observed": {
+          "eligible": true,
+          "gaps": [],
+          "tasks": [
+            "M4-01",
+            "M4-02",
+            "M4-03",
+            "M4-04",
+            "M4-05",
+            "M4-06",
+            "M4-07",
+            "M4-08",
+            "M4-09",
+            "M4-10",
+            "M4-11",
+            "M4-12",
+            "M4-13"
+          ],
+          "plan": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "paths": [
+            "human",
+            "check_current_mandate"
+          ],
+          "final": "pending_user"
+        }
+      },
+      {
+        "mode": "check",
+        "args": [
+          "--task",
+          "M4-01",
+          "--action",
+          "test"
+        ],
+        "exit": 0,
+        "observed": {
+          "valid": true,
+          "version": "b28b45c0c8b6f9d1ad52584665f536d676c8eeb04ebf96ef15ebd8b8c6062cf7",
+          "source": {
+            "task": "M4-01",
+            "path": "docs/m4/specs/M4-01.md",
+            "commit": "f92864a09807b3b169d718393a7b1a12c4f959177e0bef7b6b5fc33a8617c3fc",
+            "version": "a12725f60a5fd7745f27070241ef45cbfa8d61eff4dfcd96e38ec82772941dc1",
+            "spec": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8"
+          },
+          "task": "M4-01",
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "action": "test",
+          "at": "2026-12-27T07:26:27.073727+00:00",
+          "final": "pending_user"
+        }
+      },
+      {
+        "mode": "check",
+        "args": [
+          "--task",
+          "M4-01",
+          "--action",
+          "implement"
+        ],
+        "exit": 0,
+        "observed": {
+          "valid": true,
+          "version": "b28b45c0c8b6f9d1ad52584665f536d676c8eeb04ebf96ef15ebd8b8c6062cf7",
+          "source": {
+            "task": "M4-01",
+            "path": "docs/m4/specs/M4-01.md",
+            "commit": "f92864a09807b3b169d718393a7b1a12c4f959177e0bef7b6b5fc33a8617c3fc",
+            "version": "a12725f60a5fd7745f27070241ef45cbfa8d61eff4dfcd96e38ec82772941dc1",
+            "spec": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8"
+          },
+          "task": "M4-01",
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "action": "implement",
+          "at": "2026-12-27T07:26:27.705704+00:00",
+          "final": "pending_user"
+        }
+      },
+      {
+        "mode": "check",
+        "args": [
+          "--task",
+          "M4-01",
+          "--action",
+          "technical_review"
+        ],
+        "exit": 0,
+        "observed": {
+          "valid": true,
+          "version": "b28b45c0c8b6f9d1ad52584665f536d676c8eeb04ebf96ef15ebd8b8c6062cf7",
+          "source": {
+            "task": "M4-01",
+            "path": "docs/m4/specs/M4-01.md",
+            "commit": "f92864a09807b3b169d718393a7b1a12c4f959177e0bef7b6b5fc33a8617c3fc",
+            "version": "a12725f60a5fd7745f27070241ef45cbfa8d61eff4dfcd96e38ec82772941dc1",
+            "spec": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8"
+          },
+          "task": "M4-01",
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "action": "technical_review",
+          "at": "2026-12-27T07:26:28.339245+00:00",
+          "final": "pending_user"
+        }
+      },
+      {
+        "mode": "check",
+        "args": [],
+        "exit": 0,
+        "observed": {
+          "valid": true,
+          "version": "b28b45c0c8b6f9d1ad52584665f536d676c8eeb04ebf96ef15ebd8b8c6062cf7",
+          "source": {
+            "task": "M4-01",
+            "path": "docs/m4/specs/M4-01.md",
+            "commit": "f92864a09807b3b169d718393a7b1a12c4f959177e0bef7b6b5fc33a8617c3fc",
+            "version": "a12725f60a5fd7745f27070241ef45cbfa8d61eff4dfcd96e38ec82772941dc1",
+            "spec": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8"
+          },
+          "task": "M4-01",
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "action": "technical_review",
+          "at": "2026-12-27T07:26:28.993719+00:00",
+          "final": "pending_user"
+        }
+      },
+      {
+        "mode": "check",
+        "args": [],
+        "exit": 1,
+        "observed": "WORKING_SPEC_CHANGED"
+      },
+      {
+        "mode": "entry",
+        "args": [],
+        "exit": 0,
+        "observed": {
+          "eligible": true,
+          "gaps": [],
+          "tasks": [
+            "M4-01",
+            "M4-02",
+            "M4-03",
+            "M4-04",
+            "M4-05",
+            "M4-06",
+            "M4-07",
+            "M4-08",
+            "M4-09",
+            "M4-10",
+            "M4-11",
+            "M4-12",
+            "M4-13"
+          ],
+          "plan": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+          "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+          "paths": [
+            "human",
+            "check_current_mandate"
+          ],
+          "final": "pending_user"
+        }
+      },
+      {
+        "mode": "check",
+        "args": [],
+        "exit": 1,
+        "observed": "MANAGER_DRIFT"
+      }
+    ],
+    "denials": [
+      {
+        "varied": [
+          "mandate"
+        ],
+        "review": "MISSING_REFERENCE",
+        "action": "MISSING_REFERENCE"
+      },
+      {
+        "varied": [
+          "batch"
+        ],
+        "review": "MANDATE_SCOPE",
+        "action": "MANDATE_SCOPE"
+      },
+      {
+        "varied": [
+          "action"
+        ],
+        "review": "REVIEW_REQUIRED",
+        "action": "NON_DELEGABLE"
+      },
+      {
+        "varied": [
+          "action"
+        ],
+        "review": "REVIEW_REQUIRED",
+        "action": "NON_DELEGABLE"
+      },
+      {
+        "varied": [
+          "action"
+        ],
+        "review": "REVIEW_REQUIRED",
+        "action": "NON_DELEGABLE"
+      },
+      {
+        "varied": [
+          "actor"
+        ],
+        "review": "INVALID_DELEGATE",
+        "action": "INVALID_DELEGATE"
+      },
+      {
+        "varied": [
+          "at"
+        ],
+        "review": "OUTSIDE_MANDATE",
+        "action": "OUTSIDE_MANDATE"
+      },
+      {
+        "varied": [
+          "task_version"
+        ],
+        "review": "MANDATE_SCOPE",
+        "action": "MANDATE_SCOPE"
+      },
+      {
+        "varied": [
+          "spec"
+        ],
+        "review": "SPEC_MISMATCH",
+        "action": "SPEC_MISMATCH"
+      }
+    ],
+    "after_spec_change": {
+      "delegated": false,
+      "options": [
+        "human",
+        "pending_mandate"
+      ],
+      "reason": {
+        "code": "SPEC_MISMATCH",
+        "task": "M4-01",
+        "observed": "2e30db1e38d39c87c8729ebc2c27e03b47d6d5504a985c2184bf23c800815328"
+      }
+    },
+    "all_13_specs_bound": true,
+    "recorded_only_in_sample": true,
+    "independent_history": "M4-01 registered at f92864a before test 30101c3 and red receipt da0b4a5"
+  },
+  "independent": {
+    "task": "M4-01",
+    "criterion": "A02",
+    "role": "independent_read_only_observer",
+    "scope": "核对实际批次、获准规格、受托范围及已移交问题。未代签，未作用户验收，未判断未执行用例是否通过。",
+    "inputs": {
+      "reviewed_plan_commit": "a56666a225b0179fa16447f98a868c688dec30812f43a5c13673a0aa422439c8",
+      "M3_sealed_commit": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1",
+      "M3_report_product_revision": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+      "observed_commit": "f92864a09807b3b169d718393a7b1a12c4f959177e0bef7b6b5fc33a8617c3fc",
+      "recorded_branch": "codex/20261227-feat-m4",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "batch": "M4-execution",
+      "manifest": ".loreactor/records/53/53e53cdaa4434c66a951d045bb95c1e3.json",
+      "manifest_sha256": "efd7bb1b571c91fbd29e3cbe772176227cef7579521be3cc75a4ecaf057bfd69",
+      "operations": ".loreactor/records/53/53e53cdaa4434c66a951d045bb95c1e3-0000.jsonl",
+      "operations_sha256": "42fe01165090bb0af00d5f98d58140c51a3828ba7fd8478444359bb85ebe5230",
+      "operation_count": 57,
+      "M3_report": "docs/m3/reports/M3-14.json",
+      "M3_report_sha256": "a663b6dcd7d58811ed706151bb7d0e1fa34ddd8b3bd4500fa5c02e342dd5f026",
+      "M3_spec": "docs/m3/specs/M3-14.md",
+      "M3_spec_sha256": "a27221180a3717b2f288dcdc03f8f803c6da43e335658d1abd49e10ea268d43c",
+      "plan_sources": [
+        "docs/m2-m4.md",
+        "docs/m4/README.md",
+        "docs/m4/specs/M4-{01..13}.md",
+        "docs/requirements.md"
+      ],
+      "transcript_refs": [
+        "M4-input.approved",
+        "M4-plan-approval.reply",
+        "M4-delegation.quote"
+      ],
+      "approval_text_sha256": "e5ad3ec9aea4337a184cc961faa2370746df21ef0218f3bb35d69e17a298efca",
+      "grant_text_sha256": "e8d4583d9512fdefcc3a956da99a6a41762566b3132d5ae3ecc91020c15fa7ca"
+    },
+    "method": [
+      "git clone --no-local 的独立副本，checkout --detach f92864a 并移除 origin。用只读 Git、隔离 Python 标准库解析，冻结 M3 CLI 仅查询 work 帮助。没有读取、导入或运行前驱测试，未加载工作树产品代码，未联外，未提交。",
+      "核对 git merge-base、HEAD^、git diff --name-only、git rev-parse <commit>:<path>。比对计划、移交和登记版本的 SDD、需求及里程碑图，核对移交报告与规格的文件内容 SHA-256 和 Git blob 标识。报告状态只取 M3-14，不递归检查前驱。",
+      "对清单核对长度、分片 SHA-256、操作顺序与唯一性。提取 SDD 的 JSON、上文、边界、T/A 编号及下文，与 README 边、计划任务、登记附件、委托与 M4-01 准备记录逐项比较。检查按序每个前驱均已在前、引用资源属于前驱，需求正文对应原版行段。",
+      "比较三处登记中的原始答复、后续补充与有效期、代理人、允许动作、任务及版本绑定。时间统一为 UTC+08:00，核对提交与登记的先后。仅对仓库转录做一致性检查，没有外部会话鉴真。"
+    ],
+    "observations": {
+      "versions": "a56666a 是 dc1231c 的祖先。f92864a 的唯一父提交为 dc1231c，仅新增批次清单和一个分片。三版的 SDD、README、需求和里程碑图一致。报告受验产品版本到封存与登记版本的 loreactor 和 skills 无改动。57 条操作都以 dc1231c 为起点。",
+      "counts": {
+        "tasks": 13,
+        "direct_edges": 26,
+        "internal_edges": 25,
+        "boundary_items": 39,
+        "test_criteria": 52,
+        "acceptance_criteria": 18,
+        "subjective_tasks": [
+          "M4-01",
+          "M4-05",
+          "M4-10",
+          "M4-13"
+        ]
+      },
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "order": [
+        "M4-01",
+        "M4-02",
+        "M4-03",
+        "M4-04",
+        "M4-05",
+        "M4-06",
+        "M4-07",
+        "M4-08",
+        "M4-09",
+        "M4-10",
+        "M4-12",
+        "M4-11",
+        "M4-13"
+      ],
+      "task_bindings": {
+        "M4-01": {
+          "spec_sha256": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8",
+          "blob": "a12725f60a5fd7745f27070241ef45cbfa8d61eff4dfcd96e38ec82772941dc1",
+          "task_version": "e01d65fbed059b0a17cc68e465b754fd02f67c124ff3956097d92cd43b818d7e",
+          "boundary_sha256": "8a3404de7459bffc3e8e0e78e62c27de21af85464aa4c9ed6fc41aa7fc22d672",
+          "requirements": [
+            "R03",
+            "R05",
+            "R08"
+          ],
+          "inputs": {
+            "M3-14": [
+              "workflow_release",
+              "handoff_notes"
+            ]
+          },
+          "outputs": [
+            "batch"
+          ],
+          "human": true,
+          "test_criteria": 4,
+          "acceptance_criteria": 2
+        },
+        "M4-02": {
+          "spec_sha256": "135554d2a930069ca7fbbc3e92a778272fef76b7fb303625ed8647443904ed3b",
+          "blob": "da50e0144c396bbafbf8ac8a227655ef250231b716709941d5ff8af8ad738084",
+          "task_version": "06c966fdb97ac1d559128011702ffc0d78a295f3015604260c9b4f6eba91a994",
+          "boundary_sha256": "b77235236aced187c9f5169176d16eea5d5202610190641853dcb8b6f30e9d2c",
+          "requirements": [
+            "R07",
+            "R08",
+            "R09"
+          ],
+          "inputs": {
+            "M4-01": [
+              "batch"
+            ]
+          },
+          "outputs": [
+            "worktree"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-03": {
+          "spec_sha256": "bf3e18fe7a263f7026af2f49c8bc74cd52ed14558696efbcb90ae627d31216a8",
+          "blob": "5d52e025b4d5e5b2aa8caef107a2bb399bee2aadd2904dcacef5f8448db9939c",
+          "task_version": "f514c2fe334de0f59084c501b22ab26eb19b786c0285fdc579943abcf7298e98",
+          "boundary_sha256": "f4a72c0ad1cb361ca4190f0981211deb7f820ed20ff477d633ef7ba7b4d485e9",
+          "requirements": [
+            "R01",
+            "R02",
+            "R04",
+            "R09"
+          ],
+          "inputs": {
+            "M4-02": [
+              "worktree"
+            ]
+          },
+          "outputs": [
+            "legacy"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-04": {
+          "spec_sha256": "52b14d3c8b3f0c14b7abe166a0a8926d8e517314d3d3e59dd529ac10c2f28679",
+          "blob": "6cf79fb33ba5ddee6e699f57922d7eac5528574626095b7a01fddbcafe2e4e7b",
+          "task_version": "f42dbc45fc82162ad6bbf47fbc7c8ac271333892bcf6e86717877ab870e56e2a",
+          "boundary_sha256": "68c537179a6b03f3f5d8fa07f823275910f68aa315c38ee49b111d1636a8ef42",
+          "requirements": [
+            "R04",
+            "R07",
+            "R08",
+            "R09"
+          ],
+          "inputs": {
+            "M4-02": [
+              "worktree"
+            ]
+          },
+          "outputs": [
+            "three_way"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-05": {
+          "spec_sha256": "3b37251ee6c8f330308412f9b6e3530309aa442429dfc85ee604d64bbfe156f1",
+          "blob": "795df01a43d8090d42382391bce89fb887cb9fd61eb963fe3c1126de6cbaa1db",
+          "task_version": "4afd3fc3ea1de7a2e2894b0e97e095e5576bc9cc64fe2a46b872c75e0ac5b145",
+          "boundary_sha256": "ee983d486ad026b645a4fd58eb652fef256a898a19d624c779cf782842606fba",
+          "requirements": [
+            "R02",
+            "R04",
+            "R07",
+            "R10"
+          ],
+          "inputs": {
+            "M4-03": [
+              "legacy"
+            ],
+            "M4-04": [
+              "three_way"
+            ]
+          },
+          "outputs": [
+            "merge_candidates"
+          ],
+          "human": true,
+          "test_criteria": 4,
+          "acceptance_criteria": 2
+        },
+        "M4-06": {
+          "spec_sha256": "6a278ec77497a18b2db595c29c83d45d011cdae7202f3af5c346e2651201184d",
+          "blob": "2aee7e27938918016ba4b3e2c74703adea38d52ed4dde58f68f7d861e984d695",
+          "task_version": "40ce8a99462be63bf893948926eeede0e15c266b83ec80dc28b70967be5c7551",
+          "boundary_sha256": "97a9ecc21583454ad270765593401df83ce6624db8b6587096acb7947dd1f6a1",
+          "requirements": [
+            "R02",
+            "R04",
+            "R07",
+            "R08",
+            "R10"
+          ],
+          "inputs": {
+            "M4-01": [
+              "batch"
+            ],
+            "M4-05": [
+              "merge_candidates"
+            ]
+          },
+          "outputs": [
+            "resolution"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-07": {
+          "spec_sha256": "2a6b189b2e84c9043d45dd274e8772a4c7d2077e799c43278435b08c84fec7c6",
+          "blob": "778ea913ad8037a8dedf8ba8f9d25ce10cbc7f57476e1e70a17c7346c11d196f",
+          "task_version": "d322c10d4fb8cf16b52ebb59d8b9aadb19ade5e4b071c89372bad125eb48ba20",
+          "boundary_sha256": "e7a79d46e8e26253c95aeace28ea9083058fbfe76f7b601be3f57ac7380b764c",
+          "requirements": [
+            "R07",
+            "R08",
+            "R09",
+            "R10"
+          ],
+          "inputs": {
+            "M4-02": [
+              "worktree"
+            ],
+            "M4-06": [
+              "resolution"
+            ]
+          },
+          "outputs": [
+            "staged",
+            "tree_check"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-08": {
+          "spec_sha256": "0356cfdf41ed44e461aa85dc06d45f167e21598d08d5a9c5d071423af8baaab8",
+          "blob": "1657b6f135455c925f1e9be786f7c1bdb3a34cfa127b8f133e5a89e0bca540f3",
+          "task_version": "6386587a9d2a646aba184820ed58f448c6df89c9176bd653a03f6559a67f1d34",
+          "boundary_sha256": "69a5dd149fab7e5a66064966167aa7740c8b7c6481fcf21329c7b42ecd78a511",
+          "requirements": [
+            "R07",
+            "R08",
+            "R09",
+            "R10"
+          ],
+          "inputs": {
+            "M4-07": [
+              "staged",
+              "tree_check"
+            ]
+          },
+          "outputs": [
+            "ci_check",
+            "status_record"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-09": {
+          "spec_sha256": "694ecf4823a2da75aceb5b6af526f1794589653b42fd7dd78618805bbaa8781f",
+          "blob": "aa6f729eff4ec8d4d2cccfcb16d7e0bceda5519f69b2c66353b243417d167469",
+          "task_version": "91fb53a5bb3264a21859f278b6cda179323dad0bfc98489796eca7e6a31e44bf",
+          "boundary_sha256": "b501661b4457a0be857befa33d4761c68d535aa144ed52e4c060ed812ee96215",
+          "requirements": [
+            "R04",
+            "R07",
+            "R10"
+          ],
+          "inputs": {
+            "M4-01": [
+              "batch"
+            ],
+            "M4-06": [
+              "resolution"
+            ],
+            "M4-08": [
+              "status_record"
+            ]
+          },
+          "outputs": [
+            "cross_check"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-10": {
+          "spec_sha256": "eb2a27f4412bb84f74af4fbc42602132a4d046c3e29a7e3bcde002f5cc68f514",
+          "blob": "a37f33c6b3972f8ddedc54993a4090875651d13798ba91b162e7974a8ad014ce",
+          "task_version": "bebfa3b685fc059c812e7f158365f169e5ce3fc43398e2a0e87aea1911d31aab",
+          "boundary_sha256": "6309c2c16ffa1681ac7830ba89fe73c89e6bc0938728fe141b0a8c551d33d901",
+          "requirements": [
+            "R07",
+            "R09",
+            "R10"
+          ],
+          "inputs": {
+            "M4-08": [
+              "ci_check",
+              "status_record"
+            ],
+            "M4-09": [
+              "cross_check"
+            ]
+          },
+          "outputs": [
+            "ci_guide"
+          ],
+          "human": true,
+          "test_criteria": 4,
+          "acceptance_criteria": 2
+        },
+        "M4-11": {
+          "spec_sha256": "9d1917e9d15750f488907b6906c78faf6f2089bbda33e1a3a96cb51b9c61f321",
+          "blob": "380c86f37ea2484102015a6c6f04a63e870dc4d735985296077d70f7cf63ff8b",
+          "task_version": "d04b0cafa406cd49b4bfb0f883519745cdeb9e01f3267e87d997241a295b22fd",
+          "boundary_sha256": "0e08f8b76abb067ed37507c7521b3074d0dbd0ba4683daf675b3405e07746a09",
+          "requirements": [
+            "R07",
+            "R09",
+            "R10"
+          ],
+          "inputs": {
+            "M4-08": [
+              "ci_check",
+              "status_record"
+            ],
+            "M4-09": [
+              "cross_check"
+            ],
+            "M4-10": [
+              "ci_guide"
+            ]
+          },
+          "outputs": [
+            "actions_proof"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 2
+        },
+        "M4-12": {
+          "spec_sha256": "95ae9fffd1273c5cd5b794f66080f10bee525b6d113f2713f06d6ffc3ca934bd",
+          "blob": "6e80067c0379624417ab207b0e2ca583e0c5a938ccee424f9cc9ec881e357b4f",
+          "task_version": "6f99e42926521909b72e3cd67811a73ce6d1654164fb412a5353b76ef3528dac",
+          "boundary_sha256": "f57eb095c3e8fc1ff521ada05c7b5fdc4e6d268a690413195dda0d258bc3d0b5",
+          "requirements": [
+            "R04",
+            "R05",
+            "R07",
+            "R08",
+            "R09",
+            "R10"
+          ],
+          "inputs": {
+            "M4-02": [
+              "worktree"
+            ],
+            "M4-06": [
+              "resolution"
+            ],
+            "M4-09": [
+              "cross_check"
+            ]
+          },
+          "outputs": [
+            "team_view"
+          ],
+          "human": false,
+          "test_criteria": 4,
+          "acceptance_criteria": 1
+        },
+        "M4-13": {
+          "spec_sha256": "baaf2c15a29b5ecf62acc54181566f15a71abd012421329603eff86ce9884f98",
+          "blob": "dde6ff047f73966a333329c15d70401a474447542a5233ac8e65acbe8597362e",
+          "task_version": "df0cbc1d946c8ba2a8aa60a90dedd41c7e1065ce274a1b3cdaf65b3ddbe2310e",
+          "boundary_sha256": "c656cfd2d9741e3366871fb82f64a15468a37162c93ff7c960b0400f1bea3f0e",
+          "requirements": [
+            "R03",
+            "R05",
+            "R07",
+            "R08",
+            "R09",
+            "R10"
+          ],
+          "inputs": {
+            "M4-01": [
+              "batch"
+            ],
+            "M4-07": [
+              "staged"
+            ],
+            "M4-11": [
+              "actions_proof"
+            ],
+            "M4-12": [
+              "team_view"
+            ]
+          },
+          "outputs": [
+            "collaboration_handoff",
+            "acceptance_inputs"
+          ],
+          "human": true,
+          "test_criteria": 4,
+          "acceptance_criteria": 2
+        }
+      },
+      "graph": "入口 M4-01 仅接 M3-14，出口 M4-13。M4-12 仅依赖 02、06、09，排在 11 前有效。13 同时等待 01、07、11、12。全部直接依赖和使用的具体产出与规格一致。",
+      "authority": {
+        "approval_actor": "项目负责人（已审计划答复转录）",
+        "grantor": "user",
+        "delegate": "Codex (delegated technical review)",
+        "actions": [
+          "implement",
+          "test",
+          "technical_review"
+        ],
+        "mode": "grant",
+        "recorded_status": "granted",
+        "effective_start": "2026-12-27T12:44:27+08:00",
+        "initial_deadline": "2026-12-27T18:00:00+08:00",
+        "extended_deadline": "2026-12-27T20:00:00+08:00",
+        "within_period_at_observation": true,
+        "transcription": "计划确认答复和批次原始授权逐字相同，委托引用以该答复开头并附后续授权。补充延时到北京时间 20:00，其余约束继续。计划、确认、委托与准备同版，委托逐项覆盖 13 份任务版本及 SDD 散列。M4-01 A02 以受托技术复核身份登记，已有判据，当前准备状态 READY，尚无本任务验收结论。",
+        "scope": "依所批 SDD/TDD 实施、测试、技术审阅与技术验收，里程碑独立分支、本地提交，限直接前驱报告。补充允许开发辅助、独立复核与新会话，保留输入及观察。独立自举验收、问题复盘和独立工作树心得另计。",
+        "excluded": "不得推送研发分支或合并，不代替业务裁决、用户终验、未经授权的外部发布。授权不随版本、任务边界、期限自动扩展，不得以 M4 试验版自我放行。",
+        "machine_exclude": [],
+        "exclusion_sources": [
+          "M4-plan.milestones.M4.excludes",
+          "M4-plan.tasks[*].keep",
+          "M4-plan#M4-*.boundary",
+          "M4-delegation.quote",
+          "docs/m4/specs/M4-01.md",
+          "docs/m4/specs/M4-11.md"
+        ],
+        "platform_exception": "M4-11 规格要求测试隔离。补充授权只覆盖指定既有私库独立 codex/ 测试分支、最小检查代码、脱敏样例、测试工作流与 Actions 触发。应按该限定记录隔离方式及真实运行证据，不延伸至建库、推送研发分支、改正式配置、合并或其他发布。此次未联外。"
+      },
+      "timeline": {
+        "M3_seal": "2026-12-27T15:21:59+08:00",
+        "M4_input": "2026-12-27T15:22:48+08:00",
+        "M4_plan_approval_transcript": "2026-12-27T15:22:49+08:00",
+        "M4_delegation": "2026-12-27T15:22:57+08:00",
+        "M4_01_prepare": "2026-12-27T15:22:58+08:00",
+        "M4-01-criterion-0": "2026-12-27T15:22:58+08:00",
+        "M4-01-criterion-1": "2026-12-27T15:22:59+08:00",
+        "M4-01-criterion-2": "2026-12-27T15:22:59+08:00",
+        "M4-01-criterion-3": "2026-12-27T15:23:00+08:00",
+        "M4_registration_commit": "2026-12-27T15:23:13+08:00",
+        "observation": "2026-12-27T15:26:53+08:00"
+      },
+      "M3_handoff": {
+        "result": "accepted",
+        "reviewer_type": "delegated_agent",
+        "final": "pending_user",
+        "outputs": [
+          "workflow_release",
+          "handoff_notes"
+        ],
+        "issues": [
+          "M3-I04",
+          "M3-I08",
+          "M3-I09",
+          "M3-I10"
+        ],
+        "evidence_source": "docs/m3/reports/M3-14.json 的 acceptance.A02、issues、handoff.limits 及 M4-01-prepare.upstream.M3-14。",
+        "issues_summary": "报告称 M3-I09 的阻碍已修复，M3-I04、I08、I10 有明确边界，仍应随批次跟踪。没有根据移交推断后三项全部关闭。",
+        "limits": "M3 仅覆盖单树。登记材料保护限已登记附件。准备检查和材料形成两个时间点须分别保留。真实时间和授权身份靠可信操作者独立核实。M3 技术移交不授予 M4 权限。",
+        "checked_at": "2026-12-27T15:14:30+08:00",
+        "prepared_at": "2026-12-27T15:14:37+08:00",
+        "tested_at": "2026-12-27T15:19:48+08:00"
+      }
+    },
+    "limits": [
+      "仓库内记录只能证明转录一致。有效期起点、对话身份、补充授权发生时间和实际分支隔离程度不能仅凭仓库独立证明。",
+      "委托结构化 exclude 为空，具体限制依托计划、逐任务边界与原始授权。不得将空数组解读为无条件授权。",
+      "本次仅记录观察，不替人签署，也不以计划核对代替 A01 的隔离样本、后续真实平台运行或用户终验。"
+    ],
+    "conclusion": "计划、版本、边界、直接依赖、执行主体与现有授权转录一致，检查时在记录的有效期内。未发现 SDD 漂移或前驱报告与准备记录不一致。"
+  },
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:22:57+08:00",
+        "version": "7912ad6754df689a9a943eb7ea0efa00cf23511dc4d004008e474dd60b65eb1a",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:22:58+08:00",
+        "version": "7912ad6754df689a9a943eb7ea0efa00cf23511dc4d004008e474dd60b65eb1a",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:24:10+08:00",
+        "version": "04dbd7376b9f410e4ca23e73a450429afe4d8932943695aa2bfa2b6e78349df6",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:24:10+08:00",
+        "version": "04dbd7376b9f410e4ca23e73a450429afe4d8932943695aa2bfa2b6e78349df6",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:25:46+08:00",
+        "version": "2ccaa3fcb063ea0b46dabaae4f1ee9a3c960b8b78450495b54edc08ffcdeea58",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "57d722044d18f7cec558b9533f38dd0ba356a1cef3c015cf7a5c97ac05641a3b",
+      "op": "M4-01-red-30101c31c040",
+      "preparation": "M4-01-prepare",
+      "phase": "red",
+      "revision": "30101c31c040dfdf337f0b3ef45301094624d39184414b279a613d29b77590ac",
+      "at": "2026-12-27T15:24:05+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-01.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-01-red-30101c31c040-file",
+      "observed": "AssertionError: missing implementation: tools.m4_batch",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-01-red-30101c31c040",
+      "task": "M4-01"
+    },
+    "last-green": {
+      "expect": "a9002397c196d51f80ed496d234d30b723a531d6f7f8f931308abbaa6e57cf9c",
+      "op": "M4-01-green-501a6c515ad7",
+      "preparation": "M4-01-prepare",
+      "phase": "green",
+      "revision": "501a6c515ad7d99eeb921c2cac951603e941b47974cd79c9132c705a7f2c4b84",
+      "at": "2026-12-27T15:25:42+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-01.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-01-green-501a6c515ad7-file",
+      "observed": "Ran 4 tests in 3.256s  OK",
+      "status": "GREEN",
+      "previous": "M4-01-red-30101c31c040",
+      "red": "M4-01-red-30101c31c040",
+      "task": "M4-01"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "e01d65fbed059b0a17cc68e465b754fd02f67c124ff3956097d92cd43b818d7e",
+      "at": "2026-12-27T15:22:58+08:00",
+      "inputs": {
+        "M3-14": "a663b6dcd7d58811ed706151bb7d0e1fa34ddd8b3bd4500fa5c02e342dd5f026"
+      },
+      "op": "M4-01-prepare",
+      "commit": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
