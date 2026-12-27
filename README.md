@@ -25,6 +25,7 @@ python3 -B tools/m1_gate.py status
 - [领域模型](docs/domain-model.md)说明需求点、知识、变更、决策和交付之间的关系。
 - [模型验证](docs/research/domain-model-validation.md)用 Loreactor 的需求历史和 Git 工作树实验检查模型的适用边界。
 - [工程设计](docs/engineering-design.md)说明如何分批保存修改记录、按需求查询活跃内容、定位重叠修改和追溯文档来源。
-- [首版规划](docs/mvp.md)以 Loreactor 接管自身为目标，列出四个里程碑和 M1 的任务边界与验收标准。
+- [首版规划](docs/mvp.md)以 Loreactor 自举验证文档管理和文档驱动开发能力。
+- [M2–M4 计划审阅索引](docs/m2-m4.md)列出 37 个任务的分工、阶段移交和 23 个产品场景的验证入口。可直接查看 [M2](docs/m2/README.md)、[M3](docs/m3/README.md)、[M4](docs/m4/README.md) 任务图。
 - [M1 任务图与执行规则](docs/m1/README.md)连接 21 份单任务 SDD，说明怎样检查前驱报告、执行本任务的 TDD 并留下验收结果。
 - [OpenSpec 调研](docs/research/openspec.md)对照主规格与交付行为，复盘五组并行变更实验。
