@@ -1,0 +1,99 @@
+{
+  "task": "M3-03",
+  "spec": "fbe9237add10e655ccf8ebd39e125209b6cfe2f21c73e1c1c4386e8a673b6d0c",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-02": "e53ddfdb48c2eb19b481eebe51fc5d613f61ff70c966224a614e4b14b1d5b8b1"
+  },
+  "revision": "a54364de68d2269ba5a314e4c509e977c42d5fe1dfc9d12ae7611c5ad3f1a255",
+  "command": "python3 -B -S docs/m3/tdd/M3-03.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_quoted_changes — 两路资料展示同一项 30→7 天差异及各自出处，现值仍为 old。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_keep_ambiguous — 保持一周待问、手机约束和导出想法，未创建任务。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_group — 两项独立版本同属 G，保留不变项。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_reopen — 重开仍能从同版候选取到原话、否决选项及原因。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "离线对话在 86a6cbd 导出后经纯 Git 副本恢复，同版两项同组、原话、问题和澄清一致，现值未动。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "独立 Agent 用两个 Skill 依次处理真实 CI 讨论。复核 r10-scan-v1 与 v2，后者以两段原话明确 Actions 只供首测，保留交付 Skill 或规范的选择及游离、重叠判定问题。新增验收样例标成候选。未代为批准。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "候选记录可按明确版本回读，保留来源、例外、待澄清问题和共同生效范围。",
+    "outputs": {
+      "proposal": "skills/loreactor-propose/SKILL.md 与 docs/m3/work.md 的 work propose / clarify / change。proposal_version 绑定分析和 items，各项带 version、base 和分组，prior 指向上版。"
+    },
+    "limits": [
+      "历史项的 status=proposed 表示创建时状态。须同时看替代关系和当前活动集合，不能仅凭历史预览执行确认。"
+    ]
+  },
+  "red": {
+    "task": "M3-03",
+    "phase": "red",
+    "revision": "52877d7ca89be41d6829f0be28ca9f15a83d11fd5e207de72239670bce69f8cf",
+    "at": "2026-12-27T14:22:29+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-03.py",
+    "test_file": "17ae4a53451863686b8873505f82db54742d3fdc1d877386c41e809661f23dfe",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_quoted_changes",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_keep_ambiguous",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_group",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_reopen",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "52877d7 运行 4 个用例均因缺少 loreactor.proposal 失败。"
+  },
+  "prepared_at": "2026-12-27T14:21:52+08:00",
+  "tested_at": "2026-12-27T14:23:40+08:00",
+  "test_file": "17ae4a53451863686b8873505f82db54742d3fdc1d877386c41e809661f23dfe",
+  "final": "pending_user",
+  "issues": [
+    "M3-I01"
+  ],
+  "evidence_files": [
+    "skills/loreactor-propose/SKILL.md",
+    "docs/m3/evidence/M3-03.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "dd5c8cdd0b1c0b6420239885924fffee8bcac6088ce5575909907ec53ba80779"
+}
