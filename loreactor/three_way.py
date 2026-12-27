@@ -180,6 +180,26 @@ def _shared(rows, anchors):
     return validated,invalid
 
 
+def _shared_tip(item, revisions, anchors):
+    """A branch can fork from one contributor before a later reconciliation."""
+    todo = list(item["supersedes"])
+    seen, boundary = set(), set()
+    while todo:
+        key = todo.pop()
+        if key in seen:
+            continue
+        seen.add(key)
+        if key in anchors:
+            boundary.add(key)
+        elif key in revisions:
+            todo.extend(revisions[key].get("supersedes",[]))
+    prior = item["merge_base"]
+    if len(boundary)>1:
+        boundary.discard(prior)
+    require(len(boundary)<=1, "AMBIGUOUS_PREDECESSOR", refs=sorted(boundary))
+    return next(iter(boundary),prior)
+
+
 def _changes(commit, rows, new, anchors, gaps, *, git_base):
     revisions = {uid: row["content"] for uid, row in rows.items() if uid in new
                  and row["kind"] == "revision" and row["content"].get("status") in ("confirmed", "retired")}
@@ -195,6 +215,7 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
         try:
             parent = parents[key] = _validated_parent(rows,key,known)
             if "merge_case" in item:
+                parent = parents[key] = _shared_tip(item,revisions,anchors)
                 for previous in item["supersedes"]:
                     if previous in revisions:
                         combined.add(previous)
@@ -256,7 +277,11 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
             prior = anchors.get(parent, {})
             before, after = _body(prior), _body(data)
             require(after and (before or not parent), "UNKNOWN_REVISION_CONTENT")
-            fields = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+            changed = {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
+            # Reaffirming an old participant's value is still an explicit choice.
+            if data.get("merge_vote") and data.get("merge_case"):
+                changed.update(rows[data["merge_vote"]]["content"]["choices"])
+            fields = sorted(changed)
             related, sources = _related(rows, [k for k in lineage if k != parent] + evidence[uid])
             if not fields:
                 continue

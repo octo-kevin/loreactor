@@ -33,6 +33,24 @@ def _source(row):
     return values
 
 
+def _bindings(rows, heads, prior):
+    """Pin the basis too. A stable operation name alone does not prove its bytes."""
+    inputs = {}
+    todo = list(heads)
+    if prior in rows:
+        todo.append(prior)
+    while todo:
+        key = todo.pop()
+        if key in inputs:
+            continue
+        require(key in rows,"MISSING_REFERENCE",op_id=key)
+        item = rows[key]
+        inputs[key] = digest(item)
+        todo.extend(item["refs"])
+        todo.extend(k for k in item["content"].get("supersedes",[]) if k in rows)
+    return dict(sorted(inputs.items()))
+
+
 def _grouped(page, frame):
     rows = frame["operations"]
     facts = requirements(frame)
@@ -52,7 +70,7 @@ def _grouped(page, frame):
         yield dict(id=rid,target=target,scope=area,except_scopes=items[0]["except_scopes"],
                    keys=sorted(p["key"] for p in items),base=prior,
                    last=_source(facts[prior]) if prior in facts else {},
-                   inputs=inputs,path=sorted(inputs),fields=items,type=kind,
+                   inputs=_bindings(rows,inputs,prior),path=sorted(inputs),fields=items,type=kind,
                    values={k:_source(facts[k]) for k in inputs})
     for label,kind in (("uncertain","uncertain"),("materials","material")):
         for item in page[label]:
@@ -66,7 +84,7 @@ def _grouped(page, frame):
 
 
 def _revision(rows, ref, case, vote=None, choices=None):
-    final = result_body(ref,case,vote,choices or {},rows)
+    final = result_body(ref,case,vote,choices or {})
     links = [ref,*case["path"]]
     sources = {}
     for uid in case["path"]:
@@ -81,7 +99,15 @@ def _revision(rows, ref, case, vote=None, choices=None):
 def _store(work, frame, data, details):
     rows = frame["operations"]
     incoming, refs = [], []
+    # A merge of another scope must not duplicate a still open pair of identical tips.
+    existing = {digest([r["type"],r.get("keys"),r.get("inputs")]):ref
+                for ref,r in status(frame)["cases"].items()
+                if r["type"] in ("conflict","independent") and "source" not in r["missing"]}
     for body in details:
+        same = digest([body["type"],body.get("keys"),body["inputs"]])
+        if same in existing:
+            refs.append(existing[same])
+            continue
         case = dict(body,actor=data["actor"],at=data["at"],rule=RULE,actions=ACTIONS)
         ref = ref_of(case)
         refs.append(ref)
@@ -90,7 +116,7 @@ def _store(work, frame, data, details):
                     "OP_ID_CONFLICT",op_id=ref)
             continue
         sources = [case["proof"]] if case["type"]=="bypass" else []
-        incoming.append(event(ref,"merge.case",case,refs=case["path"],sources=sources,change=ref,
+        incoming.append(event(ref,"merge.case",case,refs=sorted(case["inputs"]),sources=sources,change=ref,
                               baseline=case["version"]))
         if case["type"]=="independent" and len(case["path"])>1:
             incoming.append(_revision(rows,ref,case))
@@ -166,6 +192,7 @@ def review(work, data):
     require(vote and vote==data["decision"],"DECISION_MISMATCH")
     rows = frame["operations"]
     body.update(proof=data["proof"],decision=vote,binding=digest(rows[vote]))
+    body["receipt"] = digest(body)
     op = ref+"#review"
     incoming = [event(op,"merge.review",body,refs=[ref,vote],change=ref,baseline=case["version"])]
     revision = None

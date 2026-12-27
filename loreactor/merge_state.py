@@ -33,13 +33,13 @@ def valid_choices(case, choices):
             and all(text(v) and v in disputed[k] for k,v in choices.items()))
 
 
-def result_body(ref, case, vote, choices, rows):
+def result_body(ref, case, vote, choices):
     """Apply independent changes and only the disputed fields expressly decided."""
     result = dict(case["last"])
     for item in case["fields"]:
         field = item["field"]
         claim = next(c for c in item["claims"] if field not in choices or c["op_id"]==choices[field])
-        if field == "status":
+        if field == "status" and field in choices:
             result = dict(case["values"][claim["op_id"]])
             break
         if claim["present"]:
@@ -57,6 +57,7 @@ def _item(rows, ref, key, kind, case, binding):
     data = row.get("content",{})
     if (row.get("kind") == "merge."+kind and data.get("case")==ref
             and all(data.get(k)==case[k] for k in POSITION) and _stamp(data)
+            and row["baseline"]==case["version"] and row["change_id"]==ref
             and data.get("binding")==binding and ref in row["refs"]):
         return data
     return {}
@@ -64,7 +65,8 @@ def _item(rows, ref, key, kind, case, binding):
 
 def _inspect(rows, ref, row):
     case = row["content"]
-    if (ref != ref_of(case) or not _stamp(case) or case["rule"] != RULE or case["actions"] != ACTIONS
+    if (ref != ref_of(case) or row["baseline"]!=case["version"] or row["change_id"]!=ref
+            or not _stamp(case) or case["rule"] != RULE or case["actions"] != ACTIONS
             or not all(text(case.get(k)) for k in POSITION) or not names(case["path"])
             or case["type"] not in ("conflict","independent","bypass","unknown","material","uncertain")):
         raise ValueError("invalid case")
@@ -89,18 +91,20 @@ def _inspect(rows, ref, row):
         choices = vote["choices"]
         info["decision"] = did
         proof = _item(rows,ref,rid,"review",case,digest(rows[did]))
-        if not (proof.get("decision")==did and text(proof.get("proof")) and did in rows[rid]["refs"]):
+        if not (proof.get("decision")==did and text(proof.get("proof")) and did in rows[rid]["refs"]
+                and proof.get("receipt")==digest({k:v for k,v in proof.items() if k!="receipt"})):
             missing.append("review")
             return info
         info["review"] = rid
     if case["type"] in ("conflict","independent") and len(case["path"])>1:
         uid = ref+"#revision"
         update = rows.get(uid,{})
-        expected = result_body(ref,case,info["decision"],choices,rows)
+        expected = result_body(ref,case,info["decision"],choices)
         required = {ref,*case["path"]}
         if info["review"]:
             required.update([info["review"],info["decision"]])
         if (update.get("kind")!="revision" or update.get("content")!=expected
+                or update["baseline"]!=case["version"] or update["change_id"]!=ref
                 or not required <= set(update["refs"])):
             missing.append("revision")
         else:
