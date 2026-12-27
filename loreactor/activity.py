@@ -115,6 +115,8 @@ def activity(frame, identifier, scope="*"):
                 and names(data.get("closes"))):
             actions.append((key, op))
             continue
+        if kind == "outcome" and data.get("status") in ("passed","failed"):
+            continue
         if data.get("status") in CLOSED:
             if kind in ("decision", "change") or names(data.get("closes")):
                 actions.append((key, op))

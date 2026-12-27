@@ -116,3 +116,11 @@
 - 受托报告按摘要读取 `mandates/<摘要>.json` 或历史 `reviews/mandate.json`，与 `reviews/<任务>.json` 校对任务、规格、输入、版本、主体、逐项意见及复核发生时间。授权起点含、终点不含。该核对只支持开发移交，保留用户终验，不认证作者身份或证据真实性。
 
 传递失效时只比对依赖路径的 Git 对象编号和已登记的报告版本。即便报告未改，替换外部授权或复核原件也会使依赖它的移交失效。
+
+## 逐条件核对成果
+
+先在现行修订的验收条件上约定 `work criterion`，用作观察依据。例如 `{"op":"period-rule","expect":"<version>","id":"R07","scope":"web","revision":"r7","criterion":"默认天数","actor":"审阅者","basis":"已确认 7 天","mode":"objective","expected":7,"at":"2026-12-27T16:00:00+08:00"}`。工具按精确 JSON 值比较，先在外部测量。主观条件用 subjective 并省去 expected。
+
+`work outcome` 示例为 `{"op":"trial","expect":"<version>","rule":"period-rule","product":"<成果版本>","environment":"离线首屏","observed":"首尾共 7 天","proof":"<证据路径或定位>","actor":"date-suite","role":"tool","actual":7,"at":"2026-12-27T16:08:00+08:00"}`。失败同样登记，复验用 prior 指向上一观察。纯文档审定用具名 human，以 verdict 的 passed 或 failed 替代 actual。若按受托技术意见判断，role 为 delegated_agent，必须另带对应的 report 操作编号。涉及任务报告时核对受验提交、条件、有效版本与技术放行。跨版复用显式给出 reuse 旧证据编号和对应单条 clearance。
+
+`work outcomes` 用 id、scope 或空对象查询。requirements 可按 children 逐层展开，current 指向当前观察，observations 保留历史和主体。未验为 pending，已知不满足为 failed，全部明列条件与子项均有合格证据才显示 passed。原任务报告、需求采纳和用户终验各自独立。

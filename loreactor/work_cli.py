@@ -12,6 +12,7 @@ from .specification import spec, lint_spec, attach, artifacts
 from .mandate import grant, revoke, check_mandate, record_review, mandate_query
 from .delivery import handoff
 from .gate import prepare, observe, submit, gate
+from .outcomes import criterion, outcome, outcomes
 from .workspace import Workspace, get, save, resume
 
 
@@ -42,6 +43,8 @@ ACTIONS.update({"spec": spec, "lint-spec": lint_spec, "attach": attach, "artifac
 ACTIONS.update({"mandate": grant, "mandate-revoke": revoke, "mandate-check": check_mandate, "mandate-review": record_review, "mandate-status": mandate_query})
 
 ACTIONS.update({"handoff": handoff, "prepare": prepare, "observe": observe, "report": submit, "gate": gate})
+
+ACTIONS.update({"criterion": criterion, "outcome": outcome, "outcomes": outcomes})
 
 
 def command(args):

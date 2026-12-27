@@ -48,6 +48,11 @@ def _areas(scope, identifier, eligible, pending_scopes):
 def _evidence(frame, row, area):
     evidence = {k: [] for k in row.get("criteria", []) if text(k)}
     claims = []
+    replaced = {r["content"].get("prior") for r in frame["operations"].values()
+                if r["kind"] == "outcome" and r["content"].get("revision") == row["ref"]
+                and _covers(r["content"].get("scope"), area) and r["content"].get("prior")}
+    replaced_reports = {r["content"].get("previous") for r in frame["operations"].values()
+                        if r["kind"] == "task.check" and r["content"].get("previous")}
     for uid, op in sorted(frame["operations"].items()):
         data = op["content"]
         if (data.get("revision") != row["ref"] or data.get("id") != row["id"]
@@ -56,6 +61,10 @@ def _evidence(frame, row, area):
         if op["kind"] == "outcome":
             claims.append(uid)
         criterion = data.get("criterion")
+        if data.get("outcome") in replaced:
+            continue
+        if text(data.get("report")) and data["report"]+"#check" in replaced_reports:
+            continue
         if (op["kind"] == "evidence" and data.get("status") == "verified"
                 and text(criterion) and criterion in evidence and text(data.get("proof"))):
             evidence[criterion].append(dict(ref=uid, proof=data["proof"]))
