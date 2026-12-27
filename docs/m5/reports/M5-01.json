@@ -1,0 +1,148 @@
+{
+  "task": "M5-01",
+  "spec": "98d4d246805c38f90fa9ad1c03f775b0155c426fd487ed14c3502548aaa28292",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "revision": "de76098587d34169c6f47284c1b74298927e4df9d6f8980e694272fc78320f83",
+  "command": "python3 -B -S docs/m5/tdd/M5-01.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_groups_are_a_required_set — 校验五个来源组和两批不同的复核时序。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_each_observation_resolves_to_the_right_source — 49 个独立观察按固定版本、路径和行区间核实。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_handoff_retains_every_revision, test_T03_start_and_end_are_verified_separately — 启动与固定端点分别校验，R04 三次修订和十项原则出处留存。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_each_observation_needs_an_independent_reader, test_T04_third_consumer_moves_but_display_does_not — 两个真实依赖与展示分离，同一片段的两条观察均须独立核对。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "原件 E0 经 --archive 通过。E1、E2、E3 分别拒绝空集合、不存在的观察与启动版恢复摘要漂移。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "M13.2、M17.1、M18.1、M18.2 四次独立注入分别触发目标断言。以 3e1a87f 的协议读取历史交付，两个样本均保留三次 R04 修订。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "接管归档的复核组、引用、用途和恢复闭合。",
+    "outputs": {
+      "intake_evidence": "见 docs/m5/evidence/M5-01.json 和 docs/m1/fixtures/coverage-references.json。原件复核用 python3 -B -S docs/m1/acceptance/coverage_trial.py --archive <M1.6 原始归档>。"
+    },
+    "limits": [
+      "演练的期望集合绑定本次冻结样本，不能套用到任意新项目。外部归档原件保留在本地。"
+    ]
+  },
+  "red": {
+    "task": "M5-01",
+    "phase": "red",
+    "revision": "80dcd41758d428debb2a6b9ffb4ea473512702e952be6135f0235a6a98a6d2eb",
+    "at": "2026-12-27T23:16:16+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-01.py",
+    "test_file": "f71dabf34e7c6a45c9dd13862b3b84f6cb44c6663724619f76aac3658050c557",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ],
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ],
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ],
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_handoff_retains_every_revision",
+          "ok"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_each_observation_needs_an_independent_reader",
+          "ok"
+        ],
+        [
+          "test_T04_third_consumer_moves_but_display_does_not",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "原校验对空组、重组、缺失观察、错误用途和恢复差异没有拒绝，6 个方法出现 13 处断言失败。"
+  },
+  "prepared_at": "2026-12-27T23:13:19+08:00",
+  "tested_at": "2026-12-27T23:20:11+08:00",
+  "test_file": "f71dabf34e7c6a45c9dd13862b3b84f6cb44c6663724619f76aac3658050c557",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:13:16+08:00",
+  "preparation": "M5-01-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-01.json",
+    "sha256": "0b3d4e2688e105d0e45261b74c2018911a2c664941ca9153146120923631a5aa"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-01.json"
+  ],
+  "mandate": "39c475b5fa8b0d414cda5169c0650aecebb700e88529f41b746998f43b31ec2b",
+  "review": "bd1812a78daf4de960596ee343a7070bff51770918cd194b6d9fd978a76710aa"
+}

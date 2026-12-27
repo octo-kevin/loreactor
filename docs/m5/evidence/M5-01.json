@@ -1,0 +1,218 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-01",
+  "red": {
+    "task": "M5-01",
+    "phase": "red",
+    "revision": "80dcd41758d428debb2a6b9ffb4ea473512702e952be6135f0235a6a98a6d2eb",
+    "at": "2026-12-27T23:16:16+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-01.py",
+    "test_file": "f71dabf34e7c6a45c9dd13862b3b84f6cb44c6663724619f76aac3658050c557",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ],
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ],
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ],
+        [
+          "test_T01_groups_are_a_required_set",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ],
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_handoff_retains_every_revision",
+          "ok"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_each_observation_needs_an_independent_reader",
+          "ok"
+        ],
+        [
+          "test_T04_third_consumer_moves_but_display_does_not",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 6,
+    "failures": 13,
+    "failed_methods": {
+      "T01": [
+        "test_T01_groups_are_a_required_set"
+      ],
+      "T02": [
+        "test_T02_each_observation_resolves_to_the_right_source"
+      ],
+      "T03": [
+        "test_T03_start_and_end_are_verified_separately"
+      ],
+      "T04": []
+    },
+    "log_sha256": "1c2e67a31810dc63a705abc80b1ad38520838a70dc0c6b608c32ad8b0de89c23"
+  },
+  "green": {
+    "task": "M5-01",
+    "phase": "green",
+    "revision": "de76098587d34169c6f47284c1b74298927e4df9d6f8980e694272fc78320f83",
+    "at": "2026-12-27T23:20:11+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-01.py",
+    "test_file": "f71dabf34e7c6a45c9dd13862b3b84f6cb44c6663724619f76aac3658050c557",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_groups_are_a_required_set",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_each_observation_resolves_to_the_right_source",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_handoff_retains_every_revision",
+          "ok"
+        ],
+        [
+          "test_T03_start_and_end_are_verified_separately",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_each_observation_needs_an_independent_reader",
+          "ok"
+        ],
+        [
+          "test_T04_third_consumer_moves_but_display_does_not",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 6,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "T04": []
+    },
+    "log_sha256": "d384576dc00825475549b2870efbfbef91e8cd1a42da4ef92b033251f1fdcc92"
+  },
+  "controls": [
+    {
+      "case": "E0",
+      "exit": 0,
+      "observed": "passed",
+      "log_sha256": "cdc6aef9026063f0e141390e7987b22a73bc79dcd2a2e0504bda0b8c8699cbe6"
+    },
+    {
+      "case": "E1",
+      "exit": 1,
+      "observed": "incomplete independent groups",
+      "log_sha256": "7cfc0604d679f77bfae12f6b4dcfbc57fdd210f4ecf9b5470daf541932ebe79b"
+    },
+    {
+      "case": "E2",
+      "exit": 1,
+      "observed": "unresolved observation",
+      "log_sha256": "7554ff8c979bd7a70846ff525c7972bf3a004607071efab36222d9dc66851ba1"
+    },
+    {
+      "case": "E3",
+      "exit": 1,
+      "observed": "inconsistent restore: start",
+      "log_sha256": "f0751da87c169fa20d25ea6c643cc0cb7a4fc6255b45a70ca7f4223e58cfa4f0"
+    },
+    {
+      "case": "M17.1",
+      "exit": 1,
+      "observed": "FAIL: test_T04_third_consumer_moves_but_display_does_not",
+      "log_sha256": "9a1b2fcdad7957e78fd5d7ed000935099e60a2494f08c729c3b7fd1da920cfc9"
+    },
+    {
+      "case": "M18.2",
+      "exit": 1,
+      "observed": "FAIL: test_T04_each_observation_needs_an_independent_reader",
+      "log_sha256": "cb619ad9c91e6b2e1b677976f99fbeeb778fe6a950601f061d49352018b2ab27"
+    },
+    {
+      "case": "M18.1",
+      "exit": 1,
+      "observed": "FAIL: test_T04_each_observation_needs_an_independent_reader",
+      "log_sha256": "470a1e44436247f55867834fb820104b9c9e5c73a1492e911dfa084ece274c34"
+    },
+    {
+      "case": "M13.2",
+      "exit": 1,
+      "observed": "FAIL: test_T03_handoff_retains_every_revision",
+      "log_sha256": "a72f79297f5687fc2ba2edf8f59cc7edc6b6575bd4e83ba662f15150410cbdbb"
+    },
+    {
+      "case": "legacy-handoff",
+      "exit": 0,
+      "observed": "passed",
+      "log_sha256": "80dfcc97b35e2f874b269e1fdf4eb6f0c3380dba6403784aaaf20e5bf7dacf08"
+    }
+  ],
+  "findings": [
+    "初始六个方法中历史与传递性正例已通过。独立注入后四处业务错误均触发指定断言。",
+    "复核阶段与增量阶段的原件不同。后两组不受第一批比对截止时间约束。"
+  ],
+  "limits": [
+    "演练的期望集合绑定本次冻结样本，不能套用到任意新项目。外部归档原件保留在本地。"
+  ],
+  "final": "pending_user"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "M5-01",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "de76098587d34169c6f47284c1b74298927e4df9d6f8980e694272fc78320f83",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "spec": "98d4d246805c38f90fa9ad1c03f775b0155c426fd487ed14c3502548aaa28292",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T23:20:44+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "原件 E0 经 --archive 通过。E1、E2、E3 分别拒绝空集合、不存在的观察与启动版恢复摘要漂移。",
+    "A02": "M13.2、M17.1、M18.1、M18.2 四次独立注入分别触发目标断言。以 3e1a87f 的协议读取历史交付，两个样本均保留三次 R04 修订。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-01.json"
+  ]
+}
