@@ -1,0 +1,111 @@
+{
+  "task": "M3-14",
+  "spec": "a27221180a3717b2f288dcdc03f8f803c6da43e335658d1abd49e10ea268d43c",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-07": "5169ba007ef545a7fd360e69e8a4374af0d87f54a98876903b206b496df93f2f",
+    "M3-09": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47",
+    "M3-11": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8",
+    "M3-13": "58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7"
+  },
+  "revision": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+  "command": "python3 -B -S docs/m3/tdd/M3-14.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_recover_the_executed_preview_task — 固定 26e22ec 副本可读获准范围、五个输入、红绿、逐项实际结果、受托复核与遗留意见。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_same_path_different_material_stops_dependents — 逐件替换报告、证据和复核使结果失效，原件按提交与摘要可读，恢复原件后通过。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_no_authority_from_an_old_or_proposed_mandate — 不授予过期、无记录及仅有意向的委托，保留本人和待授权入口。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_delivery_manifest_and_unapproved_dry_run — 完整包可从空索引通过，删项、错误命令、无授权样本与未审计划分别受限。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "受验版本固定安装。旧包副本完成 30 次独立 CLI 调用、54 条恢复和幂等复导、日常写入封存、上下文、受限路径及 95 个清单删项检查。五类换件均失效，三类新增检查使后继准备失败，恢复后 READY。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "无历史复核者从已封存的原始提交独立核对 20 处引用与 9 次两树会话。受托确认已审范围、实测、版本及授权可追溯。M3-I09 阻碍已修，I04、I08、I10 已解释边界。技术可移交，未授权下一计划、未合并、未终验。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "交付可冻结的单树开发流程与可独立核对的实际 R07 记录。",
+    "outputs": {
+      "workflow_release": "docs/m3/handoff.md、release.json、work.md、docs/m2/query.md 和 skills。产品按本报告 revision 固定，最后封存提交另含报告与记录。work audit、review-path、package、gate 可直接核对。",
+      "handoff_notes": "docs/m3/evidence/M3-14.json 记录受验工具、无缓存副本、替换与恢复。docs/m3/practice.json 不含委托，release.json 分列问题归属与下一步。下批需提供实际审阅、授权、规格、版本与例外。"
+    },
+    "limits": [
+      "只覆盖单树，权限依赖 Git 原话及可信操作者，真实时间和身份需独立核实。已采纳的技术计划不代表产品终验。",
+      "按 handoff.md 对照两个准备时间。同批登记的附件可核对，未登记的材料不自动受保护。"
+    ]
+  },
+  "red": {
+    "task": "M3-14",
+    "phase": "red",
+    "revision": "a9d0b71d58f42952e0f28863a3c5d173a39c6c1595b50af2e6c164e44cb739bd",
+    "at": "2026-12-27T15:15:58+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-14.py",
+    "test_file": "99aa7a5b6f6c5630ec716733660d22a4ff85cdd5d712454e071c1f769b86e78a",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_recover_the_executed_preview_task",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_same_path_different_material_stops_dependents",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_no_authority_from_an_old_or_proposed_mandate",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_delivery_manifest_and_unapproved_dry_run",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "a9d0b71 四项缺移交检查。五副本另验发现复核、证据、测试三类同名替换仍 DONE，M3-I09 记录后修复。联调修正了成果 op 重复传参。"
+  },
+  "prepared_at": "2026-12-27T15:14:37+08:00",
+  "tested_at": "2026-12-27T15:19:48+08:00",
+  "test_file": "99aa7a5b6f6c5630ec716733660d22a4ff85cdd5d712454e071c1f769b86e78a",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T15:14:30+08:00",
+  "preparation": "M3-14-prepare",
+  "issues": [
+    "M3-I04",
+    "M3-I08",
+    "M3-I09",
+    "M3-I10"
+  ],
+  "evidence_files": [
+    "docs/m3/handoff.md",
+    "docs/m3/release.json",
+    "docs/m3/practice.json",
+    "docs/m3/evidence/M3-14.json"
+  ],
+  "mandate": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+  "review": "e5042b4bc9e594d91b54fe362e55ec9be6baaf6852ff35d21d33d5462d0bc0cc"
+}

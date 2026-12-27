@@ -1,0 +1,27 @@
+{
+  "task": "M3-14",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-07": "5169ba007ef545a7fd360e69e8a4374af0d87f54a98876903b206b496df93f2f",
+    "M3-09": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47",
+    "M3-11": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8",
+    "M3-13": "58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7"
+  },
+  "spec": "a27221180a3717b2f288dcdc03f8f803c6da43e335658d1abd49e10ea268d43c",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T15:21:14+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "受验版本固定安装。旧包副本完成 30 次独立 CLI 调用、54 条恢复和幂等复导、日常写入封存、上下文、受限路径及 95 个清单删项检查。五类换件均失效，三类新增检查使后继准备失败，恢复后 READY。",
+    "A02": "无历史复核者从已封存的原始提交独立核对 20 处引用与 9 次两树会话。受托确认已审范围、实测、版本及授权可追溯。M3-I09 阻碍已修，I04、I08、I10 已解释边界。技术可移交，未授权下一计划、未合并、未终验。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m3/handoff.md",
+    "docs/m3/release.json",
+    "docs/m3/practice.json",
+    "docs/m3/evidence/M3-14.json"
+  ]
+}

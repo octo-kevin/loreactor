@@ -1,0 +1,1409 @@
+{
+  "input": "从产品受验提交按 handoff.md 解出固定工具。在早期 M3-13 全历史独立副本验证，目标仓库保留旧版包。只核对前驱报告，不执行前驱测试。",
+  "resolved": {
+    "op": "M3-I09-closed",
+    "issue": "M3-I09",
+    "id": "R07",
+    "scope": "M3-technical",
+    "tasks": [
+      "M3-14"
+    ],
+    "found": "M3",
+    "owner": "M3",
+    "version": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+    "severity": "defect",
+    "breach": true,
+    "status": "resolved",
+    "reproduce": "在 26e22ec 的无缓存副本中分别替换同名报告、复核、验收材料、规格和测试原件，查询 M3-13 的 gate。",
+    "evidence": "docs/m3/evidence/M3-14.json 的 before、after 与 propagation。",
+    "impact": "规格、报告会失效，但复核、测试和实测材料变化未阻止移交。受影响的是切换环境后的复核与使用。",
+    "frequency": "repeated",
+    "cost": "medium",
+    "next": "新材料按整件与报告同批登记，后续检查每次换版的受影响范围。",
+    "prior": "M3-I09-observed",
+    "fix": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+    "refs": [
+      "M3-14-green-5b94aedbb229"
+    ],
+    "reviews": {
+      "M3-14": "5 份替换均陈旧，独立替换复核、验收和测试三次均阻止后继准备。逐件恢复后 READY。"
+    }
+  },
+  "exercise": {
+    "tool": "5b94aedbb229d1c87c16219f3666c260157a89f529c0635bbcd5f5ab7f4221bc",
+    "initial": "26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+    "paths": [
+      "loreactor",
+      "skills",
+      "docs/m3/release.json",
+      "docs/m3/practice.json",
+      "docs/m3/work.md",
+      "docs/m3/handoff.md",
+      "docs/m2/query.md",
+      "docs/m1/cli.md",
+      "docs/m1/README.md"
+    ],
+    "from_empty_index": true,
+    "initial_report": "M3-13-report",
+    "approval": "M3-plan-approval",
+    "red_green": [
+      [
+        "2026-12-27T15:10:37+08:00",
+        "red"
+      ],
+      [
+        "2026-12-27T15:11:46+08:00",
+        "green"
+      ]
+    ],
+    "attachments": [
+      {
+        "op": "M3-13-green-ecb15dd21122-file",
+        "active": true,
+        "matches": true,
+        "path": "docs/m3/tdd/M3-13.py",
+        "commit": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+        "version_id": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+        "sha256": "e2bde613871d78eb2727db11b69750033c60644f35dae687cf5fd40163cf1862",
+        "purpose": "green"
+      },
+      {
+        "op": "M3-13-red-68aa22fa3b23-file",
+        "active": false,
+        "matches": true,
+        "path": "docs/m3/tdd/M3-13.py",
+        "commit": "68aa22fa3b235c5fcba8a69df88d46cd7dc797a7ca2ab83d0369e3619d54dcc9",
+        "version_id": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+        "sha256": "e2bde613871d78eb2727db11b69750033c60644f35dae687cf5fd40163cf1862",
+        "purpose": "red"
+      },
+      {
+        "op": "M3-13-report-file",
+        "active": true,
+        "matches": true,
+        "path": "docs/m3/reports/M3-13.json",
+        "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7",
+        "version_id": "21b50afe38a22e566817271fead26aea5a19ace0a4c7837b02813e62ce94ffc3",
+        "sha256": "58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7",
+        "purpose": "report"
+      },
+      {
+        "op": "M3-13-result-file",
+        "active": true,
+        "matches": true,
+        "path": "docs/m3/evidence/M3-13.json",
+        "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7",
+        "version_id": "9895c1f401cdc8351ffe8a1c230333b6560642215849fddf67511a03d558c832",
+        "sha256": "e8134f001841f37efb54dab49112b447f045900ba90b794a0cc0b49bb085aece",
+        "purpose": "result"
+      },
+      {
+        "op": "M3-13-review-file",
+        "active": true,
+        "matches": true,
+        "path": "docs/m3/reviews/M3-13.json",
+        "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7",
+        "version_id": "64535d0574a1290438163e89f0bbb9a22ff6f6b0892ab245c5f1139c4a579767",
+        "sha256": "936bd5d5b5b0378a13363f1e85366c6a039b85d3c273714318154a12aa6891fa",
+        "purpose": "review"
+      },
+      {
+        "op": "M3-13-sdd-file",
+        "active": true,
+        "matches": true,
+        "path": "docs/m3/specs/M3-13.md",
+        "commit": "a56666a225b0179fa16447f98a868c688dec30812f43a5c13673a0aa422439c8",
+        "version_id": "0014ad8bfb2e82308fba411563c94ef40f206353a9d87a8f09fa565fde66105c",
+        "sha256": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+        "purpose": "sdd"
+      }
+    ],
+    "outcomes": 6,
+    "missing_before": [
+      "M3-14 A01",
+      "M3-14 A02"
+    ],
+    "issue_list": [
+      [
+        "M3-I08",
+        "P2"
+      ],
+      [
+        "M3-I04",
+        "P2"
+      ]
+    ],
+    "restore": [
+      {
+        "commit": "26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+        "imported": 54,
+        "total": 54
+      },
+      {
+        "commit": "26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+        "imported": 0,
+        "total": 54
+      }
+    ],
+    "restored_same": true,
+    "expected_errors": [
+      {
+        "code": "MISSING_REFERENCE",
+        "op_id": "practice-unapproved"
+      },
+      {
+        "code": "PLAN_NOT_READY",
+        "task": "P",
+        "gaps": [],
+        "waits": []
+      }
+    ],
+    "review_rejections": [
+      {
+        "delegated": false,
+        "options": [
+          "human",
+          "pending_mandate"
+        ],
+        "reason": {
+          "code": "MISSING_REFERENCE",
+          "op_id": "practice-no-grant"
+        }
+      },
+      {
+        "delegated": false,
+        "options": [
+          "human",
+          "pending_mandate"
+        ],
+        "reason": {
+          "code": "OUTSIDE_MANDATE"
+        }
+      },
+      {
+        "delegated": false,
+        "options": [
+          "human",
+          "pending_mandate"
+        ],
+        "reason": {
+          "code": "MISSING_REFERENCE",
+          "op_id": "M1-expired"
+        }
+      },
+      {
+        "delegated": false,
+        "options": [
+          "human",
+          "pending_mandate"
+        ],
+        "reason": {
+          "code": "INTENT_ONLY",
+          "missing": []
+        }
+      }
+    ],
+    "draft_unapproved": true,
+    "daily_note_sealed": true,
+    "initial_index_clean": true,
+    "exercise_commit_unchanged": true,
+    "missing_sections": [
+      "commands scan",
+      "commands fragments",
+      "commands extract",
+      "commands inspect",
+      "commands restore",
+      "commands journal",
+      "commands export",
+      "commands check",
+      "commands snapshot",
+      "commands lookup",
+      "commands effective",
+      "commands trace",
+      "commands diff",
+      "commands activity",
+      "commands impact",
+      "commands eligibility",
+      "commands context",
+      "commands preview",
+      "commands resume",
+      "commands save",
+      "commands get",
+      "commands seal",
+      "commands collect",
+      "commands learn",
+      "commands materials",
+      "commands propose",
+      "commands change",
+      "commands clarify",
+      "commands decide",
+      "commands assess",
+      "commands resolve",
+      "commands rechecks",
+      "commands plan",
+      "commands plan-review",
+      "commands plan-status",
+      "commands spec",
+      "commands lint-spec",
+      "commands attach",
+      "commands artifacts",
+      "commands mandate",
+      "commands mandate-check",
+      "commands mandate-review",
+      "commands mandate-status",
+      "commands mandate-revoke",
+      "commands handoff",
+      "commands prepare",
+      "commands observe",
+      "commands report",
+      "commands gate",
+      "commands criterion",
+      "commands outcome",
+      "commands outcomes",
+      "commands issue",
+      "commands issues",
+      "commands retention",
+      "commands cleanup",
+      "commands audit",
+      "commands review-path",
+      "commands package",
+      "skills collect",
+      "skills extract",
+      "skills review",
+      "skills propose",
+      "skills query",
+      "skills plan",
+      "skills sdd",
+      "guides records",
+      "guides reports",
+      "guides extraction",
+      "guides analysis",
+      "guides queries",
+      "guides workflow",
+      "limits scope",
+      "limits history",
+      "limits identity",
+      "limits checks",
+      "limits delegation",
+      "limits final",
+      "limits merge",
+      "issues M3-I01",
+      "issues M3-I02",
+      "issues M3-I03",
+      "issues M3-I04",
+      "issues M3-I05",
+      "issues M3-I06",
+      "issues M3-I07",
+      "issues M3-I08",
+      "issues M3-I09",
+      "issues M3-I10",
+      "recovery commit",
+      "recovery restore",
+      "recovery audit",
+      "recovery context",
+      "recovery preview",
+      "recovery policy"
+    ],
+    "symlink_blocked": true,
+    "calls": [
+      {
+        "command": "python3 -P -B -S -m loreactor query preview R07 --scope M3-technical",
+        "exit": 0,
+        "response": "7a30fe32f907339aa7730924ac39b90a0379aa63545678b3efe2fe0702b058e8"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work audit",
+        "exit": 0,
+        "response": "beafab15d8913ea93c63d89121dad9745358b364247c1a2c3700d142da59c5ae",
+        "fields": [
+          "plan",
+          "task"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work package",
+        "exit": 0,
+        "response": "3186edd0da4addc6d2578abd914252dc42f7f4fa4c099e96617786b2fd877254"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work gate",
+        "exit": 0,
+        "response": "af4e752c7731f9fa89234a8fbc876bdea337d660acae0be38bbd9323813675d0",
+        "fields": [
+          "plan",
+          "task"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor restore --ref 26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+        "exit": 0,
+        "response": "cb4f6fa0d16d6b3ff0c55a83e437caf5f444dd5386eeaee2474f9683098512d5"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor restore --ref 26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+        "exit": 0,
+        "response": "496aa0ef77db7ea9b740f67f8dd360279e10e193f71435c10e1784c8310618a8"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work audit",
+        "exit": 0,
+        "response": "beafab15d8913ea93c63d89121dad9745358b364247c1a2c3700d142da59c5ae",
+        "fields": [
+          "plan",
+          "task"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor query context R07 --scope M3-technical --purpose review",
+        "exit": 0,
+        "response": "f49a9e4327a1699503985cc28f195cb054daafb864560a7eaa3ace1a168cfe0a"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work issues",
+        "exit": 0,
+        "response": "48500e5fdfbbb71ac691ec8a9d3c97c346b4d7e1e13b431f73369a88ce5853bd",
+        "fields": [
+          "batch"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work review-path",
+        "exit": 0,
+        "response": "610822cc7d3a21ecc38342848c5d27804f789b7c0d52436ee863ff2677bf888e",
+        "fields": [
+          "mandate",
+          "batch",
+          "plan",
+          "plan_version",
+          "task",
+          "task_version",
+          "spec",
+          "actor",
+          "role",
+          "action",
+          "at"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "b595699135c328ca5d04485244fbd8630216a2084c82be7ceb9f8dee6af38ca8"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work prepare",
+        "exit": 1,
+        "response": "5b16f648ae84d548d5ca44623811ac7627ddfe581f708917815d33a710633c4d",
+        "fields": [
+          "op",
+          "plan",
+          "task",
+          "path",
+          "at",
+          "expect"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "b595699135c328ca5d04485244fbd8630216a2084c82be7ceb9f8dee6af38ca8"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work plan",
+        "exit": 0,
+        "response": "102ca27a1b11cecc63eba2265070fe86ed58e8532ddcaddb1ffada7f91e474ca",
+        "fields": [
+          "op",
+          "batch",
+          "expect",
+          "milestones",
+          "tasks"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "06e99ff9aced480c539faf67548f4bd8aeb23c8124438dea85741c8d0872e490"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work prepare",
+        "exit": 1,
+        "response": "e8196f66d90e2ce830e4781a00be3256631a9cfc1146059eb86378ee6837da33",
+        "fields": [
+          "op",
+          "plan",
+          "task",
+          "at",
+          "path",
+          "expect"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "06e99ff9aced480c539faf67548f4bd8aeb23c8124438dea85741c8d0872e490"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work get",
+        "exit": 0,
+        "response": "b53f21792ce9127688357a3a132c3a07c8d969db7d434cbb8f116042368732b3",
+        "fields": [
+          "op"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work mandate-status",
+        "exit": 0,
+        "response": "fa27231403b5462e5f92cd9dd8864a4746dd2176a0a2d08444d0dc6b8ccab3cf",
+        "fields": [
+          "op"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work review-path",
+        "exit": 0,
+        "response": "7b51187301cefb86415e792fb0db3a0f27518715ad15d76657f93949297534fc",
+        "fields": [
+          "action",
+          "actor",
+          "at",
+          "batch",
+          "mandate",
+          "plan",
+          "plan_version",
+          "role",
+          "spec",
+          "task",
+          "task_version"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work review-path",
+        "exit": 0,
+        "response": "20baeac388b976d2053136fd4230b611163a0ddd8fbaef16e0a4257ddbe47c6e",
+        "fields": [
+          "action",
+          "actor",
+          "at",
+          "batch",
+          "mandate",
+          "plan",
+          "plan_version",
+          "role",
+          "spec",
+          "task",
+          "task_version"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "06e99ff9aced480c539faf67548f4bd8aeb23c8124438dea85741c8d0872e490"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work mandate",
+        "exit": 0,
+        "response": "1e9c1c67d1feecb15fdb7aa85335667eae196bdc2ff98ab9a0a4669a65dbd1ed",
+        "fields": [
+          "actions",
+          "batch",
+          "end",
+          "exclude",
+          "plan",
+          "plan_version",
+          "start",
+          "tasks",
+          "op",
+          "mode",
+          "at",
+          "quote",
+          "grantor",
+          "delegate",
+          "expect"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work review-path",
+        "exit": 0,
+        "response": "acafd2317fa69288ac4a901a191bd247e5adcd3b219299472088069435a3b383",
+        "fields": [
+          "action",
+          "actor",
+          "at",
+          "batch",
+          "mandate",
+          "plan",
+          "plan_version",
+          "role",
+          "spec",
+          "task",
+          "task_version"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "56e501f05d55351c58ed3e627ef3d3c2e8eb0e4ad9df61202229c1d8d90eb5e4"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work save",
+        "exit": 0,
+        "response": "1d71d930ed04639fcd1abfda6d393fd930e5495df2c2c952a38b6394b865bda2",
+        "fields": [
+          "expect",
+          "id",
+          "scope",
+          "op",
+          "target",
+          "body"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work resume",
+        "exit": 0,
+        "response": "f37fe40fa38fa3119912090978596096d47644cc87d594ade0bdde08b53f178f"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work get",
+        "exit": 0,
+        "response": "38c39191e46d31ff4afa62c9686ff12d633fee9f7a9f3cfe2c3b8d27e382f65d",
+        "fields": [
+          "op"
+        ]
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work seal",
+        "exit": 0,
+        "response": "436c058a47520abe52221a2144dea31d481faa00adb9066b170298386c4d692f"
+      },
+      {
+        "command": "python3 -P -B -S -m loreactor work package",
+        "exit": 0,
+        "response": "f9cc745e343dedf735ff23b984712dad858d520d9a0350731526ae7aaa254bb9"
+      }
+    ]
+  },
+  "blind": {
+    "input": "仅给 M3-13 封存提交、M3-plan 与接续要求。新副本验读 R07 的理由、边界、直接输入、准备、红绿、受托复核、两树对照及遗留项。未用工作聊天、旧工作树缓存或外部服务。不重跑或导入测试和执行脚本。",
+    "checkout": {
+      "head": "26e22ec186f8f8fdef53ec6d03c11f747596f23a6f7b1e2f1a7714ad7a44fcab",
+      "committed_tool_identical_to": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+      "detached": true,
+      "shallow": false,
+      "remote": false,
+      "no_prior_index": true,
+      "initial_status": "## HEAD (no branch)",
+      "initial_records": "仅 .loreactor/records 下两个已提交批次。首条业务查询 query preview R07 即能读到证据。完成 work 查询后本地有忽略的 .loreactor/local/journal.sqlite3。",
+      "resume": "clean",
+      "local": [],
+      "operations": 54,
+      "pre_test_operations": 25
+    },
+    "commands": {
+      "setup": [
+        "git clone -q --no-local <M3本地仓库> repo",
+        "git -C repo checkout --detach 26e22ec",
+        "git -C repo remote remove origin"
+      ],
+      "git_checks": [
+        "git status --short --branch --ignored",
+        "git remote -v",
+        "git rev-parse --is-shallow-repository",
+        "git log -6 --format='%h %cI %s' --name-only",
+        "git diff --exit-code ecb15dd..HEAD -- loreactor",
+        "git show 21d98fe:docs/requirements.md | sed -n '137,146p'",
+        "git rev-parse <commit>:<path>",
+        "git cat-file blob <commit>:<path> | sha256sum"
+      ],
+      "sources": [
+        "README.md",
+        "docs/m3/README.md",
+        "docs/m3/work.md",
+        "docs/m3/specs/M3-13.md",
+        "docs/m3/specs/M3-14.md",
+        "docs/m3/mandates/<报告所列摘要>.json"
+      ],
+      "observations": [
+        {
+          "key": "preview",
+          "cmd": "PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor query preview R07",
+          "exit": 0
+        },
+        {
+          "key": "resume",
+          "cmd": "printf '%s\\n' '{}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work resume",
+          "exit": 0
+        },
+        {
+          "key": "plan",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-plan\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work plan-status",
+          "exit": 0
+        },
+        {
+          "key": "gate",
+          "cmd": "printf '%s\\n' '{\"plan\":\"M3-plan\",\"task\":\"M3-13\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work gate",
+          "exit": 0
+        },
+        {
+          "key": "evidence",
+          "cmd": "git show HEAD:docs/m3/evidence/M3-13.json",
+          "exit": 0
+        },
+        {
+          "key": "review",
+          "cmd": "git show HEAD:docs/m3/reviews/M3-13.json",
+          "exit": 0
+        },
+        {
+          "key": "report",
+          "cmd": "git show HEAD:docs/m3/reports/M3-13.json",
+          "exit": 0
+        },
+        {
+          "key": "approval",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-plan-approval\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work get",
+          "exit": 0
+        },
+        {
+          "key": "prep",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-13-prepare\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work get",
+          "exit": 0
+        },
+        {
+          "key": "artifacts",
+          "cmd": "printf '%s\\n' '{\"task\":\"M3-13\",\"plan\":\"M3-plan\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work artifacts",
+          "exit": 0
+        },
+        {
+          "key": "issues",
+          "cmd": "printf '%s\\n' '{\"batch\":\"M3-execution\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work issues",
+          "exit": 0
+        },
+        {
+          "key": "outcomes",
+          "cmd": "printf '%s\\n' '{\"id\":\"R07\",\"scope\":\"M3-technical\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work outcomes",
+          "exit": 0
+        },
+        {
+          "key": "gate14",
+          "cmd": "printf '%s\\n' '{\"plan\":\"M3-plan\",\"task\":\"M3-14\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work gate",
+          "exit": 0
+        },
+        {
+          "key": "reportOp",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-13-report\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work get",
+          "exit": 0
+        },
+        {
+          "key": "red",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-13-red-68aa22fa3b23\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work get",
+          "exit": 0
+        },
+        {
+          "key": "green",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-13-green-ecb15dd21122\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work get",
+          "exit": 0
+        },
+        {
+          "key": "trace",
+          "cmd": "PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor query trace M3-technical-R07",
+          "exit": 0
+        },
+        {
+          "key": "handoff13",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-13.md\",\"expected\":\"58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "technical",
+          "cmd": "printf '%s\\n' '{\"op\":\"M3-13-technical\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work mandate-status",
+          "exit": 0
+        },
+        {
+          "key": "handoff01",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-01.md\",\"expected\":\"a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "handoff07",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-07.md\",\"expected\":\"5169ba007ef545a7fd360e69e8a4374af0d87f54a98876903b206b496df93f2f\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "handoff09",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-09.md\",\"expected\":\"acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "handoff10",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-10.md\",\"expected\":\"7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "handoff11",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-11.md\",\"expected\":\"a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "handoff12",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-12.md\",\"expected\":\"ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "mismatch",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-13.md\",\"expected\":\"ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4\"}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 1
+        },
+        {
+          "key": "handoff13recheck",
+          "cmd": "printf '%s\\n' '{\"path\":\"docs/m3/specs/M3-13.md\",\"expected\":\"58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7\",\"inputs\":{\"M3-01\":\"a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b\",\"M3-09\":\"acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47\",\"M3-10\":\"7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2\",\"M3-11\":\"a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8\",\"M3-12\":\"ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4\"}}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work handoff",
+          "exit": 0
+        },
+        {
+          "key": "inspect",
+          "cmd": "PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor inspect --ref HEAD",
+          "exit": 0
+        },
+        {
+          "key": "early",
+          "cmd": "PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor inspect --ref c26ba44",
+          "exit": 0
+        },
+        {
+          "key": "scope",
+          "cmd": "printf '%s\\n' '{}' | PYTHONPATH=\"$PWD\" python3 -P -B -S -m loreactor work outcomes",
+          "exit": 0
+        }
+      ],
+      "usage": "副本根目录执行的复核命令。mismatch 是故意传错摘要的只读检查。"
+    },
+    "requirement": {
+      "revision": "M3-technical-R07",
+      "scope": "M3-technical",
+      "source": {
+        "commit": "21d98feaf8f8c5b6dd875db744b7364c651a0303da8210ddf3e9f60f8bd3a1a9",
+        "end": 146,
+        "path": "docs/requirements.md",
+        "start": 137,
+        "version": "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17"
+      },
+      "trace": "M3-technical-R07 → M3-input，无断点。",
+      "why": "同一工作树的新会话必须采用已确认并保存的本地决定，无需等 Git 提交。其他树依各自可见事实判断。M3-13 用真实研发验证刚交付的任务管理和只读预览。",
+      "limits": "未确认提案单列。争议时显示共同依据并阻断相关动作。跨树合并、远端实际检查、团队发布不在范围内。",
+      "plan": "M3-plan",
+      "batch": "M3-execution",
+      "plan_version": "db16e9c643f652dff2b4d5fca1e3934b21aa3871bafa2280aeb358a5b79ba9c7",
+      "task_version": "bc278f202a1f8d312d572d42e18bf04482239d773fa39eb0bd50275fd6cf2933",
+      "approved_specs": "a56666a225b0179fa16447f98a868c688dec30812f43a5c13673a0aa422439c8",
+      "worked_from": "2133f486440a84f807fe174d602f96debd33950ef49c988bb9e04d62e5a8853d",
+      "scope_only": [
+        "R02",
+        "R03",
+        "R05",
+        "R10"
+      ]
+    },
+    "authority": {
+      "time_zone": "+08:00",
+      "starts": "2026-12-27T12:44:27+08:00",
+      "end_exclusive": "2026-12-27T20:00:00+08:00",
+      "approval": "M3-plan-approval，已审计划转录，非用户当时新增答复",
+      "approval_at": "2026-12-27T15:09:09+08:00",
+      "grant": "M3-delegation",
+      "registered_at": "2026-12-27T15:09:10+08:00",
+      "delegate": "Codex (delegated technical review)",
+      "actions": [
+        "implement",
+        "test",
+        "technical_review"
+      ],
+      "task_ids": [
+        "M3-13",
+        "M3-14"
+      ],
+      "review_op": "M3-13-technical",
+      "review_valid": true,
+      "revocations": [],
+      "verified_checks": [
+        {
+          "action": "implement",
+          "at": "2026-12-27T15:09:11+08:00",
+          "valid": true
+        },
+        {
+          "action": "test",
+          "at": "2026-12-27T15:09:11+08:00",
+          "valid": true
+        },
+        {
+          "action": "implement",
+          "at": "2026-12-27T15:10:41+08:00",
+          "valid": true
+        },
+        {
+          "action": "test",
+          "at": "2026-12-27T15:10:42+08:00",
+          "valid": true
+        },
+        {
+          "action": "technical_review",
+          "at": "2026-12-27T15:11:52+08:00",
+          "valid": true
+        }
+      ],
+      "restricted": "以固定计划和 SDD 为界。报告授权原件中的截止延期至 20:00。技术复核不代替用户终验、业务裁决、合并或发布授权。M3-delegation 不包含 M4。"
+    },
+    "preparation": {
+      "op": "M3-13-prepare",
+      "at": "2026-12-27T15:09:11+08:00",
+      "status": "READY",
+      "spec": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+      "bindings": {
+        "M3-01": {
+          "digest": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+          "revision": "cc07b109cad59fe9161b4171ff33874fe51df79f7e5d40c2bfaa68bea73ccdef",
+          "outputs": [
+            "workspace"
+          ]
+        },
+        "M3-09": {
+          "digest": "acbdd0f62dd2d6589b2a20a3016dbbf929f0a4585a5d9911c1b8154ee1236c47",
+          "revision": "bda1d3af8c9ced7cfb3bfc8b0995a3dc7086b87abef19bf57f2cbee4c861fbb0",
+          "outputs": [
+            "gate"
+          ]
+        },
+        "M3-10": {
+          "digest": "7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2",
+          "revision": "41144afccb611e38dd70c7539065f83ad3729538defb447a12c2d2325157fded",
+          "outputs": [
+            "outcomes"
+          ]
+        },
+        "M3-11": {
+          "digest": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8",
+          "revision": "836564ae759c2f781d57aae4fbcd3fb96699f90afed25272fb926d3337e4574a",
+          "outputs": [
+            "issues"
+          ]
+        },
+        "M3-12": {
+          "digest": "ec7269fedd0454170f987b0dfd79b46c065529f275ccbf39e0ad5bcaeb2d08a4",
+          "revision": "976dfb7aeb244247e61f0377a83ed10b8ee0511839eadbd20109f00429797ec9",
+          "outputs": [
+            "retention"
+          ]
+        }
+      },
+      "extra_m3_14_input": "M3-07，work handoff 已与 M3-plan.external 摘要核对。M3-14 的直接输入为 01、07、09、11、13。"
+    },
+    "chronology": [
+      "2133f48 前驱技术交付",
+      "c26ba44 15:09:54 封存 M3-plan、M3-plan-approval、M3-delegation、M3-13-prepare 及预定条件，均在测试之前",
+      "68aa22f 15:10:36 仅增加本任务测试",
+      "ecb15dd 15:11:39 增加预览实现、查询接口和使用说明",
+      "c0e99ec 15:14:02 固定实测、审阅和报告原件",
+      "26e22ec 15:14:30 封存实测记录、技术复核、逐项结果和 gate"
+    ],
+    "evidence": {
+      "red": {
+        "op": "M3-13-red-68aa22fa3b23",
+        "at": "2026-12-27T15:10:37+08:00",
+        "revision": "68aa22fa3b235c5fcba8a69df88d46cd7dc797a7ca2ab83d0369e3619d54dcc9",
+        "exit": 1,
+        "observed": "AssertionError: missing implementation: loreactor.preview",
+        "tests": {
+          "T01": "fail",
+          "T02": "fail",
+          "T03": "fail",
+          "T04": "fail"
+        }
+      },
+      "green": {
+        "op": "M3-13-green-ecb15dd21122",
+        "at": "2026-12-27T15:11:46+08:00",
+        "revision": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+        "exit": 0,
+        "observed": "Ran 4 tests in 6.559s  OK",
+        "tests": {
+          "T01": "pass",
+          "T02": "pass",
+          "T03": "pass",
+          "T04": "pass"
+        },
+        "previous": "M3-13-red-68aa22fa3b23"
+      },
+      "same_test_blob": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+      "recorded_command_only": "python3 -B -S docs/m3/tdd/M3-13.py",
+      "assertions": {
+        "T01": {
+          "status": "green",
+          "evidence": "test_T01_restart_keeps_local_values_isolated — 两树同提交，同树重启使用未提交 7 天，另一树继续 30 天且未新建索引。"
+        },
+        "T02": {
+          "status": "green",
+          "evidence": "test_T02_pending_has_origin_but_no_authority — 保留 7 天，14 天只在待确认区并标明来源，已采纳项不再列为候选。"
+        },
+        "T03": {
+          "status": "green",
+          "evidence": "test_T03_dispute_lists_common_basis_and_blocked_actions — 分歧时给出 30 天共同版本、争议两头、受限动作与边界，Git 引用和同伴树无改动。"
+        },
+        "T04": {
+          "status": "green",
+          "evidence": "test_T04_rehearsal_exposes_each_missing_link — 离线样本逐项检查计划、准备、红绿和隔离，拒绝缺项、错误任务、伪红及同树。"
+        }
+      },
+      "review_file_at": "2026-12-27T15:13:39+08:00",
+      "registered_review_at": "2026-12-27T15:14:07+08:00",
+      "registered_report_at": "2026-12-27T15:14:08+08:00",
+      "report_digest": "58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7",
+      "sections": [
+        {
+          "criterion": "M3-13 A01",
+          "status": "passed",
+          "current": [
+            "M3-13-outcome-0"
+          ],
+          "evidence": [
+            {
+              "ref": "M3-13-outcome-0#evidence",
+              "proof": "docs/m3/reports/M3-13.json#acceptance/A01"
+            }
+          ],
+          "at": "2026-12-27T15:14:09+08:00"
+        },
+        {
+          "criterion": "M3-13 A02",
+          "status": "passed",
+          "current": [
+            "M3-13-outcome-1"
+          ],
+          "evidence": [
+            {
+              "ref": "M3-13-outcome-1#evidence",
+              "proof": "docs/m3/reports/M3-13.json#acceptance/A02"
+            }
+          ],
+          "at": "2026-12-27T15:14:09+08:00"
+        },
+        {
+          "criterion": "M3-14 A01",
+          "status": "pending",
+          "current": [],
+          "evidence": []
+        },
+        {
+          "criterion": "M3-14 A02",
+          "status": "pending",
+          "current": [],
+          "evidence": []
+        }
+      ],
+      "gate": {
+        "status": "DONE",
+        "final": "pending_user",
+        "reasons": []
+      },
+      "R07_status": "pending",
+      "M3_14_at_checkout": "PENDING"
+    },
+    "comparison": {
+      "source": "docs/m3/evidence/M3-13.json 的 runs 与 session，R04/web 是 R07 功能的业务样本。此处重读原始快照，无重跑。",
+      "count": 9,
+      "observations": [
+        {
+          "run": "initial",
+          "tree": "working",
+          "at": "2026-12-27T15:12:07+08:00",
+          "unchanged": true,
+          "effective": "30 天",
+          "uncommitted": false,
+          "pending": [],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "other-initial",
+          "tree": "parent",
+          "at": "2026-12-27T15:12:08+08:00",
+          "unchanged": true,
+          "effective": "30 天",
+          "uncommitted": false,
+          "pending": [],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "before-answer",
+          "tree": "working",
+          "at": "2026-12-27T15:12:08+08:00",
+          "unchanged": true,
+          "effective": "30 天",
+          "uncommitted": false,
+          "pending": [
+            "7 天"
+          ],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "confirmed",
+          "tree": "working",
+          "at": "2026-12-27T15:12:08+08:00",
+          "unchanged": true,
+          "effective": "7 天",
+          "uncommitted": true,
+          "pending": [],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "restarted",
+          "tree": "working",
+          "at": "2026-12-27T15:12:09+08:00",
+          "unchanged": true,
+          "effective": "7 天",
+          "uncommitted": true,
+          "pending": [],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "candidate",
+          "tree": "working",
+          "at": "2026-12-27T15:12:09+08:00",
+          "unchanged": true,
+          "effective": "7 天",
+          "uncommitted": true,
+          "pending": [
+            "14 天"
+          ],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "parent-after",
+          "tree": "parent",
+          "at": "2026-12-27T15:12:10+08:00",
+          "unchanged": true,
+          "effective": "30 天",
+          "uncommitted": false,
+          "pending": [],
+          "last": [],
+          "blocked": []
+        },
+        {
+          "run": "conflict",
+          "tree": "working",
+          "at": "2026-12-27T15:13:23+08:00",
+          "unchanged": true,
+          "effective": null,
+          "uncommitted": null,
+          "pending": [
+            "14 天"
+          ],
+          "last": [
+            "30 天"
+          ],
+          "blocked": [
+            "implement",
+            "accept",
+            "publish"
+          ]
+        },
+        {
+          "run": "parent-end",
+          "tree": "parent",
+          "at": "2026-12-27T15:13:24+08:00",
+          "unchanged": true,
+          "effective": "30 天",
+          "uncommitted": false,
+          "pending": [],
+          "last": [],
+          "blocked": []
+        }
+      ],
+      "confirmation": "同树确认后重开，版本和内容完全一致。父树三次观察完全一致，9 次前后 HEAD、Git 树、引用、暂存区、状态和日志摘要均未改变。",
+      "dispute": "7/10 天冲突，没有有效现值，30 天仅作共同依据。14 天保留为候选。两树样本均缺“首次打开日期跨度”凭证。allowed 仅指动作限制。",
+      "session_versions_match": true
+    },
+    "artifacts": [
+      {
+        "ref": "M3-13-green-ecb15dd21122-file",
+        "commit": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64",
+        "path": "docs/m3/tdd/M3-13.py",
+        "gitBlob": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+        "raw_sha256": "e2bde613871d78eb2727db11b69750033c60644f35dae687cf5fd40163cf1862",
+        "match": true
+      },
+      {
+        "ref": "M3-13-red-68aa22fa3b23-file",
+        "commit": "68aa22fa3b235c5fcba8a69df88d46cd7dc797a7ca2ab83d0369e3619d54dcc9",
+        "path": "docs/m3/tdd/M3-13.py",
+        "gitBlob": "939c06752261bb0034f749ef6bd7282843a295276e23bdc90054344f5bd1ba72",
+        "raw_sha256": "e2bde613871d78eb2727db11b69750033c60644f35dae687cf5fd40163cf1862",
+        "match": true
+      },
+      {
+        "ref": "M3-13-report-file",
+        "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7",
+        "path": "docs/m3/reports/M3-13.json",
+        "gitBlob": "21b50afe38a22e566817271fead26aea5a19ace0a4c7837b02813e62ce94ffc3",
+        "raw_sha256": "58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7",
+        "match": true
+      },
+      {
+        "ref": "M3-13-result-file",
+        "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7",
+        "path": "docs/m3/evidence/M3-13.json",
+        "gitBlob": "9895c1f401cdc8351ffe8a1c230333b6560642215849fddf67511a03d558c832",
+        "raw_sha256": "e8134f001841f37efb54dab49112b447f045900ba90b794a0cc0b49bb085aece",
+        "match": true
+      },
+      {
+        "ref": "M3-13-review-file",
+        "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7",
+        "path": "docs/m3/reviews/M3-13.json",
+        "gitBlob": "64535d0574a1290438163e89f0bbb9a22ff6f6b0892ab245c5f1139c4a579767",
+        "raw_sha256": "936bd5d5b5b0378a13363f1e85366c6a039b85d3c273714318154a12aa6891fa",
+        "match": true
+      },
+      {
+        "ref": "M3-13-sdd-file",
+        "commit": "a56666a225b0179fa16447f98a868c688dec30812f43a5c13673a0aa422439c8",
+        "path": "docs/m3/specs/M3-13.md",
+        "gitBlob": "0014ad8bfb2e82308fba411563c94ef40f206353a9d87a8f09fa565fde66105c",
+        "raw_sha256": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+        "match": true
+      },
+      {
+        "ref": "M3-13-mandate",
+        "commit": "HEAD",
+        "path": "docs/m3/mandates/1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d.json",
+        "gitBlob": "78fd802aa9affadd081aede52118efa8a609be1e715db2041f71aab71cd05ecb",
+        "raw_sha256": "1315c5bb50437cc36c7f605f944197f0f888f1c331aed120a2e51d04d70e9e7d",
+        "match": true
+      }
+    ],
+    "checked_references": {
+      "all": 20,
+      "matched": 20,
+      "coverage": "六项附件、三个需求来源、五项直接输入的报告和规格、授权原件。按记录所列 Git blob 或 SHA-256 逐项核对，含重复引用。",
+      "cross_checks": {
+        "frozenPlan": true,
+        "scope": true,
+        "sdd": true,
+        "inputs": true,
+        "bindings": true,
+        "report": true,
+        "reportDigest": true,
+        "evidenceGreen": true,
+        "evidenceRed": true,
+        "earlyPrepared": true,
+        "earlyImmutable": true,
+        "review": true,
+        "revisions": true,
+        "parentStable": true,
+        "confirmStable": true,
+        "commandsReadOnly": true,
+        "inputsMatchPlan": true,
+        "bindingsMatchGit": true,
+        "rightsValid": true,
+        "actionsWithinWindow": true,
+        "preparedAtMatches": false
+      },
+      "mismatch": {
+        "code": "INVALID_HANDOFF",
+        "source": "docs/m3/specs/M3-13.md",
+        "reason": {
+          "code": "DIGEST_MISMATCH",
+          "path": "docs/m3/reports/M3-13.json"
+        }
+      },
+      "rechecked_digest": "58bd12f172380b66d9a620ea670cca484ffbea29106fd9667db126b5d44327e7"
+    },
+    "issues": [
+      {
+        "issue": "M3-I08",
+        "priority": "P2",
+        "status": "deferred",
+        "blocking": false,
+        "owner": "M2",
+        "affected": [
+          "M3-13",
+          "M3-14"
+        ],
+        "impact": "用户可能把非 Git 来源误读为原件丢失。原话与摘要均在 original 节点，未改变已确认值。",
+        "next": "评估为留存原文单列摘要校验，继续对无原文且无固定版本的引用报告缺口。"
+      },
+      {
+        "issue": "M3-I04",
+        "priority": "P2",
+        "status": "deferred",
+        "blocking": false,
+        "owner": "M3",
+        "affected": [
+          "M3-13",
+          "M3-14"
+        ],
+        "impact": "可能误判历史知识的覆盖程度。本批以 SDD 的 A 编号作技术条件，并将其他需求的范围核对单列，不据此推定产品验收。",
+        "next": "评估增加无条件提示并单列范围检查和验收结果。"
+      }
+    ],
+    "findings": [
+      "时间口径有差异。M3-13 报告 prepared_at 为 2026-12-27T15:05:10+08:00，早于内部审阅。原操作 M3-13-prepare 与 evidence.audit.ready 同为 2026-12-27T15:09:11+08:00，且 c26ba44 已封存。应按原记录说明放行顺序，不能仅用报告字段断定开工时间。",
+      "docs/m3/README.md 仍称全部用例待执行。实际交付状态以本次封存的 task.check、work handoff 和 outcomes 核验。",
+      "技术复核与实验结果有绑定的原件和实测摘要。红绿观察一起封存在最终批次，Git 能独立证明测试文件先于实现，不能独立证明每次命令的墙钟时间或操作者身份。",
+      "M3-I04 为范围与产品条件混读风险，M3-I08 为非 Git 原文追溯提示风险。两者均登记为 P2、deferred，不阻断本次接续。"
+    ],
+    "conclusion": "可从封存版本独立恢复并继续 R07，M3-13 已获技术移交。M3-14 A01/A02 在该快照均待核，R07 总体 pending，用户终验 pending_user。未见阻止恢复的缺件。该复核不授予 M4 开工、发布、合并或最终验收。"
+  },
+  "before": {
+    "docs/m3/reports/M3-13.json": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/reports/M3-13.json"
+        }
+      ]
+    },
+    "docs/m3/reviews/M3-13.json": {
+      "before": "DONE",
+      "after": "DONE",
+      "reasons": []
+    },
+    "docs/m3/evidence/M3-13.json": {
+      "before": "DONE",
+      "after": "DONE",
+      "reasons": []
+    },
+    "docs/m3/specs/M3-13.md": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/specs/M3-13.md"
+        }
+      ]
+    },
+    "docs/m3/tdd/M3-13.py": {
+      "before": "DONE",
+      "after": "DONE",
+      "reasons": []
+    }
+  },
+  "after": {
+    "docs/m3/reports/M3-13.json": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/reports/M3-13.json",
+          "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7"
+        }
+      ]
+    },
+    "docs/m3/reviews/M3-13.json": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/reviews/M3-13.json",
+          "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7"
+        }
+      ]
+    },
+    "docs/m3/evidence/M3-13.json": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/evidence/M3-13.json",
+          "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7"
+        }
+      ]
+    },
+    "docs/m3/specs/M3-13.md": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/specs/M3-13.md"
+        }
+      ]
+    },
+    "docs/m3/tdd/M3-13.py": {
+      "before": "DONE",
+      "after": "STALE",
+      "reasons": [
+        {
+          "code": "STALE_EVIDENCE",
+          "task": "M3-13",
+          "path": "docs/m3/tdd/M3-13.py",
+          "commit": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64"
+        }
+      ]
+    }
+  },
+  "propagation": {
+    "docs/m3/reviews/M3-13.json": {
+      "code": "TASK_BLOCKED",
+      "reasons": [
+        {
+          "parent": "M3-13",
+          "reason": {
+            "code": "STALE_EVIDENCE",
+            "task": "M3-13",
+            "path": "docs/m3/reviews/M3-13.json",
+            "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7"
+          }
+        }
+      ]
+    },
+    "docs/m3/evidence/M3-13.json": {
+      "code": "TASK_BLOCKED",
+      "reasons": [
+        {
+          "parent": "M3-13",
+          "reason": {
+            "code": "STALE_EVIDENCE",
+            "task": "M3-13",
+            "path": "docs/m3/evidence/M3-13.json",
+            "commit": "c0e99ecc883e855cd249022b9044a7e02f6e0ba898830c35e3d4d275bc2b5ef7"
+          }
+        }
+      ]
+    },
+    "docs/m3/tdd/M3-13.py": {
+      "code": "TASK_BLOCKED",
+      "reasons": [
+        {
+          "parent": "M3-13",
+          "reason": {
+            "code": "STALE_EVIDENCE",
+            "task": "M3-13",
+            "path": "docs/m3/tdd/M3-13.py",
+            "commit": "ecb15dd21122134745280f43ac8b328f113f5e5a885db9423dc38c29cf9f2a64"
+          }
+        }
+      ]
+    },
+    "restored": "READY"
+  },
+  "followup": [
+    "核准转录时间与实际准备时间见 handoff.md，原 M3-13 报告保留。",
+    "README 已指向移交。自 M3-14 报告起分列 checked_at 与 prepared_at，受托无权代用户终验。"
+  ]
+}
