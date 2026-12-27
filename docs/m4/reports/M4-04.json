@@ -1,0 +1,106 @@
+{
+  "task": "M4-04",
+  "spec": "52b14d3c8b3f0c14b7abe166a0a8926d8e517314d3d3e59dd529ac10c2f28679",
+  "inputs": {
+    "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3"
+  },
+  "revision": "c78d31989ee224b83cb895d24b027f131e147c0ecf3a42c0eda7a80a0e29a74c",
+  "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_dedupe_preserves_locations_and_parent_order — 双亲保序，互换比较只交换左右。重复操作只保留一份，所有来源可追。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_conflicting_id_keeps_both_values_and_versions — 同 ID 异内容在分支之间及单侧内部都列出记录冲突，保留内容、位置和版本。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_baseline_only_shared_record_cannot_hide_a_stale_predecessor, test_T03_rename_and_squash_use_the_saved_predecessor, test_T03_shared_revisions_still_need_valid_predecessors — 改名和压缩历史仍沿明确前版。缺失、跨目标或过期的前版给出作用域疑义，不影响独立端。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_decision_and_revision_must_agree_on_explicit_base, test_T04_follow_revisions_instead_of_line_order_or_head — 同提交连续修改按业务前版排序，保留来源和证据。决定和修订不一致时拒绝计算该项净变化。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "按普通双亲、改名、无旧对象压缩、无共同根和缺前版分别比较，正反向均核对。11 组独立反例及对照复验全部通过。接管样本 424 条共同记录、434 条总数中只识别 R10 的 exceptions 变动，沿依据定位到第 179 行。另对照 226 条实际研发记录。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "可从两个固定提交或双亲合入点还原共同内容、各端净变化、原件位置和待核范围。",
+    "outputs": {
+      "three_way": "loreactor.three_way.three_way(repo,left,right=None,base=None) 和 three-way --left A --right B [--base C] 或 --merge M。操作、来源、anchors、changes、gaps 和 conflicts 见 docs/m4/work.md。可复现样本见 docs/m4/tdd/M4-04.py。"
+    },
+    "limits": [
+      "仅处理已提交快照，merge 模式限定双亲。来源是记录所在提交，不能确定首次写入时间。证据与变更分开，只有显式前版可追。",
+      "多重最佳祖先需核实。不在此步判定待复查修订、候选效力和业务冲突。M4-I06 的三类反例已复验。"
+    ]
+  },
+  "red": {
+    "task": "M4-04",
+    "phase": "red",
+    "revision": "03a6c593b1dce0ef24232ab105e2a71433dfe7d783cd076d7726575251689423",
+    "at": "2026-12-27T15:56:32+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+    "test_file": "82773826d62616d3bf644c71bc150dad310ef51ebf4880c14f38e0219650696f",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_dedupe_preserves_locations_and_parent_order",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_conflicting_id_keeps_both_values_and_versions",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_baseline_only_shared_record_cannot_hide_a_stale_predecessor",
+          "FAIL"
+        ],
+        [
+          "test_T03_rename_and_squash_use_the_saved_predecessor",
+          "ok"
+        ],
+        [
+          "test_T03_shared_revisions_still_need_valid_predecessors",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_decision_and_revision_must_agree_on_explicit_base",
+          "FAIL"
+        ],
+        [
+          "test_T04_follow_revisions_instead_of_line_order_or_head",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "d51a772 四组缺三方对照入口。独立样本又发现共同记录前版断裂仍可信、手写前版过期、决定前版不一致，03a6c59 三个补充方法失败。"
+  },
+  "prepared_at": "2026-12-27T15:42:31+08:00",
+  "tested_at": "2026-12-27T15:57:37+08:00",
+  "test_file": "82773826d62616d3bf644c71bc150dad310ef51ebf4880c14f38e0219650696f",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T15:42:25+08:00",
+  "preparation": "M4-04-prepare",
+  "issues": [
+    "M4-I06"
+  ],
+  "evidence_files": [
+    "docs/m4/evidence/M4-04.json"
+  ]
+}

@@ -1,0 +1,2195 @@
+{
+  "ordinary": {
+    "base": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+    "left": "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07",
+    "right": "815f8d02a650dcbd9e12aa72bf7af1397303b2aaa12224fe21d5dfa5936da4ae",
+    "common": [
+      "initial#days",
+      "initial#decision#days",
+      "initial-offer",
+      "initial-offer#analysis",
+      "initial-offer#days",
+      "initial-point",
+      "initial-use",
+      "old-criterion",
+      "old-result",
+      "old-result#evidence",
+      "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3"
+    ],
+    "new": {
+      "left": [
+        "a-last#days",
+        "a-last#decision#days",
+        "a-last-offer",
+        "a-last-offer#analysis",
+        "a-last-offer#days",
+        "a-last-point",
+        "a-last-use",
+        "new-criterion",
+        "new-result",
+        "new-result#evidence",
+        "z-first#days",
+        "z-first#decision#days",
+        "z-first-offer",
+        "z-first-offer#analysis",
+        "z-first-offer#days",
+        "z-first-point",
+        "z-first-use"
+      ],
+      "right": [
+        "phone#days",
+        "phone#decision#days",
+        "phone-offer",
+        "phone-offer#analysis",
+        "phone-offer#days",
+        "phone-point",
+        "phone-use",
+        "proposal-offer",
+        "proposal-offer#analysis",
+        "proposal-offer#days",
+        "proposal-point",
+        "proposal-use"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [],
+    "changes": {
+      "left": [
+        {
+          "id": "R07",
+          "target": "report.days",
+          "scope": "web",
+          "op_id": "a-last#days",
+          "base": "initial#days",
+          "before": {
+            "rules": [
+              "30"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "after": {
+            "rules": [
+              "7"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "initial#days",
+            "z-first#days",
+            "a-last#days"
+          ],
+          "related": [
+            "a-last#days",
+            "a-last#decision#days",
+            "a-last-offer",
+            "a-last-offer#analysis",
+            "a-last-offer#days",
+            "a-last-point",
+            "a-last-use",
+            "new-criterion",
+            "new-result",
+            "new-result#evidence",
+            "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+            "z-first#days",
+            "z-first#decision#days",
+            "z-first-offer",
+            "z-first-offer#analysis",
+            "z-first-offer#days",
+            "z-first-point",
+            "z-first-use"
+          ],
+          "sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "base_sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "evidence": [
+            "new-result#evidence"
+          ],
+          "except_scopes": []
+        }
+      ],
+      "right": [
+        {
+          "id": "R07",
+          "target": "report.days",
+          "scope": "mobile",
+          "op_id": "phone#days",
+          "base": "initial#days",
+          "before": {
+            "rules": [
+              "30"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "after": {
+            "rules": [
+              "14"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "initial#days",
+            "phone#days"
+          ],
+          "related": [
+            "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+            "phone#days",
+            "phone#decision#days",
+            "phone-offer",
+            "phone-offer#analysis",
+            "phone-offer#days",
+            "phone-point",
+            "phone-use"
+          ],
+          "sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "base_sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "evidence": [],
+          "except_scopes": []
+        }
+      ]
+    },
+    "operations": "253dbdb12c356b52fa3d55f16a728aad011191d7517553a91e768162ad2f6211",
+    "origins": "ad4618600115fb593aa0d387eb8a758011bff11e4b952dbac4bccac6485b4988",
+    "reversed": true,
+    "read_only": true
+  },
+  "merge": "fe5fe008de9feff4fa122d46bc75eb23a6dcff91e35bb393e71fd5e515b1687e",
+  "parents": [
+    "815f8d02a650dcbd9e12aa72bf7af1397303b2aaa12224fe21d5dfa5936da4ae",
+    "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07"
+  ],
+  "renamed": "codex/20261227-test-renamed",
+  "compressed": {
+    "base": null,
+    "left": "37f981bf6c83ed29ca4b621dff11ef58992a50a69ba47cc0324cedf64d003220",
+    "right": "5a358431eac38fdafddd426bda8e463093eb82b9e8a413b39783df886684a3ad",
+    "common": [
+      "initial#days",
+      "initial#decision#days",
+      "initial-offer",
+      "initial-offer#analysis",
+      "initial-offer#days",
+      "initial-point",
+      "initial-use",
+      "old-criterion",
+      "old-result",
+      "old-result#evidence",
+      "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3"
+    ],
+    "new": {
+      "left": [
+        "a-last#days",
+        "a-last#decision#days",
+        "a-last-offer",
+        "a-last-offer#analysis",
+        "a-last-offer#days",
+        "a-last-point",
+        "a-last-use",
+        "new-criterion",
+        "new-result",
+        "new-result#evidence",
+        "z-first#days",
+        "z-first#decision#days",
+        "z-first-offer",
+        "z-first-offer#analysis",
+        "z-first-offer#days",
+        "z-first-point",
+        "z-first-use"
+      ],
+      "right": [
+        "phone#days",
+        "phone#decision#days",
+        "phone-offer",
+        "phone-offer#analysis",
+        "phone-offer#days",
+        "phone-point",
+        "phone-use",
+        "proposal-offer",
+        "proposal-offer#analysis",
+        "proposal-offer#days",
+        "proposal-point",
+        "proposal-use"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [],
+    "changes": {
+      "left": [
+        {
+          "id": "R07",
+          "target": "report.days",
+          "scope": "web",
+          "op_id": "a-last#days",
+          "base": "initial#days",
+          "before": {
+            "rules": [
+              "30"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "after": {
+            "rules": [
+              "7"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "initial#days",
+            "z-first#days",
+            "a-last#days"
+          ],
+          "related": [
+            "a-last#days",
+            "a-last#decision#days",
+            "a-last-offer",
+            "a-last-offer#analysis",
+            "a-last-offer#days",
+            "a-last-point",
+            "a-last-use",
+            "new-criterion",
+            "new-result",
+            "new-result#evidence",
+            "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+            "z-first#days",
+            "z-first#decision#days",
+            "z-first-offer",
+            "z-first-offer#analysis",
+            "z-first-offer#days",
+            "z-first-point",
+            "z-first-use"
+          ],
+          "sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "base_sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "evidence": [
+            "new-result#evidence"
+          ],
+          "except_scopes": []
+        }
+      ],
+      "right": [
+        {
+          "id": "R07",
+          "target": "report.days",
+          "scope": "mobile",
+          "op_id": "phone#days",
+          "base": "initial#days",
+          "before": {
+            "rules": [
+              "30"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "after": {
+            "rules": [
+              "14"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "initial#days",
+            "phone#days"
+          ],
+          "related": [
+            "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+            "phone#days",
+            "phone#decision#days",
+            "phone-offer",
+            "phone-offer#analysis",
+            "phone-offer#days",
+            "phone-point",
+            "phone-use"
+          ],
+          "sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "base_sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "evidence": [],
+          "except_scopes": []
+        }
+      ]
+    },
+    "operations": "253dbdb12c356b52fa3d55f16a728aad011191d7517553a91e768162ad2f6211",
+    "origins": "09cf27888ecafd70c25aaae75accf853a054a3608ff32792c88dfafd9a60d5b6",
+    "reversed": true,
+    "read_only": true
+  },
+  "old_head_absent": true,
+  "missing_history": {
+    "base": null,
+    "left": "cf72b7aaf10dbc713761aab3113f79e9865cf1f2bd1032e83241d080e0617f64",
+    "right": "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07",
+    "common": [],
+    "new": {
+      "left": [],
+      "right": [
+        "a-last#days",
+        "a-last#decision#days",
+        "a-last-offer",
+        "a-last-offer#analysis",
+        "a-last-offer#days",
+        "a-last-point",
+        "a-last-use",
+        "initial#days",
+        "initial#decision#days",
+        "initial-offer",
+        "initial-offer#analysis",
+        "initial-offer#days",
+        "initial-point",
+        "initial-use",
+        "new-criterion",
+        "new-result",
+        "new-result#evidence",
+        "old-criterion",
+        "old-result",
+        "old-result#evidence",
+        "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+        "z-first#days",
+        "z-first#decision#days",
+        "z-first-offer",
+        "z-first-offer#analysis",
+        "z-first-offer#days",
+        "z-first-point",
+        "z-first-use"
+      ]
+    },
+    "gaps": [
+      {
+        "code": "NO_COMMON_BASE",
+        "scope": "*",
+        "candidates": []
+      },
+      {
+        "commit": "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07",
+        "op_id": "a-last#days",
+        "id": "R07",
+        "target": "report.days",
+        "scope": "web",
+        "code": "NO_COMMON_PREDECESSOR"
+      },
+      {
+        "commit": "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07",
+        "op_id": "initial#days",
+        "id": "R07",
+        "target": "report.days",
+        "scope": "project",
+        "code": "NO_COMMON_PREDECESSOR"
+      },
+      {
+        "commit": "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07",
+        "op_id": "z-first#days",
+        "id": "R07",
+        "target": "report.days",
+        "scope": "web",
+        "code": "UNRESOLVED_LINEAGE"
+      }
+    ],
+    "conflicts": [],
+    "changes": {
+      "left": [],
+      "right": []
+    },
+    "operations": "7768a38d27e2d817db7331b54469789c42ff4d5f1032bace3da97bb72b874e57",
+    "origins": "44fdd44e6a392aee732faa04819e4f2b4e8200b8344a746e24c38e85ebf46f44",
+    "reversed": true,
+    "read_only": true
+  },
+  "missing_predecessor": {
+    "base": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+    "left": "2b1dd47cfc53a13b14472a7399b9c019f08c39f33e9e6fdc84eb3a72c34a3c07",
+    "right": "797be15e183f81bd3737441ca922a1b0561213240745d94e29ff9b319276abb3",
+    "common": [
+      "initial#days",
+      "initial#decision#days",
+      "initial-offer",
+      "initial-offer#analysis",
+      "initial-offer#days",
+      "initial-point",
+      "initial-use",
+      "old-criterion",
+      "old-result",
+      "old-result#evidence",
+      "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3"
+    ],
+    "new": {
+      "left": [
+        "a-last#days",
+        "a-last#decision#days",
+        "a-last-offer",
+        "a-last-offer#analysis",
+        "a-last-offer#days",
+        "a-last-point",
+        "a-last-use",
+        "new-criterion",
+        "new-result",
+        "new-result#evidence",
+        "z-first#days",
+        "z-first#decision#days",
+        "z-first-offer",
+        "z-first-offer#analysis",
+        "z-first-offer#days",
+        "z-first-point",
+        "z-first-use"
+      ],
+      "right": [
+        "lost",
+        "phone#days",
+        "phone#decision#days",
+        "phone-offer",
+        "phone-offer#analysis",
+        "phone-offer#days",
+        "phone-point",
+        "phone-use",
+        "proposal-offer",
+        "proposal-offer#analysis",
+        "proposal-offer#days",
+        "proposal-point",
+        "proposal-use"
+      ]
+    },
+    "gaps": [
+      {
+        "commit": "797be15e183f81bd3737441ca922a1b0561213240745d94e29ff9b319276abb3",
+        "op_id": "lost",
+        "id": "R07",
+        "target": "report.days",
+        "scope": "mobile",
+        "code": "MISSING_PREDECESSOR",
+        "missing": "missing"
+      }
+    ],
+    "conflicts": [],
+    "changes": {
+      "left": [
+        {
+          "id": "R07",
+          "target": "report.days",
+          "scope": "web",
+          "op_id": "a-last#days",
+          "base": "initial#days",
+          "before": {
+            "rules": [
+              "30"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "after": {
+            "rules": [
+              "7"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "initial#days",
+            "z-first#days",
+            "a-last#days"
+          ],
+          "related": [
+            "a-last#days",
+            "a-last#decision#days",
+            "a-last-offer",
+            "a-last-offer#analysis",
+            "a-last-offer#days",
+            "a-last-point",
+            "a-last-use",
+            "new-criterion",
+            "new-result",
+            "new-result#evidence",
+            "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+            "z-first#days",
+            "z-first#decision#days",
+            "z-first-offer",
+            "z-first-offer#analysis",
+            "z-first-offer#days",
+            "z-first-point",
+            "z-first-use"
+          ],
+          "sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "base_sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "evidence": [
+            "new-result#evidence"
+          ],
+          "except_scopes": []
+        }
+      ],
+      "right": [
+        {
+          "id": "R07",
+          "target": "report.days",
+          "scope": "mobile",
+          "op_id": "phone#days",
+          "base": "initial#days",
+          "before": {
+            "rules": [
+              "30"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "after": {
+            "rules": [
+              "14"
+            ],
+            "criteria": [
+              "period"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "initial#days",
+            "phone#days"
+          ],
+          "related": [
+            "original-a2ecd37dde2cbcc4008f62d42da22608972d6c41afd5850771a60c67618c32a3",
+            "phone#days",
+            "phone#decision#days",
+            "phone-offer",
+            "phone-offer#analysis",
+            "phone-offer#days",
+            "phone-point",
+            "phone-use"
+          ],
+          "sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "7721e57717f4a4e5bd9cfdf76fe77858188af2c41e5aa269259c1c095dfe9f0c",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "base_sources": [
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "end": 1,
+              "fragment": "0aa3e73e307f6384f2a951ef121a00adc7a1d6cf928073859f7dfe3b96da928f",
+              "path": "manual.md",
+              "start": 1,
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            },
+            {
+              "commit": "6cc3a45e2e662e8d50da543ff013d4f8845c1a1cacacd7021da0ba50abf59d73",
+              "path": "manual.md",
+              "version": "eb2ff6a2d9c9eade4c63b877555d73b02e25bfff69f811de0d6393e037072fa1"
+            }
+          ],
+          "evidence": [],
+          "except_scopes": []
+        }
+      ]
+    },
+    "operations": "c0f13ffe7ee48222317ebbef87f33291437955f356121aae99ca6abc9a3c2f36",
+    "origins": "b3593a9545c7cc841954704edc17f7c5b16a81126849b88d62fca96d34d290bb",
+    "reversed": true,
+    "read_only": true
+  },
+  "historical_fact": {
+    "base": "3743f6923910b8bdbd796f5c8586982308b0b01b",
+    "left": "3743f6923910b8bdbd796f5c8586982308b0b01b",
+    "right": "c220cf0717588cab7fb23ca5d49807ca0fb6305e",
+    "common": [
+      "history-95716dd441cf0b79924d8f24e9acc348febd39d8d61673769fc805bd694bf463",
+      "history-95716dd441cf0b79924d8f24e9acc348febd39d8d61673769fc805bd694bf463/0"
+    ],
+    "new": {
+      "left": [],
+      "right": [
+        "change"
+      ]
+    },
+    "gaps": [],
+    "conflicts": [],
+    "changes": {
+      "left": [],
+      "right": [
+        {
+          "id": "R07",
+          "target": "R07",
+          "scope": "web",
+          "op_id": "change",
+          "base": "fact-af1dac076e99a5c0d732af2f9a8f5c10bfa8b26f93d4c11f6633b313a32e7743",
+          "before": {
+            "title": "Report",
+            "rules": [
+              "30 days"
+            ]
+          },
+          "after": {
+            "title": "Report",
+            "rules": [
+              "7 days"
+            ]
+          },
+          "fields": [
+            "rules"
+          ],
+          "status": "confirmed",
+          "lineage": [
+            "fact-af1dac076e99a5c0d732af2f9a8f5c10bfa8b26f93d4c11f6633b313a32e7743",
+            "change"
+          ],
+          "related": [
+            "change"
+          ],
+          "sources": [],
+          "base_sources": [
+            {
+              "commit": "7a88275435c5dcc12ed161447007399d126700c5",
+              "end": 2,
+              "path": "requirements.md",
+              "start": 1,
+              "version": "7683ea0cd49f1afd1cadd810dc84a557128fbec6"
+            }
+          ],
+          "evidence": [],
+          "except_scopes": []
+        }
+      ]
+    },
+    "operations": "f1d5af237792993b2d9455b47220c441be42812932f4cfc5b69a343441d963d5",
+    "origins": "31656cede4e515eab781ff8e370e0645e2bb64fbfd4bf675022fd384ea0b66a1",
+    "reversed": true,
+    "read_only": true
+  },
+  "timestamp": "2026-12-27T15:57:55+08:00",
+  "real": "93 226 9 0 0\n[('M4-technical-R01', 'M4-technical', []), ('M4-technical-R02', 'M4-technical', []), ('M4-technical-R03', 'M4-technical', ['M4-01-outcome-0#evidence', 'M4-01-outcome-1#evidence']), ('M4-technical-R04', 'M4-technical', []), ('M4-technical-R05', 'M4-technical', ['M4-01-outcome-2#evidence']), ('M4-technical-R07', 'M4-technical', ['M4-02-outcome-1#evidence']), ('M4-technical-R08', 'M4-technical', ['M4-01-outcome-3#evidence', 'M4-02-outcome-2#evidence']), ('M4-technical-R09', 'M4-technical', ['M4-02-outcome-0#evidence']), ('M4-technical-R10', 'M4-technical', [])]\n150 226 0 0 0\n[]\n",
+  "more": "OK partial 2\nOK stale 0\nOK cycle 1\nOK revert 0\nOK retire 1\nOK narrow 2\nOK missing-part 1\nOK vote 0\nOK ambiguous 0\nOK chosen 0\nOK unsupported parents and invalid base rejected\n",
+  "initial": {
+    "sha256": "4558c6ad967d804bfb77eb3378979a5db661a63e4980cbafc4c2e1b56ebdb94f",
+    "cases": {
+      "broken_shared": {
+        "ok": false,
+        "expected": "Shared B cites an unavailable prior. Retain uncertainty when comparing C to B.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "C",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "B",
+                "C"
+              ],
+              "before": {
+                "rules": [
+                  "B"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "C"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "wrong_shared_target": {
+        "ok": false,
+        "expected": "Shared B cites A of another target. Report a scoped gap.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "C",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "B",
+                "C"
+              ],
+              "before": {
+                "rules": [
+                  "B"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "C"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "old_stale": {
+        "ok": false,
+        "expected": "Handwritten baseline-only B explicitly cites A. C also cites A so stale lineage should be flagged as with supersedes.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "C",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "C"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "C"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "canonical_stale": {
+        "ok": true,
+        "expected": "B explicitly supersedes A. Flag stale predecessor for C.",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "4a6b71d3d835c52bd4732bf869e83a62691ad1ec",
+            "op_id": "C",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "STALE_PREDECESSOR",
+            "prior": "A",
+            "newer": [
+              "B"
+            ]
+          }
+        ],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "wrong_vote": {
+        "ok": false,
+        "expected": "Decision says base=wrong while revision says A. Retain uncertainty.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "B",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "B"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "B"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "cross_scope": {
+        "ok": true,
+        "expected": "web cannot use mobile-only predecessor",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "cebf21f55084a7cb9ab2f36879ac3512abe44610",
+            "op_id": "B",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "PREDECESSOR_MISMATCH",
+            "prior": "A"
+          }
+        ],
+        "common": [
+          "A"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "real_pick": {
+        "ok": true,
+        "expected": "M3 actual records. Changed branch name, cherry-picked shared web override across diverging branches. Web 21→14→7, mobile 30→3.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "d21#decision#r",
+          "d21#r",
+          "d30#decision#r",
+          "d30#r",
+          "original-0b6b2ecc020ebfe17b3709ee7531044a672c1bbf34c528774a6b678666508ff8",
+          "original-259b70d61e2e9c9d2a7b2a4b5d6ad704d8f0198dd16153c075bd4f2658c6ded7",
+          "plan21",
+          "plan21#analysis",
+          "plan21#r",
+          "plan30",
+          "plan30#analysis",
+          "plan30#r",
+          "src21",
+          "src30"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "d7#r",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "d21#r",
+                "d14#r",
+                "d7#r"
+              ],
+              "before": {
+                "rules": [
+                  "21"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "7"
+                ]
+              }
+            }
+          ],
+          "right": [
+            {
+              "op_id": "d3#r",
+              "scope": "mobile",
+              "except_scopes": [],
+              "lineage": [
+                "d30#r",
+                "d3#r"
+              ],
+              "before": {
+                "rules": [
+                  "30"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "3"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "real_squash": {
+        "ok": true,
+        "expected": "Same trace after squashing two commits into one.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "d21#decision#r",
+          "d21#r",
+          "d30#decision#r",
+          "d30#r",
+          "original-0b6b2ecc020ebfe17b3709ee7531044a672c1bbf34c528774a6b678666508ff8",
+          "original-259b70d61e2e9c9d2a7b2a4b5d6ad704d8f0198dd16153c075bd4f2658c6ded7",
+          "plan21",
+          "plan21#analysis",
+          "plan21#r",
+          "plan30",
+          "plan30#analysis",
+          "plan30#r",
+          "src21",
+          "src30"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "d7#r",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "d21#r",
+                "d14#r",
+                "d7#r"
+              ],
+              "before": {
+                "rules": [
+                  "21"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "7"
+                ]
+              }
+            }
+          ],
+          "right": [
+            {
+              "op_id": "d3#r",
+              "scope": "mobile",
+              "except_scopes": [],
+              "lineage": [
+                "d30#r",
+                "d3#r"
+              ],
+              "before": {
+                "rules": [
+                  "30"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "3"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "scoped_invalid_shared": {
+        "ok": false,
+        "expected": "Keep only independent desktop and flag uncertain scope(s) {'web': ['web-tip', 'missing'], 'mobile': ['mobile-tip', 'wrong']}",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A",
+          "missing",
+          "other",
+          "wrong"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "independent",
+              "scope": "desktop",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "independent"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "independent"
+                ]
+              }
+            },
+            {
+              "op_id": "mobile-tip",
+              "scope": "mobile",
+              "except_scopes": [],
+              "lineage": [
+                "wrong",
+                "mobile-tip"
+              ],
+              "before": {
+                "rules": [
+                  "wrong"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "mobile-tip"
+                ]
+              }
+            },
+            {
+              "op_id": "web-tip",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "missing",
+                "web-tip"
+              ],
+              "before": {
+                "rules": [
+                  "missing"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "web-tip"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "scoped_repeated_stale": {
+        "ok": false,
+        "expected": "Keep only independent desktop and flag uncertain scope(s) {'web': ['C']}",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "C",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "C"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "C"
+                ]
+              }
+            },
+            {
+              "op_id": "independent",
+              "scope": "desktop",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "independent"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "independent"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "scoped_vote": {
+        "ok": false,
+        "expected": "Keep only independent desktop and flag uncertain scope(s) {'web': ['B']}",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "A"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "B",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "B"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "B"
+                ]
+              }
+            },
+            {
+              "op_id": "independent",
+              "scope": "desktop",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "independent"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "independent"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      }
+    },
+    "ordered_pair": true,
+    "failed": [
+      "broken_shared",
+      "wrong_shared_target",
+      "old_stale",
+      "wrong_vote",
+      "scoped_invalid_shared",
+      "scoped_repeated_stale",
+      "scoped_vote"
+    ],
+    "passed": [
+      "canonical_stale",
+      "cross_scope",
+      "real_pick",
+      "real_squash"
+    ]
+  },
+  "final": {
+    "sha256": "07fdf58af84fcfe263ea261bddebf6033578f62859f42d3406af878284fe0da6",
+    "cases": {
+      "broken_shared": {
+        "ok": true,
+        "expected": "Shared B cites an unavailable prior. Retain uncertainty when comparing C to B.",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "073e434c1b24667221efba9d702a1c0b9abe38af",
+            "op_id": "C",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "MISSING_PREDECESSOR",
+            "missing": "absent"
+          }
+        ],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "wrong_shared_target": {
+        "ok": true,
+        "expected": "Shared B cites A of another target. Report a scoped gap.",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "aec7a76f9b46c4cf07f93be0267ce5b0370439ab",
+            "op_id": "C",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "PREDECESSOR_MISMATCH",
+            "prior": "A"
+          }
+        ],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "old_stale": {
+        "ok": true,
+        "expected": "Handwritten baseline-only B explicitly cites A. C also cites A so stale lineage should be flagged as with supersedes.",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "ec00d3ecccd864ce278cb671ed5d7feaca593b82",
+            "op_id": "C",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "STALE_PREDECESSOR",
+            "prior": "A",
+            "newer": [
+              "B"
+            ]
+          }
+        ],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "canonical_stale": {
+        "ok": true,
+        "expected": "B explicitly supersedes A. Flag stale predecessor for C.",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "4a6b71d3d835c52bd4732bf869e83a62691ad1ec",
+            "op_id": "C",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "STALE_PREDECESSOR",
+            "prior": "A",
+            "newer": [
+              "B"
+            ]
+          }
+        ],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "wrong_vote": {
+        "ok": true,
+        "expected": "Decision says base=wrong while revision says A. Retain uncertainty.",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "3fc4b0ccc8a213fa9fe89fef74147b00e4c0cd7b",
+            "op_id": "B",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "DECISION_MISMATCH",
+            "decision": "V"
+          }
+        ],
+        "common": [
+          "A"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "cross_scope": {
+        "ok": true,
+        "expected": "web cannot use mobile-only predecessor",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "cebf21f55084a7cb9ab2f36879ac3512abe44610",
+            "op_id": "B",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "PREDECESSOR_MISMATCH",
+            "prior": "A"
+          }
+        ],
+        "common": [
+          "A"
+        ],
+        "changes": {
+          "left": [],
+          "right": []
+        }
+      },
+      "real_pick": {
+        "ok": true,
+        "expected": "M3 actual records. Changed branch name, cherry-picked shared web override across diverging branches. Web 21→14→7, mobile 30→3.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "d21#decision#r",
+          "d21#r",
+          "d30#decision#r",
+          "d30#r",
+          "original-259b70d61e2e9c9d2a7b2a4b5d6ad704d8f0198dd16153c075bd4f2658c6ded7",
+          "original-ba88795010820c86ab7d8a321a0121ed9fb4309fed42d16f46788fbeea62192c",
+          "plan21",
+          "plan21#analysis",
+          "plan21#r",
+          "plan30",
+          "plan30#analysis",
+          "plan30#r",
+          "src21",
+          "src30"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "d7#r",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "d21#r",
+                "d14#r",
+                "d7#r"
+              ],
+              "before": {
+                "rules": [
+                  "21"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "7"
+                ]
+              }
+            }
+          ],
+          "right": [
+            {
+              "op_id": "d3#r",
+              "scope": "mobile",
+              "except_scopes": [],
+              "lineage": [
+                "d30#r",
+                "d3#r"
+              ],
+              "before": {
+                "rules": [
+                  "30"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "3"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "real_squash": {
+        "ok": true,
+        "expected": "Same trace after squashing two commits into one.",
+        "swapped": true,
+        "gaps": [],
+        "common": [
+          "d21#decision#r",
+          "d21#r",
+          "d30#decision#r",
+          "d30#r",
+          "original-259b70d61e2e9c9d2a7b2a4b5d6ad704d8f0198dd16153c075bd4f2658c6ded7",
+          "original-ba88795010820c86ab7d8a321a0121ed9fb4309fed42d16f46788fbeea62192c",
+          "plan21",
+          "plan21#analysis",
+          "plan21#r",
+          "plan30",
+          "plan30#analysis",
+          "plan30#r",
+          "src21",
+          "src30"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "d7#r",
+              "scope": "web",
+              "except_scopes": [],
+              "lineage": [
+                "d21#r",
+                "d14#r",
+                "d7#r"
+              ],
+              "before": {
+                "rules": [
+                  "21"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "7"
+                ]
+              }
+            }
+          ],
+          "right": [
+            {
+              "op_id": "d3#r",
+              "scope": "mobile",
+              "except_scopes": [],
+              "lineage": [
+                "d30#r",
+                "d3#r"
+              ],
+              "before": {
+                "rules": [
+                  "30"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "3"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "scoped_invalid_shared": {
+        "ok": true,
+        "expected": "Keep only independent desktop and flag uncertain scope(s) {'web': ['web-tip', 'missing'], 'mobile': ['mobile-tip', 'wrong']}",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "e0cbf852ae54f3498ff1ea57676776d54fdec7da",
+            "op_id": "web-tip",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "MISSING_PREDECESSOR",
+            "missing": "absent"
+          },
+          {
+            "commit": "e0cbf852ae54f3498ff1ea57676776d54fdec7da",
+            "op_id": "mobile-tip",
+            "id": "R",
+            "target": "rule",
+            "scope": "mobile",
+            "code": "PREDECESSOR_MISMATCH",
+            "prior": "other"
+          }
+        ],
+        "common": [
+          "A",
+          "missing",
+          "other",
+          "wrong"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "independent",
+              "scope": "desktop",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "independent"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "independent"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "scoped_repeated_stale": {
+        "ok": true,
+        "expected": "Keep only independent desktop and flag uncertain scope(s) {'web': ['C']}",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "11ba90d0c69c508032e2e409ecfeadf6abc0ff99",
+            "op_id": "C",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "STALE_PREDECESSOR",
+            "prior": "A",
+            "newer": [
+              "B"
+            ]
+          }
+        ],
+        "common": [
+          "A",
+          "B"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "independent",
+              "scope": "desktop",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "independent"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "independent"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      },
+      "scoped_vote": {
+        "ok": true,
+        "expected": "Keep only independent desktop and flag uncertain scope(s) {'web': ['B']}",
+        "swapped": true,
+        "gaps": [
+          {
+            "commit": "1408fc2d8964b9fe2568cc5db9a97ef6b22e7d00",
+            "op_id": "B",
+            "id": "R",
+            "target": "rule",
+            "scope": "web",
+            "code": "DECISION_MISMATCH",
+            "decision": "V"
+          }
+        ],
+        "common": [
+          "A"
+        ],
+        "changes": {
+          "left": [
+            {
+              "op_id": "independent",
+              "scope": "desktop",
+              "except_scopes": [],
+              "lineage": [
+                "A",
+                "independent"
+              ],
+              "before": {
+                "rules": [
+                  "A"
+                ]
+              },
+              "after": {
+                "rules": [
+                  "independent"
+                ]
+              }
+            }
+          ],
+          "right": []
+        }
+      }
+    },
+    "ordered_pair": true,
+    "failed": [],
+    "passed": [
+      "broken_shared",
+      "wrong_shared_target",
+      "old_stale",
+      "canonical_stale",
+      "wrong_vote",
+      "cross_scope",
+      "real_pick",
+      "real_squash",
+      "scoped_invalid_shared",
+      "scoped_repeated_stale",
+      "scoped_vote"
+    ]
+  },
+  "development": {
+    "red": {
+      "task": "M4-04",
+      "phase": "red",
+      "revision": "d51a7725ff3ca3855160b11cf0e21692aba58ccbc3fe0c43606aa6d68c0a84b6",
+      "at": "2026-12-27T15:44:33+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+      "test_file": "82c8761b3efa5bd4d8fbd46028b49799de050acdb5589e2f187ca5241635d045",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_dedupe_preserves_locations_and_parent_order",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_conflicting_id_keeps_both_values_and_versions",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_rename_and_squash_use_the_saved_predecessor",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_follow_revisions_instead_of_line_order_or_head",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-04",
+      "phase": "green",
+      "revision": "6a4aa09cb547c1ecc8c5d0b536b7d19e044c14d4a185af319d9d0016cbe4dfdd",
+      "at": "2026-12-27T15:55:47+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+      "test_file": "82c8761b3efa5bd4d8fbd46028b49799de050acdb5589e2f187ca5241635d045",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_dedupe_preserves_locations_and_parent_order",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_conflicting_id_keeps_both_values_and_versions",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_rename_and_squash_use_the_saved_predecessor",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_follow_revisions_instead_of_line_order_or_head",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "27d1d424f48394e88fbbc92fadfe69381ca405eb095cae220c1dec614ea8be0e",
+      "op": "M4-04-red-d51a7725ff3c",
+      "preparation": "M4-04-prepare",
+      "phase": "red",
+      "revision": "d51a7725ff3ca3855160b11cf0e21692aba58ccbc3fe0c43606aa6d68c0a84b6",
+      "at": "2026-12-27T15:44:33+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-04-red-d51a7725ff3c-file",
+      "observed": "AssertionError: missing implementation: loreactor.three_way",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-04-red-d51a7725ff3c",
+      "task": "M4-04"
+    },
+    "last-green": {
+      "expect": "177c31321a1eac15c3741dbba90226be9319e43c041c2f5d1b936f28ca15d87e",
+      "op": "M4-04-green-6a4aa09cb547",
+      "preparation": "M4-04-prepare",
+      "phase": "green",
+      "revision": "6a4aa09cb547c1ecc8c5d0b536b7d19e044c14d4a185af319d9d0016cbe4dfdd",
+      "at": "2026-12-27T15:55:47+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-04-green-6a4aa09cb547-file",
+      "observed": "Ran 4 tests in 0.833s  OK",
+      "status": "GREEN",
+      "previous": "M4-04-red-d51a7725ff3c",
+      "red": "M4-04-red-d51a7725ff3c",
+      "task": "M4-04"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:42:30+08:00",
+        "version": "14a22ecc79cf58beddca2f9759ae046eca71b50f15ced6f0a9a17d8dfcbbdba7",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:42:31+08:00",
+        "version": "14a22ecc79cf58beddca2f9759ae046eca71b50f15ced6f0a9a17d8dfcbbdba7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:44:38+08:00",
+        "version": "7f89f35ff5f9f5181e7488dcc275663d002fd1d848796bd93bcd1a2f7755117c",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:44:39+08:00",
+        "version": "7f89f35ff5f9f5181e7488dcc275663d002fd1d848796bd93bcd1a2f7755117c",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:55:52+08:00",
+        "version": "9dad148ac375e5260d800b1f0b27875ae875fe15c0cca68151611c17118eea20",
+        "valid": true
+      }
+    ]
+  },
+  "actual": {
+    "base": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "before": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "after": "5ccc01426db6f68be8b263ff0baab116520e01031d187d60f93d8db03b8c54ee",
+    "common": 424,
+    "rows": 434,
+    "gaps": [],
+    "conflicts": 0,
+    "entries": [
+      {
+        "id": "R10",
+        "target": "R10",
+        "scope": "project",
+        "op_id": "a01-confirm#offline",
+        "base": "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d",
+        "fields": [
+          "exceptions"
+        ],
+        "lineage": [
+          "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d",
+          "a01-confirm#offline"
+        ],
+        "sources": [
+          {
+            "commit": "f706a8c274ea55eaecda25cb38523f7a3e42818c777adbdebe7565dc4bba5d9a",
+            "end": 179,
+            "fragment": "fd7d81744119d87d3fea9269fc63ecc2bfd18518fe01fcfe82f6ca39ce7348cd",
+            "path": "docs/requirements.md",
+            "start": 179,
+            "version": "accf97c49750c09ca5dca5ba15ded74491686a36f95f00d2190cf671eba6ade2"
+          },
+          {
+            "commit": "f706a8c274ea55eaecda25cb38523f7a3e42818c777adbdebe7565dc4bba5d9a",
+            "path": "docs/requirements.md",
+            "version": "accf97c49750c09ca5dca5ba15ded74491686a36f95f00d2190cf671eba6ade2"
+          }
+        ]
+      }
+    ],
+    "unchanged": true
+  },
+  "issues": [
+    {
+      "op": "M4-I06-observed",
+      "issue": "M4-I06",
+      "id": "R07",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-04"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "6a4aa09cb547c1ecc8c5d0b536b7d19e044c14d4a185af319d9d0016cbe4dfdd",
+      "severity": "defect",
+      "breach": true,
+      "status": "open",
+      "reproduce": "独立核对 11 组分支，7 组引用疑义被误判为可比较。共同前版自身缺前版或跨目标，手写 baseline-only 遮蔽已替代的前版，决定与修订的明确前版矛盾。",
+      "impact": "下游可能采信不完整的业务链，错误识别可归并项。",
+      "evidence": "docs/m4/evidence/M4-04.json",
+      "frequency": "repeated",
+      "cost": "medium",
+      "next": "校验共享业务链、投票与显式替代关系，保留无关作用域。",
+      "refs": [
+        "M4-04-prepare"
+      ]
+    },
+    {
+      "op": "M4-I06-closed",
+      "issue": "M4-I06",
+      "id": "R07",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-04"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "c78d31989ee224b83cb895d24b027f131e147c0ecf3a42c0eda7a80a0e29a74c",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "独立核对 11 组分支，7 组引用疑义被误判为可比较。共同前版自身缺前版或跨目标，手写 baseline-only 遮蔽已替代的前版，决定与修订的明确前版矛盾。",
+      "impact": "下游可能采信不完整的业务链，错误识别可归并项。",
+      "evidence": "docs/m4/evidence/M4-04.json",
+      "frequency": "repeated",
+      "cost": "medium",
+      "next": "交给后续使用时继续核对受影响版本。",
+      "refs": [
+        "M4-04-green-c78d31989ee2"
+      ],
+      "prior": "M4-I06-observed",
+      "fix": "c78d31989ee224b83cb895d24b027f131e147c0ecf3a42c0eda7a80a0e29a74c",
+      "reviews": {
+        "M4-04": "实测增补三条方法通过。11 组独立探针由 7 组失败修至全部通过。双向读取一致，混合范围样本保留独立贡献。"
+      }
+    }
+  ],
+  "procedure": [
+    "建立 M3 真实提议、决定和证据的临时项目。两端依次将网页 30 改为 21 再改为 7、移动改为 14，另附未确认提议。取明确双亲，交换两端和改名。",
+    "在无原始 Git 对象的独立对象库中仅保留批次及项目标记，分别构造压缩根提交。删除共同依据作反例，另用不存在的业务引用与正常分支同测。",
+    "同一独立探针验证旧手写记录、跨作用域、共同前版和投票，混合已知无关的贡献。额外核对 M1 接管事实、M3 实际记录与 226 条真实批次。所有操作仅针对隔离样本。"
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:42:30+08:00",
+        "version": "14a22ecc79cf58beddca2f9759ae046eca71b50f15ced6f0a9a17d8dfcbbdba7",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:42:31+08:00",
+        "version": "14a22ecc79cf58beddca2f9759ae046eca71b50f15ced6f0a9a17d8dfcbbdba7",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:44:38+08:00",
+        "version": "7f89f35ff5f9f5181e7488dcc275663d002fd1d848796bd93bcd1a2f7755117c",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:44:39+08:00",
+        "version": "7f89f35ff5f9f5181e7488dcc275663d002fd1d848796bd93bcd1a2f7755117c",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:55:52+08:00",
+        "version": "9dad148ac375e5260d800b1f0b27875ae875fe15c0cca68151611c17118eea20",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T15:56:38+08:00",
+        "version": "b0d1a9c03dcb981d2fe80288cae5f28fb4fe95c426d08f1a6ef4425dcc4dd6ef",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T15:56:39+08:00",
+        "version": "b0d1a9c03dcb981d2fe80288cae5f28fb4fe95c426d08f1a6ef4425dcc4dd6ef",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T15:57:43+08:00",
+        "version": "82a23daf504b9cbefcb8beaee40a7e95336b4045efe197d733cfa55fcf571e49",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "07006c0a9e658c7c592a43df6713d3c3e8e36a65c356a009b24ca95562c7eb1e",
+      "op": "M4-04-red-03a6c593b1dc",
+      "preparation": "M4-04-prepare",
+      "phase": "red",
+      "revision": "03a6c593b1dce0ef24232ab105e2a71433dfe7d783cd076d7726575251689423",
+      "at": "2026-12-27T15:56:32+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+      "exit": 1,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-04-red-03a6c593b1dc-file",
+      "observed": "AssertionError: Lists differ: ['independent', 'stale'] != ['independent'] / AssertionError: Lists differ: ['mobile-tip', 'valid', 'web-tip'] != ['valid'] / AssertionError: Lists differ: ['bad', 'valid'] != ['valid']",
+      "status": "RED",
+      "previous": "M4-04-green-6a4aa09cb547",
+      "red": "M4-04-red-03a6c593b1dc",
+      "task": "M4-04"
+    },
+    "last-green": {
+      "expect": "370346aec3a3bda90b17ef3155f0e0bd007be7e56c6fd2e44af10f3867e933f8",
+      "op": "M4-04-green-c78d31989ee2",
+      "preparation": "M4-04-prepare",
+      "phase": "green",
+      "revision": "c78d31989ee224b83cb895d24b027f131e147c0ecf3a42c0eda7a80a0e29a74c",
+      "at": "2026-12-27T15:57:37+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-04.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-04-green-c78d31989ee2-file",
+      "observed": "Ran 7 tests in 1.202s  OK",
+      "status": "GREEN",
+      "previous": "M4-04-red-03a6c593b1dc",
+      "red": "M4-04-red-03a6c593b1dc",
+      "task": "M4-04"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "f42dbc45fc82162ad6bbf47fbc7c8ac271333892bcf6e86717877ab870e56e2a",
+      "at": "2026-12-27T15:42:31+08:00",
+      "inputs": {
+        "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3"
+      },
+      "op": "M4-04-prepare",
+      "commit": "cf0a85684e8e6d99fcf3aafde02c15654843cb1cc094ee155864d3cfd5ff6373"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
