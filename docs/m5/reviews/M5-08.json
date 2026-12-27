@@ -1,0 +1,20 @@
+{
+  "task": "M5-08",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "c38cedad94049f7080123714340908d06e234ece575a05dcfde95436d7f96178",
+  "inputs": {
+    "M5-07": "f53fcc69e7d2b0809be94777cfecafd7a6ce8722c8a55cc6ce4ffda827d82310"
+  },
+  "spec": "40800f8f4b36990c271c848a8965aa1d76189376647a65699c3938a500467971",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-28T03:01:04+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "已读 69 项核心依据的固定清单 docs/m5/evidence/bootstrap.sha256，SHA-256 b6ddded82fbaf9e0391143e697af28d26d37bdf05658a142e55d294c9ceb34ec。固定接管起点 32c961e，沿第一父提交重放 412 步，472 份资料。独立使用者依次交付 626ebd1、9a584e4 待验、08107fe，空索引读回 2,978 条操作，35 页团队视图与阅读内容一致。338 条命令核过原件，独立核实两轮各 12 个日期共 88 行和 176 行。",
+    "A02": "冻结的 M4 工具单独管理原八项与补充 M5-09。受审换版不等于交付。中间提交被同策略拒绝，完成复查后恢复。当前 67 份脚本 402 个方法与 4 份旧契约 27 个方法通过，另验 47 个方法、19 个定向实现错误及 24 个自举回执反例。见 docs/m5/acceptance.md 中的版本、风险和边界。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-08.json"
+  ]
+}

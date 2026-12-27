@@ -1,0 +1,143 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-08",
+  "red": {
+    "task": "M5-08",
+    "phase": "red",
+    "revision": "3e5560b98af9ebb0ce096f64ed877ce205a8adfa1cdbae75d836a96ea4e8e3d1",
+    "at": "2026-12-28T00:27:32+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-08.py",
+    "test_file": "63dbd826e02d307ab54a526eb0b350687c096c2ac98eaca1bb1aca66290c5f56",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_green_cannot_stand_in_for_a_missing_source_or_review",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_later_acceptance_needs_two_distinct_complete_rounds",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_each_side_must_be_complete_consistent_and_unrestricted",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 3,
+    "failures": 3,
+    "failed_methods": {
+      "T01": [
+        "test_T01_green_cannot_stand_in_for_a_missing_source_or_review"
+      ],
+      "T02": [
+        "test_T02_later_acceptance_needs_two_distinct_complete_rounds"
+      ],
+      "T03": [
+        "test_T03_each_side_must_be_complete_consistent_and_unrestricted"
+      ]
+    },
+    "log_sha256": "f761afa4b0e94b2e6ba5bbb8f29c91997c89663970eac18d3d1a55134be6a68d"
+  },
+  "green": {
+    "task": "M5-08",
+    "phase": "green",
+    "revision": "c38cedad94049f7080123714340908d06e234ece575a05dcfde95436d7f96178",
+    "at": "2026-12-28T03:00:47+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-08.py",
+    "test_file": "63dbd826e02d307ab54a526eb0b350687c096c2ac98eaca1bb1aca66290c5f56",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_green_cannot_stand_in_for_a_missing_source_or_review",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_later_acceptance_needs_two_distinct_complete_rounds",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_each_side_must_be_complete_consistent_and_unrestricted",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 3,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": []
+    },
+    "log_sha256": "078b94f0411d486a0a4061aca09d7e2f38db8d23970de059ae7d47222a1956c1"
+  },
+  "controls": [
+    {
+      "protocol": "behavior/1",
+      "case": "M5-08.T01",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-08.T01",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "计划必须经过复核",
+      "violation": "遗漏任务审阅后仍接受绿灯",
+      "expected": "test_T01_green_cannot_stand_in_for_a_missing_source_or_review",
+      "observed": "test_T01_green_cannot_stand_in_for_a_missing_source_or_review",
+      "evidence": "tools/bootstrap.py",
+      "original_log": "d88257a6dde287c5bd38898391b2b4cac9b38ae1dc5e636302ac48ef2270ecd0",
+      "changed_log": "9df4d81138476561b7e93f922471af8ac0b308c6bfb9e79a8122d1215d2ee99c"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-08.T02",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-08.T02",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "证据比较须处理相对路径别名",
+      "violation": "同一旧证据改写路径后被当作新凭证",
+      "expected": "test_T02_later_acceptance_needs_two_distinct_complete_rounds",
+      "observed": "test_T02_later_acceptance_needs_two_distinct_complete_rounds",
+      "evidence": "tools/bootstrap.py",
+      "original_log": "74d6c067e1107910742e6cb3726873d41f8ece227c6a20b06ccad70f948cf0af",
+      "changed_log": "2b6f2a9377519b8e86f738d3b1dbfaeb10604373c3a7a3948aa469d7265d27d6"
+    },
+    {
+      "protocol": "behavior/1",
+      "case": "M5-08.T03",
+      "command": "python3 -B -S -m tools.probe_tdd --task M5-08.T03",
+      "baseline": "passed",
+      "signal": "assertion",
+      "result": "detected",
+      "rule": "两端恢复相同仍需核对争议",
+      "violation": "只保留页面状态，忽略未决争议",
+      "expected": "test_T03_each_side_must_be_complete_consistent_and_unrestricted",
+      "observed": "test_T03_each_side_must_be_complete_consistent_and_unrestricted",
+      "evidence": "tools/bootstrap.py",
+      "original_log": "63cc93ef334553ab9c80fe01a6ea73961ddb6ccba6e3aa7bd2d0215cf4af2d01",
+      "changed_log": "bdbd58c07adc6d0b2e8b9da45d33d6f42ad1ad301c486303441e2ebf9bd64849"
+    }
+  ],
+  "findings": [
+    "原先五个测试和五组对照仍允许把截断提交号当成完整编号。独立反例驱动返修后再做版本修订。",
+    "既有原件按原路径变更被阻塞。补充任务完成后在原树验证，原始基准和审阅范围不变。",
+    "测试附件的用途和一次观察的阶段须分开验证。保留带原始断言失败的真实复验和两轮实际命令。",
+    "两轮的业务条件、技术授权、资料和成果须逐项绑定。审批授权没有越过本地自举范围。"
+  ],
+  "limits": [
+    "七天版用原工具开发，封存时升级到 2c4a0d6。十四天版沿用升级后的工具。演练的 R51、完整 Git 包和原始命令只在本地验收目录。",
+    "原先 23 个场景并未全部重新端到端执行。实施中途改目标不在本次范围。3,825 项关联保留待确认，未授予业务批准。",
+    "40 项用途复核累计 1,111.7 秒。旧变异漏检与未复验问题分别保留。技术结果不代表用户验收、外部发布或合并。"
+  ],
+  "final": "pending_user"
+}

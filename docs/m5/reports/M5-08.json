@@ -1,0 +1,92 @@
+{
+  "task": "M5-08",
+  "spec": "40800f8f4b36990c271c848a8965aa1d76189376647a65699c3938a500467971",
+  "inputs": {
+    "M5-07": "f53fcc69e7d2b0809be94777cfecafd7a6ce8722c8a55cc6ce4ffda827d82310"
+  },
+  "revision": "c38cedad94049f7080123714340908d06e234ece575a05dcfde95436d7f96178",
+  "command": "python3 -B -S docs/m5/tdd/M5-08.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_green_cannot_stand_in_for_a_missing_source_or_review — 读取各自提交的来源、授权、完整测试与计划。原始红绿回执匹配，删去计划审阅时断言检出。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_later_acceptance_needs_two_distinct_complete_rounds — 从七天版独立封存到两项均待验，再到十四天版新证据。旧记录完整保留，旧证据的路径别名不能给新版放行。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_each_side_must_be_complete_consistent_and_unrestricted — 首轮接管 34 页，最终独立读回 35 页。双方都含争议、少恢复操作和回执不一致均被拒绝。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "已读 69 项核心依据的固定清单 docs/m5/evidence/bootstrap.sha256，SHA-256 b6ddded82fbaf9e0391143e697af28d26d37bdf05658a142e55d294c9ceb34ec。固定接管起点 32c961e，沿第一父提交重放 412 步，472 份资料。独立使用者依次交付 626ebd1、9a584e4 待验、08107fe，空索引读回 2,978 条操作，35 页团队视图与阅读内容一致。338 条命令核过原件，独立核实两轮各 12 个日期共 88 行和 176 行。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "冻结的 M4 工具单独管理原八项与补充 M5-09。受审换版不等于交付。中间提交被同策略拒绝，完成复查后恢复。当前 67 份脚本 402 个方法与 4 份旧契约 27 个方法通过，另验 47 个方法、19 个定向实现错误及 24 个自举回执反例。见 docs/m5/acceptance.md 中的版本、风险和边界。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "在限定的接管、继续研发及交付后修订场景下，自举技术复核通过。可由新会话沿现有原件接手，恢复后不沿用旧验收。用户终验待办。",
+    "outputs": {
+      "bootstrap_handoff": "docs/m5/acceptance.md 汇总交付事实，docs/m5/verification.md 给出复验入口，docs/m5/evidence/bootstrap.sha256 固定离线原件。可用两份 Git 包核对接管和随后两轮开发，原争议和试用材料分别留存。"
+    },
+    "limits": [
+      "七天版用原工具开发，封存时升级到 2c4a0d6。十四天版沿用升级后的工具。演练的 R51、完整 Git 包和原始命令只在本地验收目录。",
+      "原先 23 个场景并未全部重新端到端执行。实施中途改目标不在本次范围。3,825 项关联保留待确认，未授予业务批准。",
+      "40 项用途复核累计 1,111.7 秒。旧变异漏检与未复验问题分别保留。技术结果不代表用户验收、外部发布或合并。"
+    ]
+  },
+  "red": {
+    "task": "M5-08",
+    "phase": "red",
+    "revision": "3e5560b98af9ebb0ce096f64ed877ce205a8adfa1cdbae75d836a96ea4e8e3d1",
+    "at": "2026-12-28T00:27:32+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-08.py",
+    "test_file": "63dbd826e02d307ab54a526eb0b350687c096c2ac98eaca1bb1aca66290c5f56",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_green_cannot_stand_in_for_a_missing_source_or_review",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_later_acceptance_needs_two_distinct_complete_rounds",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_each_side_must_be_complete_consistent_and_unrestricted",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "M5-08 最初三项断言因缺少自举复验入口而失败。另保留七天版的完整提交号误收、旧版换件互锁、历史引用未闭合、复验误拒和十四天版的三项业务失败。实际错误对照逐个复核。"
+  },
+  "prepared_at": "2026-12-28T00:25:37+08:00",
+  "tested_at": "2026-12-28T03:00:47+08:00",
+  "test_file": "63dbd826e02d307ab54a526eb0b350687c096c2ac98eaca1bb1aca66290c5f56",
+  "final": "pending_user",
+  "checked_at": "2026-12-28T00:25:32+08:00",
+  "preparation": "M5-08-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-08.json",
+    "sha256": "b7a1d1c714cb3805ecf0e17b5c561af1b742d057048da04c0ce272ed2b26aaad"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-08.json"
+  ],
+  "mandate": "45a9684239f64c16863b13b96f1c7dcd0fa82f57fe1a78eb450dc9e47c558fd8",
+  "review": "ad4377399450970ffcc1c69b0a39f46ae7e9dad59a58554c8bd7afdc0ba8ab26"
+}
