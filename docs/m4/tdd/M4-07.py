@@ -182,6 +182,82 @@ class Contract(RepoCase):
                         <= self.codes(result),result)
         self.assertNotIn("sensitive example",json.dumps(result))
 
+    def test_T02_production_decisions_and_outputs_must_cover_the_whole_set(self):
+        from loreactor.proposal import propose
+        from loreactor.revision import decide as confirm
+        self.work.append([self.entry("original")],expect=self.work.frame()["version"])
+        items=[dict(key=area,id="R01",scope=area,target="period",after=dict(rules=["7"]),
+                    keep=[],reason="same setting",impact=area,group="linked") for area in ("web","mobile")]
+        page=propose(self.work,dict(op="p",expect=self.work.frame()["version"],change="both",items=items,
+                    sources=["original"],summary="one decision",goal="joint",questions=[],ideas=[],constraints=[]))
+        self.work.seal()
+        self.commit()
+        choices=[dict(key=r["key"],version=r["version"],action="confirm",exceptions=[]) for r in page["items"]]
+        decision=confirm(self.work,dict(op="select",proposal="p",proposal_version=page["proposal_version"],
+                         expect=self.work.frame()["version"],at="2026-12-27T07:00:00Z",kind="requirement",
+                         actor="fixture",reply="both",choices=choices))
+        votes,changes=decision["decisions"],decision["revisions"]
+        first=export(self.work.book,[votes["web"],changes["web"]])
+        self.stage(first)
+        self.assertIn("INCOMPLETE_GROUP",self.codes(self.inspect(first)))
+        second=export(self.work.book,[votes["mobile"]])
+        self.stage(second)
+        self.assertIn("MISSING_REVISION",self.codes(self.inspect(first,second)))
+        end=export(self.work.book,[changes["mobile"]])
+        self.stage(end)
+        self.assertTrue(self.inspect(first,second,end)["passed"])
+
+    def test_T04_attachment_must_be_a_bound_and_retrievable_resource(self):
+        self.put("guide.md","different rules")
+        self.git("add","--","guide.md")
+        sham=event("not-bound","attachment",dict(path="guide.md",version_id=self.git("rev-parse",":guide.md"),
+                   uses=["unknown-task"],bindings={"unknown-task":"other"}))
+        batch=self.put_events(sham)
+        self.stage(batch)
+        self.assertIn("INVALID_ATTACHMENT",self.codes(self.inspect(batch)))
+
+    def test_T04_implied_decision_reference_cannot_disappear(self):
+        rule=event("gap","revision",dict(id="R01",target="period",scope="web",decision="absent",
+                   supersedes=[],rules=["29 days"],status="confirmed"))
+        batch=self.put_events(rule)
+        self.stage(batch)
+        self.assertIn("INVALID_DECISION",self.codes(self.inspect(batch)))
+
+    def test_T04_registration_is_not_review_of_an_existing_input_change(self):
+        from loreactor.materials import collect
+        def capture(op,**details):
+            collect(self.work,dict(op=op,expect=self.work.frame()["version"],origin="repo",
+                    locator="spec.md",purpose="reference",requirements=["R01"],context="offline",
+                    at="2026-12-27T07:00:00Z",**details))
+            p=export(self.work.book)
+            self.stage(p)
+            return self.api.inspect_index(self.repo,batches=[p["batch"]])
+        self.assertTrue(capture("v1")["passed"])
+        self.commit()
+        self.put("spec.md","change a rule\n")
+        self.commit()
+        self.assertIn("SOURCE_REVIEW_REQUIRED",self.codes(capture("v2",prior="v1")))
+
+    def test_T01_new_repository_must_stage_the_exact_project_identity(self):
+        empty=self.base/"new"
+        self.git("init","-q","-b",self.branch_name("empty"),str(empty))
+        self.cli("project","init",repo=empty)
+        work=Workspace(empty)
+        work.append([self.entry("one")],expect=work.frame()["version"])
+        plan=export(work.book)
+        self.git("add","--",".loreactor/records",repo=empty)
+        def view():
+            return self.api.inspect_index(empty,batches=[plan["batch"]])
+        self.assertIn("PROJECT_MARKER_CHANGED",self.codes(view()))
+        marker=empty/".loreactor/project.json"
+        original=marker.read_bytes()
+        marker.write_bytes(canonical(dict(json.loads(original),id="0"*32))+b"\n")
+        self.git("add","--",".loreactor/project.json",repo=empty)
+        marker.write_bytes(original)
+        self.assertIn("PROJECT_MARKER_CHANGED",self.codes(view()))
+        self.git("add","--",".loreactor/project.json",repo=empty)
+        self.assertTrue(view()["passed"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
