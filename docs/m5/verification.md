@@ -43,3 +43,19 @@ done
 ## 需要原始演练资料的检查
 
 从仓库根目录运行 `python3 -B -S docs/m5/checks/team_replay.py .loreactor/acceptance/m5/inputs 新输出目录` 核对旧接管样本。使用 `python3 -B -S docs/m5/checks/replay_impact.py 旧自举目录` 核对旧笔记和换版依赖。这些演练需要本地原件，与无需原件的持续回归分列。不要将演练中的裁决应用到生产资料。
+
+### 从接管包复核文档自举
+
+在保管了脱敏前原件的本地工作树执行。操作只写入新的临时副本与结果目录。检查前要求原件摘要和包内固定提交一致。完整接管重放和恢复现有记录是两项不同检查。
+
+```bash
+set -eu
+proof="$PWD/.loreactor/acceptance/m5"
+(cd "$proof" && sha256sum --check --quiet RECEIPT.sha256)
+out="$(mktemp -d)"
+python3 -B -S docs/m5/checks/restore.py "$proof/inputs/m5.bundle" "$proof/inputs/current.json" "$out/cold"
+```
+
+恢复程序只使用包内 Git 记录和本仓库已审的验证器。它核对固定起点、原有 954 条操作、7 份技术交付、完整接管、接续、实际追溯、树检查与本地团队页。没有外部检查服务，接收分支为包内的隔离分支，策略中外部检查项为空。团队页必须在同一接收策略下与原件一致。共享资源时完整复验可能需要数十分钟。
+
+要从旧历史重新跑接管，解开本地 `intake08-evidence.tar.gz`，将 `inputs/m5.bundle` 复制到解压所得的 `intake08/intake.bundle`，按包内 README 的 `verify.py` 和 `replay.py` 说明操作。复跑的批次身份允许不同。相同的覆盖依据与独立观察、未登记的资料仍被拒绝、真实的缺口没有被清空，才说明两次结果相符。
