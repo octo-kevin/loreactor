@@ -233,6 +233,24 @@ class Contract(RepoCase):
         problem=result["problems"][0]
         self.assertEqual((problem.get("id"),problem["scope"]),("R:6","web:ios"))
 
+    def test_T03_notice_for_a_later_replacement_cannot_block_an_earlier_independent_rule(self):
+        self.configure()
+        revised=event("v2","revision",dict(id="R07",scope="web",target="days",status="confirmed",
+                      rules=["14"],supersedes=["web"]))
+        self.work.append([revised],expect=self.work.frame()["version"])
+        self.work.seal()
+        changed=self.commit()
+        late=self.base/"late"
+        self.git("worktree","add","-qb",self.branch_name("later"),str(late))
+        notice(self.work,dict(actor="fixture",at=datetime.now(timezone.utc).isoformat(),
+               expect=self.work.frame()["version"],kind="unknown",scope="web",check="knowledge",
+               id="R07",target="days",version=changed,proof="only the new version lacks proof"))
+        self.work.seal()
+        self.commit()
+        self.allowed(self.query(repo=late),False)
+        self.allowed(self.query(),True)
+        self.allowed(self.query(scope="mobile"),True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
