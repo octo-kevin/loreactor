@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import sqlite3
 
+from . import local_guard
 from .check import check, RULE as CHECK
 from .codec import digest, loads
 from .errors import LoreactorError
@@ -24,6 +25,7 @@ def _branch(repo):
 
 def _local(repo, branch):
     path = local_path(repo,"local","journal.sqlite3")
+    local_guard.require_index(repo,path)
     if not path.is_file():
         return []
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
@@ -32,10 +34,12 @@ def _local(repo, branch):
                             WHERE o.batch IS NULL OR e.state IN ('sealed','reserved')
                             ORDER BY o.op_id""")
         result = []
+        pins = local_guard.read(repo)
+        active = local_guard.owner(repo) if pins else None
         for raw, in rows:
             row = loads(raw)
             validate(row)
-            if row["branch"] == branch:
+            if row["branch"] == branch and local_guard.matches(row,pins.get(row["op_id"]),active):
                 result.append(row)
         return result
 

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import sqlite3
 
+from . import local_guard
 from .codec import canonical, fields, loads, text
 from .errors import LoreactorError
 from .snapshot import git, pin
@@ -89,6 +90,8 @@ class Journal:
                 stream.write("*\n")
         except FileExistsError:
             pass
+        local_guard.ignored(self.repo)
+        local_guard.require_index(self.repo, self.path)
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript(_SCHEMA)
 
@@ -99,6 +102,8 @@ class Journal:
             db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             try:
                 yield db
+                if write and db.total_changes:
+                    local_guard.track(self.repo, db)
                 db.commit()
             except BaseException:
                 db.rollback()

@@ -5,6 +5,7 @@ from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
+from . import local_guard
 from .analysis import require
 from .batches import SCHEMA
 from .codec import canonical, loads
@@ -19,6 +20,7 @@ from .snapshot import git
 
 def _pending(root):
     path = local_path(root,"local","journal.sqlite3")
+    local_guard.require_index(root,path)
     if not path.exists():
         return {}, set()
     try:
@@ -80,6 +82,8 @@ def open_project(repo=".", *, action="open"):
         if documents or action != "init":
             return dict(base, state="intake_required" if documents else "uninitialized", documents=documents,
                         project=None, safe=not documents, remedy="M1 intake" if documents else "project init")
+        if local_path(root,"local",".gitignore").exists():
+            local_guard.ignored(root)
         local_path(root,"records").mkdir(parents=True,exist_ok=True)
         with path.open("xb") as out:
             local = uuid4().hex
