@@ -10,6 +10,7 @@ from .effective import overlaps, scopes
 from .errors import LoreactorError
 from .identity import marker, repository_id
 from .projection import requirements
+from .merge_state import valid_revisions
 from .proposal import value
 from .restore import DIRECTORY, check_references, manifest, read_part
 from .snapshot import Entry, git, pin
@@ -141,7 +142,11 @@ def _validated_parent(rows, key, available):
     """Verify the declared edge, including the decision's independent account."""
     row = rows[key]
     body = row["content"]
-    parent = _prior(row,available)
+    if "merge_case" in body:
+        require(key in valid_revisions(rows),"INCOMPLETE_RESOLUTION")
+        parent = body["merge_base"]
+    else:
+        parent = _prior(row,available)
     decision = body.get("decision")
     if decision is not None:
         require(text(decision) and decision in row["refs"]
@@ -179,7 +184,7 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
     revisions = {uid: row["content"] for uid, row in rows.items() if uid in new
                  and row["kind"] == "revision" and row["content"].get("status") in ("confirmed", "retired")}
     evidence, covered = defaultdict(list), defaultdict(set)
-    parents, invalid = {}, {}
+    parents, invalid, combined = {}, {}, set()
     for key, row in rows.items():
         revision = row["content"].get("revision")
         if row["kind"] in ("criterion", "outcome", "evidence") and text(revision):
@@ -189,6 +194,12 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
     for key, item in revisions.items():
         try:
             parent = parents[key] = _validated_parent(rows,key,known)
+            if "merge_case" in item:
+                for previous in item["supersedes"]:
+                    if previous in revisions:
+                        combined.add(previous)
+                        covered[previous].update(scopes(item["scope"]))
+                covered[key].update(item["except_scopes"])
             if parent in revisions:
                 covered[parent].update(scopes(item.get("scope")))
         except LoreactorError as exc:
@@ -258,6 +269,11 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
         except LoreactorError as exc:
             gaps.append(dict(commit=commit, op_id=uid, **area, **exc.as_dict()))
             reached.add(uid)
+    # A verified resolution cites all of its tips but has one comparison baseline.
+    for key in combined:
+        while key in revisions and key not in reached and key not in invalid:
+            reached.add(key)
+            key = parents.get(key)
     for uid in sorted(revisions.keys() - reached):
         gaps.append(dict(commit=commit, op_id=uid, **_position(revisions[uid]), code="UNRESOLVED_LINEAGE"))
     return changes

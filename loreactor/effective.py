@@ -131,7 +131,7 @@ def effective(frame, identifier, scope="*"):
     for area in sorted(_areas(scope, identifier, eligible, pending_scopes)):
         groups = defaultdict(dict)
         for row in eligible:
-            if _covers(row["scope"], area):
+            if (_covers(row["scope"], area) and area not in row.get("except_scopes", [])):
                 target = row.get("target") or identifier
                 if not text(target):
                     gaps.append(dict(code="UNKNOWN_TARGET", ref=row["ref"], scope=area))

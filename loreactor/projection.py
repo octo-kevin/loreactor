@@ -1,6 +1,7 @@
 """Read M1 facts and typed journal records without interpreting precedence."""
 from .codec import digest, text
 from .legacy_links import pending_decisions
+from .merge_state import valid_revisions
 
 
 def _fact(item, history=False):
@@ -13,6 +14,7 @@ def requirements(frame):
     """Only a checked M1 projection supplies a baseline. Replay alone is historical."""
     checked = frame.get("checked") or {}
     held = pending_decisions(frame["operations"])
+    reconciled = valid_revisions(frame["operations"])
     rows = {}
     for item in checked.get("approved", []):
         if item["kind"] == "requirement":
@@ -21,7 +23,7 @@ def requirements(frame):
     for op, r in frame["operations"].items():
         data = r["content"]
         if r["kind"] == "revision" and text(data.get("id")):
-            if data.get("decision") in held:
+            if (data.get("decision") in held or ("merge_case" in data and op not in reconciled)):
                 data = dict(data,status="pending",provisional=True)
             rows[op] = dict(data, ref=op, sources=r["sources"], baseline=False,
                             history=data.get("status") in ("retired", "superseded", "rejected", "withdrawn"))

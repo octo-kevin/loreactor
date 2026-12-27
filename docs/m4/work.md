@@ -45,3 +45,14 @@ three-way --merge "$MERGE"
 - conflicts 含共同字段值 before 和同处竞争的主张。用 claims 的 sources 回读固定原文和片段，origins 查批次，lineage 和 related 查依据。用 `query trace` 复查后，再请人裁决。废弃与同范围内容修改也要对照。
 - uncertain 保留缺失前版、未知范围、记录冲突或尚未复查的决定。materials 列出已知共同起点之后尚未登记、未处理或错版的原件，按上节补录。缺 Git 起点时还须单独核实资料。执行前必须处理所有适用限制。
 - proposals 和 evidence 是原始记录索引，含历史版本。按精确修订核对证据，不能拼成一次验收。Agent 核对术语、例外和不同文件组合后的含义，向负责人展示共同值、主张、影响和仍有疑义的位置。不同 target 之间的隐含语义关联仍需人工或 Agent 识别。
+
+## 登记冲突并局部复查
+
+只对已经在当前历史中的双亲提交整理，用 `compare-branches --merge <完整提交>` 查看。可在隔离整合副本里做。所有写入使用 `resolution <动作>`，传共同字段 `expect`（最近 `resolution status` 的 version）、`actor`（当前记录人）、`at`（带时区）。命令只追加到当前树，需显式 `work seal` 并提交完整批次，其他副本才能从 Git 重建。
+
+1. `register` 加 `merge`、`version`（比较页版本）、`analysis`（影响及建议）。按需求、目标和范围登记双方与基线。同值和不同字段可归并，原修订仍保留，组合修订不继承旧验收。若发现未覆盖材料或未知范围，仍要按对应流程补证。重复登记相同输入不增加记录。
+2. `notice` 加 `kind, id, target, scope, version, check, proof`。version 为原受检提交。`unknown` 的 proof 说明缺少什么，不填绕过人。`bypass` 另填 `bypassed_by` 和 `proof={commit,path,version}`，指向可回查的 Git 文件及 blob。文件为 JSON 对象，恰含 id、target、scope、version、check、bypassed_by。依据应来自受信任的记录渠道。缺结果或失败本身不能证明有人绕过。
+3. `resolution status [--ref <提交>]` 按 ref 查 `cases`，逐一核对 version、scope、last、path 和 missing。`decide` 再传 `ref, version, scope, role, reply, evidence, choices`。须有 `human` 角色、原答复及可回查位置。choices 仅含有争议的字段，值为该字段选中的来源操作 ID，例如 `{"rules":"a"}`。取双方都未提过的值需另提修订。检查类事项使用 `{"action":"recheck"}`。
+4. `review` 加同一 `ref, version, scope` 和 `decision`（上一步返回的 ID）、`proof`（逐项核对依据）。记录只对本次输入有效。表决不等于复查，解除一项不替代其他范围、资料或 CI 的检查。受限时仍允许查阅和补证。人类身份及原始凭据由项目审阅流程保证，工具核对记录绑定，不提供身份认证。
+
+`loreactor.merge_state.status(frame)` 给出可重建的逐项状态。`pending(rows)` 可用于树检查，绕过凭据可由 `loreactor.resolution.verify_notice(repo, body)` 在 Git 中重验。

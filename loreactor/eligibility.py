@@ -7,6 +7,7 @@ from .codec import fields, loads, text
 from .effective import effective, overlaps, scopes
 from .errors import LoreactorError
 from .issue_state import heads
+from .merge_state import pending
 from .trace import catalog
 
 CONTROLLED = ("implement", "accept", "publish")
@@ -106,6 +107,14 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
         if issue["blocking"] and issue["id"] in (identifier, "*") and overlaps(issue["scope"], scope):
             stop("ISSUE_PENDING", "verify affected tasks", ["accept","publish"],
                  ref=issue["op"], tasks=issue["affected"])
+    for hold in pending(frame["operations"]):
+        if hold.get("id") not in (identifier, "*") and not hold.get("unknown"):
+            continue
+        if not overlaps(hold["scope"],scope) or scopes(scope) <= set(hold.get("except_scopes",[])):
+            continue
+        stop("MERGE_REVIEW_REQUIRED", "inspect resolution status and supply missing evidence",
+             ref=hold["ref"], area=hold["scope"], path=hold["path"], missing=hold["missing"],
+             version=hold["version"], status=hold["type"])
     blocks = list(policy.get("blocks", []))
     reviews = {}
     for uid, op in sorted(frame["operations"].items()):
