@@ -1,0 +1,303 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-02",
+  "red": {
+    "task": "M5-02",
+    "phase": "red",
+    "revision": "938a187069d1cc1be3f7bb902b96b562c1d5a33127cc1c00f70e3d83e31f3bb7",
+    "at": "2026-12-27T23:22:18+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-02.py",
+    "test_file": "412c32919a6879f2f83d7cccb77345746351eb0090b676fb0c05a6d541764f1e",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "FAIL"
+        ],
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "FAIL"
+        ],
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_plain_text_is_not_an_approval",
+          "FAIL"
+        ],
+        [
+          "test_T03_real_prior_handwritten_attachment_and_an_unapproved_edit",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 4,
+    "failures": 12,
+    "failed_methods": {
+      "T01": [
+        "test_T01_disallowed_scope_at_every_entry"
+      ],
+      "T02": [
+        "test_T02_change_one_term_at_a_time"
+      ],
+      "T03": [
+        "test_T03_plain_text_is_not_an_approval",
+        "test_T03_real_prior_handwritten_attachment_and_an_unapproved_edit"
+      ]
+    },
+    "log_sha256": "470bd73dde163b1fcf59bd08a5d510f1f006b07a960fabce93c42d96110698e9"
+  },
+  "green": {
+    "task": "M5-02",
+    "phase": "green",
+    "revision": "0ad19e72ced6184c9a087fe7277d36ee45d504f2921a02ca1e4959c9852fa6b0",
+    "at": "2026-12-27T23:23:53+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-02.py",
+    "test_file": "412c32919a6879f2f83d7cccb77345746351eb0090b676fb0c05a6d541764f1e",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_change_one_term_at_a_time",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_plain_text_is_not_an_approval",
+          "ok"
+        ],
+        [
+          "test_T03_real_prior_handwritten_attachment_and_an_unapproved_edit",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 4,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": []
+    },
+    "log_sha256": "b08e048c4e31c7b32c10ae54c5f56fd6d876b09128f6574b81094d5437099634"
+  },
+  "controls": [
+    {
+      "original": "04a83d08fec3ff54d02cc1ffbcb9c14f18942b29f20f6ed78030c4ec63f71485",
+      "task": "M3-13",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "bc278f202a1f8d312d572d42e18bf04482239d773fa39eb0bd50275fd6cf2933",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "a27221180a3717b2f288dcdc03f8f803c6da43e335658d1abd49e10ea268d43c",
+      "task": "M3-14",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "e18943194fe780bb958627a7dcc215974aa551992a205c791bc773486f72495c",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "590ea1fae6cde1f0a1240fcf0e260c9c92c6211a25542095e354299765f43ec8",
+      "task": "M4-01",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "e01d65fbed059b0a17cc68e465b754fd02f67c124ff3956097d92cd43b818d7e",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "135554d2a930069ca7fbbc3e92a778272fef76b7fb303625ed8647443904ed3b",
+      "task": "M4-02",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "06c966fdb97ac1d559128011702ffc0d78a295f3015604260c9b4f6eba91a994",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "bf3e18fe7a263f7026af2f49c8bc74cd52ed14558696efbcb90ae627d31216a8",
+      "task": "M4-03",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "f514c2fe334de0f59084c501b22ab26eb19b786c0285fdc579943abcf7298e98",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "52b14d3c8b3f0c14b7abe166a0a8926d8e517314d3d3e59dd529ac10c2f28679",
+      "task": "M4-04",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "f42dbc45fc82162ad6bbf47fbc7c8ac271333892bcf6e86717877ab870e56e2a",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "3b37251ee6c8f330308412f9b6e3530309aa442429dfc85ee604d64bbfe156f1",
+      "task": "M4-05",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "4afd3fc3ea1de7a2e2894b0e97e095e5576bc9cc64fe2a46b872c75e0ac5b145",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "6a278ec77497a18b2db595c29c83d45d011cdae7202f3af5c346e2651201184d",
+      "task": "M4-06",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "40ce8a99462be63bf893948926eeede0e15c266b83ec80dc28b70967be5c7551",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "2a6b189b2e84c9043d45dd274e8772a4c7d2077e799c43278435b08c84fec7c6",
+      "task": "M4-07",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "d322c10d4fb8cf16b52ebb59d8b9aadb19ade5e4b071c89372bad125eb48ba20",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "0356cfdf41ed44e461aa85dc06d45f167e21598d08d5a9c5d071423af8baaab8",
+      "task": "M4-08",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "6386587a9d2a646aba184820ed58f448c6df89c9176bd653a03f6559a67f1d34",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "694ecf4823a2da75aceb5b6af526f1794589653b42fd7dd78618805bbaa8781f",
+      "task": "M4-09",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "91fb53a5bb3264a21859f278b6cda179323dad0bfc98489796eca7e6a31e44bf",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "eb2a27f4412bb84f74af4fbc42602132a4d046c3e29a7e3bcde002f5cc68f514",
+      "task": "M4-10",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "bebfa3b685fc059c812e7f158365f169e5ce3fc43398e2a0e87aea1911d31aab",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "95ae9fffd1273c5cd5b794f66080f10bee525b6d113f2713f06d6ffc3ca934bd",
+      "task": "M4-12",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "6f99e42926521909b72e3cd67811a73ce6d1654164fb412a5353b76ef3528dac",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "9d1917e9d15750f488907b6906c78faf6f2089bbda33e1a3a96cb51b9c61f321",
+      "task": "M4-11",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "d04b0cafa406cd49b4bfb0f883519745cdeb9e01f3267e87d997241a295b22fd",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "baaf2c15a29b5ecf62acc54181566f15a71abd012421329603eff86ce9884f98",
+      "task": "M4-13",
+      "checked_at": "74386bde1481d44c9e0d9355db43f898cc864d11e4e4b27b290afc94b64a24ce",
+      "task_version": "df0cbc1d946c8ba2a8aa60a90dedd41c7e1065ce274a1b3cdaf65b3ddbe2310e",
+      "missing task.prepare": "SPEC_BOUNDARY",
+      "missing attachment": "SPEC_BOUNDARY"
+    },
+    {
+      "original": "98d4d246805c38f90fa9ad1c03f775b0155c426fd487ed14c3502548aaa28292",
+      "task": "M5-01",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "664e15de43022759b16c225e69ad7078e0a1c9f1082bae8cf702e98664f1074b"
+    },
+    {
+      "original": "8005616af4a592801107e601077ad9219528e7b485e0cda3ed22ad1e385d8699",
+      "task": "M5-02",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "adf15b77914f43f01794f1371b2dc92c3bade8db7d3b96b923fb1500c5223ac2"
+    },
+    {
+      "original": "deee2613e8e0e17694f1c5eb54570fdcec544503483b0dd2a4e1789708301b11",
+      "task": "M5-04",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "0b58e4845376e3899ce1924fffa5678338194e5c899bc9aca7191a5990b16b20"
+    },
+    {
+      "original": "d3ada8d16a530bea18beb03470531e51d3ff252cbdc4b2fb8341c4cd45cd9d3e",
+      "task": "M5-06",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "654256fe9144bdc3a1f733d3e8ae9293c60c3eb8cdcb7ae317e43fb060cf961e"
+    },
+    {
+      "original": "c96a246db1260781b9c12a4bb2db9e9993f45f7bc09acfaf3210a5c5ea2da553",
+      "task": "M5-03",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "1837275e3257d25508b26d75c23b804d66db94ddb78182d922f648c8d91dfbed"
+    },
+    {
+      "original": "cfd34defda6b3f7ecf2d14ca400a3d262b58e268254a19e283e09ecc89fdf657",
+      "task": "M5-05",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "ee95f83ed0505ca7eeed9c38dc0f509718b8d990e37c5ecffe7273ae9b77f6a2"
+    },
+    {
+      "original": "649114326071599e66a63ece800b661e7c1a3364a7b617d9dde040cfcf0682e1",
+      "task": "M5-07",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "c2275ac418513aeef8bf4de4319ca9b14c7297e4067f297ffa2a49f6a760e7f2"
+    },
+    {
+      "original": "40800f8f4b36990c271c848a8965aa1d76189376647a65699c3938a500467971",
+      "task": "M5-08",
+      "checked_at": "128f957515847f2869475e173b3f5e7d6fb1b4ba8f667fde7cfcbdd2aa73d9af",
+      "task_version": "d40a970ad6245de1f9136e2c8b72b881b6f9e4b8c077c9a0dd166e8f47b699f0"
+    }
+  ],
+  "findings": [
+    "用 74386bd 核对手写原件，独立移除每类历史凭证，没有按文件名绕过。",
+    "新规格按 128f957 的任务版本校对，正常路径无需历史附件例外。"
+  ],
+  "limits": [
+    "校对可判定的计划条目，不分析任意正文语义，也不限制操作系统文件写入。历史例外依赖同任务的确切审批、附件和准备记录。"
+  ],
+  "final": "pending_user"
+}

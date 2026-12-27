@@ -1,0 +1,126 @@
+{
+  "task": "M5-02",
+  "spec": "8005616af4a592801107e601077ad9219528e7b485e0cda3ed22ad1e385d8699",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "revision": "0ad19e72ced6184c9a087fe7277d36ee45d504f2921a02ca1e4959c9852fa6b0",
+  "command": "python3 -B -S docs/m5/tdd/M5-02.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_disallowed_scope_at_every_entry — 不符时拒绝三个入口，操作集不变，恢复原规格后 READY。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_change_one_term_at_a_time — 逐一更换目标、范围、需求、修订、条件及保持项，均返回批准与实际差异。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_plain_text_is_not_an_approval, test_T03_real_prior_handwritten_attachment_and_an_unapproved_edit — 既有手写附件匹配原文方可读，改字或裸正文均不放行。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "实测批准 web.json、替换 shared.json 后三处均返回 SPEC_BOUNDARY。拒绝未写操作，恢复后能准备。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "逐一读取 M3、M4 的 15 份手写规格及 M5 的 8 份新规格。历史样本各移除附件或准备记录后均拒绝，共 30 个负例。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "任务目标、可改项、保持项、验收范围与计划按版对齐。",
+    "outputs": {
+      "task_contract": "loreactor/specification.py 校对正式边界，loreactor/gate.py 在准备时核对同一条件。差异见 SPEC_BOUNDARY 的 expected、actual。"
+    },
+    "limits": [
+      "校对可判定的计划条目，不分析任意正文语义，也不限制操作系统文件写入。历史例外依赖同任务的确切审批、附件和准备记录。"
+    ]
+  },
+  "red": {
+    "task": "M5-02",
+    "phase": "red",
+    "revision": "938a187069d1cc1be3f7bb902b96b562c1d5a33127cc1c00f70e3d83e31f3bb7",
+    "at": "2026-12-27T23:22:18+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-02.py",
+    "test_file": "412c32919a6879f2f83d7cccb77345746351eb0090b676fb0c05a6d541764f1e",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "FAIL"
+        ],
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "FAIL"
+        ],
+        [
+          "test_T01_disallowed_scope_at_every_entry",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ],
+        [
+          "test_T02_change_one_term_at_a_time",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_plain_text_is_not_an_approval",
+          "FAIL"
+        ],
+        [
+          "test_T03_real_prior_handwritten_attachment_and_an_unapproved_edit",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "批准范围被替换后仍能校对、登记附件、开工，另有目标、保持项及条件被替换，共 12 处失败。"
+  },
+  "prepared_at": "2026-12-27T23:14:22+08:00",
+  "tested_at": "2026-12-27T23:23:53+08:00",
+  "test_file": "412c32919a6879f2f83d7cccb77345746351eb0090b676fb0c05a6d541764f1e",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:14:18+08:00",
+  "preparation": "M5-02-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-02.json",
+    "sha256": "90e75e0e8b73c2919058896b28190a391cd0aad69080f3e6879bd3b967d1caaf"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-02.json"
+  ],
+  "mandate": "39c475b5fa8b0d414cda5169c0650aecebb700e88529f41b746998f43b31ec2b",
+  "review": "c39b944dbbeb725c695b1351aadace5bc29ca54498c3f265cc78ca8909024873"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "M5-02",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "0ad19e72ced6184c9a087fe7277d36ee45d504f2921a02ca1e4959c9852fa6b0",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "spec": "8005616af4a592801107e601077ad9219528e7b485e0cda3ed22ad1e385d8699",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T23:24:05+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "实测批准 web.json、替换 shared.json 后三处均返回 SPEC_BOUNDARY。拒绝未写操作，恢复后能准备。",
+    "A02": "逐一读取 M3、M4 的 15 份手写规格及 M5 的 8 份新规格。历史样本各移除附件或准备记录后均拒绝，共 30 个负例。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-02.json"
+  ]
+}
