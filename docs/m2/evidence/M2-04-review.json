@@ -1,0 +1,77 @@
+{
+  "previous": {
+    "reportDigest": "0f3e2a496f78ba815f36c605c3cb51f05c2a619e9156ff912a7b5d398c4871f6",
+    "tested": "4e7e3c4c70b21f6231bcd989d08527a0b985d96ba69496551907b53241f13d3c",
+    "inputs": {
+      "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
+    }
+  },
+  "issue": "M2-I02",
+  "observation": "9ea0b60 同一对象既 depends 又 display 时丢失业务依赖。",
+  "impact": "固定 R04 重查四版及规则差异。改路径和加工规则、丢件对照符合原判据。多用途追溯保留两个角色且不重复访问。",
+  "trial": {
+    "real": [
+      {
+        "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496",
+        "target": "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c",
+        "relation": "compared_history"
+      },
+      {
+        "ref": "fact-88458618dfa3ec1d81dd3d6d62f803151bac7f4da3615e7eeff69bf01f75918c",
+        "target": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "relation": "replay"
+      },
+      {
+        "ref": "fact-91ab86afbd44423ceefe93b100746cf08a14b0da06c8104f7b334c4a044f75fb",
+        "target": "fact-c521a15e54e90c873f346547cef7f353f5eb166248734e5676a1ba99f12bc753",
+        "relation": "replay"
+      }
+    ],
+    "broken": [
+      {
+        "ref": "bad",
+        "source": {
+          "commit": "0ba9da29122c18831ff919de48573e8c1c9fd903",
+          "end": 1,
+          "path": "doc.md",
+          "start": 1,
+          "version": "0000000000000000000000000000000000000000"
+        },
+        "current_paths": [],
+        "error": "ENTRY_MISMATCH"
+      }
+    ],
+    "roles": [
+      {
+        "ref": "mix",
+        "target": "old",
+        "relation": "depends"
+      },
+      {
+        "ref": "mix",
+        "target": "old",
+        "relation": "display"
+      }
+    ],
+    "move": [
+      {
+        "old": {
+          "commit": "0ba9da29122c18831ff919de48573e8c1c9fd903",
+          "end": 1,
+          "path": "doc.md",
+          "start": 1,
+          "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+        },
+        "new": {
+          "commit": "8e30740b1a2b5e5c0a39f673fc7a04c8aff85090",
+          "end": 1,
+          "path": "moved.md",
+          "start": 1,
+          "version": "887c307b6a17109a5033f591b0a443b8e3750724"
+        },
+        "lines": [],
+        "kind": "location"
+      }
+    ]
+  }
+}

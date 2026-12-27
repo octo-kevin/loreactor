@@ -4,7 +4,7 @@
   "inputs": {
     "M2-01": "093172f18171217aab78ff32d0387362cf0f7da59a62f969ade3433b15263e09"
   },
-  "revision": "4e7e3c4c70b21f6231bcd989d08527a0b985d96ba69496551907b53241f13d3c",
+  "revision": "6129a77e5a2af1be3eed9b42a911303b5305828212ccec8ffed231aa8e6dfe4f",
   "command": "python3 -B -S docs/m2/tdd/M2-04.py",
   "tdd": {
     "T01": {
@@ -17,7 +17,7 @@
     },
     "T03": {
       "status": "green",
-      "evidence": "test_T03_merge_split — 拆合四节点三边，两处条件保留。"
+      "evidence": "test_T03_merge_split — 拆合四节点三边，两处条件保留。同一引用的多个角色分别保留，图遍历只展开一次，兼容接口选择业务依赖。"
     },
     "T04": {
       "status": "green",
@@ -27,7 +27,7 @@
   "acceptance": {
     "A01": {
       "status": "passed",
-      "evidence": "仅本地 Git。R04 查得四节点、三条前版和对照关系，零断点。b6d6890 到 aaf05b2 为 rules 变化。副本仅移动且换规则显示 location、1 到 2。错对象报 ENTRY_MISMATCH。"
+      "evidence": "仅本地 Git。R04 查得四节点、三条前版和对照关系，零断点。b6d6890 到 aaf05b2 为 rules 变化。副本仅移动且换规则显示 location、1 到 2。错对象报 ENTRY_MISMATCH。 本次复验：固定 R04 重查四版及规则差异。改路径和加工规则、丢件对照符合原判据。多用途追溯保留两个角色且不重复访问。"
     }
   },
   "verdict": "accepted",
@@ -46,22 +46,22 @@
   "red": {
     "task": "M2-04",
     "phase": "red",
-    "revision": "354d2dd37c4183bb5fdb68a05953b04df849f9651a0ba0ca16a2400bb1bac820",
-    "at": "2026-12-27T13:38:48+08:00",
+    "revision": "9ea0b60c861354e033c9771d341b51fe7ae7ae879bc10a778c311ad8dabeff88",
+    "at": "2026-12-27T13:51:41+08:00",
     "command": "python3 -B -S docs/m2/tdd/M2-04.py",
-    "test_file": "480c62a588f1751daa2c9ae7ab693240c9660e1fb30ba569a0a9289dc1404acc",
+    "test_file": "172db29656f1cd3e8fac6c53ed5d971ed7e0af4a5809c0255f1984388bc29196",
     "exit": 1,
     "results": {
       "T01": [
         [
           "test_T01_reused_path",
-          "FAIL"
+          "ok"
         ]
       ],
       "T02": [
         [
           "test_T02_three_differences",
-          "FAIL"
+          "ok"
         ]
       ],
       "T03": [
@@ -73,17 +73,21 @@
       "T04": [
         [
           "test_T04_branch_failure",
-          "FAIL"
+          "ok"
         ]
       ]
     },
-    "observed": "trace 模块缺失，四组原件和比较契约均红。"
+    "observed": "9ea0b60 同一对象既 depends 又 display 时丢失业务依赖。"
   },
-  "prepared_at": "2026-12-27T13:38:03+08:00",
-  "tested_at": "2026-12-27T13:39:50+08:00",
-  "test_file": "480c62a588f1751daa2c9ae7ab693240c9660e1fb30ba569a0a9289dc1404acc",
+  "prepared_at": "2026-12-27T13:51:15+08:00",
+  "tested_at": "2026-12-27T13:54:57+08:00",
+  "test_file": "172db29656f1cd3e8fac6c53ed5d971ed7e0af4a5809c0255f1984388bc29196",
   "final": "pending_user",
+  "issues": [
+    "M2-I02"
+  ],
   "evidence_files": [
-    "docs/m2/evidence/M2-04.json"
+    "docs/m2/evidence/M2-04.json",
+    "docs/m2/evidence/M2-04-review.json"
   ]
 }
