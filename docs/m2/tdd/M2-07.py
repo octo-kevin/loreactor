@@ -74,6 +74,27 @@ class Contract(RepoCase):
         save(self.book,"conflict",kind="conflict",status="open",target="rule",scope="web")
         self.assertFalse(self.cli("query","eligibility","R01")["allowed"]["publish"])
 
+    def test_T01_global_success_cannot_cancel_local_failure(self):
+        for state in ("failed", "pending", "unknown"):
+            policy = dict(required={"ci":"v1"}, results=[
+                self.pass_row, dict(self.pass_row,scope="web",status=state)])
+            for area in ("web", "*", ["web","mobile"], "mobile"):
+                page = self.api.eligibility(self.frame,"R01",area,policy=policy)
+                self.assertEqual(page["allowed"]["implement"], area == "mobile", area)
+        only_web = dict(required={"ci":"v1"}, results=[dict(self.pass_row,scope="web")])
+        self.assertFalse(self.api.eligibility(self.frame,"R01","*",policy=only_web)["allowed"]["accept"])
+
+    def test_T03_missing_dependencies(self):
+        save(self.book,"required",kind="knowledge",scope="web",depends=["missing"])
+        save(self.book,"new",supersedes=["base"],scope="web",depends=["required"])
+        frame = snapshot(self.repo)
+        result = self.api.eligibility(frame,"R01","web")
+        self.assertFalse(result["allowed"]["publish"])
+        self.assertEqual(result["reasons"][0]["path"],["new","required","missing"])
+        self.assertTrue(self.api.eligibility(frame,"R01","mobile")["allowed"]["implement"])
+        save(self.book,"missing",kind="knowledge",scope="web")
+        self.assertTrue(self.api.eligibility(snapshot(self.repo),"R01","web")["allowed"]["implement"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
