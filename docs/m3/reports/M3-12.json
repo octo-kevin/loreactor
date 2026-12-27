@@ -1,0 +1,91 @@
+{
+  "task": "M3-12",
+  "spec": "dad7086b844bce61085b83fd9e08d31b14340fe476ce25b9a0c0902d9e91a080",
+  "inputs": {
+    "M3-01": "a4750b5420d18d1c495d424a3d976a85eca6110b34b7deab934c65bf2cdd867b",
+    "M3-08": "fe48ae3c7a023acc2fcdac4ac9f37f27ce6137f25bfe6646fa8e235928b82339",
+    "M3-10": "7e1de42172f6824aea9ecd5976ff81c1cde4f4992a743444b13637f92479ffc2",
+    "M3-11": "a55a7421724ef9cff6128c29486bd489ed5a3313443c45724e783fa9b08f56d8"
+  },
+  "revision": "976dfb7aeb244247e61f0377a83ed10b8ee0511839eadbd20109f00429797ec9",
+  "command": "python3 -B -S docs/m3/tdd/M3-12.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_indirect_and_historical — 从历史版本经原分析直达受保护草稿，另一份无引用草稿可选。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_whole_file_and_old_analysis — 开发资料和旧依据不因草稿标签丧失保护。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_race_and_missing_data — 引用新增时版本不符，批次丢片时禁止执行。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_no_requirement_deletion — 废弃需求不能清理，混选回滚。软清理后活跃查询不再消费原稿，显式历史仍可读。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "在纯 Git 副本核对 2 项候选、混选拒绝和单项软清理。4d8f154 从空索引恢复 7 条记录，4 份受保护内容和引用路径与清理前一致，剩余未选草稿保留。另移除完整历史批次后仍辨认出两份历史文件缺失。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "清理前重建历史引用并核对工作树版本。仅对所选无关联草稿追加软清理标记。",
+    "outputs": {
+      "retention": "work retention 给出 protected、candidates、cleaned、gaps。work cleanup 需要清单版本、选中范围、操作者、时间和原因。保留原件摘要和已封存记录。"
+    },
+    "limits": [
+      "不物理擦除文件。历史检查仅覆盖当前可达的 Git 历史及本树可见记录，浅克隆或缺片时拒绝。"
+    ]
+  },
+  "red": {
+    "task": "M3-12",
+    "phase": "red",
+    "revision": "84f80de38dcbeaccf58f6b85dbac186701e5b63440ee33558a73e351195f3d55",
+    "at": "2026-12-27T15:03:31+08:00",
+    "command": "python3 -B -S docs/m3/tdd/M3-12.py",
+    "test_file": "09fc9c2e8549ea76de91d7cf2f943e325adf6e3e35e78ee2abd49c7224887150",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_indirect_and_historical",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_whole_file_and_old_analysis",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_race_and_missing_data",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_no_requirement_deletion",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "84f80de 4 项因缺少 retention 模块失败。"
+  },
+  "prepared_at": "2026-12-27T15:03:01+08:00",
+  "tested_at": "2026-12-27T15:04:38+08:00",
+  "test_file": "09fc9c2e8549ea76de91d7cf2f943e325adf6e3e35e78ee2abd49c7224887150",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m3/evidence/M3-12.json"
+  ]
+}

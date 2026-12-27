@@ -1,0 +1,126 @@
+{
+  "initial": "45201a266dec3012d3ad686ca6e715105077a2b5",
+  "selection": {
+    "version": "0b7a997b2de981c3304c96557c617fcc8ee011162d4ba3e7f54823d94f81e025",
+    "gaps": [],
+    "protected": {
+      "current": {
+        "reason": "authority",
+        "path": [
+          "current"
+        ]
+      },
+      "old": {
+        "reason": "authority",
+        "path": [
+          "old"
+        ]
+      },
+      "why": {
+        "reason": "authority",
+        "path": [
+          "old",
+          "why"
+        ]
+      },
+      "archive-note": {
+        "reason": "authority",
+        "path": [
+          "old",
+          "why",
+          "archive-note"
+        ]
+      }
+    },
+    "cleaned": [],
+    "candidates": [
+      "free",
+      "later"
+    ]
+  },
+  "denied": "PROTECTED_RECORD",
+  "action": {
+    "version": "539f95f5831017dad8c26288a65da9e917cf30a778a2ab843517309557d7e437",
+    "commit": "45201a266dec3012d3ad686ca6e715105077a2b5",
+    "branch": "codex/20261227-test-local",
+    "local": [
+      "cleanup"
+    ],
+    "state": "pending_export",
+    "pending": [
+      "cleanup"
+    ],
+    "retry": null,
+    "committed": false,
+    "gaps": [],
+    "written": 1,
+    "operations": [
+      "cleanup"
+    ],
+    "cleaned": [
+      "free"
+    ],
+    "retained_bytes": true
+  },
+  "commit": "4d8f154fa55686fc67b629e5c748f5fa07b124f9",
+  "restore": {
+    "commit": "4d8f154fa55686fc67b629e5c748f5fa07b124f9",
+    "imported": 7,
+    "total": 7
+  },
+  "after": {
+    "version": "6b5189bd793d54d4a68f71eadef82dc2a35ad6ce776442869fc7cdf9ab156393",
+    "gaps": [],
+    "protected": {
+      "current": {
+        "reason": "authority",
+        "path": [
+          "current"
+        ]
+      },
+      "old": {
+        "reason": "authority",
+        "path": [
+          "old"
+        ]
+      },
+      "why": {
+        "reason": "authority",
+        "path": [
+          "old",
+          "why"
+        ]
+      },
+      "archive-note": {
+        "reason": "authority",
+        "path": [
+          "old",
+          "why",
+          "archive-note"
+        ]
+      }
+    },
+    "cleaned": [
+      "free"
+    ],
+    "candidates": [
+      "later"
+    ]
+  },
+  "digests": {
+    "current": "e146ef9a5a104b7526c8985608605dddb4c94d3b32c087062ebd6291b5b1628a",
+    "old": "cbc12711f2b294947112e6bca0120f7f3df2b55c058142c93772ddeffa86a177",
+    "why": "313f93863bb7c98f0db2f45dae698ad7c0065cfa44b111f1d71739eef13b785c",
+    "archive-note": "ec74d8ad676bcb4c2e7daac5a8bf393243769973328e725d66cf2032b84f0e77"
+  },
+  "missing": [
+    {
+      "code": "MISSING_HISTORY",
+      "path": ".loreactor/records/74/74c41fc447574f85bf5459de10bf6407-0000.jsonl"
+    },
+    {
+      "code": "MISSING_HISTORY",
+      "path": ".loreactor/records/74/74c41fc447574f85bf5459de10bf6407.json"
+    }
+  ]
+}
