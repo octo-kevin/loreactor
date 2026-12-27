@@ -18,34 +18,42 @@ FIELDS = ("id", "ref", "area", "title", "target", "rules", "constraints", "excep
 
 def _related(frame, state, nodes):
     users = reverse(nodes)
-    current = {x["ref"] for x in state["effective"]}
-    pending = deque(current)
+    roots = {}
+    for item in state["effective"]:
+        roots.setdefault(item["area"], set()).add(item["ref"])
     found, pages = {}, []
-    visited = set()
-    while pending:
-        key = pending.popleft()
-        if key in visited or key not in nodes:
-            continue
-        visited.add(key)
-        for ref, relation in users[key]:
-            op = nodes[ref]
-            data = op["content"]
-            if (ref in current or relation in HISTORIC or data.get("status") in ENDED
-                    or data.get("history") or relation == "display"):
+    for area, current in sorted(roots.items()):
+        # Walk each area independently. An older ref can still be current elsewhere.
+        pending = deque(sorted(current))
+        visited = set()
+        while pending:
+            key = pending.popleft()
+            if key in visited or key not in nodes:
                 continue
-            if data.get("scope") and not overlaps(data["scope"], state["scope"]):
-                continue
-            found[ref] = dict(ref=ref, kind=op["kind"], via=key, scope=data.get("scope"))
-        for parent, relation in nodes[key]["links"].items():
-            if relation in ("refs", "depends") and parent in nodes:
-                found[parent] = dict(ref=parent, kind=nodes[parent]["kind"], via=key,
-                                     scope=nodes[parent]["content"].get("scope"))
-            if relation in ("supersedes", "compared_history", "replay"):
-                pending.append(parent)
-    for old in sorted(visited - current):
-        if any(rel not in HISTORIC and rel != "display" and uid not in current
-               and nodes[uid]["content"].get("status") not in ENDED for uid, rel in users[old]):
-            pages.append(impact(frame, old, scope=state["scope"]))
+            visited.add(key)
+            for parent, relation in nodes[key]["links"].items():
+                if relation in ("supersedes", "compared_history", "replay"):
+                    pending.append(parent)
+                if key in current and relation in ("refs", "depends") and parent in nodes:
+                    found[parent] = dict(ref=parent, kind=nodes[parent]["kind"], via=key,
+                                         scope=nodes[parent]["content"].get("scope"))
+            relevant = []
+            for ref, relation in users[key]:
+                op = nodes[ref]
+                data = op["content"]
+                if (ref in current or relation in HISTORIC or data.get("status") in ENDED
+                        or data.get("history") or relation == "display"):
+                    continue
+                if data.get("scope") and not overlaps(data["scope"], area):
+                    continue
+                if (area == "project" and text(data.get("scope")) and data["scope"] in roots
+                        and data["scope"] != area):
+                    continue
+                relevant.append(ref)
+                if key in current:
+                    found[ref] = dict(ref=ref, kind=op["kind"], via=key, scope=data.get("scope"))
+            if key not in current and relevant:
+                pages.append(impact(frame, key, scope=area))
     return [found[k] for k in sorted(found)], pages
 
 
