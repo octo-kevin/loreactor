@@ -141,3 +141,12 @@
 先将空对象交给 `work retention`。protected 从权威与历史根节点给出引用路径，其他保留记录的引用亦保护。只考虑有范围的中间笔记和分析草稿，正式需求只走废弃。浅克隆、记录缺片乃至整批历史文件丢失时先恢复完整历史。
 
 展示清单后，按实际选择调用 `work cleanup`。示例 `{"op":"clean-1","expect":"<清单版本>","actor":"项目负责人","reason":"清理未使用的草稿","at":"2026-12-27T17:05:00+08:00","selection":["draft-2"]}`。列表混有受保护项时整体拒绝，关联草稿不能留下断链。新引用会使原清单过期。工具追加带原件摘要的清理记录，把草稿移出活跃集合，禁止后续工作继续引用。原件仍可显式回读，适用于保留 Git 历史，不提供物理擦除。
+
+## 分支预览
+
+在要接续的工作树运行 `query preview R04 --scope web --read`。去掉 `--read` 可取 JSON。复查同一快照时带 `--expect <version>`，需要检查结果时带 `--checks <文件>`。此命令只看当前树，历史查询另用 `query effective --ref <提交>`。预览不会打开可写索引、发布或确认。
+
+- `current` 列出按范围解析的已确认条款。`uncommitted` 标记本树已保存但未入提交的记录，`missing` 是缺少对应凭证的条件。`local` 只列与这次查询直接有关的事实、争议和活跃操作。
+- `pending` 单列尚未采纳的变更。沿 `sources` 或 `query trace <操作号>` 看依据。`materials` 保留待核资料，`boundaries` 展示活跃边界。`uncertain` 中的定位不明项须回查。
+- 有分歧时读 `allowed` 和 `reasons`。`last_trusted` 仅展示有唯一共同祖先的分歧，不能据此执行。缺少可信基础时保留空值。外部检查与跨树同步仍由接入方提供。
+- `loreactor.preview.rehearsal` 只比对演练记录的结构。真实技术验收另查 Git 对象、实际隔离和 `work gate`，不能凭样本放行。

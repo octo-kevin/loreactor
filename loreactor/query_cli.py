@@ -1,5 +1,6 @@
 """One version boundary shared by the read-only query commands."""
 from .lookup import lookup
+from .preview import preview
 from .effective import effective
 from .trace import trace, diff
 from .activity import activity
@@ -35,6 +36,12 @@ def install(commands):
     find.add_argument("--tag", action="append", default=[])
     find.add_argument("--line", type=int)
     find.add_argument("--limit", type=int, default=30)
+    view = option(actions, "preview", "show this tree's decisions, proposals and limits",
+                  lambda data, a: preview(data, a.id, a.scope, policy=read_checks(a.checks)))
+    view.add_argument("id")
+    view.add_argument("--scope", default="*")
+    view.add_argument("--checks", help="same policy input as eligibility")
+    view.add_argument("--read", action="store_true", help="print the plain reading view")
     current = option(actions, "effective", "resolve confirmed rules and proof gaps",
                      lambda data, a: effective(data, a.id, a.scope))
     current.add_argument("id")
