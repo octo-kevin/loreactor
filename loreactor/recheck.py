@@ -72,7 +72,9 @@ def assess(work, data):
                 and text(old.get("claim")) and old.get("rule") == new.get("rule")
                 and set(delta["fields"]) <= {"position", "fragment", "version", "use", "at"},
                 "VALUE_CHANGED")
-        moved = sorted({r["ref"] for r in page["review"] + page["relocate"] if r["path"][1] == r["ref"]})
+        candidates = page["review"] + page["relocate"]
+        touched = {r["ref"] for r in candidates}
+        moved = sorted({r["ref"] for r in candidates if not touched.intersection(r["path"][1:-1])})
         rows.append(event(op+"#same", "equivalence", dict(before=a, after=b, scope=data["scope"],
                           status="verified", location=data["location"], reason=data["reason"],
                           historical=[a,b]), refs=refs))

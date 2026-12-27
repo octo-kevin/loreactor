@@ -110,6 +110,11 @@ def activity(frame, identifier, scope="*"):
     actions = []
     for key, op in sorted(frame["operations"].items()):
         data, kind = op["content"], op["kind"]
+        if (op["kind"] == "clearance" and data.get("status") == "reviewed"
+                and data.get("version") == data.get("reviewed_version") and text(data.get("proof"))
+                and names(data.get("closes"))):
+            actions.append((key, op))
+            continue
         if data.get("status") in CLOSED:
             if kind in ("decision", "change") or names(data.get("closes")):
                 actions.append((key, op))

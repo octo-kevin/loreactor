@@ -48,6 +48,14 @@ def impact(frame, before, after=None, *, scope="*", repo=None):
     if after:
         areas = intersect(areas, domains(nodes[after]["content"].get("scope")))
     users = reverse(nodes)
+    # After a verified move, the previous version still owns its original dependants.
+    relocated = defaultdict(list)
+    for ref, node in sorted(nodes.items()):
+        item = node["content"]
+        if (node["kind"] == "equivalence" and item.get("status") == "verified"
+                and text(item.get("reason")) and text(item.get("before")) and text(item.get("after"))
+                and item["before"] in nodes and scopes(item.get("scope"))):
+            relocated[item["after"]].append((item["before"], domains(item["scope"])))
     same = _same(nodes, before, after, areas) if after and areas else None
     review, redraw, relocate, possible, stops = {}, {}, {}, {}, []
     queue = deque((before, s, [before]) for s in sorted(areas))
@@ -59,6 +67,11 @@ def impact(frame, before, after=None, *, scope="*", repo=None):
     while queue:
         key, area, path = queue.popleft()
         data = nodes[key]["content"]
+        for previous, covered in relocated[key]:
+            for sub in sorted(intersect({area}, covered)):
+                if (previous, sub) not in seen and previous != after:
+                    seen.add((previous, sub))
+                    queue.append((previous, sub, path+[previous]))
         for target in targets(data):
             shared[target].add((key, area))
         for ref, rel in users[key]:
