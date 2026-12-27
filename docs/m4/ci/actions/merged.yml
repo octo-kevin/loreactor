@@ -1,4 +1,4 @@
-"name": "Loreactor isolated check"
+"name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
 "on":
   "pull_request":
     "branches": ["preview/approved\\+v2"]

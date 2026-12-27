@@ -31,6 +31,11 @@ def _pinned(value):
     return ci.object_id(value) and bool(value.strip("0"))
 
 
+def _name(data):
+    # Bind the visible workflow to the configured checker, not just a reusable job name.
+    return NAME + " " + data["runtime"]["tool"]
+
+
 def select(data, kind, payload):
     """Return None for irrelevant events. Missing evidence cannot select a commit."""
     _plan(data)
@@ -52,6 +57,10 @@ def select(data, kind, payload):
                 and isinstance(pr.get("base"), dict) and pr["base"].get("ref"), "NO_MERGE_EVIDENCE")
         if not pr["merged"] or pr["base"]["ref"] != data["branch"]:
             return None
+        if "repo" in pr["base"]:
+            target = pr["base"]["repo"]
+            require(isinstance(target, dict) and target.get("full_name") == data["repository"],
+                    "WRONG_RECEIVER")
         commit = pr.get("merge_commit_sha")
     require(_pinned(commit), "NO_RECEIVED_COMMIT")
     return commit
@@ -118,7 +127,7 @@ def generate(data, tool_digest):
                 shell="bash", run=script)
     job = {"name": task["name"], "if": condition, "runs-on": task["runtime"]["runner"],
            "timeout-minutes": 5, "steps": [checkout, step]}
-    return {"name": NAME, "on": {kind: trigger}, "permissions": task["permissions"], "jobs": {"inspect": job}}
+    return {"name": _name(data), "on": {kind: trigger}, "permissions": task["permissions"], "jobs": {"inspect": job}}
 
 
 def yaml(workflow):
@@ -161,20 +170,33 @@ def _positive(n):
 def _latest(data, binding, runs):
     options = {}
     for r in runs:
-        if r["name"] != NAME or r["path"] != PATH or r["event"] != data["event"]["kind"]:
+        if r["name"] != _name(data) or r["path"] != PATH or r["event"] != data["event"]["kind"]:
             continue
         if r["repository"]["full_name"] != binding["repository"]:
             continue
+        if "workflow_id" in binding:
+            require(_positive(binding["workflow_id"]) and _positive(r["workflow_id"])
+                    and binding["workflow_id"] == r["workflow_id"], "WRONG_WORKFLOW")
+        branch, origin = data["branch"], data["repository"]
         if r["event"] == "push":
-            if r["head_sha"] != binding["commit"] or r["head_branch"] != data["branch"]:
+            if r["head_sha"] != binding["commit"] or r["head_branch"] != branch:
                 continue
         else:
             # A PR run's head can be the topic. Require the actual accepted event receipt.
             payload = r["event_payload"]
             if select(data, "pull_request", payload) != binding["commit"]:
                 continue
-            require(r["head_sha"] in (binding["commit"], payload["pull_request"]["head"]["sha"]),
-                    "ACTION_HEAD_MISMATCH")
+            source = payload["pull_request"]["head"]
+            require(_pinned(source["sha"]) and _pinned(r["head_sha"])
+                    and len(source["sha"]) == len(binding["commit"])
+                    and r["head_sha"] in (binding["commit"], source["sha"]), "ACTION_HEAD_MISMATCH")
+            if r["head_sha"] != binding["commit"]:
+                branch, origin = source["ref"], source["repo"]["full_name"]
+                require(isinstance(branch, str) and branch and isinstance(origin, str) and origin,
+                        "UNKNOWN_SOURCE")
+        require(r["head_branch"] == branch, "WRONG_RUN_BRANCH")
+        if "head_repository" in r:
+            require(r["head_repository"]["full_name"] == origin, "WRONG_SOURCE")
         index = r["run_number"], r["run_attempt"]
         require(all(map(_positive, (*index, r["id"]))) and index not in options, "AMBIGUOUS_RUN")
         options[index] = r
@@ -208,6 +230,8 @@ def observe(data, binding, runs, job, report, at):
         require(_positive(job["id"]) and _positive(job["run_id"]) and _positive(job["run_attempt"])
                 and job["run_id"] == run["id"] and job["run_attempt"] == run["run_attempt"]
                 and job["head_sha"] == run["head_sha"] and job["name"] == data["name"]
+                and job.get("head_branch", run["head_branch"]) == run["head_branch"]
+                and job.get("workflow_name", run["name"]) == run["name"]
                 and job["status"] == "completed" and job["conclusion"] == run["conclusion"], "WRONG_JOB")
         state = {"success": "passed", "failure": "failed"}.get(job["conclusion"])
         if state == "failed" and report is None:
@@ -233,13 +257,15 @@ def read_push(data, binding, get, at):
         root = "/repos/" + repo + "/actions"
         query = urlencode(dict(event="push", head_sha=sha, branch=data["branch"], per_page=100))
         page = get(root + "/runs?" + query)
-        require(page["total_count"] == len(page["workflow_runs"]) < 100, "INCOMPLETE_RUNS")
+        require(type(page["total_count"]) is int and isinstance(page["workflow_runs"], list)
+                and page["total_count"] == len(page["workflow_runs"]) < 100, "INCOMPLETE_RUNS")
         runs = page["workflow_runs"]
         run = _latest(data, binding, runs)
         if run["status"] == "completed" and run["conclusion"] in ("success", "failure"):
             url = root + "/runs/{id}/attempts/{run_attempt}/jobs?per_page=100".format(**run)
             jobs = get(url)
-            require(jobs["total_count"] == len(jobs["jobs"]) == 1, "AMBIGUOUS_JOB")
+            require(type(jobs["total_count"]) is int and isinstance(jobs["jobs"], list)
+                    and jobs["total_count"] == len(jobs["jobs"]) == 1, "AMBIGUOUS_JOB")
             job, = jobs["jobs"]
             require(_positive(job["id"]), "INVALID_JOB")
             report = extract(get(root + "/jobs/" + str(job["id"]) + "/logs"))
