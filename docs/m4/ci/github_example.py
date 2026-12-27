@@ -13,7 +13,7 @@ from loreactor.errors import LoreactorError
 
 PATH = ".github/workflows/loreactor-example.yml"
 NAME = "Loreactor isolated check"
-CHECKOUT = "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+CHECKOUT = "actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10"
 FIELDS = {"push": ("ref", "after"), "pull_request": ("pull_request.base.ref", "pull_request.merge_commit_sha")}
 IDENTITY = ("repository", "project", "commit", "name", "rule")
 PREFIX = "LOREACTOR_REPORT "
@@ -272,3 +272,66 @@ def read_push(data, binding, get, at):
     except (OSError, TypeError, KeyError, ValueError, AttributeError, LoreactorError):
         runs = None
     return observe(data, binding, runs, job, report, at)
+
+
+def read_filtered(data, binding, tool_digest, get, at):
+    """For connectors that filter by exact push SHA but omit head/attempt columns.
+
+    Require the reviewed workflow bytes and pinned workflow ID. Use the unique
+    current job ID instead of guessing an attempt number. Never mix snapshots.
+    """
+    result = dict(schema="observations/1", runs=[])
+    try:
+        repo, sha = binding["repository"], binding["commit"]
+        record = {key: binding[key] for key in IDENTITY}
+        record.update(run="unknown", observed_at=at, status="unavailable")
+        result["runs"].append(record)
+        plan = _plan(data)
+        require(repo == data["repository"] and _pinned(sha) and data["event"]["kind"] == "push"
+                and binding["name"] == data["name"] and _positive(binding["workflow_id"])
+                and binding["rule"] == plan["checks"]["checks"][0]["rule"], "BAD_REQUEST")
+        requested = generate(data, tool_digest)
+        require(requested and get("workflow", repo, PATH, sha) == yaml(requested), "WORKFLOW_CHANGED")
+        runs = get("runs", repo, sha, "push")
+        require(isinstance(runs, list) and len(runs) == 1, "UNBOUND_RUN")
+        run, = runs
+        require(_positive(run["id"]) and _positive(run["workflow_id"])
+                and run["workflow_id"] == binding["workflow_id"] and run["name"] == _name(data)
+                and run.get("head_sha", sha) == sha and run.get("event", "push") == "push"
+                and run.get("head_branch", data["branch"]) == data["branch"]
+                and run.get("path", PATH) == PATH
+                and run.get("repository", {"full_name":repo})["full_name"] == repo, "WRONG_RUN")
+        key = str(run["id"])
+        url = "https://github.com/" + repo + "/actions/runs/" + key
+        record.update(run=key, location=url)
+        if run["status"] in ("queued", "waiting", "requested", "pending", "in_progress"):
+            record.update(status="pending")
+            return result
+        require(run["status"] == "completed", "INCOMPLETE_RUN")
+        if run["conclusion"] == "cancelled":
+            record.update(status="cancelled")
+            return result
+        jobs = get("jobs", repo, run["id"])
+        require(isinstance(jobs, list) and len(jobs) == 1, "UNBOUND_JOB")
+        job, = jobs
+        require(_positive(job["id"]) and _positive(job["run_id"]) and job["run_id"] == run["id"]
+                and job.get("head_sha", sha) == sha and job["name"] == binding["name"]
+                and job["status"] == "completed" and job["conclusion"] == run["conclusion"]
+                and job.get("workflow_name", run["name"]) == run["name"]
+                and job.get("head_branch", data["branch"]) == data["branch"], "WRONG_JOB")
+        if "run_attempt" in run or "run_attempt" in job:
+            require(_positive(run["run_attempt"]) and _positive(job["run_attempt"])
+                    and job["run_attempt"] == run["run_attempt"], "WRONG_ATTEMPT")
+        step, = [s for s in job["steps"] if s["name"] == "Inspect received commit"]
+        require(step["status"] == "completed" and step["conclusion"] == job["conclusion"], "SKIPPED_CHECK")
+        report = extract(get("logs", repo, job["id"]))
+        require(jobs == get("jobs", repo, run["id"]) and runs == get("runs", repo, sha, "push"),
+                "PLATFORM_CHANGED")
+        require(all(report[k] == binding[k] for k in IDENTITY)
+                and {"success": "passed", "failure": "failed"}[run["conclusion"]] == report["status"],
+                "WRONG_REPORT")
+        suffix = "/job/" + str(job["id"])
+        record.update(status=report["status"], run=key+suffix, location=url+suffix, report=report)
+    except (OSError, TypeError, KeyError, ValueError, AttributeError, LoreactorError):
+        pass
+    return result
