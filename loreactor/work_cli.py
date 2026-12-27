@@ -1,0 +1,31 @@
+"""Register narrow worktree operations with JSON input on stdin."""
+import sys
+
+from .analysis import require
+from .codec import fields, loads
+from .workspace import Workspace, get, save, resume
+
+
+def _get(work, data):
+    require(fields(data, ("op",), ("expect",)), "INVALID_REQUEST")
+    return get(work.frame(data.get("expect")), data["op"])
+
+
+def _seal(work, data):
+    require(not data, "INVALID_REQUEST")
+    return work.seal()
+
+
+ACTIONS = {"save": save, "resume": resume, "get": _get, "seal": _seal}
+
+
+def command(args):
+    data = loads(sys.stdin.buffer.read() or b"{}")
+    require(isinstance(data, dict), "INVALID_REQUEST")
+    return ACTIONS[args.action](Workspace(), data)
+
+
+def install(commands):
+    parser = commands.add_parser("work", help="single-worktree commands, JSON object on stdin")
+    parser.add_argument("action", choices=sorted(ACTIONS))
+    parser.set_defaults(run=command)
