@@ -1,0 +1,519 @@
+[
+  {
+    "area": "web",
+    "version": "current",
+    "status": "missing",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": false
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "current",
+    "status": "pending",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [
+          "pending"
+        ],
+        "mismatch": false
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "current",
+    "status": "failed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [
+          "failed"
+        ],
+        "mismatch": false
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "current",
+    "status": "passed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": true,
+      "accept": true,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "stale",
+    "status": "missing",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": false
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "stale",
+    "status": "pending",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": true
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "stale",
+    "status": "failed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": true
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "web",
+    "version": "stale",
+    "status": "passed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": true
+      },
+      {
+        "code": "REVIEW_REQUIRED",
+        "actions": [
+          "publish"
+        ],
+        "remedy": "resolve, supplement and verify this version",
+        "ref": "hold",
+        "area": "web",
+        "path": [],
+        "status": null
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "current",
+    "status": "missing",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "current",
+    "status": "pending",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [
+          "pending"
+        ],
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "current",
+    "status": "failed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [
+          "failed"
+        ],
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "current",
+    "status": "passed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": true,
+      "accept": true,
+      "publish": true
+    },
+    "reasons": []
+  },
+  {
+    "area": "mobile",
+    "version": "stale",
+    "status": "missing",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "stale",
+    "status": "pending",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "stale",
+    "status": "failed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "area": "mobile",
+    "version": "stale",
+    "status": "passed",
+    "allowed": {
+      "read": true,
+      "supplement": true,
+      "review": true,
+      "implement": false,
+      "accept": false,
+      "publish": false
+    },
+    "reasons": [
+      {
+        "code": "CHECK_NOT_PASSED",
+        "actions": [
+          "implement",
+          "accept",
+          "publish"
+        ],
+        "remedy": "obtain matching check and query again",
+        "check": "ci",
+        "expected": "rules/1",
+        "observed": [],
+        "mismatch": true
+      }
+    ]
+  }
+]

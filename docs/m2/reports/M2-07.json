@@ -1,0 +1,89 @@
+{
+  "task": "M2-07",
+  "spec": "f93731469bf229576b9b8f1c77f7e54976c269e423c74da05bd398359b4e5eb8",
+  "inputs": {
+    "M2-03": "066b814f0dc4b0c7e1f62eb32ef69ff3f1d89d417fba891addabaa446ed8251c",
+    "M2-06": "ae5dfb57a4ee072c1968c7ee8bc7d9c95e2e30e40c4c0d7eb788f1ff09073fc3"
+  },
+  "revision": "de09600f32ed11c8de5aa805637e815a6b9724076455aec2314e846dc77f6c31",
+  "command": "python3 -B -S docs/m2/tdd/M2-07.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_required_unknown — 等待、不可读和必需检查缺失均保留查阅补证及复查。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_stale_or_unreviewed — 错误版本、规则、仓库或只裁决未复查不放行。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_scope — 仅网页冲突不影响移动端，未知范围及未复查影响保留路径并限制。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_local_only — 只启本地时无须远端，缺少目标及真实未决记录仍受阻。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "同一 R04 两端、当前与过期版本、缺失等待失败通过四态、六动作共 96 格逐项对照。网页单独限制发布，允许条件和修正入口均符合预期。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "按动作列出限制及可执行的纠正路径。",
+    "outputs": {
+      "eligibility": "query eligibility R04 --scope web --checks <JSON文件或-> 或 loreactor.eligibility.eligibility(frame, id, scope, policy=…, impacts=…)。所需检查 required、结果 results 和 blocks 格式见 docs/m2/query.md，allowed 为六动作布尔表。"
+    },
+    "limits": [
+      "本地默认只启用快照核验。额外策略和结果由接入方提供，M4 负责读取真实状态。"
+    ]
+  },
+  "red": {
+    "task": "M2-07",
+    "phase": "red",
+    "revision": "1b8387fb85217d784ffbab73a65fe04192f168649c7dd7802e5ee42487a981de",
+    "at": "2026-12-27T13:45:31+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-07.py",
+    "test_file": "4bb618a37a7534d929db7cb9846e0ecba63e580d02bb36388052655d5ee8e7d2",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_required_unknown",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_stale_or_unreviewed",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_scope",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_local_only",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "四项无法加载动作判定接口，不能出具限制结果。"
+  },
+  "prepared_at": "2026-12-27T13:45:00+08:00",
+  "tested_at": "2026-12-27T13:46:40+08:00",
+  "test_file": "4bb618a37a7534d929db7cb9846e0ecba63e580d02bb36388052655d5ee8e7d2",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m2/evidence/M2-07.json"
+  ]
+}
