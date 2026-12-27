@@ -28,3 +28,15 @@
 ```
 
 `work change` 输入 `{"op":"draft-1"}`，取得原件、分析、逐项差异、proposal_version 和各项 version。`work clarify` 记录原答复的来源与被拒选项。答复不能自动批准尚未呈现的改稿。
+
+## 逐项确认
+
+再次展示 `change`，核对 replaced_by、decided_by、原话、各项差异和未决问题。只有人类对当前内容的明确答复可以形成 `work decide`。沿用 Git 身份与协作审阅，工具保存操作者提供的原答复，不以字符串证明身份。例外若改变拟改值，先更新提案再答复。下例中所有占位符均取自同一次展示。
+
+```json
+{"op":"review1","expect":"<version>","proposal":"draft-1","proposal_version":"<proposal_version>","kind":"requirement","actor":"负责人","reply":"按刚展示的范围确认","at":"2026-12-27T14:30:00+08:00","choices":[{"key":"range","version":"<item.version>","action":"confirm","exceptions":[]}]}
+```
+
+- `interpretation` 只记录解析复核。`requirement` 的 confirm、correct、retire 分别追加采纳、纠错或废弃版本，reject 和 withdraw 仅关闭候选。决策与修订同事务。计划须另审。禁止用“其他同意”批准未展示的版本。
+- 每次只交一组或明确列出的独立决定。任何错误都会回滚本次事务。按报错的组、原值和当前值重新展示，未受影响的组可单独再交。写出失败从 `resume` 与 `seal` 恢复，勿重复创建决定。
+- 需要拆合时先以 `clarify` 保存原需求的澄清及来源，再展示带 structure 的独立候选。示例 `{"kind":"split","trigger":"requested","clarification":"reply-1","origins":["parent"],"destinations":["child"],"routes":{"parent":{"周期":["child"]}}}`。trigger 可取 requested 或 ambiguous。各 key 属于 items，一起提交，答复另带 approve_structure=true。拆分保留父级，合并用 merge 并废弃原项。每条旧验收条件须出现在对应新项，目标、父链和约束去向由人复核。

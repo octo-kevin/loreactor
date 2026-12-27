@@ -5,6 +5,7 @@ from .analysis import require
 from .codec import fields, loads
 from .materials import collect, learn, materials
 from .proposal import propose, change, clarify
+from .revision import decide
 from .workspace import Workspace, get, save, resume
 
 
@@ -23,6 +24,8 @@ ACTIONS = {"save": save, "resume": resume, "get": _get, "seal": _seal}
 ACTIONS.update({"collect": collect, "learn": learn, "materials": materials})
 
 ACTIONS.update({"propose": propose, "change": change, "clarify": clarify})
+
+ACTIONS.update({"decide": decide})
 
 
 def command(args):

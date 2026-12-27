@@ -53,7 +53,8 @@ def _item(frame, item, proposal):
 def propose(work, data):
     keys = ("op", "expect", "change", "goal", "summary")
     columns = ("constraints", "questions", "ideas", "sources")
-    require(fields(data, (*keys, *columns, "items"), ("prior",))
+    require(fields(data, (*keys, *columns, "items"), ("prior", "structure"))
+            and ("structure" not in data or isinstance(data["structure"], dict) and data["structure"])
             and all(text(data[k]) for k in keys) and all(names(data[k]) for k in columns)
             and data["sources"] and isinstance(data["items"], list) and data["items"],
             "INVALID_PROPOSAL")
@@ -77,6 +78,8 @@ def propose(work, data):
     analysis_id = op+"#analysis"
     record = dict(analysis=analysis_id, prior=prior, groups=dict(groups), change=change_id,
                   items=[r["op"] for r in items], baseline=frame["version"])
+    if "structure" in data:
+        record["structure"] = data["structure"]
     record["proposal_version"] = digest([record, analysis, items])
     rows = [event(analysis_id, "interpretation", analysis, refs=refs, change=change_id)]
     for item in items:
@@ -97,10 +100,18 @@ def change(work, data):
     op = data["op"]
     record = get(frame, op, "proposal.set")["content"]
     analysis = get(frame, record["analysis"], "interpretation")["content"]
-    items = [get(frame, key, "proposal")["content"] for key in record["items"]]
+    replaced, decisions = [], defaultdict(list)
+    for key, row in sorted(frame["operations"].items()):
+        if row["kind"] == "proposal.set" and row["content"].get("prior") == op:
+            replaced.append(key)
+        if row["kind"] == "decision":
+            for ref in row["refs"]:
+                decisions[ref].append(key)
+    items = [dict(get(frame, key, "proposal")["content"], decided_by=decisions[key])
+             for key in record["items"]]
     clarifications = [dict(r["content"], op=k) for k,r in sorted(frame["operations"].items())
                       if r["kind"] == "clarification" and r["content"].get("proposal") == op]
-    return {**record, **analysis, "items":items, "op":op, "version":frame["version"],
+    return {**record, **analysis, "items":items, "op":op, "replaced_by":replaced, "version":frame["version"],
             "origins":[_origin(frame, key) for key in analysis["sources"]], "clarifications":clarifications}
 
 
