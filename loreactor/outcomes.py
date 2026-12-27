@@ -89,6 +89,12 @@ def outcome(work, data):
         passed = data["verdict"] == "passed"
     require(data["role"] != "delegated_agent" or text(data.get("report")), "REVIEW_REQUIRED")
     refs = [data["rule"]] + _task(work,frame,data,rule,passed)
+    repeated = {k for k,r in frame["operations"].items() if r["kind"] == "evidence"
+                and r["content"].get("revision") != rule["revision"]
+                and all(r["content"].get(f) == rule[f] for f in ("id","scope","criterion"))
+                and all(r["content"].get(f) == data[f] for f in ("product","proof"))}
+    require(not repeated or (text(data.get("reuse")) and data["reuse"] in repeated),
+            "RECHECK_REQUIRED", matches=sorted(repeated))
     if "reuse" in data or "clearance" in data:
         refs.extend(_reuse(frame,data,rule))
     prior = data.get("prior")
