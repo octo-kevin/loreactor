@@ -1,0 +1,187 @@
+"""M4-07 offline behavior checks."""
+
+import importlib
+import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "m1/tdd"))
+from support import ROOT, RepoCase
+from loreactor.workspace import Workspace, event
+from loreactor.query_snapshot import snapshot
+from loreactor.errors import LoreactorError
+import json
+from loreactor.batches import export, plan_batch
+from loreactor.codec import canonical
+from loreactor.resolution import notice, decide, review
+
+
+class Contract(RepoCase):
+    def setUp(self):
+        super().setUp()
+        try:
+            self.api = importlib.import_module("loreactor.staged")
+        except ModuleNotFoundError as error:
+            if error.name != "loreactor.staged":
+                raise
+            self.fail("missing implementation: " + error.name)
+
+        self.put("spec.md", "sample\n")
+        self.commit()
+        self.work = Workspace(self.repo)
+
+        self.root=self.git("rev-parse","HEAD")
+
+    def put_events(self,*items,limit=100):
+        self.work.append(items,expect=self.work.frame()["version"])
+        return export(self.work.book,[i["op_id"] for i in items],max_lines=limit)
+
+    def stage(self,plan):
+        self.git("add","--",plan["manifest"],*[p["file"] for p in plan["parts"]])
+
+    def inspect(self,*plans,**kw):
+        return self.api.inspect_index(self.repo,base=self.root,batches=[p["batch"] for p in plans],**kw)
+
+    @staticmethod
+    def codes(result):
+        return {p["code"] for group in ("tree_check","selection") for p in result[group]["problems"]}
+
+    @staticmethod
+    def entry(op,**content):
+        return event(op,"note",dict(id="R01",scope="web",target="size",body="notes",**content))
+
+    def rewrite(self,plan):
+        changed=[r for r in self.work.book.all() if r["op_id"] in
+                 {k for p in plan["parts"] for k in p["ops"]}]
+        changed[0]["content"]["body"]="another value"
+        altered,chunks=plan_batch(changed,plan["batch"],100,1024*1024)
+        for part,raw in zip(altered["parts"],chunks):
+            self.put(part["file"],raw)
+        self.put(altered["manifest"],canonical(altered)+b"\n")
+        self.stage(altered)
+
+    def test_T01_partial_extra_and_replaced_content_are_listed_together(self):
+        first=self.put_events(self.entry("A"),self.entry("B"),limit=1)
+        other=self.put_events(self.entry("C"))
+        altered=self.put_events(self.entry("D"))
+        self.git("add","--",first["manifest"],first["parts"][0]["file"])
+        self.stage(other)
+        self.rewrite(altered)
+        result=self.inspect(first,altered)
+        self.assertFalse(result["passed"])
+        self.assertTrue({"MISSING_PART","EXTRA_OPERATIONS","MISSING_OPERATIONS","CHANGED_OPERATIONS"}
+                        <= self.codes(result),self.codes(result))
+        for word in ("B","C","D",first["parts"][1]["file"],other["manifest"]):
+            self.assertIn(word,json.dumps(result))
+        self.assertEqual(result["selection"]["extra"],["C"])
+        self.assertIn("B",result["selection"]["missing"])
+        self.assertEqual(result["selection"]["changed"],["D"])
+        error=self.cli("inspect-tree","--staged","--base",self.root,"--batch",first["batch"],
+                       "--batch",altered["batch"],error="TREE_CHECK_FAILED")
+        self.assertEqual(error["report"],result)
+
+    def test_T02_partial_group_and_missing_reference_fail_until_fully_selected(self):
+        group=["A","B"]
+        first=self.entry("A",together=group)
+        first.update(change_id="whole",refs=["B"])
+        second=self.entry("B",together=group)
+        second.update(change_id="whole")
+        self.work.append([first,second],expect=self.work.frame()["version"])
+        a=export(self.work.book,["A"])
+        b=export(self.work.book,["B"])
+        self.stage(a)
+        self.assertTrue({"INCOMPLETE_GROUP","MISSING_REFERENCE"} <= self.codes(self.inspect(a)))
+        self.assertIn("MISSING_OPERATIONS",self.codes(self.inspect(a,b)))
+        self.stage(b)
+        self.assertIn("EXTRA_OPERATIONS",self.codes(self.inspect(a)))
+        self.assertTrue(self.inspect(a,b)["passed"])
+
+    def test_T02_unstaged_restore_does_not_clear_an_indexed_check(self):
+        rev=event("prior","revision",dict(id="R01",target="size",scope="project",status="confirmed",
+                                          rules=["small"],supersedes=[]))
+        base=self.put_events(rev)
+        self.stage(base)
+        commit=self.commit()
+        now="2026-12-27T08:00:00+00:00"
+        def write(verb,**body):
+            return verb(self.work,dict(actor="fixture",expect=self.work.frame()["version"],at=now,**body))
+        notices=[write(notice,id="R01",scope=s,target="size",version=commit,check="audit",
+                       kind="unknown",proof="no response")["ref"] for s in ("web","mobile")]
+        self.work.seal()
+        unreviewed=self.commit()
+        plans=[]
+        for ref,scope in zip(notices,("web","mobile")):
+            current=dict(ref=ref,version=commit,scope=scope)
+            vote=write(decide,**current,role="human",choices={"action":"recheck"},
+                       reply="offline exercise",evidence="sample")
+            write(review,**current,decision=vote["decision"],proof="verified fixture")
+            plan=export(self.work.book)
+            plans.append(plan)
+        def blocked():
+            return {p["scope"] for p in self.inspect(*plans)["tree_check"]["problems"]
+                    if p["code"]=="MERGE_REVIEW_REQUIRED"}
+        self.assertEqual(blocked(),{"web","mobile"})
+        self.stage(plans[0])
+        self.assertEqual(blocked(),{"mobile"})
+        self.stage(plans[1])
+        result=self.inspect(*plans)
+        self.assertTrue(result["passed"],result)
+        self.assertEqual(unreviewed,self.git("rev-parse","HEAD"))
+
+    def test_T03_read_only_with_two_unrelated_staged_paths_and_an_unselected_note(self):
+        a=self.put_events(self.entry("use"))
+        self.put_events(self.entry("hold"))
+        self.stage(a)
+        self.put("config.ini","debug=false")
+        self.put("feature.py","pass\n")
+        self.git("add","--","feature.py","config.ini")
+        def before():
+            return {path:path.read_bytes() for path in (self.repo/".git/index",self.work.book.path,
+                    self.repo/".loreactor/local/pending.json")}
+        old=before()
+        result=self.inspect(a,watch=["docs"])
+        self.assertTrue(result["passed"],result)
+        self.assertEqual(before(),old)
+        self.assertEqual(result["selection"]["selected"],["use"])
+        self.assertEqual(self.git("diff","--cached","--name-only","--","config.ini","feature.py").splitlines(),
+                         ["config.ini","feature.py"])
+        self.git("commit","-qm","test-save inspected tree")
+        peer=self.cli("inspect-tree","--ref","HEAD","--base",self.root,"--watch","docs")
+        self.assertEqual(peer["tree_check"],result["tree_check"])
+        self.assertNotIn("selection",peer)
+
+    def test_T04_document_and_competing_heads_both_identified(self):
+        def item(op,days,prior):
+            return event(op,"revision",dict(id="R07",scope="web",target="period",status="confirmed",
+                         rules=[days],supersedes=[prior] if prior else []),baseline=prior)
+        a=self.put_events(item("root","30",None))
+        self.stage(a)
+        self.commit()
+        pair=self.put_events(item("a","7","root"),item("b","14","root"))
+        self.stage(pair)
+        self.put("guide.md","new exception")
+        self.git("add","--","guide.md")
+        view=self.inspect(pair)
+        self.assertTrue({"DISPUTE","UNREVIEWED_MATERIAL"} <= self.codes(view))
+        dispute,=[p for p in view["tree_check"]["problems"] if p["code"]=="DISPUTE"]
+        self.assertEqual((dispute["id"],dispute["scope"],dispute["target"],set(dispute["ops"])),
+                         ("R07","web","period",{"a","b"}))
+        self.assertEqual({s["op"] for s in dispute["locations"]},{"a","b"})
+        self.assertIn("guide.md",json.dumps(view))
+
+    def test_T04_original_and_historical_record_rewrites_and_private_state(self):
+        old=self.put_events(self.entry("old"))
+        self.stage(old)
+        self.commit()
+        self.rewrite(old)
+        self.put("spec.md","silently revised\n")
+        self.put(".loreactor/local/private","sensitive example")
+        self.git("add","--","spec.md")
+        self.git("add","-f","--",".loreactor/local/private")
+        result=self.inspect()
+        self.assertTrue({"SEALED_FILE_CHANGED","LOCAL_STATE_INCLUDED","UNREVIEWED_MATERIAL"}
+                        <= self.codes(result),result)
+        self.assertNotIn("sensitive example",json.dumps(result))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
