@@ -14,7 +14,7 @@
 
 ## 合入前未接管的资料
 
-1. 记下接收方合入前的提交 BASE。用 `legacy scan BASE` 比较当前提交的原件，并读取同树待处理记录。用 `--after COMMIT` 只看提交。保留 BASE 直到本轮复查完成，不能把疑义合入后的版本直接当成干净基线。输出的 parents 记录合入顺序，old、new 标明路径与 Git 对象，fragments、removed 标明行号、变动片段及可疑对应。affected 按登记的引用追到受影响工作。只移动同一对象会保留依据，省去重新提取。
+1. 记下接收方合入前的提交 BASE。用 `legacy scan BASE` 比较当前提交的原件，并读取同树待处理记录。用 `--after COMMIT` 只看提交。保留 BASE 直到本轮复查完成，不能把疑义合入后的版本直接当成干净基线。carried 指向更早未复查的收录，回到其 before 继续。mismatches 提示原件与已登记版本不符，按 sources 找回前版并补录。输出的 parents 记录合入顺序，old、new 标明路径与 Git 对象，fragments、removed 标明行号、变动片段及可疑对应。affected 按登记的引用追到受影响工作。只移动同一对象会保留依据，省去重新提取。
 2. 每个变动文件单独 `legacy capture`，输入 `{"before":"BASE","key":"差异编号","expect":"本次版本","at":"2026-12-27T15:47:00+08:00","purpose":"补录旧分支例外","requirements":["R10"]}`。同一版本和用途可重试。保留原始合入提交和父序。只收录资料，既有决定保持原版。
 3. 对 uncovered 里的每个新片段按 [单树收录](../m3/work.md) 调用 `work learn`，use 用上一步返回值，fragment 用片段 id。无法读文本的材料须给具体位置和 proof。删除时看 old 和 removed 的历史依据，说明受影响内容如何处置。按需使用 `work assess` 跟踪下游，受影响的任务和成果分别复查。
 4. 改动事实时以所提取的知识或该 use 为 sources 调用 `work propose`，让负责人查看旧值和新版差异并作 `work decide`。解释性确认不能更新事实。确认的修订在本次复查前仅供核查。保持原意时也要说明复用依据，待决提议需逐项处理。

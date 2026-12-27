@@ -6,7 +6,7 @@ from .analysis import names, require
 from .codec import fields, loads, text
 from .fragments import RULE as PARTITION, partition
 from .impact import reverse, HISTORIC, ENDED
-from .legacy_links import RULE, identity, proposal_uses, reviews
+from .legacy_links import RULE, identity, proposal_uses, reviews, unresolved
 from .lineage import advance
 from .materials import collection, instant
 from .query_snapshot import snapshot
@@ -55,6 +55,62 @@ def _parts(repo, entry, previous=None):
     raw = git(repo, "cat-file","blob",entry.oid) if entry.mode in ("100644","100755") else None
     doc = partition(entry,raw)
     return advance(previous,dict(files=[doc],rule=PARTITION,commit=entry.oid))
+
+
+def _anchors(first, delta):
+    """Repeated text in separate sections can still be unique within its own context."""
+    prior, current = defaultdict(list), defaultdict(list)
+    for part in first["fragments"]:
+        prior[part["revision"]].append(part)
+    for part in delta["fragments"]:
+        current[part["revision"]].append(part)
+    reused = set()
+    for part in delta["fragments"]:
+        key = part["revision"]
+        if (part["change"] == "ambiguous" and len(prior[key]) == len(current[key]) == 1
+                and prior[key][0]["identity"] in part["candidates"]):
+            old = prior[key][0]
+            part.update(parents=[old["id"]],identity=old["identity"],change="moved",review=False,
+                        candidates=[])
+            reused.add(old["id"])
+    delta["removed"] = [p for p in delta["removed"] if p["id"] not in reused]
+    parents = {p["start"]:p["parents"] for p in delta["fragments"] if p["parents"]}
+    affected = set()
+    for part in delta["fragments"]:
+        if not part["review"]:
+            continue
+        affected.update(part["parents"])
+        if not part["parents"]:
+            for line in reversed(part["context"]):
+                if line in parents:
+                    affected.update(parents[line])
+                    break
+    return [p for p in first["fragments"] if p["id"] in affected] + delta["removed"]
+
+
+def _outstanding(rows, entries, keys):
+    carried, mismatches, replaced = [], [], set()
+    uses = {}
+    for op,row in rows.items():
+        body = row["content"]
+        if row["kind"] == "legacy.capture" and body["key"] not in keys:
+            if not any(reviews(rows,body["key"])):
+                carried.append(dict(key=body["key"],capture=op,before=body["before"],
+                                    old=body["old"],new=body["new"],use=body["use"]))
+        if row["kind"] == "source" and body.get("origin") == "repo" and not body.get("gap"):
+            uses[op] = body
+            replaced.add(body.get("prior"))
+    for op,item in sorted(uses.items()):
+        if op in replaced:
+            continue
+        path = item["path"]
+        observed = entries[path].oid if path in entries else None
+        if observed != item["version"]:
+            gap = dict(code="SOURCE_CHANGED", path=path,reviewed=item["version"],observed=observed)
+            if any(unresolved(rows,[gap])):
+                mismatches.append(dict(key="mismatch-"+op,use=op,path=path,version=item["version"],
+                                       observed=observed,sources=rows[op]["sources"]))
+    return sorted(carried,key=lambda c:c["key"]),mismatches
 
 
 def _affected(nodes, links, refs):
@@ -125,7 +181,7 @@ def compare_entries(repo, old_entries, new_entries, frame, *, before, after):
     links = reverse(nodes)
     locations = defaultdict(list)
     for op, node in nodes.items():
-        if node["content"].get("history") or node["kind"].startswith("legacy."):
+        if node["content"].get("history") or node["kind"].startswith(("history.","legacy.","coverage.")):
             continue
         for src in node["sources"]:
             locations[src["path"],src["version"]].append((op,src))
@@ -135,15 +191,15 @@ def compare_entries(repo, old_entries, new_entries, frame, *, before, after):
         delta = _parts(repo,b,first)
         if not first["fragments"] and not delta["fragments"]:
             continue
+        origins = _anchors(first,delta)
         changed = [p for p in delta["fragments"] if p["review"]]
-        origins = [p for p in first["fragments"] if any(p["id"] in c["parents"] for c in changed)]
-        origins.extend(delta["removed"])
+
         basis, seeds = set(),set()
         if a:
             for op,src in locations[a.path,a.oid]:
-                basis.add(op)
-                if "start" not in src or any(not p["start"] or
+                if not origins or "start" not in src or any(not p["start"] or
                     p["start"] <= src.get("end",src["start"]) and p["end"] >= src["start"] for p in origins):
+                    basis.add(op)
                     seeds.add(op)
         prior, target = _info(a), _info(b)
         item = dict(kind=kind, old=prior, new=target, key=identity(prior,target), basis=sorted(basis),
@@ -151,8 +207,11 @@ def compare_entries(repo, old_entries, new_entries, frame, *, before, after):
                     reused=len(delta["fragments"])-len(changed),
                     affected=_affected(nodes,links,seeds) if changed or origins else [])
         changes.append(_evidence(item,rows))
+    carried, mismatches = _outstanding(rows,new,{c["key"] for c in changes})
+    blocking = [c["key"] for c in changes if c["blocking"]]
     return dict(rule=RULE, before=before, after=after, version=frame["version"], items=changes,
-                blocking=[c["key"] for c in changes if c["blocking"]])
+                carried=carried,mismatches=mismatches,
+                blocking=blocking+[r["key"] for r in carried+mismatches])
 
 
 def scan(repo, before, after=None):
@@ -200,7 +259,15 @@ def capture(work, data):
             raw["prior"] = prior[0]
     else:
         raw.update(origin="external",locator="removed:"+item["old"]["path"],version=item["old"]["version"])
-    incoming, _, _, _ = collection(work,raw)
+    existing = [op for op,r in sorted(frame["operations"].items())
+                if target and r["kind"] == "source" and r["content"].get("origin") == "repo"
+                and all(r["content"].get(k) == expected for k,expected in (
+                    ("path",target["path"]),("version",target["version"]),
+                    ("purpose",data["purpose"]),("requirements",data["requirements"])))]
+    if existing:
+        use, incoming = existing[0], []
+    else:
+        incoming, _, _, _ = collection(work,raw)
     incoming.append(event(root,"legacy.capture",dict(details,use=use),
                           refs=[use]+[k for k in item["basis"] if k in frame["operations"]]))
     return dict(work.append(incoming,expect=view["version"]),use=use,capture=root)
