@@ -172,6 +172,67 @@ class Contract(RepoCase):
         self.serve(self.observation("passed",self.result))
         self.assertEqual(finish()["status"],"passed")
 
+    def test_T01_resume_and_restricted_gate_do_not_create_a_database(self):
+        self.serve(self.observation("pending"))
+        db=self.old/".loreactor/local"
+        self.assertFalse(db.exists())
+        report=self.cli("work","resume",data=dict(id="R07",scope="web"),repo=self.old)
+        self.allowed(report,False)
+        self.assertFalse(db.exists())
+        self.cli("cross-check","R07","--scope","web","--action","accept",
+                 repo=self.old,error="ACTION_RESTRICTED")
+        self.assertFalse(db.exists())
+
+    def shared_rule(self):
+        work=Workspace(self.old)
+        def shared(op,rid,area,*refs):
+            return event(op,"revision",dict(id=rid,scope=area,target="limit",rules=["7"],status="confirmed",
+                         supersedes=[],depends=list(refs)))
+        rows=[shared("all","R11","project"),shared("link","R12","project","all"),
+              shared("leaf","R13","mobile","link"),shared("web-use","R14","web","link"),
+              shared("unknown","unknown","project")]
+        work.append(rows,expect=work.frame()["version"])
+        self.configure(dict(self.check,targets=[dict(id="R11",scope="web")]))
+
+    def test_T04_unknown_query_cannot_establish_independence(self):
+        self.shared_rule()
+        for scope in ("?","unknown","待定","待确认","tbd"):
+            self.allowed(self.query("R11",scope),False)
+        self.allowed(self.query("unknown","web"),False)
+
+    def test_T04_dependency_on_a_shared_definition_retains_actual_consumer_area(self):
+        self.shared_rule()
+        self.allowed(self.query("R14","web"),False)
+        answer=self.query("R13","mobile")
+        self.allowed(answer,True)
+        self.assertIn(dict(id="R11",scope="mobile"),answer["cross"]["affected"])
+        self.allowed(self.query("R12","mobile"),True)
+        self.allowed(self.query("R12","web"),False)
+
+    def test_T02_external_mismatch_keeps_its_identity_diagnostic(self):
+        self.serve(self.observation("passed",self.result,repository="another"))
+        denied=self.query()
+        p,=[x for x in denied["reasons"] if x["code"]=="CHECK_NOT_PASSED"]
+        self.assertTrue(p["mismatch"])
+        self.assertEqual(p["checked_commit"],self.base_sha)
+        self.assertEqual(p["source_reason"],"CHECK_MISMATCH")
+
+    def test_T04_accepted_identifiers_are_preserved_when_scoping_real_diagnostics(self):
+        from loreactor.status_source import observations
+        now=datetime.now(timezone.utc).isoformat()
+        notice(self.work,dict(actor="fixture",at=now,expect=self.work.frame()["version"],kind="unknown",
+                       scope="web:ios",check="gate",id="R:6",target="period",version=self.base_sha,proof="gap"))
+        self.work.seal()
+        ref=self.commit()
+        report=check_commit(self.repo,commit=ref,**self.keys,watch=["docs"])
+        self.assertEqual(report["status"],"failed")
+        args={k:report[k] for k in ("repository","name","rule","project","commit")}
+        runs=[self.observation("failed",report,commit=ref)]
+        result=observations(dict(schema="observations/1",runs=runs),args,300)
+        self.assertTrue(result["verified"])
+        problem=result["problems"][0]
+        self.assertEqual((problem.get("id"),problem["scope"]),("R:6","web:ios"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
