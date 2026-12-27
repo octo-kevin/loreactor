@@ -12,6 +12,7 @@ from .extract import extract
 from .snapshot import Snapshot
 from .fragments import inventory
 from .analysis import analyze
+from .coverage_history import command as track_history
 from .lineage import history as fragment_history
 from .timeline import timeline
 from .journal import Journal
@@ -47,6 +48,10 @@ def main():
     annotations = commands.add_parser("analyze", help="check fragment annotations from stdin")
     annotations.add_argument("--ref", required=True)
     annotations.set_defaults(run=lambda args: analyze(args.ref, loads(sys.stdin.buffer.read())))
+
+    coverage = commands.add_parser("coverage-history", help="track coverage from stdin, by first parent")
+    coverage.add_argument("--ref", required=True)
+    coverage.set_defaults(run=lambda args: track_history(args.ref, sys.stdin.buffer.read()))
 
     check = commands.add_parser("extract", help="validate one Agent extraction from stdin")
     check.set_defaults(run=lambda args: extract(loads(sys.stdin.buffer.read())))
