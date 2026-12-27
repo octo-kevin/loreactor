@@ -185,7 +185,7 @@ class Contract(RepoCase):
     def test_T02_production_decisions_and_outputs_must_cover_the_whole_set(self):
         from loreactor.proposal import propose
         from loreactor.revision import decide as confirm
-        self.work.append([self.entry("original")],expect=self.work.frame()["version"])
+        self.work.append([self.entry("original",status="pending")],expect=self.work.frame()["version"])
         items=[dict(key=area,id="R01",scope=area,target="period",after=dict(rules=["7"]),
                     keep=[],reason="same setting",impact=area,group="linked") for area in ("web","mobile")]
         page=propose(self.work,dict(op="p",expect=self.work.frame()["version"],change="both",items=items,
