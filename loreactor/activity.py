@@ -6,7 +6,7 @@ from .codec import text
 from .effective import effective, overlaps, scopes
 
 
-WORK = {"proposal", "analysis", "task", "boundary", "recheck", "outcome", "issue"}
+WORK = {"proposal", "analysis", "task", "boundary", "recheck", "outcome", "issue", "followup"}
 _GENERAL = {"*", "project"}
 CLOSED = {"confirmed", "adopted", "rejected", "withdrawn", "superseded", "retired",
           "done", "closed", "verified", "archived", "resolved", "accepted", "reused"}

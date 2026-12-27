@@ -41,3 +41,10 @@
 - 每次只交一组或明确列出的独立决定。任何错误都会回滚本次事务。按报错的组、原值和当前值重新展示，未受影响的组可单独再交。写出失败从 `resume` 与 `seal` 恢复，勿重复创建决定。
 - 需要拆合时先以 `clarify` 保存原需求的澄清及来源，再展示带 structure 的独立候选。示例 `{"kind":"split","trigger":"requested","clarification":"reply-1","origins":["parent"],"destinations":["child"],"routes":{"parent":{"周期":["child"]}}}`。trigger 可取 requested 或 ambiguous。各 key 属于 items，一起提交，答复另带 approve_structure=true。拆分保留父级，合并用 merge 并废弃原项。每条旧验收条件须出现在对应新项，目标、父链和约束去向由人复核。
 - 同一目标的全局与局部范围不能在同一决定内重叠，也不能把局部旧值直接扩展为全局基础。拆合须与澄清的目标、范围一致。废弃仍有有效子项的父级前先整理父级关系。恢复已废弃目标时先读到废弃版本，再明确用 correct 追加纠正。
+
+## 变更复查
+
+1. 变更时对同一工作树里两版资料、知识、加工规则或需求执行 `work assess`。例如 `{"op":"review-1","expect":"<version>","before":"old","after":"new","id":"R04","scope":"web","reason":"适用条件已变化"}`。按业务位置展示依赖、可能重叠、字段和加工规则差异。遇到 impact_gaps 仍需回原件，工具不会补造引用。已启动的任务和实测沿用原版，followup 另列后续修改。
+2. 仅当结构化知识和适用条件不变且 Agent 已核对原文，才增加 `"mode":"relocate","location":"新版第 9 页"`，登记位置和复用依据。只有显示信息变化才允许该捷径。
+3. `work rechecks` 按 id、scope 查待核与已处理项。共享证据可按 `uses` 数组里的 id、scope、criterion 分别登记。`work resolve` 示例为 `{"op":"reviewed-1","expect":"<version>","check":"<ref>","scope":"web","version":"<check.version>","actor":"复核者","decision":"invalidate","proof":"旧测试只覆盖 7 天"}`。每条关闭只适用于指定版本、范围、条件。
+4. 复核可记录 reuse 或 invalidate。propagate 需另给 next 下游待核编号数组。改事实先走提案确认，change 必须带替代被复查需求的已采纳 revision。所有复查都不把旧凭证转写为新验收。

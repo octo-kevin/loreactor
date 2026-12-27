@@ -8,6 +8,7 @@ from .codec import text
 from .effective import effective, overlaps
 from .eligibility import eligibility
 from .impact import ENDED, HISTORIC, impact, reverse
+from .recheck import unregistered
 from .trace import catalog
 
 PURPOSES = {"plan": "目标与风险", "analyze": "原意与依据",
@@ -53,7 +54,7 @@ def _related(frame, state, nodes):
                 if key in current:
                     found[ref] = dict(ref=ref, kind=op["kind"], via=key, scope=data.get("scope"))
             if key not in current and relevant:
-                pages.append(impact(frame, key, scope=area))
+                pages.append(unregistered(frame, impact(frame, key, scope=area), current))
     return [found[k] for k in sorted(found)], pages
 
 

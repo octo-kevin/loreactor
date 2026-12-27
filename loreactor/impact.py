@@ -92,7 +92,7 @@ def impact(frame, before, after=None, *, scope="*", repo=None):
         for ref, node in sorted(nodes.items()):
             data = node["content"]
             if (ref in (before, after) or data.get("history") or data.get("status") in ENDED
-                    or node["kind"] in ("decision", "equivalence", "change")):
+                    or node["kind"] in ("decision", "equivalence", "change", "recheck", "followup", "clearance")):
                 continue
             for target in sorted(targets(data) & shared.keys()):
                 for parent, area in sorted(shared[target]):

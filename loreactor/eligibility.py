@@ -119,7 +119,7 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
             continue
         fixes = reviews.get(block.get("ref"), []) if text(block.get("ref")) else []
         if _reviewed(block) or any(f["version"] == block.get("version")
-                                  and _covers(f.get("scope"), scope) for f in fixes):
+                                  and (_covers(f.get("scope"), value) or _covers(f.get("scope"), scope)) for f in fixes):
             continue
         stop("REVIEW_REQUIRED", "resolve, supplement and verify this version", block.get("actions"),
              ref=block.get("ref"), area=value, path=block.get("path", []), status=block.get("status"))
