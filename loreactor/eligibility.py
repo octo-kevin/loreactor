@@ -6,6 +6,7 @@ from .analysis import names, require
 from .codec import fields, loads, text
 from .effective import effective, overlaps, scopes
 from .errors import LoreactorError
+from .issue_state import heads
 from .trace import catalog
 
 CONTROLLED = ("implement", "accept", "publish")
@@ -101,6 +102,10 @@ def eligibility(frame, identifier, scope="*", *, policy=None, impacts=(), state=
     for dispute in state["disputes"]:
         stop("DISPUTE", "resolve the competing revisions and verify",
              path=dispute["heads"], area=dispute["area"])
+    for issue in heads(frame):
+        if issue["blocking"] and issue["id"] in (identifier, "*") and overlaps(issue["scope"], scope):
+            stop("ISSUE_PENDING", "verify affected tasks", ["accept","publish"],
+                 ref=issue["op"], tasks=issue["affected"])
     blocks = list(policy.get("blocks", []))
     reviews = {}
     for uid, op in sorted(frame["operations"].items()):

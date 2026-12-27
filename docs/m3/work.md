@@ -124,3 +124,14 @@
 `work outcome` 示例为 `{"op":"trial","expect":"<version>","rule":"period-rule","product":"<成果版本>","environment":"离线首屏","observed":"首尾共 7 天","proof":"<证据路径或定位>","actor":"date-suite","role":"tool","actual":7,"at":"2026-12-27T16:08:00+08:00"}`。失败同样登记，复验用 prior 指向上一观察。纯文档审定用具名 human，以 verdict 的 passed 或 failed 替代 actual。若按受托技术意见判断，role 为 delegated_agent，必须另带对应的 report 操作编号。涉及任务报告时核对受验提交、条件、有效版本与技术放行。跨版复用显式给出 reuse 旧证据编号和对应单条 clearance。
 
 `work outcomes` 用 id、scope 或空对象查询。requirements 可按 children 逐层展开，current 指向当前观察，observations 保留历史和主体。未验为 pending，已知不满足为 failed，全部明列条件与子项均有合格证据才显示 passed。原任务报告、需求采纳和用户终验各自独立。
+
+## 问题及复盘
+
+`work issue` 记录一个问题在某阶段的观察。用新 op 和 prior 追加新判断。found 表示本次观察阶段，owner 指修订归属。version 是受影响版本。refs 可给出同树内的证据编号，dissent 保留异议。检索用 `work issues` 的 batch 或 issue 过滤。
+
+```json
+{"op":"i1","expect":"<version>","issue":"I-1","at":"2026-12-27T17:00:00+08:00","actor":"复核者","found":"M3","owner":"M2","version":"<受验版本>","plan":"draft","tasks":["P1"],"id":"R07","scope":"web","severity":"defect","breach":true,"reproduce":"已确认 7 天再重开","impact":"错用 30 天","evidence":"suite#trial","status":"open","frequency":"repeated","cost":"medium","next":"修正查询并复验 P1"}
+```
+
+- structural 和 unknown 沿声明依赖列出受影响路径，defect 局限所列任务，improvement 可在无违约时 deferred。待核时保留修复入口并限制相关验收和发布。已知失败不得改名延期。resolved 另给 fix 和按受影响任务编号列出的 reviews。查明原疑点无影响用 unaffected，仍要有逐项复核理由。
+- 优先级只供人类定下一批。P0 是未决结构性风险，P1 是其他阻塞，P2 和 P3 区分快速累积或广泛影响的改进与局部改进。同级依次按影响数、频率（once、repeated、frequent）和成本（low、medium、high）排序。closed 的历史仍可回看。不会修改计划、创建获准的下一批或改变 Git 引用。

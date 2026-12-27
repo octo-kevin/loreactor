@@ -9,6 +9,7 @@ from .delivery import evaluate, legacy
 from .eligibility import eligibility
 from .errors import LoreactorError
 from .mandate import review_status
+from .issue_state import blockers
 from .materials import instant
 from .planning import plan_status
 from .snapshot import Snapshot, git
@@ -56,6 +57,8 @@ def _fresh(frame, tree, plan, bindings):
         if key in plan["external"]:
             require(plan["external"][key]["report"] == pin["digest"], "STALE_REPORT", task=key)
         else:
+            issues = blockers(frame,plan["batch"],key)
+            require(not issues, "ISSUE_PENDING", issues=issues)
             current = _last(frame, plan["batch"], key)
             require(current and current["status"] == "DONE"
                     and _head(frame, "task.observation", preparation=current["preparation"])
@@ -215,6 +218,9 @@ def submit(work, data):
     if (obs["revision"] != report.get("revision") or obs["command"] != report.get("command")
             or state["status"] == "DONE" and (obs["status"] != "GREEN" or not obs["red"])):
         state = dict(status="BLOCKED",reasons=[*state["reasons"],"OBSERVATION_MISMATCH"])
+    issues = blockers(frame,prep["batch"],key)
+    if issues and state["status"] == "DONE":
+        state = dict(status="BLOCKED",reasons=["ISSUE_PENDING",*issues])
     previous = _head(frame, "task.check", batch=prep["batch"],task=key)
     refs = [prep["op"],obs["op"]]
     if data.get("review"):
