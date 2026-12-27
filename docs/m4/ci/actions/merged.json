@@ -1,0 +1,46 @@
+{
+  "schema": "ci-input/1",
+  "repository": "example/handbook",
+  "branch": "preview/approved+v2",
+  "parent": "refs/remotes/upstream/preview/approved+v2",
+  "name": "guide-check",
+  "event": {
+    "kind": "pull_request",
+    "branch": "pull_request.base.ref",
+    "commit": "pull_request.merge_commit_sha",
+    "meaning": "received"
+  },
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "python": "3.11",
+    "git": true,
+    "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+  },
+  "history": {
+    "full": true,
+    "originals": true
+  },
+  "workflow": {
+    "site": "sibling",
+    "branches": [],
+    "jobs": {
+      "build": {
+        "branches": [
+          "integration"
+        ]
+      }
+    }
+  },
+  "reader": {
+    "source": "actions-jobs",
+    "report": "logs/LOREACTOR_REPORT",
+    "max_age": 900
+  },
+  "permissions": {
+    "contents": "read",
+    "status": "read"
+  },
+  "watch": [
+    "docs"
+  ]
+}

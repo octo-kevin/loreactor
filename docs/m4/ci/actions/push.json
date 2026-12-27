@@ -1,0 +1,42 @@
+{
+  "schema": "ci-input/1",
+  "repository": "octo-kevin/loreactor",
+  "branch": "codex/20261227-test-loreactor-ci",
+  "parent": "refs/heads/codex/20261227-test-loreactor-ci",
+  "name": "knowledge",
+  "event": {
+    "kind": "push",
+    "branch": "ref",
+    "commit": "after",
+    "meaning": "received"
+  },
+  "runtime": {
+    "runner": "ubuntu-24.04",
+    "python": "3.11",
+    "git": true,
+    "tool": "e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+  },
+  "history": {
+    "full": true,
+    "originals": true
+  },
+  "workflow": {
+    "site": "isolated",
+    "branches": [
+      "codex/20261227-test-loreactor-ci"
+    ],
+    "jobs": {}
+  },
+  "reader": {
+    "source": "actions-jobs",
+    "report": "logs/LOREACTOR_REPORT",
+    "max_age": 900
+  },
+  "permissions": {
+    "contents": "read",
+    "status": "read"
+  },
+  "watch": [
+    "docs"
+  ]
+}
