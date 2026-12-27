@@ -1,0 +1,294 @@
+{
+  "protocol": "verification/1",
+  "task": "M5-04",
+  "red": {
+    "task": "M5-04",
+    "phase": "red",
+    "revision": "888b6adebf5653efeb7e27747c0980c045784a1d7458f1a28313547bf0f9ff83",
+    "at": "2026-12-27T23:19:29+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-04.py",
+    "test_file": "a9ea85c40fe1331bb90743b78fa792b6c9e38abb3aef9b43e9612232fc53b29e",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "FAIL"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "FAIL"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ],
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ],
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ],
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_completed_week_keeps_result_and_new_fortnight_needs_its_own_plan_and_proof",
+          "FAIL"
+        ]
+      ]
+    },
+    "methods": 5,
+    "failures": 19,
+    "failed_methods": {
+      "T01": [
+        "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+        "test_T01_one_old_note_cannot_authorize_a_new_pass"
+      ],
+      "T02": [
+        "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not"
+      ],
+      "T03": [
+        "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check"
+      ],
+      "T04": [
+        "test_T04_completed_week_keeps_result_and_new_fortnight_needs_its_own_plan_and_proof"
+      ]
+    },
+    "log_sha256": "edd8159991ed67b105939d7fa728afadc12204dda63ff281f31b4d7f93986833"
+  },
+  "green": {
+    "task": "M5-04",
+    "phase": "green",
+    "revision": "153a04137c4fca7cf0ae59050e87d873992f5894fca735262c66bf96eef85836",
+    "at": "2026-12-27T23:37:25+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-04.py",
+    "test_file": "a9ea85c40fe1331bb90743b78fa792b6c9e38abb3aef9b43e9612232fc53b29e",
+    "exit": 0,
+    "results": {
+      "T01": [
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "ok"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_completed_week_keeps_result_and_new_fortnight_needs_its_own_plan_and_proof",
+          "ok"
+        ]
+      ]
+    },
+    "methods": 5,
+    "failures": 0,
+    "failed_methods": {
+      "T01": [],
+      "T02": [],
+      "T03": [],
+      "T04": []
+    },
+    "log_sha256": "11f17616bd750320eb1eae0c5aeda5fd339a13fe2f545e11d6bb9241755e9b2e"
+  },
+  "controls": [
+    {
+      "rule": "tree-check/3",
+      "checks": [],
+      "watch": [
+        "docs"
+      ],
+      "follow_base": "400f66a5a02165ab2df2116f5414e7c1db15e1ee",
+      "compared": [
+        "context",
+        "eligibility",
+        "resume",
+        "cross"
+      ],
+      "actions": [
+        "implement",
+        "accept",
+        "publish"
+      ],
+      "SRC-01": {
+        "commit": "814640a5e6de03d88970cc12d9c3b0f8d1124984",
+        "original": "46587fa95b4d276669a5a743835aaa3543fd24bef8bd01b842588564924085fb",
+        "local_records": "7328914399e6384fa275e66eefcba0e64999e54d1db846e18b50a41acfd70c04",
+        "prior_outcome": "passed",
+        "unregistered": {
+          "actions": "restricted",
+          "pending": 0,
+          "reviewed": 0,
+          "reasons": [
+            "UNREVIEWED_DEPENDENCY"
+          ],
+          "unknown": 0,
+          "outcome": "ACTION_RESTRICTED",
+          "added": 0,
+          "staged": "failed"
+        },
+        "pending": {
+          "actions": "restricted",
+          "pending": 1,
+          "reviewed": 0,
+          "reasons": [
+            "REVIEW_REQUIRED"
+          ],
+          "unknown": 0,
+          "outcome": "ACTION_RESTRICTED",
+          "added": 0,
+          "staged": "failed"
+        }
+      },
+      "plan_before": {
+        "commit": "9607cf64d6af27c8d7ad08ceaaa5f6e15a64c61c",
+        "actions": "restricted",
+        "pending": 0,
+        "reviewed": 0,
+        "reasons": [
+          "PARENT_RESTRICTION",
+          "UNREVIEWED_DEPENDENCY"
+        ],
+        "unknown": 0,
+        "ci": "failed"
+      },
+      "plan_after": {
+        "commit": "32aad0490563eb90b79a7aea29f3f38b02b141ac",
+        "actions": "allowed",
+        "pending": 0,
+        "reviewed": 7,
+        "reasons": [],
+        "unknown": 0,
+        "ci": "passed"
+      },
+      "FOLLOW-01_merged": {
+        "commit": "c6354a4c8d45ba081b67f0d1dd716a17d7b345a4",
+        "actions": "restricted",
+        "pending": 0,
+        "reviewed": 11,
+        "reasons": [
+          "PARENT_RESTRICTION",
+          "UNREVIEWED_DEPENDENCY"
+        ],
+        "unknown": 0,
+        "ci": "failed",
+        "mobile": "allowed"
+      },
+      "FOLLOW-01_copy": {
+        "commit": "61421d4922857ea5aac7f22f5b6b037c79718d2d",
+        "actions": "allowed",
+        "pending": 0,
+        "reviewed": 40,
+        "reasons": [],
+        "unknown": 0,
+        "ci": "passed",
+        "mobile": "allowed",
+        "archived_unknown": [
+          "plan-approved",
+          "plan-web"
+        ],
+        "team": "current"
+      },
+      "FOLLOW-01_cold": {
+        "commit": "61421d4922857ea5aac7f22f5b6b037c79718d2d",
+        "actions": "allowed",
+        "pending": 0,
+        "reviewed": 40,
+        "reasons": [],
+        "unknown": 0,
+        "ci": "passed",
+        "mobile": "allowed",
+        "archived_unknown": [
+          "plan-approved",
+          "plan-web"
+        ],
+        "team": "current"
+      }
+    },
+    {
+      "check": "python3 -B -S docs/m5/checks/impact.py",
+      "passed": 6,
+      "frozen_ci_controls": 13,
+      "archive": "historical only"
+    }
+  ],
+  "findings": [
+    "六项独立检查包括两跳使用、同一资料多个用途、漏登记一个条件、十种错配解除字段、未知范围与 13 个历史 CI 结果。",
+    "补测曾复现已解决影响因新增成果被重开，按明确条件、去向和复核主体验证后消除。"
+  ],
+  "limits": [
+    "影响随已声明的关系与范围计算，语义上的不一致仍需 Agent 或人类核对。新规则需重新获取当前 CI 结果。"
+  ],
+  "final": "pending_user"
+}

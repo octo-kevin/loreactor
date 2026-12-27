@@ -1,0 +1,20 @@
+{
+  "task": "M5-04",
+  "reviewer": "Codex (delegated technical review)",
+  "revision": "153a04137c4fca7cf0ae59050e87d873992f5894fca735262c66bf96eef85836",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "spec": "deee2613e8e0e17694f1c5eb54570fdcec544503483b0dd2a4e1789708301b11",
+  "verdict": "accepted",
+  "reviewed_at": "2026-12-27T23:37:36+08:00",
+  "final": "pending_user",
+  "findings": {
+    "A01": "SRC-01 复刻 8 条原始增量。未登记及待复核两次尝试写入均 ACTION_RESTRICTED，新增操作为 0。独立应用的手机范围可继续。",
+    "A02": "FOLLOW-01 复核从 11 项到 40 项，正常副本和冷恢复副本均无当前未知范围，历史仍可查。整合版本与独立副本的 JSON 逐字节一致。"
+  },
+  "bounds": "仅限本批次技术复核。业务争议与最终验收留给项目负责人。",
+  "sources": [
+    "docs/m5/evidence/M5-04.json"
+  ]
+}

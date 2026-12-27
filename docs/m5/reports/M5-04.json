@@ -1,0 +1,160 @@
+{
+  "task": "M5-04",
+  "spec": "deee2613e8e0e17694f1c5eb54570fdcec544503483b0dd2a4e1789708301b11",
+  "inputs": {
+    "M4-13": "3dd74c3407a03cff7f0587cec4cf36dde997111522c8935a72abb2a73fde77c7"
+  },
+  "revision": "153a04137c4fca7cf0ae59050e87d873992f5894fca735262c66bf96eef85836",
+  "command": "python3 -B -S docs/m5/tdd/M5-04.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci, test_T01_one_old_note_cannot_authorize_a_new_pass — 实际写入、查询、计划、跨树及 CI 均检查仍活跃的旧依赖。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not — 已完成的复核不会因再次读取计划、生成新成果或冷恢复而重开。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check — 一个条件或旧版本的许可不能解除其他限制，缺少绑定和未知范围仍受限。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_completed_week_keeps_result_and_new_fortnight_needs_its_own_plan_and_proof — 完成一轮再变更，复核后可重新审查，未用旧验收证明新要求。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "SRC-01 复刻 8 条原始增量。未登记及待复核两次尝试写入均 ACTION_RESTRICTED，新增操作为 0。独立应用的手机范围可继续。"
+    },
+    "A02": {
+      "status": "passed",
+      "evidence": "FOLLOW-01 复核从 11 项到 40 项，正常副本和冷恢复副本均无当前未知范围，历史仍可查。整合版本与独立副本的 JSON 逐字节一致。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "delegated_agent",
+  "reviewer": "Codex (delegated technical review)",
+  "handoff": {
+    "result": "当前依赖和已解除的历史问题分开判断。重检可以恢复可用性。",
+    "outputs": {
+      "impact_decision": "见 loreactor/impact_state.py、impact_review.py 和 docs/m5/checks/replay_impact.py。新检查使用 tree-check/3，旧版凭证仅限明确的历史复核。"
+    },
+    "limits": [
+      "影响随已声明的关系与范围计算，语义上的不一致仍需 Agent 或人类核对。新规则需重新获取当前 CI 结果。"
+    ]
+  },
+  "red": {
+    "task": "M5-04",
+    "phase": "red",
+    "revision": "888b6adebf5653efeb7e27747c0980c045784a1d7458f1a28313547bf0f9ff83",
+    "at": "2026-12-27T23:19:29+08:00",
+    "command": "python3 -B -S docs/m5/tdd/M5-04.py",
+    "test_file": "a9ea85c40fe1331bb90743b78fa792b6c9e38abb3aef9b43e9612232fc53b29e",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_new_plan_consuming_old_dependency_requires_assessment_even_on_ci",
+          "FAIL"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "FAIL"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "FAIL"
+        ],
+        [
+          "test_T01_one_old_note_cannot_authorize_a_new_pass",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ],
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ],
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ],
+        [
+          "test_T02_known_plan_scope_survives_cold_read_but_an_unbound_use_does_not",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ],
+        [
+          "test_T03_parent_only_wrong_criterion_cannot_discharge_local_or_cross_tree_check",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_completed_week_keeps_result_and_new_fortnight_needs_its_own_plan_and_proof",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "原版 5 个方法在未登记、已完成、精确条件与后续计划四组场景产生 19 处业务失败。"
+  },
+  "prepared_at": "2026-12-27T23:13:50+08:00",
+  "tested_at": "2026-12-27T23:37:25+08:00",
+  "test_file": "a9ea85c40fe1331bb90743b78fa792b6c9e38abb3aef9b43e9612232fc53b29e",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T23:13:47+08:00",
+  "preparation": "M5-04-prepare",
+  "verification": {
+    "path": "docs/m5/evidence/M5-04.json",
+    "sha256": "bc6a3eec781afcef926e22d1566a1fd6cb043e088443eef0b4a464d8e4bbfec1"
+  },
+  "evidence_files": [
+    "docs/m5/evidence/M5-04.json"
+  ],
+  "mandate": "45a9684239f64c16863b13b96f1c7dcd0fa82f57fe1a78eb450dc9e47c558fd8",
+  "review": "124ffe94773678f46b257e361d4683948f99f227dc783a5756bfcbf552a660fa"
+}
