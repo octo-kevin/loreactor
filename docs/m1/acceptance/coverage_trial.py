@@ -1,6 +1,6 @@
 """M1.6 acceptance. Synthetic mutations run only inside fresh temporary repositories."""
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -232,13 +232,40 @@ def recovery(repo, receipt, *, blocked=False):
 
 
 
+def _references(data, repo):
+    """Pinned observation coordinates, independent of the report being checked."""
+    path = Path(repo) / "docs/m1/fixtures/coverage-references.json"
+    pinned = json.loads(path.read_bytes())
+    groups = pinned["groups"]
+    stages = data["passes"]
+    if (not isinstance(stages, list) or len(stages) != len(groups)
+            or {s["group"] for s in stages} != set(groups)):
+        raise ValueError("incomplete independent groups")
+    refs = {}
+    for stage in stages:
+        group = stage["group"]
+        expected = groups[group]
+        for key in ("source_id", "seal", "observation_count", "observation_digest", "second_digest"):
+            if stage.get(key) != expected[key]:
+                raise ValueError(f"wrong review group {group}: {key}")
+        endpoint = "fixed" if group in ("core", "practice", "design") else "start"
+        if expected["commit"] != data[endpoint]["ref"]:
+            raise ValueError("wrong source group: " + group)
+        frozen, released, compared = [datetime.fromisoformat(stage[k])
+                                      for k in ("frozen_at", "released_at", "compared_at")]
+        if (not frozen < released <= compared
+                or endpoint == "fixed" and compared > datetime.fromisoformat(data["compared_at"])):
+            raise ValueError("unsealed or premature group: " + group)
+        for key, (name, version, start, end) in expected["references"].items():
+            refs[group + "." + key] = expected["commit"], name, version, start, end
+    return refs, pinned["uses"]
+
+
 def verify(data, repo):
     """Use candidates only for a retrospective comparison against independently sealed inputs."""
     source = json.loads((Path(repo)/"docs/m1/fixtures/coverage-candidates.json").read_text())
     boundary = data["compared_at"]
-    if not all(s["frozen_at"] < s["released_at"] <= s["compared_at"] <= boundary
-               and s["seal"] and s["source_id"] for s in data["passes"][:3]):
-        raise ValueError("unsealed or premature comparison")
+    refs, uses = _references(data, repo)
     if data["fixed"]["ref"] != source["source"] or data["fixed"]["initial_at"] >= boundary:
         raise ValueError("inconsistent endpoint")
     examples = {item["id"]:(doc["source"],item)
@@ -247,6 +274,14 @@ def verify(data, repo):
     seen = set()
     for link in data["crosswalk"]:
         key = link["id"]
+        expected = {k for k, (commit, path, version, start, end) in refs.items()
+                    if (commit, path, version) == (link["source_commit"], link["path"], link["version"])
+                    and start <= link["line"] <= end}
+        names = link["independent"]
+        if not expected or not isinstance(names, list) or sorted(names) != sorted(expected):
+            raise ValueError("unresolved observation: " + key)
+        if digest([link["original_uses"], link["actual"]]) != uses.get(key):
+            raise ValueError("changed uses: " + key)
         info, old = examples[key]
         f,p = parts[link["fragment"]]
         if not (f["path"] == link["path"] == info["path"] and f["version"] == info["version"]
@@ -261,6 +296,10 @@ def verify(data, repo):
         raise ValueError("missing original or novel trial")
     for name in ("fixed","start"):
         row=data[name]
+        if (not row["view"] or row["view"] != row["restored_view"]
+                or not row["local_check"] or row["local_check"] != row["restored_check"]
+                or row["operations"] != row["recovered"] or row["second_import"] != 0):
+            raise ValueError("inconsistent restore: " + name)
         if row["observed"] != row["parts"] or row["gaps"] or not row["seal"]:
             raise ValueError("unaccounted source")
 
@@ -269,6 +308,8 @@ def verify(data, repo):
 def reverify(archive, data):
     """Read Git evidence directly. No import, Agent or test run from the archive."""
     reports={}
+    refs, _ = _references(data, Path(__file__).resolve().parents[3])
+    resolved = set()
     for stage in data["passes"]:
         path=archive/"observations"/("verify21-"+stage["group"])
         pack=json.loads((path/"originals.json").read_text())
@@ -276,6 +317,17 @@ def reverify(archive, data):
         readings=json.loads((path/"second.json").read_text())
         clean=[{k:v for k,v in row.items() if k!="requirements"} for row in observations]
         observed=freeze(pack,stage["group"]+"21",clean)
+        versions = {row["path"]:row["version"] for row in pack["files"]}
+        if (len(observations) != stage["observation_count"]
+                or sorted(row["id"] for row in observations) != sorted(row["observation"] for row in readings)):
+            raise ValueError("incomplete archived group: " + stage["group"])
+        for row in observations:
+            key = stage["group"]+"."+row["id"]
+            if key in refs:
+                if key in resolved or refs[key] != (pack["commit"], row["path"], versions[row["path"]],
+                                                    row["start"], row["end"]):
+                    raise ValueError("wrong observation source: " + key)
+                resolved.add(key)
         if (digest(observations)!=stage["observation_digest"] or digest(readings)!=stage["second_digest"]
                 or observed["seal"]!=stage["seal"] or pack["source_id"]!=stage["source_id"]):
             raise ValueError("inconsistent independent records: "+stage["group"])
@@ -285,6 +337,8 @@ def reverify(archive, data):
                 raise ValueError("inconsistent corrections: "+stage["group"])
         if stage.get("revised") and digest(json.loads((path/"clarified.json").read_text()))!=stage["revised_digest"]:
             raise ValueError("inconsistent supplementary review")
+    if resolved != refs.keys():
+        raise ValueError("missing archived observation")
     for key,path in (("fixed","fixed"),("start","start"),("blocked","controls/fresh")):
         expected=data[key]
         repo=archive/path

@@ -85,6 +85,13 @@ def recover(repo, head, book, history, report, view):
     render(restored, repo=fresh, ref=head, checked=checked)
     approval = evaluate(rows, report["review"])
     original = evaluate(book.all(), report["review"])
+    # Restoring the same final fact does not demonstrate that its intermediate edits survived.
+    sequence = {step["commit"]: step["index"] for step in state["steps"]}
+    restored_edits = [fact["source"] for row in rows if row["kind"] == "history.document"
+                      for fact in row["content"]["revisions"] if fact["id"] == "R04"]
+    restored_edits.sort(key=lambda source: sequence[source["commit"]])
+    if report["r04_revisions"] != restored_edits:
+        raise ValueError("R04 history differs from the restored ledger")
     equal = {
         "operations": {r["op_id"]: r for r in rows} == inspect_ref(head, repo)["operations"]
                       == {r["op_id"]: r for r in book.all()},
@@ -210,6 +217,10 @@ def main():
         print(name, report["source"], report["checks"], report["remaining"])
         assert report["handed_off"] and not report["remaining"]
         assert report["requirements"] == [f"R{i:02}" for i in range(1, 11)]
+        if name == "fixed":
+            sample = json.loads((ROOT / "docs/m1/evidence/M1-13.json").read_bytes())["samples"][name]
+            if report["r04_revisions"] != sample["r04_revisions"]:
+                raise ValueError("missing historical R04 revisions")
         assert set(report["principles"]) == {f"P{i:02}" for i in range(1, 11)}
         assert len(report["scenarios"]) == 23 and sum(len(s["requirements"]) for s in report["scenarios"]) == 60
         assert all(s["status"] == "expected" for s in report["scenarios"])

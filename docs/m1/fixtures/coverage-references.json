@@ -1,0 +1,372 @@
+{
+  "groups": {
+    "core": {
+      "source_id": "4e0ab093fe912d6dbb805e5bb582ade999fbdce4555c97db5d2c2ad85701d7d1",
+      "seal": "fa514892aefe6e4641211834b9de9d063fd944fadae3b7cff91017bfc790a88f",
+      "observation_count": 337,
+      "observation_digest": "ab4ed7a3bb0ad3ffd9b46186a892ed09d95486f4f5405f7453f7b8ea4deed2eb",
+      "second_digest": "6dc717b1d673d2ef8db856195817e3c4dafd4a10c407a83f43ce665a3cf9e23d",
+      "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+      "references": {
+        "c21-p-014-1": [
+          "docs/design-principles.md",
+          "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+          14,
+          14
+        ],
+        "c21-p-014-2": [
+          "docs/design-principles.md",
+          "e050c9090859415a589cf51d6df79287f33570197ecbaf3eb5a23ff08ee36471",
+          14,
+          14
+        ],
+        "c21-r-016-1": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          16,
+          16
+        ],
+        "c21-r-016-2": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          16,
+          16
+        ],
+        "c21-r-016-3": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          16,
+          16
+        ],
+        "c21-r-022-1": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          22,
+          22
+        ],
+        "c21-r-022-2": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          22,
+          22
+        ],
+        "c21-r-022-3": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          22,
+          22
+        ],
+        "c21-r-022-4": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          22,
+          22
+        ],
+        "c21-r-024-1": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          24,
+          24
+        ],
+        "c21-r-032-1": [
+          "docs/requirements.md",
+          "acb44150eed815ae9f981c4552117259e091e2407101d22fb463297ce6b33d17",
+          32,
+          32
+        ]
+      }
+    },
+    "practice": {
+      "source_id": "e2397513475f9425d57df43c9f8e9d9b22bcc24c0ea7c73bd4914155e68aa291",
+      "seal": "9198c2093c466ee440b9214b70f92f8a06a2a8e1b777c68029f24eb4db77a373",
+      "observation_count": 368,
+      "observation_digest": "884f8f57101bb182b0d1306b83fa490a888787c665276769cb7d510b248e2a48",
+      "second_digest": "cd486f67034a25b3dcf5014321e7d5e8f6afe61d0a5f417d74ae0eb8d0a93cc4",
+      "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+      "references": {
+        "v21p-0-9-1": [
+          "README.md",
+          "929f53f561ec4f842da41dae5ef0e591eda260f8629edba103e8c5826de75572",
+          9,
+          9
+        ],
+        "v21p-0-9-2": [
+          "README.md",
+          "929f53f561ec4f842da41dae5ef0e591eda260f8629edba103e8c5826de75572",
+          9,
+          9
+        ],
+        "v21p-0-9-3": [
+          "README.md",
+          "929f53f561ec4f842da41dae5ef0e591eda260f8629edba103e8c5826de75572",
+          9,
+          9
+        ],
+        "v21p-1-76-1": [
+          "docs/m1/README.md",
+          "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e",
+          76,
+          76
+        ],
+        "v21p-1-76-2": [
+          "docs/m1/README.md",
+          "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e",
+          76,
+          76
+        ],
+        "v21p-1-84-1": [
+          "docs/m1/README.md",
+          "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e",
+          84,
+          84
+        ],
+        "v21p-1-84-2": [
+          "docs/m1/README.md",
+          "49cb2e7a3e69ce4989ff0055fad9fb8d958a170f2cb55861d0bb442a6476a17e",
+          84,
+          84
+        ],
+        "v21p-2-55-1": [
+          "docs/m1/cli.md",
+          "d126f91b3aaabd40960d7c245b4a1ba368f35e8b3f3ce44cdd2b6a42cd74ff14",
+          55,
+          55
+        ],
+        "v21p-2-55-2": [
+          "docs/m1/cli.md",
+          "d126f91b3aaabd40960d7c245b4a1ba368f35e8b3f3ce44cdd2b6a42cd74ff14",
+          55,
+          55
+        ],
+        "v21p-3-13-1": [
+          "docs/m1/review.md",
+          "23b5f029186257c4d69eef8db0ce508f1f5e9c985d43253618e48e9a7bdd2f25",
+          13,
+          13
+        ],
+        "v21p-4-12-1": [
+          "docs/research/domain-model-validation.md",
+          "88d189c71bc24f52102ff3664a7c79f5d854e94b5c252602aca803b724e28b60",
+          12,
+          12
+        ],
+        "v21p-5-9-1": [
+          "docs/research/openspec.md",
+          "34ccfc502c58a4ed774b0e663d84fc8aa5d0b674ab07e9e83df032df21194df2",
+          9,
+          9
+        ],
+        "v21p-6-10-1": [
+          "skills/loreactor-extract/SKILL.md",
+          "e3a1fb9df46678f677fcf7882c7700e651ffe8a8344a362ca144faaed0d77820",
+          10,
+          10
+        ],
+        "v21p-6-10-2": [
+          "skills/loreactor-extract/SKILL.md",
+          "e3a1fb9df46678f677fcf7882c7700e651ffe8a8344a362ca144faaed0d77820",
+          10,
+          10
+        ],
+        "v21p-6-10-3": [
+          "skills/loreactor-extract/SKILL.md",
+          "e3a1fb9df46678f677fcf7882c7700e651ffe8a8344a362ca144faaed0d77820",
+          10,
+          10
+        ],
+        "v21p-7-11-1": [
+          "skills/loreactor-extract/references/format.md",
+          "97f58eb9f442108069db7ebe0ccf2bfc06658e5965e0ef08ad741319b1d05b7c",
+          11,
+          11
+        ],
+        "v21p-7-11-2": [
+          "skills/loreactor-extract/references/format.md",
+          "97f58eb9f442108069db7ebe0ccf2bfc06658e5965e0ef08ad741319b1d05b7c",
+          11,
+          11
+        ]
+      }
+    },
+    "design": {
+      "source_id": "f5e6aaa7a0fc277d33104d3cfa491c1f23574ea133eb026ecb1aa855c831835f",
+      "seal": "6572af5aa182431029f9bd41146ec5345a084ca2a85c2bede10c8e2cf10a2180",
+      "observation_count": 324,
+      "observation_digest": "ce9d2368a94e75d14990861d1afd34fa4c329d8cff201ae1ceada63f30d6a96c",
+      "second_digest": "3e3111f9a18947714314f1689f7ebfe988b92bcaf823300ba06f83851b78fe7c",
+      "commit": "3e1a87fe47c95d7f25758a8982a07a2175d51c947bf3ac80175680bb27ddd1cd",
+      "references": {
+        "d21-1-016-1": [
+          "docs/domain-model.md",
+          "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+          16,
+          16
+        ],
+        "d21-1-016-2": [
+          "docs/domain-model.md",
+          "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+          16,
+          16
+        ],
+        "d21-1-017-1": [
+          "docs/domain-model.md",
+          "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+          17,
+          17
+        ],
+        "d21-1-017-2": [
+          "docs/domain-model.md",
+          "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+          17,
+          17
+        ],
+        "d21-1-020-1": [
+          "docs/domain-model.md",
+          "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+          20,
+          20
+        ],
+        "d21-1-020-2": [
+          "docs/domain-model.md",
+          "5384f2fef4e97377cb8fc99bd902b9f2c4ae344512d07b5357674ca79c629e9f",
+          20,
+          20
+        ],
+        "d21-2-024-1": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          24,
+          24
+        ],
+        "d21-2-024-2": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          24,
+          24
+        ],
+        "d21-2-024-3": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          24,
+          24
+        ],
+        "d21-2-033-1": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          33,
+          33
+        ],
+        "d21-2-033-2": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          33,
+          33
+        ],
+        "d21-2-100-1": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          100,
+          100
+        ],
+        "d21-2-100-2": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          100,
+          100
+        ],
+        "d21-2-100-3": [
+          "docs/engineering-design.md",
+          "dad9265dd72e489c231186986ffa09e846c3e7e58598f8535428bd6be0c2329f",
+          100,
+          100
+        ],
+        "d21-3-015-1": [
+          "docs/mvp.md",
+          "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be",
+          15,
+          15
+        ],
+        "d21-3-018-1": [
+          "docs/mvp.md",
+          "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be",
+          18,
+          18
+        ],
+        "d21-3-018-2": [
+          "docs/mvp.md",
+          "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be",
+          18,
+          18
+        ],
+        "d21-3-020-1": [
+          "docs/mvp.md",
+          "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be",
+          20,
+          20
+        ],
+        "d21-3-020-2": [
+          "docs/mvp.md",
+          "ba84b540733f7a7f420e97d2fe66a6048ca3afafd8d07bb6571a0ae3717ef2be",
+          20,
+          20
+        ],
+        "d21-4-023-1": [
+          "docs/sdd-tdd.md",
+          "21d0f07a07509a6d25cac455f4e18fd33a52632f53002ab0e4ba21a493e1357f",
+          23,
+          23
+        ],
+        "d21-4-023-2": [
+          "docs/sdd-tdd.md",
+          "21d0f07a07509a6d25cac455f4e18fd33a52632f53002ab0e4ba21a493e1357f",
+          23,
+          23
+        ]
+      }
+    },
+    "increment": {
+      "source_id": "ccd668fff868cf49b3c16fdfa4bc88c64c7384b0c1b81862710c5ff094c22e6c",
+      "seal": "42727147b0b419dc3b2752406b43e0e0526377297ad896795dc47e09a65b852c",
+      "observation_count": 476,
+      "observation_digest": "eb28eda2c7f35ef613cf46c3fcd59fbabcf329a5282715b1f601cc8c2a1fb13c",
+      "second_digest": "9c4da32c715683ffaa3fecccfb099db42085000ebfd007201bd39840eb91da02",
+      "commit": "62bda30d042c2a08758b913f84fc3f8b0964a155b4b603ed1c05b76ed3ad6fc7",
+      "references": {}
+    },
+    "manual": {
+      "source_id": "f29ca05f0a1e87e3f72014ac0642199c3767bc4c766a33e560ac3eafbbdba91c",
+      "seal": "4e21d1c2e0b0a9ee74d560ada7f081dd89e5cc69206a7a9096383895de2a6574",
+      "observation_count": 410,
+      "observation_digest": "f7576df218381e1b93eceecce7cead4e435f78bd3e421cdfb09f994fdce92576",
+      "second_digest": "8a8c46079dd249d5ab780e9b3bd27793d2b1da8ace80d2464a3af8b85b3fa1fd",
+      "commit": "62bda30d042c2a08758b913f84fc3f8b0964a155b4b603ed1c05b76ed3ad6fc7",
+      "references": {}
+    }
+  },
+  "uses": {
+    "README.md#9": "c3ed6b8b31fceeb66db9f41b26150252d0e32f05a7c319f02059f53d7d8a9c92",
+    "docs/design-principles.md#14": "4f1ae2044826f868f5602a44b97e65587c702967f300a0459e82f8b524b0e8f4",
+    "docs/m1/cli.md#55": "c75f76fd7c473a50f80740650bca83b51234b043c675a5aee363719ab6f41054",
+    "docs/m1/review.md#13": "34df68c06ce2ac3f92c733ac2f2ceffe4142e9b119382aa94f3e6ecf887eca2e",
+    "docs/research/domain-model-validation.md#12": "10c0e579c150b12e7f2d0c06e68c5c20ec834cc5732df6243f2fe93667f28c23",
+    "docs/research/openspec.md#9": "825867e032141b8c194ce5776a4b88f506f2d879e9ff193cca51677a7ec56728",
+    "skills/loreactor-extract/SKILL.md#10": "f4fd4f3793ecb27fb09aea76fcd61e080fc1cd152ad7f19d65dd1a824a3e8c65",
+    "skills/loreactor-extract/references/format.md#11": "9f7f1451ccdea2dd7a3fc0395007ed38b06c8e33bb0fd0bc0d572a88bb18b914",
+    "docs/requirements.md#16": "0c6255839caef4970aa4425a875592ff611445c5fc398003c10a5534bd64018a",
+    "docs/requirements.md#22": "b05ff1ee650fa074d932349a682fb95e52b46ee3dcd78aa5d4df8b9a2792c648",
+    "docs/requirements.md#24": "eaed97ddc5782f7126be087654744349e2d7cc65e28d9182daf79eec9a7783b8",
+    "docs/requirements.md#32": "39b8cf589dd7084bc3a96bf0adb8d52c7e3fd4c74f5cae065f10531102a29ee1",
+    "docs/domain-model.md#16": "8f9978c0a1ab2e4b671c6fcb3967c2830bd04b8647e5e64e22a7767a4689c69c",
+    "docs/domain-model.md#17": "992cb2fec9331910e57e37175997aafb3064e60b032fd5e57a693a5a7038f287",
+    "docs/domain-model.md#20": "fbfeb24e4109fb9989756834177880eb11a35a836db5d2ff257772d3a7ca22df",
+    "docs/engineering-design.md#24": "3f9966ddf8898b68965dd74f041f3a23b44848f15b7f0810b828805b14fab0ba",
+    "docs/engineering-design.md#33": "bb891916e3a174acf70b4b6b0e42861a8794a0e7a61ff7a95d83764376af5844",
+    "docs/engineering-design.md#100": "b9baac958c2eb927554d879e8c217fa33cd15f408a52e02c71bbd8cedc2d9da5",
+    "docs/mvp.md#15": "b2fe073b08f4693199dfd7645bc60fcd5d2b6957908aa9b50bc9f7caaec5f558",
+    "docs/mvp.md#18": "25abdf2f9fa2434ddee78b43f09074fe3de909d8993a6c082dd9279ef06c39da",
+    "docs/mvp.md#20": "5cf09fdbd04d2b5ad23968250458b5b0b8de51c64dfa4381f7e97eb7734a1fa5",
+    "docs/m1/README.md#76": "96346ea5e0b15aed0a3617c7881825db800aa62b1fce7a5355522f9672bdd094",
+    "docs/m1/README.md#84": "9993db2ce96225a7fd430283a5afce7b9cbe5c02e515394b5420d2c80797e9e4",
+    "docs/sdd-tdd.md#23": "7f08c6e9aabb2b7d3975b5a835a90c259fad71e429b22103bf63528b86f1d943"
+  }
+}
