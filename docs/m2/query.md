@@ -48,3 +48,9 @@ decision 在同一变更中引用提议并指定目标和范围，或在处理�
 ```json
 {"required":{"ci":"gate/1"},"results":[{"name":"ci","rule":"gate/1","repository":"<repository>","version":"<version>","scope":"web","status":"pending"}],"blocks":[]}
 ```
+
+## 准备上下文
+
+`context R07 --purpose develop --budget 1800` 返回 JSON。`--read` 只看中文摘要，`--purpose` 可选 plan 规划、analyze 分析、develop 实施、review 复核。`--checks` 与 eligibility 用法相同。预算以阅读视图字符数计。例外、禁止项、边界、缺证与限制保留，必要条件超限会标出 over_budget。
+
+完整结果中 facts 是按范围的当前依据，pending、active、review 与 disputes 分别列出待核、进行中、旧依赖和冲突。dependencies 列直接关联，证据引用随条件返回。根据 expand.refs 用 `trace <ref> --expect <version>` 展开。查历史用 `lookup --id <id> --expect <version>`。若 expand.git_ref 非空，两者都加 `--ref <完整提交>`。同树未提交答复换版会拒绝拼接，需要重取上下文。

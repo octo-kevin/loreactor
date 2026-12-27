@@ -5,6 +5,7 @@ from .trace import trace, diff
 from .activity import activity
 from .impact import impact
 from .eligibility import eligibility, read_checks
+from .context import context
 from .query_snapshot import snapshot, describe
 
 
@@ -60,3 +61,12 @@ def install(commands):
     gate.add_argument("id")
     gate.add_argument("--scope", default="*")
     gate.add_argument("--checks", help="JSON input file, or - to read stdin")
+    brief = option(actions, "context", "prepare a bounded role-specific brief",
+                   lambda data, a: context(data, a.id, scope=a.scope, purpose=a.purpose,
+                                           budget=a.budget, policy=read_checks(a.checks)))
+    brief.add_argument("id")
+    brief.add_argument("--scope", default="*")
+    brief.add_argument("--purpose", choices=("plan", "analyze", "develop", "review"), default="develop")
+    brief.add_argument("--budget", type=int, default=3200)
+    brief.add_argument("--checks", help="same policy input as eligibility")
+    brief.add_argument("--read", action="store_true", help="print the plain reading view")

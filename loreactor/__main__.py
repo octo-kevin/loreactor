@@ -167,7 +167,7 @@ def main():
     except (OSError, sqlite3.Error) as error:
         print(json.dumps({"code": "STORAGE_ERROR", "reason": type(error).__name__}), file=sys.stderr)
         return 1
-    print(json.dumps(result))
+    print(result["reading"] if getattr(args, "read", False) is True else json.dumps(result))
     return 0
 
 
