@@ -200,7 +200,7 @@ def _shared_tip(item, revisions, anchors):
     return next(iter(boundary),prior)
 
 
-def _changes(commit, rows, new, anchors, gaps, *, git_base):
+def _changes(commit, rows, new, anchors, gaps, *, git_base, unchanged):
     revisions = {uid: row["content"] for uid, row in rows.items() if uid in new
                  and row["kind"] == "revision" and row["content"].get("status") in ("confirmed", "retired")}
     evidence, covered = defaultdict(list), defaultdict(set)
@@ -279,15 +279,17 @@ def _changes(commit, rows, new, anchors, gaps, *, git_base):
             require(after and (before or not parent), "UNKNOWN_REVISION_CONTENT")
             changed = {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)}
             # Reaffirming an old participant's value is still an explicit choice.
-            if data.get("merge_vote") and data.get("merge_case"):
-                changed.update(rows[data["merge_vote"]]["content"]["choices"])
+            for step in lineage:
+                if step in revisions and "merge_case" in revisions[step]:
+                    vote = revisions[step].get("merge_vote")
+                    if vote:
+                        changed.update(rows[vote]["content"]["choices"])
             fields = sorted(changed)
             related, sources = _related(rows, [k for k in lineage if k != parent] + evidence[uid])
-            if not fields:
-                continue
             original = _related(rows, [parent])[1] if parent in rows else prior.get("sources", [])
             proofs = sorted(k for k in evidence[uid] if rows[k]["kind"] == "evidence")
-            changes.append(dict(**area, op_id=uid, base=parent, before=before, after=after, fields=fields,
+            output = changes if fields else unchanged
+            output.append(dict(**area, op_id=uid, base=parent, before=before, after=after, fields=fields,
                                 status=data["status"], lineage=lineage, related=related, sources=sources,
                                 base_sources=original, evidence=proofs,
                                 except_scopes=sorted(covered[uid]) if general else []))
@@ -355,12 +357,14 @@ def three_way(repo, left, right=None, *, base=None):
                          scope="*", candidates=versions["bases"]))
     sides = {"left": left, "right": right}
     new = {side: sorted(records[c].keys() - shared) for side, c in sides.items()}
-    changes = {side: _changes(c, records[c], set(new[side]), anchors, gaps, git_base=base is not None)
+    unchanged = []
+    changes = {side: _changes(c, records[c], set(new[side]), anchors, gaps,
+                              git_base=base is not None, unchanged=unchanged)
                for side, c in sides.items()}
     return dict(rule=RULE, **versions, project=next(iter(projects), None), repositories=repositories,
                 common=sorted(common),
                 base_ids=sorted(initial), new=new, operations=operations, origins=origins, anchors=anchors,
-                changes=changes, conflicts=conflicts, gaps=sorted(gaps, key=canonical))
+                unchanged=sorted(unchanged,key=canonical), changes=changes, conflicts=conflicts, gaps=sorted(gaps, key=canonical))
 
 
 def install(commands):

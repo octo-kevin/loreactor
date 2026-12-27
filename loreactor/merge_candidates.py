@@ -33,10 +33,14 @@ def _key(row):
 
 def _fields(source, changes, scope, exclude):
     # Retirement competes with an edit even when they touch different fields.
-    retired = {r["status"] == "retired" for r in changes}
+    neutral = [r for r in changes if not r["fields"]]
+    active = [r for r in changes if r["fields"]]
+    retired = {r["status"] == "retired" for r in active}
     fields = {"status"} if len(retired)>1 else {k for c in changes for k in c["fields"]}
+    if not fields and len(neutral)>1:
+        fields = {None}
     for field in sorted(fields):
-        selected = [c for c in changes if len(retired)>1 or field in c["fields"]]
+        selected = [c for c in active if len(retired)>1 or field in c["fields"]] or neutral
         claims = [_claim(source,c,field) for c in sorted(selected,key=lambda c:c["op_id"])]
         ids = sorted({c["id"] for c in changes})
         target = changes[0]["target"]
@@ -45,6 +49,8 @@ def _fields(source, changes, scope, exclude):
         result = dict(id=ids[0] if len(ids)==1 else None,ids=ids,target=target,scope=scope,
                       except_scopes=exclude,field=field,base=claims[0]["base"] if aligned else None,
                       before=claims[0]["before"] if aligned else None,claims=claims)
+        if field is not None and neutral:
+            result["unchanged"] = [_claim(source,c,field) for c in neutral]
         result["key"] = _key(result)
         if not aligned:
             yield "uncertain", dict(result,code="UNALIGNED_CLAIMS",unknown=True)
@@ -161,7 +167,20 @@ def analyze(source, *, materials=()):
                 merge=source["merge"],blocking=blockers,proposals=proposals,evidence=evidence)
 
 
-def compare(repo,left,right=None,*,base=None):
+def _reconciliation(source):
+    """Include equivalent tips as lineage, without treating retained old values as edits."""
+    held = pending_decisions(source["operations"])
+    groups = defaultdict(list)
+    for items in [*source["changes"].values(), source.get("unchanged",[])]:
+        for change in items:
+            key = change["op_id"]
+            if source["operations"][key]["content"].get("decision") not in held:
+                groups[change["id"],change["target"]].append(change)
+    return sorted((item for changes in groups.values() for group,item in _slots(source,changes)
+                   if group in ("independent","conflicts")),key=lambda r:r["key"])
+
+
+def compare(repo,left,right=None,*,base=None,reconcile=False):
     data = three_way(repo,left,right,base=base)
     start, findings = data["base"], []
     if start:
@@ -173,7 +192,10 @@ def compare(repo,left,right=None,*,base=None):
             rows = {k:v for k,v in data["operations"].items()
                     if data["merge"] or any(r["commit"]==commit for r in data["origins"][k])}
             findings.extend(dict(row,commit=commit) for row in material_findings(report,rows))
-    return analyze(data,materials=findings)
+    page = analyze(data,materials=findings)
+    if reconcile and data["unchanged"]:
+        page["reconciliation"] = _reconciliation(data)
+    return page
 
 
 def install(commands):

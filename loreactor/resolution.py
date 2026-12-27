@@ -55,10 +55,10 @@ def _grouped(page, frame):
     rows = frame["operations"]
     facts = requirements(frame)
     groups = defaultdict(list)
-    for item in page["conflicts"]+page["independent"]:
+    for item in page.get("reconciliation",page["conflicts"]+page["independent"]):
         groups[item["id"],item["target"],item["scope"]].append(item)
     for (rid,target,area),items in sorted(groups.items()):
-        claims = {c["op_id"]:c for item in items for c in item["claims"]}
+        claims = {c["op_id"]:c for item in items for c in item["claims"]+item.get("unchanged",[])}
         inputs = {k:c["version"] for k,c in sorted(claims.items())}
         require(all(k in facts and k in rows and digest(rows[k])==v for k,v in inputs.items()),
                 "CLAIM_CHANGED",claims=list(inputs))
@@ -127,7 +127,7 @@ def _store(work, frame, data, details):
 def register(work, data):
     frame = _frame(work,data,("merge","version","analysis"))
     _reachable(work,frame,data["merge"])
-    page = compare(work.repo,data["merge"])
+    page = compare(work.repo,data["merge"],reconcile=True)
     require(page["version"]==data["version"],"COMPARISON_CHANGED",actual=page["version"])
     details = [dict(part,analysis=data["analysis"],merge=page["merge"],common=page["base"],
                     version=page["version"],versions=page["versions"]) for part in _grouped(page,frame)]
@@ -192,6 +192,7 @@ def review(work, data):
     require(vote and vote==data["decision"],"DECISION_MISMATCH")
     rows = frame["operations"]
     body.update(proof=data["proof"],decision=vote,binding=digest(rows[vote]))
+    body["owner"] = [frame["commit"],frame["branch"]]
     body["receipt"] = digest(body)
     op = ref+"#review"
     incoming = [event(op,"merge.review",body,refs=[ref,vote],change=ref,baseline=case["version"])]

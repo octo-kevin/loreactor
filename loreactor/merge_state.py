@@ -38,6 +38,8 @@ def result_body(ref, case, vote, choices):
     result = dict(case["last"])
     for item in case["fields"]:
         field = item["field"]
+        if field is None:
+            continue
         claim = next(c for c in item["claims"] if field not in choices or c["op_id"]==choices[field])
         if field == "status" and field in choices:
             result = dict(case["values"][claim["op_id"]])
@@ -92,6 +94,7 @@ def _inspect(rows, ref, row):
         info["decision"] = did
         proof = _item(rows,ref,rid,"review",case,digest(rows[did]))
         if not (proof.get("decision")==did and text(proof.get("proof")) and did in rows[rid]["refs"]
+                and proof.get("owner")==[rows[rid]["head"],rows[rid]["branch"]]
                 and proof.get("receipt")==digest({k:v for k,v in proof.items() if k!="receipt"})):
             missing.append("review")
             return info
@@ -100,11 +103,13 @@ def _inspect(rows, ref, row):
         uid = ref+"#revision"
         update = rows.get(uid,{})
         expected = result_body(ref,case,info["decision"],choices)
+        owner = rows[info["review"]] if info["review"] else row
         required = {ref,*case["path"]}
         if info["review"]:
             required.update([info["review"],info["decision"]])
         if (update.get("kind")!="revision" or update.get("content")!=expected
                 or update["baseline"]!=case["version"] or update["change_id"]!=ref
+                or any(update[k]!=owner[k] for k in ("head","branch"))
                 or not required <= set(update["refs"])):
             missing.append("revision")
         else:

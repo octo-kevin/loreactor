@@ -56,3 +56,5 @@ three-way --merge "$MERGE"
 4. `review` 加同一 `ref, version, scope` 和 `decision`（上一步返回的 ID）、`proof`（逐项核对依据）。记录只对本次输入有效。表决不等于复查，解除一项不替代其他范围、资料或 CI 的检查。受限时仍允许查阅和补证。人类身份及原始凭据由项目审阅流程保证，工具核对记录绑定，不提供身份认证。
 
 `loreactor.merge_state.status(frame)` 给出可重建的逐项状态。`pending(rows)` 可用于树检查，绕过凭据可由 `loreactor.resolution.verify_notice(repo, body)` 在 Git 中重验。
+
+三方对照的 `unchanged` 单列连续修订后回到共同值的末版。登记时它仍然是来源，和实际改动共同被新结果取代，不把恢复原状算成一个相反主张。曾经明确复查选择的字段有独立依据，即便上次沿用了某一方的值，后来只改标题，原参与方又有新主张时也要再次核对。真正的共同前版之前的裁决仅作为历史。
