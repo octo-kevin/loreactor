@@ -58,3 +58,17 @@
 ```
 
 `work plan-review` 示例为 `{"op":"reply","expect":"<version>","plan":"draft","plan_version":"<plan_version>","actor":"项目负责人","reply":"计划按本版执行","at":"2026-12-27T15:09:00+08:00","approve":["P1"],"rework":[]}`。限定批次的复核委托另行登记。`work plan-status` 用 `{"op":"draft"}` 查看局部退回、依赖、审阅原件编号和缺口。ready 只供编制规格，不等于允许开发。
+
+## 单任务规格和整件附件
+
+使用 [SDD 和 TDD Skill](../../skills/loreactor-sdd/SKILL.md) 按已审任务生成五节规格。`work spec` 只返回待测 Markdown 和规格 SHA-256。`work lint-spec` 输入 plan、task 和 markdown。出现 SPEC_INPUT 时核对前驱文件名和资源，SPEC_TDD 指向缺失或重复判据。文本是否足以验收需另审。
+
+```json
+{"plan":"draft","task":"P1","links":{},"outputs":{"view":"只读预览命令和边界示例"},"red_green":[{"id":"T01","red":"同树确认 7 天后仍显示 30 天","green":"重开后显示 7 天并标明未提交"}],"acceptance":[{"id":"A01","condition":"两棵工作树对照，原树保持未提交的决定，另一树不受影响"}]}
+```
+
+文件入 Git 后用 `work attach` 关联整件，下例的 revision 等字段必须和任务的一条条件完全一致。可选 version 固定 Git blob。使用 `work artifacts` 按 task、plan、id、scope、criterion、revision、purpose、path 组合回查。用返回的 commit、path、version_id 和 sha256 比对原件。同一路径换版须追加。引用依赖 Git 历史留存。
+
+```json
+{"op":"p1-spec","expect":"<version>","path":"docs/preview/P1.md","commit":"HEAD","purpose":"sdd","uses":[{"plan":"draft","task":"P1","id":"R07","revision":"r7","scope":"web","criterion":"展示"}]}
+```
