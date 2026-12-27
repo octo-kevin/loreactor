@@ -1,0 +1,105 @@
+{
+  "task": "M2-08",
+  "spec": "f28741d1590a63327462d6399f9b20d6ad27be95d7a2ea5998465fe9dfb3827d",
+  "inputs": {
+    "M2-02": "d8328765c3f3311b557ee2e57dde2cefd9e49cfd4a5fbdd95d632b4fd7961306",
+    "M2-03": "19c85b1465ad0ade668cd468845add80d21233edf7e40d9fb2e38353408fb537",
+    "M2-04": "fdb81b59f97397cf095d0e2d8f5334d8c3b9cf8d94e04c81cd152c6555a26de4",
+    "M2-05": "7f3f51ad54ff549d1719fc40fbb699bf35bbfedac453ff2d39f8e571bc782972",
+    "M2-06": "46fc141f6c7d5269e5e2e2a9aedc783978dacb1d17c8daf17150a2dfe7b500a7",
+    "M2-07": "b30b7cf9a61bd77bd454c3c09bcff16c8c818a3f464fd7dc26d5720181e00cf5"
+  },
+  "revision": "38a52c6b70d108e1d7a0643cf3a88ba9fed5ca9bfc74b49ec86c89694bdcc1bd",
+  "command": "python3 -B -S docs/m2/tdd/M2-08.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_four_purposes — 四用途现行值一致，各有目标风险、原意、边界、证据重点。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_budget — 一字符预算仍保留双端规则、手选、禁止项、边界与缺证并提示超限。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_candidate_budget, test_T03_noise — 250 废稿不增加阅读长度。180 个待核项仅预览四条，同版全部可取。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_cross_channel_preview, test_T04_pin_expansion — 换版拒绝原引用，跨端分别列明仍有效和需要重查的测试。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立 A01 驱动核对三个阶段、四用途、原件行和仓库未改变。初始规划 279、分析 492、开发 271、复核 350 字符，120 份废稿增量全零，新增真实测试各多 25 字符。真实 R04 结构化结果由 34508 降为 3762，R07 由 21636 降为 3386，同版展开数分别为 179 与 108。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "按目的交付固定版本的最小可用上下文，可追到完整证据。",
+    "outputs": {
+      "context": "query context R07 --purpose plan|analyze|develop|review [--read] [--budget 1800] 或 loreactor.context.context。expand.refs、version、git_ref 供 trace 或 effective --expect 同版展开。"
+    },
+    "limits": [
+      "预算针对阅读视图，必要项允许超限。默认最多预览四个待核引用，查询仍会重建临时索引。"
+    ]
+  },
+  "red": {
+    "task": "M2-08",
+    "phase": "red",
+    "revision": "09648d11dc931bbc322546d097edfa95a0f1fe3aa0c970bcfdf0c9fcc058dce0",
+    "at": "2026-12-27T14:02:50+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-08.py",
+    "test_file": "5938306ad0b42b4c84cba4829cd0b81016b9f88340b275fb6870d7244ecb47ac",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_four_purposes",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_budget",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_candidate_budget",
+          "FAIL"
+        ],
+        [
+          "test_T03_noise",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_cross_channel_preview",
+          "ok"
+        ],
+        [
+          "test_T04_pin_expansion",
+          "ok"
+        ]
+      ]
+    },
+    "observed": "初轮缺上下文入口，6dcc91d 复现局部旧依据漏报，09648d1 在结构化摘要中列满 180 个引用。历次证据见附件。"
+  },
+  "prepared_at": "2026-12-27T14:01:10+08:00",
+  "tested_at": "2026-12-27T14:03:26+08:00",
+  "test_file": "5938306ad0b42b4c84cba4829cd0b81016b9f88340b275fb6870d7244ecb47ac",
+  "final": "pending_user",
+  "issues": [
+    "M2-I01",
+    "M2-I02"
+  ],
+  "evidence_files": [
+    "docs/m2/evidence/M2-08.json"
+  ]
+}

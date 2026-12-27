@@ -1,0 +1,2064 @@
+{
+  "task": "M2-08",
+  "case": "A01",
+  "id": "R07",
+  "commit": "eb92526021638bd8f2671477ce99405114804855",
+  "budget": 1800,
+  "noise": {
+    "count": 120,
+    "status": "superseded",
+    "scope": "web",
+    "target": "default"
+  },
+  "expected_facts": [
+    {
+      "ref": "web-default",
+      "area": "web",
+      "rules": [
+        "网页默认最近 7 天"
+      ],
+      "exceptions": [],
+      "missing": [
+        "verify-web"
+      ],
+      "sources": [
+        {
+          "path": "doc.md",
+          "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f",
+          "commit": "eb92526021638bd8f2671477ce99405114804855",
+          "start": 1,
+          "end": 1
+        }
+      ]
+    },
+    {
+      "ref": "mobile-default",
+      "area": "mobile",
+      "rules": [
+        "移动端默认最近 30 天"
+      ],
+      "exceptions": [],
+      "missing": [
+        "verify-mobile"
+      ],
+      "sources": [
+        {
+          "path": "doc.md",
+          "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f",
+          "commit": "eb92526021638bd8f2671477ce99405114804855",
+          "start": 2,
+          "end": 2
+        }
+      ]
+    },
+    {
+      "ref": "manual-choice",
+      "area": "web",
+      "rules": [],
+      "exceptions": [
+        "保留手选日期"
+      ],
+      "missing": [],
+      "sources": [
+        {
+          "path": "doc.md",
+          "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f",
+          "commit": "eb92526021638bd8f2671477ce99405114804855",
+          "start": 3,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "ref": "manual-choice",
+      "area": "mobile",
+      "rules": [],
+      "exceptions": [
+        "保留手选日期"
+      ],
+      "missing": [],
+      "sources": [
+        {
+          "path": "doc.md",
+          "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f",
+          "commit": "eb92526021638bd8f2671477ce99405114804855",
+          "start": 3,
+          "end": 3
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "plan": {
+      "chars": [
+        279,
+        279,
+        304
+      ],
+      "noise_delta": 0,
+      "linked_delta": 25,
+      "added_dependencies": [
+        "web-default-test"
+      ],
+      "added_expand_refs": [
+        "web-default-test"
+      ]
+    },
+    "analyze": {
+      "chars": [
+        492,
+        492,
+        517
+      ],
+      "noise_delta": 0,
+      "linked_delta": 25,
+      "added_dependencies": [
+        "web-default-test"
+      ],
+      "added_expand_refs": [
+        "web-default-test"
+      ]
+    },
+    "develop": {
+      "chars": [
+        271,
+        271,
+        296
+      ],
+      "noise_delta": 0,
+      "linked_delta": 25,
+      "added_dependencies": [
+        "web-default-test"
+      ],
+      "added_expand_refs": [
+        "web-default-test"
+      ]
+    },
+    "review": {
+      "chars": [
+        350,
+        350,
+        375
+      ],
+      "noise_delta": 0,
+      "linked_delta": 25,
+      "added_dependencies": [
+        "web-default-test"
+      ],
+      "added_expand_refs": [
+        "web-default-test"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "stage": "baseline",
+      "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+      "operations": 3,
+      "expected_dependencies": [],
+      "purposes": {
+        "plan": {
+          "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+          "reading": "R07 · 目标与风险 · * · d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n[web] R07 (manual-choice)\n例外 保留手选日期\n关联对象 0",
+          "chars": 279,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "analyze": {
+          "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+          "reading": "R07 · 原意与依据 · * · d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 2-2\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 3-3\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 1-1\n[web] R07 (manual-choice)\n例外 保留手选日期\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 3-3",
+          "chars": 492,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "develop": {
+          "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+          "reading": "R07 · 实施边界 · * · d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n[web] R07 (manual-choice)\n例外 保留手选日期",
+          "chars": 271,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "review": {
+          "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+          "reading": "R07 · 验收证据 · * · d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n条件与同版凭证 {\"verify-mobile\": []}\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n条件与同版凭证 {}\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n条件与同版凭证 {\"verify-web\": []}\n[web] R07 (manual-choice)\n例外 保留手选日期\n条件与同版凭证 {}",
+          "chars": 350,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "d3d9cefe541da0cf0a27467bf819aa8dd5861f149db5606071e231ab2b6bff65",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        }
+      },
+      "paths": {
+        "manual-choice": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 3,
+                "path": "doc.md",
+                "start": 3,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "保留手选日期"
+            }
+          ]
+        },
+        "mobile-default": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 2,
+                "path": "doc.md",
+                "start": 2,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "移动端默认最近 30 天"
+            }
+          ]
+        },
+        "web-default": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "网页默认最近 7 天"
+            }
+          ]
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "stage": "noise",
+      "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+      "operations": 123,
+      "expected_dependencies": [],
+      "purposes": {
+        "plan": {
+          "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+          "reading": "R07 · 目标与风险 · * · b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n[web] R07 (manual-choice)\n例外 保留手选日期\n关联对象 0",
+          "chars": 279,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "analyze": {
+          "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+          "reading": "R07 · 原意与依据 · * · b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 2-2\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 3-3\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 1-1\n[web] R07 (manual-choice)\n例外 保留手选日期\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 3-3",
+          "chars": 492,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "develop": {
+          "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+          "reading": "R07 · 实施边界 · * · b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n[web] R07 (manual-choice)\n例外 保留手选日期",
+          "chars": 271,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "review": {
+          "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+          "reading": "R07 · 验收证据 · * · b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n条件与同版凭证 {\"verify-mobile\": []}\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n条件与同版凭证 {}\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n条件与同版凭证 {\"verify-web\": []}\n[web] R07 (manual-choice)\n例外 保留手选日期\n条件与同版凭证 {}",
+          "chars": 350,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [],
+          "expand": {
+            "version": "b6dcf88bd633b64e5f266bdda14d901e93d2e9c6afa2821ba6f2e952c4b06593",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        }
+      },
+      "paths": {
+        "manual-choice": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 3,
+                "path": "doc.md",
+                "start": 3,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "保留手选日期"
+            }
+          ]
+        },
+        "mobile-default": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 2,
+                "path": "doc.md",
+                "start": 2,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "移动端默认最近 30 天"
+            }
+          ]
+        },
+        "web-default": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "网页默认最近 7 天"
+            }
+          ]
+        }
+      },
+      "unchanged": true
+    },
+    {
+      "stage": "linked",
+      "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+      "operations": 124,
+      "expected_dependencies": [
+        "web-default-test"
+      ],
+      "purposes": {
+        "plan": {
+          "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+          "reading": "R07 · 目标与风险 · * · 9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n[web] R07 (manual-choice)\n例外 保留手选日期\n关联对象 1\n关联 test web-default-test",
+          "chars": 304,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [
+            {
+              "ref": "web-default-test",
+              "kind": "test",
+              "via": "web-default",
+              "scope": "web"
+            }
+          ],
+          "expand": {
+            "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default",
+              "web-default-test"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "analyze": {
+          "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+          "reading": "R07 · 原意与依据 · * · 9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 2-2\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 3-3\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 1-1\n[web] R07 (manual-choice)\n例外 保留手选日期\n原件 doc.md@65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f 3-3\n关联 test web-default-test",
+          "chars": 517,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [
+            {
+              "ref": "web-default-test",
+              "kind": "test",
+              "via": "web-default",
+              "scope": "web"
+            }
+          ],
+          "expand": {
+            "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default",
+              "web-default-test"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "develop": {
+          "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+          "reading": "R07 · 实施边界 · * · 9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n[web] R07 (manual-choice)\n例外 保留手选日期\n关联 test web-default-test",
+          "chars": 296,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [
+            {
+              "ref": "web-default-test",
+              "kind": "test",
+              "via": "web-default",
+              "scope": "web"
+            }
+          ],
+          "expand": {
+            "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default",
+              "web-default-test"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        },
+        "review": {
+          "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+          "reading": "R07 · 验收证据 · * · 9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e\n[mobile] R07 (mobile-default)\n规则 移动端默认最近 30 天\n缺证 verify-mobile\n条件与同版凭证 {\"verify-mobile\": []}\n[mobile] R07 (manual-choice)\n例外 保留手选日期\n条件与同版凭证 {}\n[web] R07 (web-default)\n规则 网页默认最近 7 天\n缺证 verify-web\n条件与同版凭证 {\"verify-web\": []}\n[web] R07 (manual-choice)\n例外 保留手选日期\n条件与同版凭证 {}\n关联 test web-default-test",
+          "chars": 375,
+          "over_budget": false,
+          "facts": [
+            {
+              "id": "R07",
+              "ref": "mobile-default",
+              "area": "mobile",
+              "target": "default",
+              "rules": [
+                "移动端默认最近 30 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-mobile"
+              ],
+              "missing": [
+                "verify-mobile"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 2,
+                  "path": "doc.md",
+                  "start": 2,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-mobile": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "mobile",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "web-default",
+              "area": "web",
+              "target": "default",
+              "rules": [
+                "网页默认最近 7 天"
+              ],
+              "exceptions": [],
+              "criteria": [
+                "verify-web"
+              ],
+              "missing": [
+                "verify-web"
+              ],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 1,
+                  "path": "doc.md",
+                  "start": 1,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {
+                "verify-web": []
+              },
+              "status": "confirmed"
+            },
+            {
+              "id": "R07",
+              "ref": "manual-choice",
+              "area": "web",
+              "target": "manual",
+              "rules": [],
+              "exceptions": [
+                "保留手选日期"
+              ],
+              "criteria": [],
+              "missing": [],
+              "sources": [
+                {
+                  "commit": "eb92526021638bd8f2671477ce99405114804855",
+                  "end": 3,
+                  "path": "doc.md",
+                  "start": 3,
+                  "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+                }
+              ],
+              "claims": [],
+              "evidence": {},
+              "status": "confirmed"
+            }
+          ],
+          "dependencies": [
+            {
+              "ref": "web-default-test",
+              "kind": "test",
+              "via": "web-default",
+              "scope": "web"
+            }
+          ],
+          "expand": {
+            "version": "9347b642d388d6b207952b3248eda32ec32a81b6352cf8d446e55f81df63c72e",
+            "refs": [
+              "manual-choice",
+              "mobile-default",
+              "web-default",
+              "web-default-test"
+            ],
+            "history": "R07",
+            "pending_via": "effective",
+            "git_ref": null
+          }
+        }
+      },
+      "paths": {
+        "manual-choice": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 3,
+                "path": "doc.md",
+                "start": 3,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "保留手选日期"
+            }
+          ]
+        },
+        "mobile-default": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 2,
+                "path": "doc.md",
+                "start": 2,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "移动端默认最近 30 天"
+            }
+          ]
+        },
+        "web-default": {
+          "edges": [],
+          "originals": [
+            {
+              "source": {
+                "commit": "eb92526021638bd8f2671477ce99405114804855",
+                "end": 1,
+                "path": "doc.md",
+                "start": 1,
+                "version": "65f2c6a9dfd3c94a2b11609c48c7e2e9320e4d8f"
+              },
+              "current_paths": [
+                "doc.md"
+              ],
+              "text": "网页默认最近 7 天"
+            }
+          ]
+        },
+        "web-default-test": {
+          "edges": [
+            {
+              "ref": "web-default-test",
+              "target": "web-default",
+              "relation": "refs"
+            }
+          ],
+          "originals": []
+        }
+      },
+      "unchanged": true
+    }
+  ],
+  "earlier": [
+    {
+      "task": "M2-08",
+      "phase": "green",
+      "revision": "877005e0a23e08c72e2eae9367fb714a1200a552e81b86d8caa9b405e450df7a",
+      "at": "2026-12-27T13:49:25+08:00",
+      "command": "python3 -B -S docs/m2/tdd/M2-08.py",
+      "test_file": "40401b348e53e1bbae41239101415fda06ebab21900162d4aadd66ce9e634b12",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_four_purposes",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_budget",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_noise",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_pin_expansion",
+            "ok"
+          ]
+        ]
+      }
+    },
+    {
+      "task": "M2-08",
+      "phase": "red",
+      "revision": "6dcc91d9750b958e5dc8c8c7970348646b8875a0b93847333e54a73bae4d5844",
+      "at": "2026-12-27T14:01:27+08:00",
+      "command": "python3 -B -S docs/m2/tdd/M2-08.py",
+      "test_file": "b60d2f570f3a90d3c469633c9ca1186ea69b1c39b268e3fa9ac0c36471c6935a",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_four_purposes",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_budget",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_noise",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_cross_channel_preview",
+            "FAIL"
+          ],
+          [
+            "test_T04_pin_expansion",
+            "ok"
+          ]
+        ]
+      }
+    },
+    {
+      "task": "M2-08",
+      "phase": "green",
+      "revision": "c1e1ee5bb90d6cd5aa816f9c078df2ceb3adb59cb33fb3ade88586070c397bc1",
+      "at": "2026-12-27T14:02:07+08:00",
+      "command": "python3 -B -S docs/m2/tdd/M2-08.py",
+      "test_file": "b60d2f570f3a90d3c469633c9ca1186ea69b1c39b268e3fa9ac0c36471c6935a",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_four_purposes",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_budget",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_noise",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_cross_channel_preview",
+            "ok"
+          ],
+          [
+            "test_T04_pin_expansion",
+            "ok"
+          ]
+        ]
+      }
+    }
+  ],
+  "real": {
+    "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "read_seconds": 2.335,
+    "R04": {
+      "before": 34508,
+      "now": 3762,
+      "chars": 969,
+      "deferred": 175,
+      "ref": "fact-51d0ba34a8dd9d93fd33533d28f18ef84f3a37ec5498f0bb69d35d91ea6bd496"
+    },
+    "R07": {
+      "before": 21636,
+      "now": 3386,
+      "chars": 791,
+      "deferred": 104,
+      "ref": "fact-271b901c525e4a81ef78b8b84d4b9d1c4e25c47bbd68a73ec6b7fd2560eaba58"
+    },
+    "time_seconds": 2.616
+  }
+}
