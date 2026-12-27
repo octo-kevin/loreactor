@@ -179,8 +179,9 @@ class Contract(RepoCase):
         self.assertEqual(self.cli("query","preview","R7")["current"][0]["ref"],"local")
 
     def test_T02_failed_ci_cannot_replace_last_trusted_or_use_unrelated_commit(self):
+        baseline=self.git("rev-parse","HEAD")
         old=self.append(self.rev("base","30"))
-        initial=check_commit(self.repo,repository=self.config["repository"],commit=old,name="knowledge")
+        initial=check_commit(self.repo,repository=self.config["repository"],commit=old,name="knowledge",base=baseline)
         self.assertEqual(initial["status"],"passed")
         self.config.update(checks=[dict(name="knowledge",rule=initial["rule"],max_age=300)])
         self.set_policy()
@@ -206,12 +207,32 @@ class Contract(RepoCase):
         self.assertFalse(self.build(publish=True)["published"])
         self.assertEqual(path.read_bytes(),raw)
         self.cli("team-view","--publish",error="TEAM_VIEW_RESTRICTED")
-        next_report=check_commit(self.repo,repository=self.config["repository"],commit=failed,name="knowledge")
+        next_report=check_commit(self.repo,repository=self.config["repository"],commit=failed,name="knowledge",base=baseline)
         check([dict(ok,commit=failed,run="13",report=next_report)])
         unlocked=self.build(publish=True)
         self.assertTrue(unlocked["published"])
         self.assertEqual(self.page(unlocked)["facts"][0]["ref"],"new")
         self.assertNotEqual(path.read_bytes(),raw)
+
+    def test_T03_snapshot_is_shared_within_one_build_only(self):
+        self.append(self.rev("base","30"),self.rev("independent","8",owner="R8"))
+        with patch.object(cross,"snapshot",wraps=snapshot) as received:
+            result=self.build(publish=True)
+            self.assertLessEqual(received.call_count,1)
+        self.assertEqual(len(result["view"]["pages"]),2)
+        self.append(self.rev("correction","9",prior="base"))
+        self.assertEqual(self.page(self.build())["facts"][0]["rules"],["9"])
+
+    def test_T04_retire_and_read_history_without_reactivating_the_old_fact(self):
+        old=self.append(self.rev("base","30"))
+        self.build(publish=True)
+        self.append(self.rev("end","30",prior="base",status="retired"))
+        current=self.page(self.build())
+        self.assertEqual(current["status"],"retired")
+        self.assertEqual(current["retired"],["end"])
+        self.assertEqual(current["facts"],[])
+        self.assertFalse(current["allowed"]["implement"])
+        self.assertEqual(self.page(self.build(ref=old))["facts"][0]["rules"],["30"])
 
 
 if __name__ == "__main__":
