@@ -1,0 +1,88 @@
+{
+  "task": "M2-01",
+  "spec": "1108d3d33dcb545f45034c63fda3f1a0e01c5424816b750b84072b0e4ec89e55",
+  "inputs": {
+    "M1-21": "bdd38b49d034400808748de87b31a309b695e4d2bf28d65d61a830fd094d4b46"
+  },
+  "revision": "4c90ef3331c512ca928fb31c7242c8923908e1b0055b98168a9f1a18a05357a3",
+  "command": "python3 -B -S docs/m2/tdd/M2-01.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_fixed_branch_and_old_manifest — 移动分支后按提交仍能取原批次，旧版本令牌不接受新页。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_current_worktree_only — 未提交的确认和候选仅同树同分支可见。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_same_and_competing_local_identities — 同值去重，异值保留双方并排除有争议身份。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_missing_part_and_reconstruction — 无数据库副本结果相同，缺片明确指向批次和作用范围。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "固定副本 424 条，两个隔离工作树分别返回 425、424 条，核准绑定相同。只在第一棵树登记 local-only。另一树去掉第 16 号分片返回 MISSING_PART 和批次 949ce216…，作用范围 *。四次查询前后 HEAD、索引、工作区状态和业务库摘要均不变。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "固定 Git 版本，当前查询仅叠加本工作树同分支可见操作。",
+    "outputs": {
+      "snapshot": "loreactor.query_snapshot.snapshot(repo,ref=None,expect=None) 返回 version、commit、operations、checked、local、gaps。query snapshot [--ref …]，参阅 docs/m2/query.md。"
+    },
+    "limits": [
+      "新鲜度由调用方以 version 核对。未接管时没有核准绑定。当前采用内存重建，完整核对大型封存批次有读取成本，跟踪 M16-03。"
+    ]
+  },
+  "red": {
+    "task": "M2-01",
+    "phase": "red",
+    "revision": "4608d97b418c797abe00617c63740f2c5f16d026704aeeaffa99241add01b8ef",
+    "at": "2026-12-27T13:30:17+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-01.py",
+    "test_file": "264cf38a616dcd6bfca22a9f7aa36e757246c0c12342619d8dc5998877fe5ed3",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_fixed_branch_and_old_manifest",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_current_worktree_only",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_same_and_competing_local_identities",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_missing_part_and_reconstruction",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "4608d97 四项缺少可见快照入口。"
+  },
+  "prepared_at": "2026-12-27T13:29:26+08:00",
+  "tested_at": "2026-12-27T13:31:07+08:00",
+  "test_file": "264cf38a616dcd6bfca22a9f7aa36e757246c0c12342619d8dc5998877fe5ed3",
+  "final": "pending_user",
+  "evidence_files": [
+    "docs/m2/evidence/M2-01.json"
+  ]
+}

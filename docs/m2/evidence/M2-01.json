@@ -1,0 +1,52 @@
+{
+  "fixed": {
+    "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "version": "a8b7e84916f559f0d6181ac922e5af5f29d5683e69d724db70d06419eaf4d6d8",
+    "n": 424,
+    "local": [],
+    "before": "15f219a33d1d8f2591bcf57e62eb770118faa8dafa5127c68f54c3991a60dd37",
+    "after": "15f219a33d1d8f2591bcf57e62eb770118faa8dafa5127c68f54c3991a60dd37",
+    "gaps": [],
+    "binding": "1dbd2ce26addb4248b38d1e6d65d63f36b025ba60ce61b2c53d730d53c391799"
+  },
+  "local": {
+    "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "version": "bf6dd6eb9a7201ba4f72747fdbc968ea24232e4a5b1877aa09896564d479ecf3",
+    "n": 425,
+    "local": [
+      "local-only"
+    ],
+    "before": "cab894a33c5519ddd4f75339facf0ae968d90582204264a7fbf7da8fe1bdc731",
+    "after": "cab894a33c5519ddd4f75339facf0ae968d90582204264a7fbf7da8fe1bdc731",
+    "gaps": [],
+    "binding": "1dbd2ce26addb4248b38d1e6d65d63f36b025ba60ce61b2c53d730d53c391799"
+  },
+  "other": {
+    "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+    "version": "2331760456f7895a05355772013840274df76003784c77754d473c5796608acf",
+    "n": 424,
+    "local": [],
+    "before": "9247fd6b5af6e5bd0d9470a219e19209777b2eb6b573f06de88d43d38b3bd4cf",
+    "after": "9247fd6b5af6e5bd0d9470a219e19209777b2eb6b573f06de88d43d38b3bd4cf",
+    "gaps": [],
+    "binding": "1dbd2ce26addb4248b38d1e6d65d63f36b025ba60ce61b2c53d730d53c391799"
+  },
+  "broken": {
+    "commit": "e7b4fae44771282eebecc776527b76adce3466fff0c20b277afcad2311e86c93",
+    "version": "a8a43683ae0f0aff362093ff8db05e2513de20e8f5e68079fd7f830300e94dc0",
+    "n": 0,
+    "local": [],
+    "before": "d0ac3e609db3ab53509a89f0d6facc8763bae564433f1165aff42c5bda9f5df4",
+    "after": "d0ac3e609db3ab53509a89f0d6facc8763bae564433f1165aff42c5bda9f5df4",
+    "gaps": [
+      {
+        "scope": "*",
+        "code": "MISSING_PART",
+        "batch": "949ce216050a448292472405f7441252",
+        "file": ".loreactor/records/94/949ce216050a448292472405f7441252-0016.jsonl",
+        "index": 16
+      }
+    ],
+    "binding": null
+  }
+}
