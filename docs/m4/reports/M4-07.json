@@ -1,0 +1,125 @@
+{
+  "task": "M4-07",
+  "spec": "2a6b189b2e84c9043d45dd274e8772a4c7d2077e799c43278435b08c84fec7c6",
+  "inputs": {
+    "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+    "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8"
+  },
+  "revision": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+  "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_new_repository_must_stage_the_exact_project_identity, test_T01_partial_extra_and_replaced_content_are_listed_together — 漏片、多项、同号异值分列且指明分片位置。空项目须暂存正确身份。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_partial_group_and_missing_reference_fail_until_fully_selected, test_T02_production_decisions_and_outputs_must_cover_the_whole_set, test_T02_unstaged_restore_does_not_clear_an_indexed_check — 工作区修正未暂存仍阻止。共同生效组只给部分投票或缺获准修订皆阻止，完整后放行。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_read_only_with_two_unrelated_staged_paths_and_an_unselected_note — 无关双文件和未选草稿均原样保留，检查区间索引与业务库字节不变。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_attachment_must_be_a_bound_and_retrievable_resource, test_T04_document_and_competing_heads_both_identified, test_T04_implied_decision_reference_cannot_disappear, test_T04_original_and_historical_record_rewrites_and_private_state, test_T04_registration_is_not_review_of_an_existing_input_change — 资料和双端竞争同报。保护历史批次，阻止缺原件附件、失联决定和未复查换版。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "独立复核用真实 pre-commit，六次拒绝未移动 HEAD，补全后临时提交 7599069 成功。无本地库副本的两次按树重检与索引公共检查相同，另列选择检查。Git 本身的属性缓存刷新有独立对照。额外 26 个观察点和 3 个历史版本按预期通过或阻止。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "分离暂存选择检查与树检查，独立代理发现的五类误放已定向修复。",
+    "outputs": {
+      "staged": "loreactor/staged.py inspect_index。docs/m4/work.md 给出显式导出、暂存、按批次或操作核对和 pre-commit 接入。",
+      "tree_check": "loreactor/tree_check.py committed(repo,ref,base=…,watch=…) 与 evaluate。tree-check/1，固定树、双亲、起点及监控范围，返回结构化问题和位置。"
+    },
+    "limits": [
+      "不安装钩子。项目需指定可信范围与起点，默认全查。原件按历史提交核对，私有资料不尝试联网。",
+      "检查验证记录间的结构关系及显式争议。业务判断由人或授权代理完成。"
+    ]
+  },
+  "red": {
+    "task": "M4-07",
+    "phase": "red",
+    "revision": "4569081bb080234cb675e278b6c066508ac262ec8bee9a2463bd46f0d938082b",
+    "at": "2026-12-27T16:34:36+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+    "test_file": "cf696b17685bb6286b67108fcb84c101e204d29b8a552db253665d5f16e0c772",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_new_repository_must_stage_the_exact_project_identity",
+          "FAIL"
+        ],
+        [
+          "test_T01_partial_extra_and_replaced_content_are_listed_together",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_partial_group_and_missing_reference_fail_until_fully_selected",
+          "ok"
+        ],
+        [
+          "test_T02_production_decisions_and_outputs_must_cover_the_whole_set",
+          "FAIL"
+        ],
+        [
+          "test_T02_unstaged_restore_does_not_clear_an_indexed_check",
+          "ok"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_read_only_with_two_unrelated_staged_paths_and_an_unselected_note",
+          "ok"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_attachment_must_be_a_bound_and_retrievable_resource",
+          "FAIL"
+        ],
+        [
+          "test_T04_document_and_competing_heads_both_identified",
+          "ok"
+        ],
+        [
+          "test_T04_implied_decision_reference_cannot_disappear",
+          "FAIL"
+        ],
+        [
+          "test_T04_original_and_historical_record_rewrites_and_private_state",
+          "ok"
+        ],
+        [
+          "test_T04_registration_is_not_review_of_an_existing_input_change",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "首轮 6 个断言缺少检查入口。独立复核定位 5 类漏放，补测的初次运行有样本错误，修正后 4569081 上仅剩 5 条行为断言失败。"
+  },
+  "prepared_at": "2026-12-27T16:24:43+08:00",
+  "tested_at": "2026-12-27T16:38:42+08:00",
+  "test_file": "cf696b17685bb6286b67108fcb84c101e204d29b8a552db253665d5f16e0c772",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T16:24:34+08:00",
+  "preparation": "M4-07-prepare",
+  "issues": [
+    "M4-I11",
+    "M4-I12"
+  ],
+  "evidence_files": [
+    "docs/m4/evidence/M4-07.json"
+  ]
+}

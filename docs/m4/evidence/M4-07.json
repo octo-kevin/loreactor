@@ -1,0 +1,2247 @@
+{
+  "method": "独立代理把受检工具固定到 Git 版本，真实提交仅在无远端样本里执行。另有 26 个探针从固定工具副本运行，核对错误和误阻，以及每次检查前后的索引和本地库。原始路径以变量代替。",
+  "initial": {
+    "red": {
+      "task": "M4-07",
+      "phase": "red",
+      "revision": "378d0cf615a2714870b6527efc9caa6335fa11428033bd9de71034b862ec4449",
+      "at": "2026-12-27T16:27:23+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "test_file": "e6192101c72706156392c34a1cf6c2ab88e58626ace2c8a56c9f16e220b9da67",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_partial_extra_and_replaced_content_are_listed_together",
+            "FAIL"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_partial_group_and_missing_reference_fail_until_fully_selected",
+            "FAIL"
+          ],
+          [
+            "test_T02_unstaged_restore_does_not_clear_an_indexed_check",
+            "FAIL"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_read_only_with_two_unrelated_staged_paths_and_an_unselected_note",
+            "FAIL"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_document_and_competing_heads_both_identified",
+            "FAIL"
+          ],
+          [
+            "test_T04_original_and_historical_record_rewrites_and_private_state",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "green": {
+      "task": "M4-07",
+      "phase": "green",
+      "revision": "1beaca78872e2902fd44eb4f4bb57ce2735c4424af9cb0775ecf7bfe80e5f61c",
+      "at": "2026-12-27T16:30:39+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "test_file": "e6192101c72706156392c34a1cf6c2ab88e58626ace2c8a56c9f16e220b9da67",
+      "exit": 0,
+      "results": {
+        "T01": [
+          [
+            "test_T01_partial_extra_and_replaced_content_are_listed_together",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_partial_group_and_missing_reference_fail_until_fully_selected",
+            "ok"
+          ],
+          [
+            "test_T02_unstaged_restore_does_not_clear_an_indexed_check",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_read_only_with_two_unrelated_staged_paths_and_an_unselected_note",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_document_and_competing_heads_both_identified",
+            "ok"
+          ],
+          [
+            "test_T04_original_and_historical_record_rewrites_and_private_state",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "last-red": {
+      "expect": "f201b8b11c21aa20671812070b003699006ef3e0bfba889c57b99ebb3fc4b404",
+      "op": "M4-07-red-378d0cf615a2",
+      "preparation": "M4-07-prepare",
+      "phase": "red",
+      "revision": "378d0cf615a2714870b6527efc9caa6335fa11428033bd9de71034b862ec4449",
+      "at": "2026-12-27T16:27:23+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "fail",
+        "T04": "fail"
+      },
+      "attachment": "M4-07-red-378d0cf615a2-file",
+      "observed": "AssertionError: missing implementation: loreactor.staged",
+      "status": "RED",
+      "previous": null,
+      "red": "M4-07-red-378d0cf615a2",
+      "task": "M4-07"
+    },
+    "last-green": {
+      "expect": "dcd771dbfd147a64c05fbf6cdbc7739ddefd13466681873ca95cb75fdd71d376",
+      "op": "M4-07-green-1beaca78872e",
+      "preparation": "M4-07-prepare",
+      "phase": "green",
+      "revision": "1beaca78872e2902fd44eb4f4bb57ce2735c4424af9cb0775ecf7bfe80e5f61c",
+      "at": "2026-12-27T16:30:39+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-07-green-1beaca78872e-file",
+      "observed": "Ran 6 tests in 3.945s  OK",
+      "status": "GREEN",
+      "previous": "M4-07-red-378d0cf615a2",
+      "red": "M4-07-red-378d0cf615a2",
+      "task": "M4-07"
+    },
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:24:41+08:00",
+        "version": "c6b86c3a029e21648b3cb10a462b88e7ab1f918eca49f3550c407fe057f8c6f9",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:24:42+08:00",
+        "version": "c6b86c3a029e21648b3cb10a462b88e7ab1f918eca49f3550c407fe057f8c6f9",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:27:31+08:00",
+        "version": "268d5e1a7a9bacfee91b66b584fb53750902207adc6ca39b3d607730a46b2bc5",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:27:32+08:00",
+        "version": "268d5e1a7a9bacfee91b66b584fb53750902207adc6ca39b3d607730a46b2bc5",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T16:30:49+08:00",
+        "version": "e6e35e902808d55159797b43675544ff26d39181a5fb92acd9097c19c0e26721",
+        "valid": true
+      }
+    ]
+  },
+  "invalid_fixture": {
+    "report": {
+      "task": "M4-07",
+      "phase": "red",
+      "revision": "d504d54e928822ca48e6bac28dc3a38b77a3a3731367720ae7085de39cba6e85",
+      "at": "2026-12-27T16:33:50+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "test_file": "e52717ab285f1359d63c904e9047753f05f50db388708325de86be008836aee5",
+      "exit": 1,
+      "results": {
+        "T01": [
+          [
+            "test_T01_new_repository_must_stage_the_exact_project_identity",
+            "FAIL"
+          ],
+          [
+            "test_T01_partial_extra_and_replaced_content_are_listed_together",
+            "ok"
+          ]
+        ],
+        "T02": [
+          [
+            "test_T02_partial_group_and_missing_reference_fail_until_fully_selected",
+            "ok"
+          ],
+          [
+            "test_T02_production_decisions_and_outputs_must_cover_the_whole_set",
+            "ERROR"
+          ],
+          [
+            "test_T02_unstaged_restore_does_not_clear_an_indexed_check",
+            "ok"
+          ]
+        ],
+        "T03": [
+          [
+            "test_T03_read_only_with_two_unrelated_staged_paths_and_an_unselected_note",
+            "ok"
+          ]
+        ],
+        "T04": [
+          [
+            "test_T04_attachment_must_be_a_bound_and_retrievable_resource",
+            "FAIL"
+          ],
+          [
+            "test_T04_document_and_competing_heads_both_identified",
+            "ok"
+          ],
+          [
+            "test_T04_implied_decision_reference_cannot_disappear",
+            "FAIL"
+          ],
+          [
+            "test_T04_original_and_historical_record_rewrites_and_private_state",
+            "ok"
+          ],
+          [
+            "test_T04_registration_is_not_review_of_an_existing_input_change",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    "cause": "录入 note 时漏传 status，M3 不采信运行异常为红灯，修正样本后重跑。"
+  },
+  "hook": {
+    "inputs": {
+      "base": "2bac61148908ba555b9333719878a7af4d2d2c82",
+      "batches": {
+        "extra": {
+          "batch": "8712ad8db17949488045f1f065eb222b",
+          "manifest": ".loreactor/records/87/8712ad8db17949488045f1f065eb222b.json",
+          "parts": [
+            {
+              "bytes": 378,
+              "file": ".loreactor/records/87/8712ad8db17949488045f1f065eb222b-0000.jsonl",
+              "index": 0,
+              "ops": [
+                "extra-407"
+              ],
+              "sha256": "5b185eac209e0c67b01c13f4cce7a59c20ac37e8d0ea3d304be82566c1b7c5a9"
+            }
+          ],
+          "schema": "batch/1",
+          "total": 1
+        },
+        "mobile": {
+          "batch": "c3b12a957e7143b386617e83c3717328",
+          "manifest": ".loreactor/records/c3/c3b12a957e7143b386617e83c3717328.json",
+          "parts": [
+            {
+              "bytes": 1034,
+              "file": ".loreactor/records/c3/c3b12a957e7143b386617e83c3717328-0000.jsonl",
+              "index": 0,
+              "ops": [
+                "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#decision"
+              ],
+              "sha256": "afe25fbb5630662033497af22f83814f5c8fd90881da5103058278251fbe4c29"
+            },
+            {
+              "bytes": 1217,
+              "file": ".loreactor/records/c3/c3b12a957e7143b386617e83c3717328-0001.jsonl",
+              "index": 1,
+              "ops": [
+                "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#review"
+              ],
+              "sha256": "ac04db09784f47df4fe589f9c32893cd6176a1bb9fb172fb1271e8de17e5c266"
+            },
+            {
+              "bytes": 1115,
+              "file": ".loreactor/records/c3/c3b12a957e7143b386617e83c3717328-0002.jsonl",
+              "index": 2,
+              "ops": [
+                "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#revision"
+              ],
+              "sha256": "cec39376a60c425c60c238ea18aa3d174d856175f6a07d6baceaff41cde0c440"
+            }
+          ],
+          "schema": "batch/1",
+          "total": 3
+        },
+        "registration": {
+          "batch": "d77328e5dc5849a7b839e7f1562cb5ae",
+          "manifest": ".loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae.json",
+          "parts": [
+            {
+              "bytes": 7881,
+              "file": ".loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae-0000.jsonl",
+              "index": 0,
+              "ops": [
+                "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d"
+              ],
+              "sha256": "eeec549ebc509781b7b83b1a70418b068d267b37bb15ddc135ea90ef1fb42e37"
+            },
+            {
+              "bytes": 7709,
+              "file": ".loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae-0001.jsonl",
+              "index": 1,
+              "ops": [
+                "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99"
+              ],
+              "sha256": "fcafcaa2db8d1e666e84e470a17f50b7d1d70bd794a7d14f49983b3c01c1438f"
+            },
+            {
+              "bytes": 5005,
+              "file": ".loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae-0002.jsonl",
+              "index": 2,
+              "ops": [
+                "case-d3d056d72a4afddaf8464be3c53e56b384cd9f036d29e52f0100c3ba39d75d4b"
+              ],
+              "sha256": "28792d9cbc48a77db0548c50c19cbf5471b433d550c1a8b1708d336dfbb91924"
+            }
+          ],
+          "schema": "batch/1",
+          "total": 3
+        },
+        "web": {
+          "batch": "730e263e609d413a8db9fd4aa983e116",
+          "manifest": ".loreactor/records/73/730e263e609d413a8db9fd4aa983e116.json",
+          "parts": [
+            {
+              "bytes": 1024,
+              "file": ".loreactor/records/73/730e263e609d413a8db9fd4aa983e116-0000.jsonl",
+              "index": 0,
+              "ops": [
+                "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#decision"
+              ],
+              "sha256": "60ff0512da94eab00cb9057fa7b9bca9a4d97628d89675da87815b0b9d2ad378"
+            },
+            {
+              "bytes": 1210,
+              "file": ".loreactor/records/73/730e263e609d413a8db9fd4aa983e116-0001.jsonl",
+              "index": 1,
+              "ops": [
+                "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#review"
+              ],
+              "sha256": "5902709be511ab2fff5473f93dbc57e0a7dc353461a4eaf49eafb8d19ce7a121"
+            },
+            {
+              "bytes": 1099,
+              "file": ".loreactor/records/73/730e263e609d413a8db9fd4aa983e116-0002.jsonl",
+              "index": 2,
+              "ops": [
+                "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#revision"
+              ],
+              "sha256": "625b3a59952352229b7cbc92228d7207eea2bb53bece11706dfb669ad55f5b3d"
+            }
+          ],
+          "schema": "batch/1",
+          "total": 3
+        }
+      },
+      "branch": "codex/20261227-test-m407-hook",
+      "cases": {
+        "mobile": {
+          "claims": [
+            "left-R07-mobile-vote#period",
+            "right-R07-mobile-vote#period"
+          ],
+          "days": 10,
+          "ref": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+          "remaining_after_local_review": []
+        },
+        "web": {
+          "claims": [
+            "left-R07-web-vote#period",
+            "right-R07-web-vote#period"
+          ],
+          "days": 7,
+          "ref": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99",
+          "remaining_after_local_review": [
+            "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d"
+          ]
+        }
+      },
+      "hook": "#!/bin/sh\nexec python3 -I -B -S $BATCH/realhook407/probe.py\n",
+      "initial_bytes": {
+        ".git/index": "78e628ad8492844aa2cca7ee4ffa5d65babc56848de84c9d9b7d7f842b045146",
+        ".loreactor/local/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        ".loreactor/local/journal.sqlite3": "b47fd692308343636b6cce64819b61688c048164293ac546fdb509216ad16c3b",
+        ".loreactor/local/pending.json": "14132e2972b21ee2ffbb62a2812b7b8b80431e2f5c015aa5575b7715a5474d83"
+      },
+      "initial_index": [
+        "100644 3df065a4f3bd4570a4dd18e84925cebf37f2d5be 0\t.loreactor/records/10/10a36dba56b8495da82011b9750babaa-0000.jsonl",
+        "100644 850c66512c235d27d27f0790be55aa55244824e9 0\t.loreactor/records/10/10a36dba56b8495da82011b9750babaa.json",
+        "100644 1b3c5ed3ef734bf761c2b8b98603469951207dd9 0\t.loreactor/records/bd/bd6cf1c7ba904ab7a727e8399c8d82bf-0000.jsonl",
+        "100644 aefbaeec4000ea3bd65b3ccd0ab1388432337e2f 0\t.loreactor/records/bd/bd6cf1c7ba904ab7a727e8399c8d82bf.json",
+        "100644 457f9413b7c468f8d2064faebd1d725d45317da3 0\t.loreactor/records/d1/d1146f983b0c46d1929af9b2d3fad32c-0000.jsonl",
+        "100644 fa6efcbbb42c275f8ee0893dd6678728e6001d7d 0\t.loreactor/records/d1/d1146f983b0c46d1929af9b2d3fad32c.json",
+        "100644 d0645387b7cc81c7848ea76a30324ad929b538e2 0\t.loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae-0000.jsonl",
+        "100644 44afcac469a6030bae789d4978eb8ea5c7be2846 0\t.loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae-0001.jsonl",
+        "100644 cd9a2df29a5b7ca0046bcd29b7f5997ce0959d6a 0\t.loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae-0002.jsonl",
+        "100644 98236adb5f01bc86e6d649d87328f9be6c225ce5 0\t.loreactor/records/d7/d77328e5dc5849a7b839e7f1562cb5ae.json",
+        "100644 876147536557112db7627fd975b44b5b28b748bf 0\tearly-web.md",
+        "100644 a5cfdaad7777644ed372e43d56a3251856c1b64c 0\tguide-mobile.md",
+        "100644 ac4ae970c0fcdfbc4b0d8c311d90485265127236 0\tguide-web.md",
+        "100644 840b5237580809d443d43eb5f282b45331700a7e 0\tnotes/extra item.txt",
+        "100644 6821e785d09b2e4132916f4e9d5cf101554af352 0\tspec-export.md",
+        "100644 1064fdfa6847dd2ca0529c3797aaad7f076447fd 0\tspec-mobile.md",
+        "100644 8b3b3e0eb737ca715153b51dddc7f5d4a3bb2e03 0\tspec-web.md",
+        "100644 c71cef4fb2b35c6f59c33ff73919fbecd90d5af9 0\tsrc/unrelated.js"
+      ],
+      "inputs": [
+        {
+          "body": {
+            "actor": "fixture-analyst",
+            "analysis": "Compare web and mobile retention separately. Keep R08 independent.",
+            "at": "2026-12-27T17:30:00+09:00",
+            "expect": "f7f069e33e005f8c26372f9d97ff10de580da5e07886c7f06680b899f7f0cb2c",
+            "merge": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+            "version": "c7d484b61ecbff659ff11ec7249265723887f6637d652289b0652ee91a6064e2"
+          },
+          "command": [
+            "resolution",
+            "register"
+          ],
+          "result": {
+            "cases": [
+              "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+              "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99",
+              "case-d3d056d72a4afddaf8464be3c53e56b384cd9f036d29e52f0100c3ba39d75d4b"
+            ],
+            "operations": [
+              "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99",
+              "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+              "case-d3d056d72a4afddaf8464be3c53e56b384cd9f036d29e52f0100c3ba39d75d4b"
+            ],
+            "state": "pending_export",
+            "written": 3
+          }
+        },
+        {
+          "body": {
+            "actor": "fixture-owner",
+            "at": "2026-12-27T17:31:00+09:00",
+            "choices": {
+              "rules": "left-R07-web-vote#period"
+            },
+            "evidence": "Offline exercise transcript case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99",
+            "expect": "7cf0f4950d87e7fc9b08580adc1a1d5d0437f02bf7c73db05fd09bc763822fe2",
+            "ref": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99",
+            "reply": "Simulated approval of web 7 days.",
+            "role": "human",
+            "scope": "web",
+            "version": "c7d484b61ecbff659ff11ec7249265723887f6637d652289b0652ee91a6064e2"
+          },
+          "command": [
+            "resolution",
+            "decide"
+          ],
+          "result": {
+            "decision": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#decision",
+            "operations": [
+              "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#decision"
+            ],
+            "state": "pending_export",
+            "written": 1
+          }
+        },
+        {
+          "body": {
+            "actor": "fixture-reviewer",
+            "at": "2026-12-27T17:32:00+09:00",
+            "decision": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#decision",
+            "expect": "0d7d37a8d19812cb4c09b9a1982447cdffbb5a7765899ca2a68b3be78b5cad89",
+            "proof": "Compared both original claims for web and verified 7 days.",
+            "ref": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99",
+            "scope": "web",
+            "version": "c7d484b61ecbff659ff11ec7249265723887f6637d652289b0652ee91a6064e2"
+          },
+          "command": [
+            "resolution",
+            "review"
+          ],
+          "result": {
+            "operations": [
+              "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#review",
+              "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#revision"
+            ],
+            "review": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#review",
+            "revision": "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#revision",
+            "state": "pending_export",
+            "written": 2
+          }
+        },
+        {
+          "body": {
+            "actor": "fixture-owner",
+            "at": "2026-12-27T17:33:00+09:00",
+            "choices": {
+              "rules": "left-R07-mobile-vote#period"
+            },
+            "evidence": "Offline exercise transcript case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+            "expect": "4d3cea3be698674d98209fa426bedc6aac8311f37ee120ecf180f10345dbfc86",
+            "ref": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+            "reply": "Simulated approval of mobile 10 days.",
+            "role": "human",
+            "scope": "mobile",
+            "version": "c7d484b61ecbff659ff11ec7249265723887f6637d652289b0652ee91a6064e2"
+          },
+          "command": [
+            "resolution",
+            "decide"
+          ],
+          "result": {
+            "decision": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#decision",
+            "operations": [
+              "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#decision"
+            ],
+            "state": "pending_export",
+            "written": 1
+          }
+        },
+        {
+          "body": {
+            "actor": "fixture-reviewer",
+            "at": "2026-12-27T17:34:00+09:00",
+            "decision": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#decision",
+            "expect": "858d360672175dc6abd4a607822358b90c585d855229cbf6c8ff9fbfbdc2c012",
+            "proof": "Compared both original claims for mobile and verified 10 days.",
+            "ref": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+            "scope": "mobile",
+            "version": "c7d484b61ecbff659ff11ec7249265723887f6637d652289b0652ee91a6064e2"
+          },
+          "command": [
+            "resolution",
+            "review"
+          ],
+          "result": {
+            "operations": [
+              "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#review",
+              "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#revision"
+            ],
+            "review": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#review",
+            "revision": "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d#revision",
+            "state": "pending_export",
+            "written": 2
+          }
+        },
+        {
+          "body": {
+            "body": "Unselected draft kept outside the release.",
+            "expect": "c8c72c74dc4860a6c016c2128e370176918f9fbf599bdd29ab433eaa1ade8580",
+            "id": "R08",
+            "op": "extra-407",
+            "scope": "web",
+            "target": "period"
+          },
+          "command": [
+            "work",
+            "save"
+          ],
+          "result": {
+            "operations": [
+              "extra-407"
+            ],
+            "state": "pending_export",
+            "written": 1
+          }
+        }
+      ],
+      "local_blocking": [],
+      "merge": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+      "tool": {
+        "code": {
+          "__init__.py": "d7a309075c178f952926d532c244babffe09881d42995e8c0ef45cba9b04a21f",
+          "__main__.py": "483a8e71866af01fb38a6b68dc9d457838f594168d6cf9f0cd18759b6542083d",
+          "activity.py": "cb43aad9ff0cfe73360f186b464d58382ec349d58dd6b2e168a0a4009843b1da",
+          "analysis.py": "f811b5b5392d8766f2bf9af5d222f0942aa2a546a80ae462226ad92c7b2704b2",
+          "baseline.py": "b1085ce1b59e1f32b28cbbe4f322dedcdd897fd23b7672e56c3153a16df2ba90",
+          "batches.py": "41f9c1b52b1d2668f60cdeeba5060339bdbfc3a972b56b64ddfc3262c8018a5a",
+          "check.py": "e4a9a33edfe98afc55637b81814fa98e9f96de9c174c540e8cfaa03ba9d6d75c",
+          "codec.py": "4f946e34550b900285022569ecaa01739d4543e467b172c293285e6d6987576e",
+          "compare.py": "5692785a02fba5ab2e08f4b9eb3842374568e7afecdee6e8ab69d9aad6094ea5",
+          "context.py": "c050db88382b57298cc2c653950262225f60ce0b8cd49cf41cff85522853a098",
+          "coverage_gate.py": "aa72ef38fae91215d90d6a82ce6f1e442de4b467e391239cbdf7da5828ffa590",
+          "coverage_history.py": "b4d657e7477e210009cb80fa576e2b6b6a4e5e6d97adcc6b00b95036ec8649e6",
+          "delivery.py": "847ed656672c9d9984d95cf75ca90fc35ce876be2ad36c99eb27cb14f0916102",
+          "effective.py": "cf6f8baf60aa14223597b02f942bca977fb2ca06698da47023fb639820bcd942",
+          "eligibility.py": "036933ce797f7c6fce3632573364a0c4762aa14b00ea4c9c0583a8a0b20e4fc5",
+          "errors.py": "88ea556a3b1fa81eef050ad5552a9f987ca217aa5793b8c64f244215c96cd21b",
+          "extract.py": "c22e925b59a019d457d94d5f19a3f63bdaef2239e7af7c25ff42652f950b6a24",
+          "facts.py": "72252f795ecfca916e5768e5f7847e704582c207ea66382f1596c80348d81636",
+          "findings.py": "3c0aede0093e4321acf80513540e1a3c108b3f8b86882856fbbd08620ceaa0d9",
+          "fragments.py": "fe506bcc08590a86c7eaa623f4fb2e9e383cd26c102c6478053412ab4c5389ae",
+          "gate.py": "b027edbde603a17218f3143106d21d005e5b2d5bf8e0710330113603f8d4f2e2",
+          "history_reader.py": "575b61fc97629546b4890dff5a58c9c89b63d8c58204b193dedc56f27debf774",
+          "identity.py": "bd898148bc6345fdc78b365c737c18de1bb983de5d516b71661f38ebb5b33d0e",
+          "impact.py": "8fb0f54fa86223abc0bae9aee7d1b033f1888d814594e47e668c72f8fb227699",
+          "issue_state.py": "be1fea80304ff33ea7cc9f17aa47c75436a38bb32e68cea904259d8de8b2c913",
+          "issues.py": "428fa6a2dc07cc207e1adeb2c64ec14fa06acae84033f0deff398536771dd349",
+          "journal.py": "beec5ca07fafdaadb363496775cdf8a0163be1f65440035a17ebdafc80fb315b",
+          "legacy.py": "c3fdadd01bed4b2ab47cb99fcdbd117d5853d0d6a1928bf55c879e41ae6d7fae",
+          "legacy_links.py": "ed3ec4e0960319a239c08d97f2801bd26fd4d6514f0292319e14af7c215251a5",
+          "lineage.py": "771d27c7b42aa48aa66061d4fbd6a362e0cf59db05490c4b08671bf40d9b2f66",
+          "local_guard.py": "eb703207dca53fd62a0119eb838c32fe43334c1d727f5c3cd0120446781fb2a9",
+          "lookup.py": "97b70977f419ff4b466ea06d6ee26019bdc6f64243920292b39d0fa516d1c1c2",
+          "mandate.py": "409046db8a8579a905692be0931349f56f87d275c93191023f8b09fe2bd693e6",
+          "markdown.py": "de7f3d21ece9dc884244f2a0f284e7c851992cce72e19ee4a61f59712a9a0186",
+          "materials.py": "4f36f660af32c43bab00e96c0c6e2bd5c724dd3754a3a23684db6cda00a19513",
+          "merge_candidates.py": "9ee6155dae12c0d2c5a57e9389df4c5d4f302e3b8f2c7449b15d4a2ed1c74e39",
+          "merge_state.py": "56071dd7826da9e53d487dad30a819507753c7b6cef4682ca07d1ad9c7fa5ff2",
+          "outcomes.py": "3241dcd47cd520a8f8fe38d194d83fa93dd97b8a34ec8a4b4e3241a19aacaa86",
+          "packet.py": "9e4d6ed37d32d8fc8dca2c1c3a126b7b75a1a3f584db25ff26731b291212541d",
+          "planning.py": "cf4f8dfeb20fe955e542e02d693f303dda3c9a87de7ec0f6ca6ed8b3c59dea15",
+          "preview.py": "ddc50e6426b1114785175f48597282fc542a0c8e21973f12e49f6d1526057e94",
+          "project.py": "2654f840f43d23bee0e6b4ede05aad29a742c425ba0ac6885b1e652289a37776",
+          "projection.py": "bb88293639896187c93a0440b842759d91892ff656f8e8bc9367caafdcff7112",
+          "proposal.py": "996e7580271eb8f1493039e83d902149169d0a18e1157dfd439a936754d37034",
+          "query_cli.py": "e3718416ef34e59c1cfbcb2cac9b8fd6dce4ce709c3f42043c1c090e65e0c2e9",
+          "query_handoff.py": "5da858cce8a81075413b789c924f6a8cc9f5232e8035f0fe177be2329ae9940b",
+          "query_review.py": "ce3a7a2932ebbdc45c58989c54acf3dfb86037e817ccc8f5cf132f506a12a716",
+          "query_snapshot.py": "58786e73044badccc78dbc121013f0391424040c08a437470355866893d40ddf",
+          "recheck.py": "12dca9b259ee599698a2c6d27e01de4cf17fb098e994df96d5943e406b7a0fc1",
+          "release.py": "3316434e9d3a014a331633cf5149acd118c4ec1f15c04d60c04ee37b84515cef",
+          "render.py": "8bc44d3e78e367407edc2d837230272f03d05eb200a84bcf15a71ac07630f117",
+          "replay.py": "097021e2024cc2ae65784346eddb4c3b95163989e5112959566aef7ca51ad532",
+          "resolution.py": "405738c5ed1947b24c968356c7c77aea42dc44ddbe783fad39e1a86ac614b663",
+          "restore.py": "3bd1ca71da7ecb7ad5dd887fd0b51dd694a86c4514266a821a4b6d4ef89cece5",
+          "retention.py": "5a91cfc6b0906fb25f2389cf32e352cc3177fd137661d370f48a9c3cf2894047",
+          "review.py": "71367e5b20374f8400fd315760e8a0e4cd3afd68582fc7d5240f8bfaacccf6db",
+          "revision.py": "f7a5b0d10cdd41edde674d1ad8ec3784f8c35febc50dcacc65b369e9df9bb7bb",
+          "semantic.py": "eac8522a77db6849d102521f352550576a8701b063e011acff998538c9058d42",
+          "snapshot.py": "222c8252a12c748ebec763ac356f43fc08dba9dda69ddbce938bafce00ed0a06",
+          "specification.py": "dd5f92e848d474dcb92e3534855307c5833a383484c800b9680bfe47fdafcab1",
+          "staged.py": "fb5f02c92402d30617863fb446796bdc26aad3876798006dfff6849c218fa259",
+          "three_way.py": "fec42845ad65d174820fd342e459970a122c113ce5625452a6dcf5a8cfaab291",
+          "timeline.py": "0732797426cd28125b8f99f50f13b869308255bb864693e1c99118d763420ad6",
+          "trace.py": "6bef1089e28451d0c2a3cb83a5432bc7323f83daa94dbd3944428a334c73129d",
+          "tree_bindings.py": "5eb00cc16b05d5f9e8b65c6791a1891d86a7e9882a88a72a8d3a9d1cab56462b",
+          "tree_check.py": "09f7aec58feafc1401ec7bf5cbe872a25ded9f264d2b6a0080a1fc1d80c11f32",
+          "tree_records.py": "c7fad1e2627f62ea5ea0bb5061b55ce621735de691e53cc4418d7fe8b64b7acf",
+          "work_cli.py": "46fe3d4f2756948b008596b841dfadc9a9820c19635ffd9f45410bd88342ceec",
+          "workflow.py": "acc8645df2c816635c3d147efa2c027f2c440d4e51385a1536191f517eb05be5",
+          "workspace.py": "709bec3d70b7c462e723c90a35fa3f4e094eb3ca7b6e3c40699a5685ecea42a8"
+        },
+        "commit": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0"
+      },
+      "tracked": {
+        "early-web.md": {
+          "oid": "876147536557112db7627fd975b44b5b28b748bf",
+          "sha256": "aa0292174801c12536d36a607e3e6dc048bca34f3cb0cffd7d115e26ba5c74dc"
+        },
+        "guide-mobile.md": {
+          "oid": "a5cfdaad7777644ed372e43d56a3251856c1b64c",
+          "sha256": "300ab26f8989fcc16866b927f119205db1658765fc762a7a0788668950ce01ec"
+        },
+        "guide-web.md": {
+          "oid": "ac4ae970c0fcdfbc4b0d8c311d90485265127236",
+          "sha256": "6353685c963c66fa7638d00e9e12bbccd68881bbdc93884c6f5d9d30500cf172"
+        },
+        "spec-export.md": {
+          "oid": "6821e785d09b2e4132916f4e9d5cf101554af352",
+          "sha256": "6566980a7f7c2a78727240d4a1301a3d9cacdc5889690a1abd384fe83f01e441"
+        },
+        "spec-mobile.md": {
+          "oid": "1064fdfa6847dd2ca0529c3797aaad7f076447fd",
+          "sha256": "0cb85e763ae0273bc6ed3634b42f1132a113bf23c74908ad5bd10499be5ce541"
+        },
+        "spec-web.md": {
+          "oid": "8b3b3e0eb737ca715153b51dddc7f5d4a3bb2e03",
+          "sha256": "5a19f7da99a97fe963f481aa6b6ae1207e267d61e9ccd947cb6425cd832a6e9f"
+        }
+      },
+      "unrelated": {
+        "notes/extra item.txt": "Keep this staged text.\n",
+        "src/unrelated.js": "export const label = 'preserve';\n"
+      },
+      "watch": [
+        "spec-web.md",
+        "spec-mobile.md"
+      ]
+    },
+    "summary": {
+      "branch": "codex/20261227-test-m407-hook",
+      "cases": {
+        "01-uncommitted-reviews": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "inspector": 1,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "2f5fc87e5c83f0f85487000d8d3a523336d39391",
+          "tree_codes": [
+            "DISPUTE",
+            "DISPUTE",
+            "MERGE_REVIEW_REQUIRED",
+            "MERGE_REVIEW_REQUIRED"
+          ]
+        },
+        "02-web-only": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "inspector": 1,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "eb1f188384b83c0830f9fe3288b04a504434ee08",
+          "tree_codes": [
+            "DISPUTE",
+            "MERGE_REVIEW_REQUIRED"
+          ]
+        },
+        "03-missing-review-shard": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "inspector": 1,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [
+            "MISSING_OPERATIONS"
+          ],
+          "tree": "a74896b42c5569fa7c3d1f7cce603c9de1d01381",
+          "tree_codes": [
+            "MISSING_PART",
+            "DISPUTE",
+            "INVALID_RESOLUTION",
+            "MERGE_REVIEW_REQUIRED",
+            "MISSING_REFERENCE"
+          ]
+        },
+        "04-unselected-batch": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "inspector": 1,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [
+            "UNEXPECTED_BATCH",
+            "UNEXPECTED_BATCH",
+            "EXTRA_OPERATIONS"
+          ],
+          "tree": "3d1f7cb71ccad2f7f0c017a55b8e76d068ffbac4",
+          "tree_codes": []
+        },
+        "05-repaired-only-on-disk": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "inspector": 1,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "cb069e20026d507f0990bda037e3bf17186bc1e2",
+          "tree_codes": [
+            "STALE_MATERIAL",
+            "UNREVIEWED_MATERIAL"
+          ]
+        },
+        "06-all-paths": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "inspector": 1,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "b5c140226fce3f0eb1785eab9ddde0dd8e6537c5",
+          "tree_codes": [
+            "UNREVIEWED_MATERIAL",
+            "UNREVIEWED_MATERIAL"
+          ]
+        },
+        "07-complete": {
+          "entries_equal": true,
+          "exit": 0,
+          "head_after": "759906959a12ee96dac9a62875e720897444e9ed",
+          "inspector": 0,
+          "local_db": true,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "b5c140226fce3f0eb1785eab9ddde0dd8e6537c5",
+          "tree_codes": []
+        },
+        "08-committed-copy": {
+          "entries_equal": true,
+          "exit": 0,
+          "head_after": "759906959a12ee96dac9a62875e720897444e9ed",
+          "inspector": 0,
+          "local_db": false,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "b5c140226fce3f0eb1785eab9ddde0dd8e6537c5",
+          "tree_codes": []
+        },
+        "09-all-paths-copy": {
+          "entries_equal": true,
+          "exit": 1,
+          "head_after": "759906959a12ee96dac9a62875e720897444e9ed",
+          "inspector": 1,
+          "local_db": false,
+          "probe_preserved_bytes": true,
+          "selection_codes": [],
+          "tree": "b5c140226fce3f0eb1785eab9ddde0dd8e6537c5",
+          "tree_codes": [
+            "UNREVIEWED_MATERIAL",
+            "UNREVIEWED_MATERIAL"
+          ]
+        }
+      },
+      "commit": "759906959a12ee96dac9a62875e720897444e9ed",
+      "errors": [],
+      "fixed_base": "2bac61148908ba555b9333719878a7af4d2d2c82",
+      "full_checks_equal": true,
+      "passed": true,
+      "tool": {
+        "code": {
+          "__init__.py": "d7a309075c178f952926d532c244babffe09881d42995e8c0ef45cba9b04a21f",
+          "__main__.py": "483a8e71866af01fb38a6b68dc9d457838f594168d6cf9f0cd18759b6542083d",
+          "activity.py": "cb43aad9ff0cfe73360f186b464d58382ec349d58dd6b2e168a0a4009843b1da",
+          "analysis.py": "f811b5b5392d8766f2bf9af5d222f0942aa2a546a80ae462226ad92c7b2704b2",
+          "baseline.py": "b1085ce1b59e1f32b28cbbe4f322dedcdd897fd23b7672e56c3153a16df2ba90",
+          "batches.py": "41f9c1b52b1d2668f60cdeeba5060339bdbfc3a972b56b64ddfc3262c8018a5a",
+          "check.py": "e4a9a33edfe98afc55637b81814fa98e9f96de9c174c540e8cfaa03ba9d6d75c",
+          "codec.py": "4f946e34550b900285022569ecaa01739d4543e467b172c293285e6d6987576e",
+          "compare.py": "5692785a02fba5ab2e08f4b9eb3842374568e7afecdee6e8ab69d9aad6094ea5",
+          "context.py": "c050db88382b57298cc2c653950262225f60ce0b8cd49cf41cff85522853a098",
+          "coverage_gate.py": "aa72ef38fae91215d90d6a82ce6f1e442de4b467e391239cbdf7da5828ffa590",
+          "coverage_history.py": "b4d657e7477e210009cb80fa576e2b6b6a4e5e6d97adcc6b00b95036ec8649e6",
+          "delivery.py": "847ed656672c9d9984d95cf75ca90fc35ce876be2ad36c99eb27cb14f0916102",
+          "effective.py": "cf6f8baf60aa14223597b02f942bca977fb2ca06698da47023fb639820bcd942",
+          "eligibility.py": "036933ce797f7c6fce3632573364a0c4762aa14b00ea4c9c0583a8a0b20e4fc5",
+          "errors.py": "88ea556a3b1fa81eef050ad5552a9f987ca217aa5793b8c64f244215c96cd21b",
+          "extract.py": "c22e925b59a019d457d94d5f19a3f63bdaef2239e7af7c25ff42652f950b6a24",
+          "facts.py": "72252f795ecfca916e5768e5f7847e704582c207ea66382f1596c80348d81636",
+          "findings.py": "3c0aede0093e4321acf80513540e1a3c108b3f8b86882856fbbd08620ceaa0d9",
+          "fragments.py": "fe506bcc08590a86c7eaa623f4fb2e9e383cd26c102c6478053412ab4c5389ae",
+          "gate.py": "b027edbde603a17218f3143106d21d005e5b2d5bf8e0710330113603f8d4f2e2",
+          "history_reader.py": "575b61fc97629546b4890dff5a58c9c89b63d8c58204b193dedc56f27debf774",
+          "identity.py": "bd898148bc6345fdc78b365c737c18de1bb983de5d516b71661f38ebb5b33d0e",
+          "impact.py": "8fb0f54fa86223abc0bae9aee7d1b033f1888d814594e47e668c72f8fb227699",
+          "issue_state.py": "be1fea80304ff33ea7cc9f17aa47c75436a38bb32e68cea904259d8de8b2c913",
+          "issues.py": "428fa6a2dc07cc207e1adeb2c64ec14fa06acae84033f0deff398536771dd349",
+          "journal.py": "beec5ca07fafdaadb363496775cdf8a0163be1f65440035a17ebdafc80fb315b",
+          "legacy.py": "c3fdadd01bed4b2ab47cb99fcdbd117d5853d0d6a1928bf55c879e41ae6d7fae",
+          "legacy_links.py": "ed3ec4e0960319a239c08d97f2801bd26fd4d6514f0292319e14af7c215251a5",
+          "lineage.py": "771d27c7b42aa48aa66061d4fbd6a362e0cf59db05490c4b08671bf40d9b2f66",
+          "local_guard.py": "eb703207dca53fd62a0119eb838c32fe43334c1d727f5c3cd0120446781fb2a9",
+          "lookup.py": "97b70977f419ff4b466ea06d6ee26019bdc6f64243920292b39d0fa516d1c1c2",
+          "mandate.py": "409046db8a8579a905692be0931349f56f87d275c93191023f8b09fe2bd693e6",
+          "markdown.py": "de7f3d21ece9dc884244f2a0f284e7c851992cce72e19ee4a61f59712a9a0186",
+          "materials.py": "4f36f660af32c43bab00e96c0c6e2bd5c724dd3754a3a23684db6cda00a19513",
+          "merge_candidates.py": "9ee6155dae12c0d2c5a57e9389df4c5d4f302e3b8f2c7449b15d4a2ed1c74e39",
+          "merge_state.py": "56071dd7826da9e53d487dad30a819507753c7b6cef4682ca07d1ad9c7fa5ff2",
+          "outcomes.py": "3241dcd47cd520a8f8fe38d194d83fa93dd97b8a34ec8a4b4e3241a19aacaa86",
+          "packet.py": "9e4d6ed37d32d8fc8dca2c1c3a126b7b75a1a3f584db25ff26731b291212541d",
+          "planning.py": "cf4f8dfeb20fe955e542e02d693f303dda3c9a87de7ec0f6ca6ed8b3c59dea15",
+          "preview.py": "ddc50e6426b1114785175f48597282fc542a0c8e21973f12e49f6d1526057e94",
+          "project.py": "2654f840f43d23bee0e6b4ede05aad29a742c425ba0ac6885b1e652289a37776",
+          "projection.py": "bb88293639896187c93a0440b842759d91892ff656f8e8bc9367caafdcff7112",
+          "proposal.py": "996e7580271eb8f1493039e83d902149169d0a18e1157dfd439a936754d37034",
+          "query_cli.py": "e3718416ef34e59c1cfbcb2cac9b8fd6dce4ce709c3f42043c1c090e65e0c2e9",
+          "query_handoff.py": "5da858cce8a81075413b789c924f6a8cc9f5232e8035f0fe177be2329ae9940b",
+          "query_review.py": "ce3a7a2932ebbdc45c58989c54acf3dfb86037e817ccc8f5cf132f506a12a716",
+          "query_snapshot.py": "58786e73044badccc78dbc121013f0391424040c08a437470355866893d40ddf",
+          "recheck.py": "12dca9b259ee599698a2c6d27e01de4cf17fb098e994df96d5943e406b7a0fc1",
+          "release.py": "3316434e9d3a014a331633cf5149acd118c4ec1f15c04d60c04ee37b84515cef",
+          "render.py": "8bc44d3e78e367407edc2d837230272f03d05eb200a84bcf15a71ac07630f117",
+          "replay.py": "097021e2024cc2ae65784346eddb4c3b95163989e5112959566aef7ca51ad532",
+          "resolution.py": "405738c5ed1947b24c968356c7c77aea42dc44ddbe783fad39e1a86ac614b663",
+          "restore.py": "3bd1ca71da7ecb7ad5dd887fd0b51dd694a86c4514266a821a4b6d4ef89cece5",
+          "retention.py": "5a91cfc6b0906fb25f2389cf32e352cc3177fd137661d370f48a9c3cf2894047",
+          "review.py": "71367e5b20374f8400fd315760e8a0e4cd3afd68582fc7d5240f8bfaacccf6db",
+          "revision.py": "f7a5b0d10cdd41edde674d1ad8ec3784f8c35febc50dcacc65b369e9df9bb7bb",
+          "semantic.py": "eac8522a77db6849d102521f352550576a8701b063e011acff998538c9058d42",
+          "snapshot.py": "222c8252a12c748ebec763ac356f43fc08dba9dda69ddbce938bafce00ed0a06",
+          "specification.py": "dd5f92e848d474dcb92e3534855307c5833a383484c800b9680bfe47fdafcab1",
+          "staged.py": "fb5f02c92402d30617863fb446796bdc26aad3876798006dfff6849c218fa259",
+          "three_way.py": "fec42845ad65d174820fd342e459970a122c113ce5625452a6dcf5a8cfaab291",
+          "timeline.py": "0732797426cd28125b8f99f50f13b869308255bb864693e1c99118d763420ad6",
+          "trace.py": "6bef1089e28451d0c2a3cb83a5432bc7323f83daa94dbd3944428a334c73129d",
+          "tree_bindings.py": "5eb00cc16b05d5f9e8b65c6791a1891d86a7e9882a88a72a8d3a9d1cab56462b",
+          "tree_check.py": "09f7aec58feafc1401ec7bf5cbe872a25ded9f264d2b6a0080a1fc1d80c11f32",
+          "tree_records.py": "c7fad1e2627f62ea5ea0bb5061b55ce621735de691e53cc4418d7fe8b64b7acf",
+          "work_cli.py": "46fe3d4f2756948b008596b841dfadc9a9820c19635ffd9f45410bd88342ceec",
+          "workflow.py": "acc8645df2c816635c3d147efa2c027f2c440d4e51385a1536191f517eb05be5",
+          "workspace.py": "709bec3d70b7c462e723c90a35fa3f4e094eb3ca7b6e3c40699a5685ecea42a8"
+        },
+        "commit": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0"
+      },
+      "tree_checks_equal": true
+    },
+    "inventory": {
+      "base": "2bac61148908ba555b9333719878a7af4d2d2c82",
+      "commit": "759906959a12ee96dac9a62875e720897444e9ed",
+      "digests": {
+        "checks/01-uncommitted-reviews/command.json": "ac0a4e6576278d717b178eb4ddce391cda24fb5b155efee12dd6fb1dea4767c6",
+        "checks/01-uncommitted-reviews/execution.json": "5cd924b57dd44bb5775db51a2f2258ecbbc47e39918404486aa24d4f6dc0d895",
+        "checks/01-uncommitted-reviews/probe.json": "1fbc7b33ceb8f08db8681c869f6f6bd53888565ac4904261bd678173253c8fdf",
+        "checks/01-uncommitted-reviews/review.json": "9675086f09cd9bc8f6904b84b5988803f7a256cbd708f4129544e6bd57a00cef",
+        "checks/01-uncommitted-reviews/stderr.json": "3f61b51961a8523ef27ca96f4f575cdd451052fe79dcd6e30850a1361ef7a72a",
+        "checks/02-web-only/command.json": "14dca8cce2698486c76a69a4c044434114e789ac37d46e6db79dd91d0f837314",
+        "checks/02-web-only/execution.json": "04dcada75baa59b372556cce631014bbe3be857004cb60f121a0dd4408771d4b",
+        "checks/02-web-only/probe.json": "40f45891368590db37701a60e5ec526e35eb6b5cf21979a56f591173056d7038",
+        "checks/02-web-only/review.json": "5c3b4ac81837efc48a8f3f0c72a48221e38aae9c2701401468b1402e8d9cc87f",
+        "checks/02-web-only/stderr.json": "8a1dc222c91fbdc1b05babec1786faed5f98a4c02d10fb0ee095e3b488036559",
+        "checks/03-missing-review-shard/command.json": "3b81b51184e3ede6167defb1e39d62bebcab99ae3903e9353eef7f4fdcb6c7bc",
+        "checks/03-missing-review-shard/execution.json": "b6914e2779a6e409ba919541e655ec03110da244d610a859ca77d8b3b69a6d6e",
+        "checks/03-missing-review-shard/probe.json": "e2247e3de267a1309e2f98f61894ab1403299a2a8cb49f0f7f635746d41b00de",
+        "checks/03-missing-review-shard/review.json": "bf7fbca4c50342d8e7cf0ea3c6cfaa75ec2a3af8dc6fee809e024204b91ac9ac",
+        "checks/03-missing-review-shard/stderr.json": "78eb5b9627792bb46caabe2d1913b26118d52fc141fd7e601e774d22e7e19dbb",
+        "checks/04-unselected-batch/command.json": "3b81b51184e3ede6167defb1e39d62bebcab99ae3903e9353eef7f4fdcb6c7bc",
+        "checks/04-unselected-batch/execution.json": "05062a8500674bf58860cf61760728bbd9c41b7a32b4a7e565b8ca5d2fb38347",
+        "checks/04-unselected-batch/probe.json": "759035f2561ab9e7439590c7fab052a4c4612a3b7809c1a4375d8ca6f4d5fb13",
+        "checks/04-unselected-batch/review.json": "8a9eb5e8a71ddb953505e18d8aab84bfb6a588de6e4611246573693837ac310d",
+        "checks/04-unselected-batch/stderr.json": "daae82d47af9fc7e61b8ece6583445b5fc97597a2b37ec5f4a5f564a9399aee7",
+        "checks/05-repaired-only-on-disk/command.json": "3b81b51184e3ede6167defb1e39d62bebcab99ae3903e9353eef7f4fdcb6c7bc",
+        "checks/05-repaired-only-on-disk/execution.json": "1d029244294b180f7edfa2d651b313bf0d39e929d90ea667751ceaa2e907be7e",
+        "checks/05-repaired-only-on-disk/probe.json": "e60969da8f11d09b899c9c07dde8bd90fb912e355cdcde2403e88f5b121e63b2",
+        "checks/05-repaired-only-on-disk/review.json": "43320298ed04c165418c0dc40b0a2e52040a5be03130b9ca3cca8cdf98ef7e15",
+        "checks/05-repaired-only-on-disk/stderr.json": "a9dbf43399b8cb478c0096b5ab1fb95bafbdefaa98543f836715ccefcd10b179",
+        "checks/06-all-paths/command.json": "a8c737d32aa0402d684ccaf4b485cfb3182f8832d2d10dee191660c658991746",
+        "checks/06-all-paths/execution.json": "838e419e3fe547ec4bf2f2bfbd82f8023b7009ecbe9d191a4575bf76a0059eb7",
+        "checks/06-all-paths/probe.json": "be71f7019b5ad143a7306c815aeb6ce863d100cda128b4db30fa56657163c420",
+        "checks/06-all-paths/review.json": "4e96dfc715f392aea86299f09f630ccbc0d78e282e5a5060b57e9727aa006371",
+        "checks/06-all-paths/stderr.json": "7fe3d82279ebd4393f50a56c33b7e85e81f7f0f77f7af11ec8e9c962563a448b",
+        "checks/07-complete/command.json": "3b81b51184e3ede6167defb1e39d62bebcab99ae3903e9353eef7f4fdcb6c7bc",
+        "checks/07-complete/execution.json": "bf915c9d874ddb6885223c5b0de1d6f39eebe1624c541fd556339f7288fb6f98",
+        "checks/07-complete/probe.json": "2e74c0b24eeb30119374bab283a576a0619b6c46e73a3cce1ddb00d26425755b",
+        "checks/07-complete/review.json": "4e96dfc715f392aea86299f09f630ccbc0d78e282e5a5060b57e9727aa006371",
+        "checks/07-complete/stdout.json": "14abd68584102719ba36ecb1ab6421bbfe598391fae0740fcd4ba3a01d305974",
+        "checks/08-committed-copy/command.json": "84e6b3a6eab0dfc6c8853585c4811c9b5014a222461002af3a040f4138e3e6e4",
+        "checks/08-committed-copy/execution.json": "8e00a74e4dc22450352a462d035625125c74fab64c8c07d025c0b5e867b1929d",
+        "checks/08-committed-copy/probe.json": "578606fdc6b8b1da507816b3baa5524332be668f7fb5caf696aeae0be3beb72e",
+        "checks/08-committed-copy/stdout.json": "0f8d5df6327795eaf78f8031aa57b23ed423930750407ac1c1f4262e01d95aee",
+        "checks/09-all-paths-copy/command.json": "41e1c1354c1385788641880c35aaae046a8e3b37ece11a1ba22097b0224f2ce9",
+        "checks/09-all-paths-copy/execution.json": "bd90348b83731949d76b36a0df013a6d6f425ab2dca37012503dc2ac91b0206a",
+        "checks/09-all-paths-copy/probe.json": "fc5644f884e6218ba5711cf854dc004b5da3d11d47812afe18116753ca3bf8a5",
+        "checks/09-all-paths-copy/stderr.json": "b2b2a56298a1494868abd234616ac4dd013c1a5049d35f11004c4782d93c8a4a",
+        "git-control.json": "c3f5721fc6e6f075060b09af7bba387555eef0024552320b3e37fd54bcbe9fb6",
+        "inputs.json": "9abe14463d1113d814483c40b1f14d1e3d02735db0737c549abb3c2427d17d54",
+        "summary.json": "34fb7c7fcf2b8bc21556429bac20ad9ba66f259769d06c978ef9acf1ce874f59"
+      },
+      "initial": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+      "tool": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+      "tool_file_count": 70,
+      "tree": "b5c140226fce3f0eb1785eab9ddde0dd8e6537c5",
+      "trials": [
+        {
+          "exit": 1,
+          "issues": [
+            "DISPUTE",
+            "DISPUTE",
+            "MERGE_REVIEW_REQUIRED",
+            "MERGE_REVIEW_REQUIRED"
+          ],
+          "report": "checks/01-uncommitted-reviews/stderr.json",
+          "step": "01-uncommitted-reviews",
+          "tree_check": "791d6d968918cd144a54bee90d4238816d01708327e00e0289c7f2ed6d246fbb"
+        },
+        {
+          "exit": 1,
+          "issues": [
+            "DISPUTE",
+            "MERGE_REVIEW_REQUIRED"
+          ],
+          "report": "checks/02-web-only/stderr.json",
+          "step": "02-web-only",
+          "tree_check": "89ca50e2a65626aa1009ab0c414ee650be429448c47a1716dd60d610efe63a74"
+        },
+        {
+          "exit": 1,
+          "issues": [
+            "MISSING_PART",
+            "DISPUTE",
+            "INVALID_RESOLUTION",
+            "MERGE_REVIEW_REQUIRED",
+            "MISSING_REFERENCE",
+            "MISSING_OPERATIONS"
+          ],
+          "report": "checks/03-missing-review-shard/stderr.json",
+          "step": "03-missing-review-shard",
+          "tree_check": "086ac699c86346fef9a63459058964eb37c2fe9bcd3b6b66bf27295c0ff567b7"
+        },
+        {
+          "exit": 1,
+          "issues": [
+            "UNEXPECTED_BATCH",
+            "UNEXPECTED_BATCH",
+            "EXTRA_OPERATIONS"
+          ],
+          "report": "checks/04-unselected-batch/stderr.json",
+          "step": "04-unselected-batch",
+          "tree_check": "02104a6e023ac0dd92750d6f51aafc53312cbb0ecad439ac4a391453d522f8b2"
+        },
+        {
+          "exit": 1,
+          "issues": [
+            "STALE_MATERIAL",
+            "UNREVIEWED_MATERIAL"
+          ],
+          "report": "checks/05-repaired-only-on-disk/stderr.json",
+          "step": "05-repaired-only-on-disk",
+          "tree_check": "669f9e48f9301ff98329aebc00a12a5d3b378abfec3f8821cf98e89ceab80a35"
+        },
+        {
+          "exit": 1,
+          "issues": [
+            "UNREVIEWED_MATERIAL",
+            "UNREVIEWED_MATERIAL"
+          ],
+          "report": "checks/06-all-paths/stderr.json",
+          "step": "06-all-paths",
+          "tree_check": "d20656e576d62868e3cd43e1e284a70740d9ef3cb631ba818b5fddc339e84986"
+        },
+        {
+          "exit": 0,
+          "issues": [],
+          "report": "checks/07-complete/stdout.json",
+          "step": "07-complete",
+          "tree_check": "0842e4354ea03e21e542933566db3286812cbd1fed8708929df8f6bac82a93a4"
+        },
+        {
+          "exit": 0,
+          "issues": [],
+          "report": "checks/08-committed-copy/stdout.json",
+          "step": "08-committed-copy",
+          "tree_check": "0842e4354ea03e21e542933566db3286812cbd1fed8708929df8f6bac82a93a4"
+        },
+        {
+          "exit": 1,
+          "issues": [
+            "UNREVIEWED_MATERIAL",
+            "UNREVIEWED_MATERIAL"
+          ],
+          "report": "checks/09-all-paths-copy/stderr.json",
+          "step": "09-all-paths-copy",
+          "tree_check": "d20656e576d62868e3cd43e1e284a70740d9ef3cb631ba818b5fddc339e84986"
+        }
+      ]
+    },
+    "control": {
+      "after": {
+        "entries": "f9308603180feb69af0f1d3b019aca79792f8b7abe8b0f4c5e55f8366953683b",
+        "head": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+        "index": "5a58f8f2db3049b5d942c51074da2e655b748c25f985a08024734dd5790a757d"
+      },
+      "before": {
+        "entries": "f9308603180feb69af0f1d3b019aca79792f8b7abe8b0f4c5e55f8366953683b",
+        "head": "597d52d86c61a677543d4a41327f5c22640eb6b4",
+        "index": "0b118466fb6ff7f23bcc302ba4b36716bc983b31b309fde229e2047f01cd1f19"
+      },
+      "diff_sha256": "5a0edd1e3d767a53f7b84a166f517d0c5c4838d5ab46b60aee0b3d5718fe1509",
+      "exit": 1,
+      "git_refreshed_before_hook": true,
+      "hook": "#!/bin/sh\ncp \"${GIT_INDEX_FILE:-.git/index}\" ../hook.index || exit 2\nexit 1\n",
+      "inside": "5a58f8f2db3049b5d942c51074da2e655b748c25f985a08024734dd5790a757d",
+      "staged_equal": true,
+      "tree": "b5c140226fce3f0eb1785eab9ddde0dd8e6537c5"
+    }
+  },
+  "before": {
+    "marker-omitted": true,
+    "marker-mismatched": true,
+    "marker-correct": true,
+    "joint-web-only": true,
+    "joint-web-committed": true,
+    "joint-missing-revision": true,
+    "joint-both": true,
+    "joint-both-committed": true,
+    "unresolved": false,
+    "resolved": true,
+    "reopened": false,
+    "web-only": false,
+    "extra": false,
+    "all-selected": true,
+    "all-committed": true,
+    "altered-history": false,
+    "missing-ref": false,
+    "orphan-control": false,
+    "no-real-attachment": true,
+    "dangling-committed": true,
+    "absent-decision": true,
+    "new-reference": true,
+    "unregistered-replacement": false,
+    "prior-only-default": true,
+    "prior-only-pinned": false,
+    "prior-only-committed": true
+  },
+  "before_false_positives": [
+    "marker-omitted",
+    "marker-mismatched",
+    "joint-web-only",
+    "joint-web-committed",
+    "joint-missing-revision",
+    "no-real-attachment",
+    "dangling-committed",
+    "absent-decision",
+    "prior-only-default",
+    "prior-only-committed"
+  ],
+  "after": {
+    "version": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+    "package": "4c094314d15b951866ae1f9869778eb5b973114881a258f605ac67ba565f1942",
+    "samples": {
+      "marker-omitted": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "2b949b768cbb46268bc79832fd9ad08e"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "da53b1a45dcb6d1722419fd5dd4a48e0237bd1c3",
+        "selection": false,
+        "issues": [
+          {
+            "code": "PROJECT_MARKER_CHANGED",
+            "path": ".loreactor/project.json"
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "marker-mismatched": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "2b949b768cbb46268bc79832fd9ad08e"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "912c36adcf63174d0ca6144038d362e1a299e419",
+        "selection": false,
+        "issues": [
+          {
+            "code": "PROJECT_MARKER_CHANGED",
+            "path": ".loreactor/project.json"
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": "ffffffffffffffffffffffffffffffff"
+      },
+      "marker-correct": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "2b949b768cbb46268bc79832fd9ad08e"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "495e4d2cf8f9f04f91dfd180d7ac77e3ed44d5e6",
+        "selection": true,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": "c555188158e54d1d8266f94b2778902e"
+      },
+      "joint-web-only": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "793ed59e1d964bef8cda8e81d6da788d"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "5c326aa32a49b0c57ef0a5f995af0a53b9c62047",
+        "selection": true,
+        "issues": [
+          {
+            "code": "INCOMPLETE_GROUP",
+            "scope": "*",
+            "ops": [
+              "pair",
+              "vote#decision#web"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": "c555188158e54d1d8266f94b2778902e"
+      },
+      "joint-web-committed": {
+        "repo": "half",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "044b767eed389539f477f97f8b24d2c98f74d8bc",
+          "--watch",
+          "docs"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "5c326aa32a49b0c57ef0a5f995af0a53b9c62047",
+        "selection": null,
+        "issues": [
+          {
+            "code": "INCOMPLETE_GROUP",
+            "scope": "*",
+            "ops": [
+              "pair",
+              "vote#decision#web"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": "c555188158e54d1d8266f94b2778902e"
+      },
+      "joint-missing-revision": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "793ed59e1d964bef8cda8e81d6da788d",
+          "--batch",
+          "a70b06784ce149b49cdc92c74a51c212"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "c7dbf4345cef78f51511094db75bf3b4fb83737e",
+        "selection": true,
+        "issues": [
+          {
+            "code": "MISSING_REVISION",
+            "scope": "mobile",
+            "id": "R07",
+            "ops": [
+              "vote#decision#mobile"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": "c555188158e54d1d8266f94b2778902e"
+      },
+      "joint-both": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "793ed59e1d964bef8cda8e81d6da788d",
+          "--batch",
+          "a70b06784ce149b49cdc92c74a51c212",
+          "--batch",
+          "4eeb43d82ce649409debab70036df04f"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "98b1d514ce50c29d563d7593b87bee0361797aac",
+        "selection": true,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": "c555188158e54d1d8266f94b2778902e"
+      },
+      "joint-both-committed": {
+        "repo": "group",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "fc082ad08d0a8798126d9d36f6de1a407f1280c4",
+          "--watch",
+          "docs"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "98b1d514ce50c29d563d7593b87bee0361797aac",
+        "selection": null,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": "c555188158e54d1d8266f94b2778902e"
+      },
+      "unresolved": {
+        "repo": "reviewed",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "597d52d86c61a677543d4a41327f5c22640eb6b4",
+          "--base",
+          "b9bda5513a96ac198221eaadaf4c5f0842db7841"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "e7ca2b03fd0b9bb702ca05e8b3b7d84cd756964e",
+        "selection": null,
+        "issues": [
+          {
+            "code": "DISPUTE",
+            "reason": "competing",
+            "scope": "mobile",
+            "id": "R07",
+            "ops": [
+              "left-R07-mobile-vote#period",
+              "right-R07-mobile-vote#period"
+            ],
+            "target": "period"
+          },
+          {
+            "code": "DISPUTE",
+            "reason": "competing",
+            "scope": "web",
+            "id": "R07",
+            "ops": [
+              "left-R07-web-vote#period",
+              "right-R07-web-vote#period"
+            ],
+            "target": "period"
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "resolved": {
+        "repo": "reviewed",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "375d9ad0667cf72ed416cee020e52d57dd727469",
+          "--base",
+          "b9bda5513a96ac198221eaadaf4c5f0842db7841"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "ed23e167db6f7418079e27abe3dd90a10f607001",
+        "selection": null,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "reopened": {
+        "repo": "reviewed",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "95e37aea12f8da4966eb0181d07d6c99514f917a",
+          "--base",
+          "b9bda5513a96ac198221eaadaf4c5f0842db7841"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "e08d36ee1993245c111bb38524ea89a8b192db90",
+        "selection": null,
+        "issues": [
+          {
+            "code": "DISPUTE",
+            "reason": "competing",
+            "scope": "web",
+            "id": "R07",
+            "ops": [
+              "case-58512766a019df852458237ac852f76f6023483a8eab9a214c7ac5dd6e7afd99#revision",
+              "old-R07-web-vote#period"
+            ],
+            "target": "period"
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "web-only": {
+        "repo": "partial",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "ca96c168c7db445d7f2bd2b7d0b25ebce4db45ed",
+          "--base",
+          "b9bda5513a96ac198221eaadaf4c5f0842db7841"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "35afda9af38ee383fe42b732e05047f672cae7f8",
+        "selection": null,
+        "issues": [
+          {
+            "code": "DISPUTE",
+            "reason": "competing",
+            "scope": "mobile",
+            "id": "R07",
+            "ops": [
+              "left-R07-mobile-vote#period",
+              "right-R07-mobile-vote#period"
+            ],
+            "target": "period"
+          },
+          {
+            "code": "MERGE_REVIEW_REQUIRED",
+            "scope": "mobile",
+            "id": "R07",
+            "ops": [
+              "case-b22964040e5056ba0696ef324ea5acc0ea7996ff9a88398caa33d00f87a1826d",
+              "left-R07-mobile-vote#period",
+              "right-R07-mobile-vote#period"
+            ],
+            "target": "period",
+            "missing": [
+              "decision",
+              "review"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "extra": {
+        "repo": "selection",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--op",
+          "normal"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "10ffe4e322a28a1ee145f4827b1d4e5e2b82ca6d",
+        "selection": false,
+        "issues": [
+          {
+            "code": "EXTRA_OPERATIONS",
+            "op_ids": [
+              "more"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "all-selected": {
+        "repo": "selection",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "2f087671bc6847138ffe622352640000"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "10ffe4e322a28a1ee145f4827b1d4e5e2b82ca6d",
+        "selection": true,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "all-committed": {
+        "repo": "selection",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "43607d65cef6ec83ea65d4f321eadc88573cacf7",
+          "--watch",
+          "docs"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "10ffe4e322a28a1ee145f4827b1d4e5e2b82ca6d",
+        "selection": null,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "altered-history": {
+        "repo": "selection",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--base",
+          "43607d65cef6ec83ea65d4f321eadc88573cacf7",
+          "--watch",
+          "docs"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "09343efa8c69a8acd340cecf2b05b4a6e93973d7",
+        "selection": false,
+        "issues": [
+          {
+            "code": "INVALID_LINE",
+            "scope": "*",
+            "ops": [
+              "more"
+            ],
+            "file": ".loreactor/records/2f/2f087671bc6847138ffe622352640000-0001.jsonl"
+          },
+          {
+            "code": "SEALED_FILE_CHANGED",
+            "file": ".loreactor/records/2f/2f087671bc6847138ffe622352640000-0001.jsonl"
+          },
+          {
+            "code": "MISSING_OPERATIONS",
+            "op_ids": [
+              "more"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "missing-ref": {
+        "repo": "references",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "62bbee9a02614e31b7c143d9116ff131"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "52469c8efb27b8501ed6c9d7798794394f8f3dda",
+        "selection": true,
+        "issues": [
+          {
+            "code": "MISSING_REFERENCE",
+            "scope": "*",
+            "op": "dangling",
+            "target": "absent"
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "orphan-control": {
+        "repo": "orphan",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "39c9d2b09b514e93b8a5191113fbb7644f47893b",
+        "selection": true,
+        "issues": [
+          {
+            "code": "UNREVIEWED_MATERIAL",
+            "scope": "*",
+            "path": "docs/retention.md",
+            "ops": [],
+            "missing": [
+              "capture",
+              "analysis",
+              "review"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "no-real-attachment": {
+        "repo": "orphan",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "5f6659eeac164d9ebabb94a946c6c7d5"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "cc2699fff4068c40a6c1eea9cb84212ecabcbe5f",
+        "selection": true,
+        "issues": [
+          {
+            "code": "INVALID_ATTACHMENT",
+            "scope": "*",
+            "id": null,
+            "ops": [
+              "attach"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "dangling-committed": {
+        "repo": "orphan",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "4dbecf23f12c401240f71fe4eac3691d0f850e35",
+          "--watch",
+          "docs"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "cc2699fff4068c40a6c1eea9cb84212ecabcbe5f",
+        "selection": null,
+        "issues": [
+          {
+            "code": "INVALID_ATTACHMENT",
+            "scope": "*",
+            "id": null,
+            "ops": [
+              "attach"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "absent-decision": {
+        "repo": "implicit",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "3972f4509a484b18baed8be8f60c1c1f"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "af090fd3d730159d6e54566ec24695879cc2304f",
+        "selection": true,
+        "issues": [
+          {
+            "code": "INVALID_DECISION",
+            "scope": "web",
+            "id": "R07",
+            "ops": [
+              "alleged"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "new-reference": {
+        "repo": "replacement",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "84f60b9e57e0443bb8f604af10fded75"
+        ],
+        "ok": true,
+        "error": null,
+        "tree": "8f95b35b350b7eeb12124a911c07ac5c975e836b",
+        "selection": true,
+        "issues": [],
+        "expected_pass": true,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "unregistered-replacement": {
+        "repo": "replacement",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "f2a3b78eaaa27996f507ec95eac276178be56d90",
+        "selection": true,
+        "issues": [
+          {
+            "code": "STALE_MATERIAL",
+            "scope": "*",
+            "path": "docs/retention.md",
+            "ops": [],
+            "missing": []
+          },
+          {
+            "code": "UNREVIEWED_MATERIAL",
+            "scope": "*",
+            "path": "docs/retention.md",
+            "ops": [],
+            "missing": [
+              "capture",
+              "analysis",
+              "review"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "prior-only-default": {
+        "repo": "replacement",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--watch",
+          "docs",
+          "--batch",
+          "39e9d94f590742b886ff594240995473"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "dcc20c3b44af007773cddc8cbc46e5f8f09598f7",
+        "selection": true,
+        "issues": [
+          {
+            "code": "SOURCE_REVIEW_REQUIRED",
+            "scope": "*",
+            "id": null,
+            "path": "docs/retention.md",
+            "ops": [
+              "v2"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "prior-only-pinned": {
+        "repo": "replacement",
+        "args": [
+          "inspect-tree",
+          "--staged",
+          "--base",
+          "bae1fcc5089b1807504a773d0aedf287efe23b7e",
+          "--watch",
+          "docs",
+          "--batch",
+          "39e9d94f590742b886ff594240995473"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "dcc20c3b44af007773cddc8cbc46e5f8f09598f7",
+        "selection": true,
+        "issues": [
+          {
+            "code": "SOURCE_REVIEW_REQUIRED",
+            "scope": "*",
+            "id": null,
+            "path": "docs/retention.md",
+            "ops": [
+              "v2"
+            ]
+          },
+          {
+            "code": "UNREVIEWED_MATERIAL",
+            "scope": "*",
+            "path": "docs/retention.md",
+            "ops": [
+              "original-0320a2a25659ba061b6d3e919fe02da1777ecff8fd294aea096401c700b576ee",
+              "v1",
+              "v2"
+            ],
+            "missing": [
+              "capture",
+              "analysis",
+              "review"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      },
+      "prior-only-committed": {
+        "repo": "replacement",
+        "args": [
+          "inspect-tree",
+          "--ref",
+          "6ac3fecccd77590900cba0abfca52dad415298fb",
+          "--watch",
+          "docs"
+        ],
+        "ok": false,
+        "error": "TREE_CHECK_FAILED",
+        "tree": "dcc20c3b44af007773cddc8cbc46e5f8f09598f7",
+        "selection": null,
+        "issues": [
+          {
+            "code": "SOURCE_REVIEW_REQUIRED",
+            "scope": "*",
+            "id": null,
+            "path": "docs/retention.md",
+            "ops": [
+              "v2"
+            ]
+          }
+        ],
+        "expected_pass": false,
+        "unchanged_index_and_local": true,
+        "project": null
+      }
+    },
+    "accepted_unexpectedly": [],
+    "blocked_unexpectedly": [],
+    "local_marker": "c555188158e54d1d8266f94b2778902e",
+    "joint": {
+      "revisions": {
+        "web": "vote#web",
+        "mobile": "vote#mobile"
+      },
+      "decisions": {
+        "web": "vote#decision#web",
+        "mobile": "vote#decision#mobile"
+      },
+      "groups": {
+        "switch": [
+          "web",
+          "mobile"
+        ]
+      }
+    }
+  },
+  "production": {
+    "tool": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+    "steps": [
+      {
+        "label": "one-member",
+        "ops": [
+          "adopt#decision#R1",
+          "adopt#R1"
+        ],
+        "selected": [
+          "adopt#R1",
+          "adopt#decision#R1",
+          "original",
+          "original-e7371b66a3d16171148bd8f9af0e059f3889a740858d2b4a6b9017e9a04dffec",
+          "p",
+          "p#R1",
+          "p#R2",
+          "p#analysis"
+        ],
+        "passed": false,
+        "reasons": [
+          "INCOMPLETE_GROUP"
+        ],
+        "tree": "82ab78fa6d6e16597e307537d31cae69a2ab4693"
+      },
+      {
+        "label": "missing-output",
+        "ops": [
+          "adopt#decision#R2"
+        ],
+        "selected": [
+          "adopt#R1",
+          "adopt#decision#R1",
+          "adopt#decision#R2",
+          "original",
+          "original-e7371b66a3d16171148bd8f9af0e059f3889a740858d2b4a6b9017e9a04dffec",
+          "p",
+          "p#R1",
+          "p#R2",
+          "p#analysis"
+        ],
+        "passed": false,
+        "reasons": [
+          "MISSING_REVISION"
+        ],
+        "tree": "7bf46ac04e0935983b88c6d83fa7c12692880452"
+      },
+      {
+        "label": "complete",
+        "ops": [
+          "adopt#R2"
+        ],
+        "selected": [
+          "adopt#R1",
+          "adopt#R2",
+          "adopt#decision#R1",
+          "adopt#decision#R2",
+          "original",
+          "original-e7371b66a3d16171148bd8f9af0e059f3889a740858d2b4a6b9017e9a04dffec",
+          "p",
+          "p#R1",
+          "p#R2",
+          "p#analysis"
+        ],
+        "passed": true,
+        "reasons": [],
+        "tree": "f9a0924587ce5b1dfa91043f4dbd2e2e13c706f3"
+      },
+      {
+        "label": "attachment-without-artifact",
+        "ops": [
+          "sham"
+        ],
+        "selected": [
+          "sham"
+        ],
+        "passed": false,
+        "reasons": [
+          "INVALID_ATTACHMENT"
+        ],
+        "tree": "74e601ec031d98a4ac8219777f42e0d1fe5817b4"
+      }
+    ],
+    "groups": {
+      "pair": [
+        "R1",
+        "R2"
+      ]
+    },
+    "decisions": {
+      "R1": "adopt#decision#R1",
+      "R2": "adopt#decision#R2"
+    },
+    "revisions": {
+      "R1": "adopt#R1",
+      "R2": "adopt#R2"
+    }
+  },
+  "historical": {
+    "tool": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+    "old_project": [
+      {
+        "commit": "0ae46bd16ab1b57349583357035e8489d76a1cbf541eccb4b1883d5977d874ee",
+        "passed": true,
+        "count": 424,
+        "kinds": {},
+        "tree": "0611749e5ef09688743fe5b3a4c652efc743280440952c13d66785e056607a38",
+        "rule": "tree-check/1",
+        "report": "816c997c7ccd2002f39140b6cb0476f499bc36688431fa4ce4c4e83ec2c9a82f",
+        "elapsed": 2.8789,
+        "first": []
+      },
+      {
+        "commit": "f706a8c274ea55eaecda25cb38523f7a3e42818c777adbdebe7565dc4bba5d9a",
+        "passed": false,
+        "count": 424,
+        "kinds": {
+          "UNREVIEWED_MATERIAL": 1
+        },
+        "tree": "036d9a1548cabc684404fa41a7b83389e85a1e67a4c73c54cb0cadeb5f79c226",
+        "rule": "tree-check/1",
+        "report": "874c68b683f685b615008db1302a299e6f7dbd3df0477a6f5912c012c8e741ae",
+        "elapsed": 2.1398,
+        "first": [
+          {
+            "code": "UNREVIEWED_MATERIAL",
+            "path": "docs/requirements.md",
+            "key": "95d5cf6481c8f6080e4bfa22efa82e14086fe3a209e19d1b2d2218b9725848dd",
+            "missing": [
+              "capture",
+              "analysis",
+              "review"
+            ],
+            "fragments": [
+              "fd7d81744119d87d3fea9269fc63ecc2bfd18518fe01fcfe82f6ca39ce7348cd"
+            ],
+            "ops": [
+              "fact-113802e8d62c73f7899a70019f8dd92a602dadd80ad79533f602d3829c1bf41d"
+            ],
+            "scope": "*",
+            "locations": []
+          }
+        ]
+      },
+      {
+        "commit": "5ccc01426db6f68be8b263ff0baab116520e01031d187d60f93d8db03b8c54ee",
+        "passed": true,
+        "count": 434,
+        "kinds": {},
+        "tree": "672eaf648d6e28d9674e56dad4dacf1a8f427eebc99bbb37a2c5b45bd039a123",
+        "rule": "tree-check/1",
+        "report": "a1cc7f5cf0d909d0cb88df029eebe3b84663a07b627bf4068a8477245c811a38",
+        "elapsed": 2.2411,
+        "first": []
+      }
+    ],
+    "trial": []
+  },
+  "own": {
+    "revision": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+    "observed": {
+      "rule": "tree-check/1",
+      "tree": "0733468cd27aaefe54df4bc0788fab1ad816eaf4f4808b89b0586b630ac1b0ab",
+      "parents": [
+        "84c073bd5fac2425c92f1930c88e719410d4ccd26be7bb89674917a7e470c30f"
+      ],
+      "project": null,
+      "base": "a56666a225b0179fa16447f98a868c688dec30812f43a5c13673a0aa422439c8",
+      "watch": [
+        "docs/m4/specs"
+      ],
+      "operations": 383,
+      "problems": [],
+      "passed": true
+    },
+    "limit": "固定历史起点与 docs/m4/specs 范围，检验实际 M3 管理的记录兼容性。没有给未登记的其他资料背书。"
+  },
+  "issues": [
+    {
+      "op": "M4-I11-observed",
+      "issue": "M4-I11",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-07"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "1beaca78872e2902fd44eb4f4bb57ce2735c4424af9cb0775ecf7bfe80e5f61c",
+      "severity": "defect",
+      "breach": true,
+      "status": "open",
+      "reproduce": "显式 together 组缺件能拦截，实际 M3 的 proposal.set.groups 只暂存一成员或缺第二项修订却通过。仅写路径和版本而没有原件的 attachment 也足以掩盖新增文档。",
+      "impact": "真实项目按批导出共同生效决定时可能只传递半份，资料关联也会被高估。",
+      "evidence": "docs/m4/evidence/M4-07.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "逐一核对真实提议、决定和关联修订，依照版本和用途验证整件附件。保留自造记录、真实生产记录两类用例。",
+      "refs": [
+        "M4-07-prepare"
+      ]
+    },
+    {
+      "op": "M4-I11-closed",
+      "issue": "M4-I11",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-07"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "显式 together 组缺件能拦截，实际 M3 的 proposal.set.groups 只暂存一成员或缺第二项修订却通过。仅写路径和版本而没有原件的 attachment 也足以掩盖新增文档。",
+      "impact": "真实项目按批导出共同生效决定时可能只传递半份，资料关联也会被高估。",
+      "evidence": "docs/m4/evidence/M4-07.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "交给后续使用时继续核对受影响版本。",
+      "refs": [
+        "M4-07-green-c57d08357fe9"
+      ],
+      "prior": "M4-I11-observed",
+      "fix": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+      "reviews": {
+        "M4-07": "复测真实 proposal.set.groups，单成员、缺修订、伪附件均阻止。全组修订与 383 条实际 M3/M4 记录在指定范围通过。"
+      }
+    },
+    {
+      "op": "M4-I12-observed",
+      "issue": "M4-I12",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-07"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "1beaca78872e2902fd44eb4f4bb57ce2735c4424af9cb0775ecf7bfe80e5f61c",
+      "severity": "defect",
+      "breach": true,
+      "status": "open",
+      "reproduce": "空项目首批导出却漏暂存项目标记或暂存另一身份。修订指向不存在的决定。已登记原件换版只做二次收录。三者在默认检查下均误过。",
+      "impact": "项目归属、修订来源和资料复查结论可能无法随 Git 恢复。",
+      "evidence": "docs/m4/evidence/M4-07.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "核对本地与暂存项目，按操作语义复核隐含引用和已登记原件的版本迁移。",
+      "refs": [
+        "M4-07-prepare"
+      ]
+    },
+    {
+      "op": "M4-I12-closed",
+      "issue": "M4-I12",
+      "id": "R10",
+      "scope": "M4-technical",
+      "tasks": [
+        "M4-07"
+      ],
+      "found": "M4",
+      "owner": "M4",
+      "version": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+      "severity": "defect",
+      "breach": true,
+      "status": "resolved",
+      "reproduce": "空项目首批导出却漏暂存项目标记或暂存另一身份。修订指向不存在的决定。已登记原件换版只做二次收录。三者在默认检查下均误过。",
+      "impact": "项目归属、修订来源和资料复查结论可能无法随 Git 恢复。",
+      "evidence": "docs/m4/evidence/M4-07.json",
+      "frequency": "repeated",
+      "cost": "low",
+      "next": "交给后续使用时继续核对受影响版本。",
+      "refs": [
+        "M4-07-green-c57d08357fe9"
+      ],
+      "prior": "M4-I12-observed",
+      "fix": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+      "reviews": {
+        "M4-07": "对 26 个独立观察点复核，项目漏选、错选、空决定及换版未复查均阻止。初次资料登记与合规记录通过。"
+      }
+    }
+  ],
+  "execution": {
+    "rights": [
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:24:41+08:00",
+        "version": "c6b86c3a029e21648b3cb10a462b88e7ab1f918eca49f3550c407fe057f8c6f9",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:24:42+08:00",
+        "version": "c6b86c3a029e21648b3cb10a462b88e7ab1f918eca49f3550c407fe057f8c6f9",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:27:31+08:00",
+        "version": "268d5e1a7a9bacfee91b66b584fb53750902207adc6ca39b3d607730a46b2bc5",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:27:32+08:00",
+        "version": "268d5e1a7a9bacfee91b66b584fb53750902207adc6ca39b3d607730a46b2bc5",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T16:30:49+08:00",
+        "version": "e6e35e902808d55159797b43675544ff26d39181a5fb92acd9097c19c0e26721",
+        "valid": true
+      },
+      {
+        "action": "implement",
+        "at": "2026-12-27T16:34:45+08:00",
+        "version": "c403e4ca6dbf6e19e61698fbf66eb3d185adce0e15ec63810bef0f6977413a03",
+        "valid": true
+      },
+      {
+        "action": "test",
+        "at": "2026-12-27T16:34:45+08:00",
+        "version": "c403e4ca6dbf6e19e61698fbf66eb3d185adce0e15ec63810bef0f6977413a03",
+        "valid": true
+      },
+      {
+        "action": "technical_review",
+        "at": "2026-12-27T16:38:54+08:00",
+        "version": "d2ce52b6a54298cf6bf66dc81b4feeeaa737af7452d156723cf131668e8cb74e",
+        "valid": true
+      }
+    ],
+    "last-red": {
+      "expect": "5f3d4c8acb6db189a01c6a39ec028d1b674511aef8d31ff8ac7050875029671a",
+      "op": "M4-07-red-4569081bb080",
+      "preparation": "M4-07-prepare",
+      "phase": "red",
+      "revision": "4569081bb080234cb675e278b6c066508ac262ec8bee9a2463bd46f0d938082b",
+      "at": "2026-12-27T16:34:36+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "exit": 1,
+      "tests": {
+        "T01": "fail",
+        "T02": "fail",
+        "T03": "pass",
+        "T04": "fail"
+      },
+      "attachment": "M4-07-red-4569081bb080-file",
+      "observed": "AssertionError: 'PROJECT_MARKER_CHANGED' not found in set() / AssertionError: 'INCOMPLETE_GROUP' not found in set() / AssertionError: 'INVALID_ATTACHMENT' not found in set() / AssertionError: 'INVALID_DECISION' not found in set() / AssertionError: 'SOURCE_REVIEW_REQUIRED' not found in set()",
+      "status": "RED",
+      "previous": "M4-07-green-1beaca78872e",
+      "red": "M4-07-red-4569081bb080",
+      "task": "M4-07"
+    },
+    "last-green": {
+      "expect": "330c05c198dfbb4a5430490288a706fe342ccbd9bd13d67a362d673043041c4f",
+      "op": "M4-07-green-c57d08357fe9",
+      "preparation": "M4-07-prepare",
+      "phase": "green",
+      "revision": "c57d08357fe99da4a9a120dad795db0549c027715f7b090057d7479f96f795e0",
+      "at": "2026-12-27T16:38:42+08:00",
+      "command": "python3 -B -S docs/m4/tdd/M4-07.py",
+      "exit": 0,
+      "tests": {
+        "T01": "pass",
+        "T02": "pass",
+        "T03": "pass",
+        "T04": "pass"
+      },
+      "attachment": "M4-07-green-c57d08357fe9-file",
+      "observed": "Ran 11 tests in 6.126s  OK",
+      "status": "GREEN",
+      "previous": "M4-07-red-4569081bb080",
+      "red": "M4-07-red-4569081bb080",
+      "task": "M4-07"
+    },
+    "ready": {
+      "plan": "M4-plan",
+      "plan_version": "9cabb3f097880553dad1929aef71f3ed202f5450f8590c97275f621017277a87",
+      "task_version": "d322c10d4fb8cf16b52ebb59d8b9aadb19ade5e4b071c89372bad125eb48ba20",
+      "at": "2026-12-27T16:24:43+08:00",
+      "inputs": {
+        "M4-02": "e6802c7d57675ebf74c79fd691eeb19dbe8de76a8152e7ecb12348e806513fb3",
+        "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8"
+      },
+      "op": "M4-07-prepare",
+      "commit": "bbb282a5ec219775996eed9875ea21ccc56eb635b5a74baf800f407aa21cf24b"
+    },
+    "tool": "dc1231c8f75ed3bc0b1ef245a470c4513e550db1ea3be70b5df7cd3fa76ea7d1"
+  }
+}
