@@ -1,0 +1,127 @@
+{
+  "task": "M4-09",
+  "spec": "694ecf4823a2da75aceb5b6af526f1794589653b42fd7dd78618805bbaa8781f",
+  "inputs": {
+    "M4-01": "9790084454a51054552adc0bd4fa7c23fb28b0fe7559cfb42213239d372202de",
+    "M4-06": "20eb158051893c8b37f3f642c14a266d27dbdb89e2d42891a76d92ad839d23f8",
+    "M4-08": "4cae4e2dd97ca92a5be9960df28eccebe5b5e81b69333448e2a4e2f8f468e521"
+  },
+  "revision": "f9baf3518a505aab6a686589af3f8b0d7ab524f4f65ed5e352e3403ec6b58d4a",
+  "command": "python3 -B -S docs/m4/tdd/M4-09.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_objective_acceptance_rechecks_even_without_a_report_or_explicit_policy, test_T01_resume_and_restricted_gate_do_not_create_a_database, test_T01_waiting_failure_and_recheck_read_live_state — 等待或失败时禁止实施、验收与发布，给出基线及原因。仅查询和拒写不会建立空库。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_a_later_success_another_project_wrong_rule_and_expiry_cannot_substitute, test_T02_external_mismatch_keeps_its_identity_diagnostic — 不同仓库、项目、检查名、版本、规则、时效不得替代，诊断保留具体来源和错配标志。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_no_ci_reads_new_parent_markers_and_recovers_only_one_area, test_T03_notice_for_a_later_replacement_cannot_block_an_earlier_independent_rule — 后置标记可在旧树发现。区分明确由替换关系隔离的旧版，匹配决定和复查只恢复对应范围。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_accepted_identifiers_are_preserved_when_scoping_real_diagnostics, test_T04_dependency_on_a_shared_definition_retains_actual_consumer_area, test_T04_required_offline_unknown_and_explicit_independence, test_T04_unknown_query_cannot_establish_independence — 无 CI 策略、缺状态、未知请求及显式依赖分开处理。已证独立的移动端保留可用性，合法诊断标识保留。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "先检出后推进接收分支，12×3 项主矩阵和 19×3 项异常与恢复均通过。M3 工作流 93 项核对含 21 次无副作用拒写。独立范围与版本矩阵 77 项和 15 次真实动作命令均符合预期，纠正此前 19 项差异。另用 424 项旧项目与 434 项修正版核对 9 次，引用未变。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "接收分支第一父链、受检基线、项目检查与受影响范围逐次核对。工作树不借用新版通过记录。",
+    "outputs": {
+      "cross_check": "见 docs/m4/work.md 旧工作树与接收分支。项目公共 Git 目录的 loreactor/checks.json 与 status.json，cross/1 和 observations/1。配置后运行 cross-check R07 --scope web --action publish。按版本重取平台状态，按范围复查后重试。loreactor.cross.guarded 可传 repo 与 required=True。"
+    },
+    "limits": [
+      "本轮平台端为离线替身，真实状态另由 M4-11 验证。管理者需维护受信的接收引用和最新状态。",
+      "缺乏有效范围证据的来源变化保守限制，见 M4-I05。真实副本单次守卫耗时约 2.5 至 6.7 秒，沿用 M2-I01。技术验收不替代用户终验。"
+    ]
+  },
+  "red": {
+    "task": "M4-09",
+    "phase": "red",
+    "revision": "6a863dd5e69805bda3d2b918616af1073e50a31057798b3b9be75416f20c3b88",
+    "at": "2026-12-27T17:02:32+08:00",
+    "command": "python3 -B -S docs/m4/tdd/M4-09.py",
+    "test_file": "4a86f073c189788c87f6e35284d01393bca8ff2c8cc252b24050a0de378bce42",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_objective_acceptance_rechecks_even_without_a_report_or_explicit_policy",
+          "ok"
+        ],
+        [
+          "test_T01_resume_and_restricted_gate_do_not_create_a_database",
+          "FAIL"
+        ],
+        [
+          "test_T01_waiting_failure_and_recheck_read_live_state",
+          "ok"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_a_later_success_another_project_wrong_rule_and_expiry_cannot_substitute",
+          "ok"
+        ],
+        [
+          "test_T02_external_mismatch_keeps_its_identity_diagnostic",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_no_ci_reads_new_parent_markers_and_recovers_only_one_area",
+          "ok"
+        ],
+        [
+          "test_T03_notice_for_a_later_replacement_cannot_block_an_earlier_independent_rule",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_accepted_identifiers_are_preserved_when_scoping_real_diagnostics",
+          "FAIL"
+        ],
+        [
+          "test_T04_dependency_on_a_shared_definition_retains_actual_consumer_area",
+          "FAIL"
+        ],
+        [
+          "test_T04_required_offline_unknown_and_explicit_independence",
+          "ok"
+        ],
+        [
+          "test_T04_unknown_query_cannot_establish_independence",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "de25a43 尚无跨树入口。独立复核后在 18f4cf2 追加首读、身份和范围等五个失败，再在 6a863dd 复现新版独有通知误阻旧树，共六处失败。"
+  },
+  "prepared_at": "2026-12-27T16:52:27+08:00",
+  "tested_at": "2026-12-27T17:05:51+08:00",
+  "test_file": "4a86f073c189788c87f6e35284d01393bca8ff2c8cc252b24050a0de378bce42",
+  "final": "pending_user",
+  "checked_at": "2026-12-27T16:52:18+08:00",
+  "preparation": "M4-09-prepare",
+  "issues": [
+    "M4-I05",
+    "M4-I16",
+    "M4-I17",
+    "M4-I18"
+  ],
+  "evidence_files": [
+    "docs/m4/evidence/M4-09.json"
+  ]
+}
