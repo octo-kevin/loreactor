@@ -40,7 +40,7 @@ class PlanRead(unittest.TestCase):
         cls.rows = raw["operations"]
         record = dict(commit=cls.commit, conflicts=[])
         ref = review.identity("review", record)
-        cls.rows[ref] = dict(op_id=ref, kind="review", refs=[], sources=[], content=record)
+        cls.rows[ref] = dict(op_id=ref, kind="review", refs=[], sources=[], baseline=None, content=record)
         cls.result = dict(commit=cls.commit, review=ref, approved=facts, unresolved=[], resolved=[])
 
     def test_T01_scoped_plan_is_preserved_without_accepting_the_product(self):
