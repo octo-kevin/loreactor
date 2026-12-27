@@ -1,0 +1,53 @@
+"name": "Loreactor isolated check e32b9e2f6584b24ac56d8b227df05c7ef53989595d3760f505bad7f9e2b52c5d"
+"on":
+  "push":
+    "branches": ["codex/20261227-test-loreactor-ci"]
+"permissions":
+  "contents": "read"
+"jobs":
+  "inspect":
+    "name": "knowledge"
+    "if": "github.repository == 'octo-kevin/loreactor' && github.event.deleted == false && github.ref == 'refs/heads/codex/20261227-test-loreactor-ci'"
+    "runs-on": "ubuntu-24.04"
+    "timeout-minutes": 5
+    "steps":
+      -
+        "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+        "with":
+          "ref": "${{ github.event.after }}"
+          "persist-credentials": false
+          "fetch-depth": 0
+      -
+        "name": "Inspect received commit"
+        "env":
+          "RECEIVED": "${{ github.event.after }}"
+          "BUNDLE": "9bcadac1b5bcd93617340f2c3f376385f960adb1e9bb9c6481f8172bee8cad5c"
+        "shell": "bash"
+        "run": |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$RECEIVED"
+          python3 -I -B -S - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, re
+          origin = Path(".ci/loreactor")
+          dest = Path(os.environ["RUNNER_TEMP"])/"fixed"/"loreactor"
+          dest.mkdir(parents=True)
+          rows = []
+          if origin.is_symlink() or origin.parent.is_symlink():
+              raise SystemExit(2)
+          for p in sorted(origin.glob("*.py")):
+              if p.is_symlink() or not re.fullmatch(r"[a-zA-Z0-9_]+[.]py",p.name):
+                  raise SystemExit(2)
+              b = p.read_bytes()
+              rows.append((p.name,hashlib.sha256(b).hexdigest()))
+              (dest/p.name).write_bytes(b)
+          if not rows or hashlib.sha256(json.dumps(rows,separators=(",",":")).encode()).hexdigest()!=os.environ["BUNDLE"]:
+              raise SystemExit(2)
+          PY
+          export PYTHONPATH="$RUNNER_TEMP/fixed"
+          result="$RUNNER_TEMP/report.json"
+          rc=0
+          python3 -P -B -S -m loreactor.ci --repository octo-kevin/loreactor --commit "$RECEIVED" --name knowledge --watch=docs > "$result" || rc=$?
+          printf "LOREACTOR_REPORT "
+          cat "$result"
+          exit "$rc"

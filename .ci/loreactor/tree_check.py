@@ -1,0 +1,207 @@
+from hashlib import sha256
+import os
+from pathlib import PurePosixPath
+from .analysis import names, require
+from .check import RULE as INTAKE, tree_oid
+from .codec import canonical, text
+from .effective import effective, scopes
+from .errors import LoreactorError
+from .identity import PROJECT, decode_marker, marker
+from .legacy_links import unresolved
+from .restore import DIRECTORY
+from .snapshot import Entry, git, pin
+from .tree_records import decode
+
+
+RULE = "tree-check/2"
+
+
+def _tree(repo, revision, path=None):
+    limit = ("--",path) if path else ()
+    raw = git(repo,"ls-tree","-rz","--full-tree",revision,*limit)
+    return [Entry.parse(item) for item in raw.split(b"\0") if item]
+
+
+def _parents(repo, commit):
+    raw = git(repo,"cat-file","commit",commit).partition(b"\n\n")[0]
+    return [line[7:].decode("ascii") for line in raw.splitlines() if line.startswith(b"parent ")]
+
+
+def _watch(paths):
+    require(names(paths),"INVALID_WATCH")
+    for item in paths:
+        path = PurePosixPath(item)
+        require(not path.is_absolute() and path.parts and ".." not in path.parts
+                and str(path)==item and path.parts[0]!=".loreactor","INVALID_WATCH")
+    return sorted(paths)
+
+
+def _prior_objects(repo, parent, current, project, problems):
+    """Check past losses against the candidate tree so an exact restore works at once."""
+    if git(repo,"rev-parse","--is-shallow-repository").strip()==b"true":
+        problems.append(dict(code="SHALLOW_HISTORY"))
+        return
+    raw = git(repo,"log","--format=","--raw","--no-abbrev","--no-renames","--full-history",
+              "-m","-z","--diff-filter=DTM",parent,"--",DIRECTORY,PROJECT).split(b"\0")
+    for meta,name in zip(raw[::2],raw[1::2]):
+        path = os.fsdecode(name)
+        previous = meta.split()[2].decode("ascii")
+        if path==PROJECT:
+            if project!=decode_marker(git(repo,"cat-file","blob",previous)):
+                problems.append(dict(code="PROJECT_MARKER_CHANGED",path=path,parent=parent))
+        elif current.get(path)!=Entry(path,previous,"100644"):
+            problems.append(dict(code="MISSING_HISTORY",path=path,parent=parent,expected=previous))
+
+
+def _read(repo, entries, parents, problems):
+    current = {e.path:e for e in entries}
+    files, project = {}, None
+    for e in entries:
+        path = e.path
+        if path.startswith((".loreactor/local/",".loreactor/acceptance/")):
+            problems.append(dict(code="LOCAL_STATE_INCLUDED",path=path))
+        if path.startswith(DIRECTORY+"/") or path in (PROJECT,DIRECTORY):
+            if e.mode!="100644" or path==DIRECTORY:
+                problems.append(dict(code="INVALID_RECORD_FILE",file=path))
+                continue
+            raw = git(repo,"cat-file","blob",e.oid)
+            if path==PROJECT:
+                try:
+                    project = decode_marker(raw)
+                except LoreactorError as exc:
+                    problems.append(exc.as_dict())
+            else:
+                files[path] = raw
+    for parent in parents:
+        try:
+            old = marker(repo,parent)
+            if old and old!=project:
+                problems.append(dict(code="PROJECT_MARKER_CHANGED",path=PROJECT,parent=parent))
+            for record in _tree(repo,parent,DIRECTORY):
+                if current.get(record.path)!=record:
+                    problems.append(dict(code="SEALED_FILE_CHANGED",file=record.path,parent=parent))
+            _prior_objects(repo,parent,current,project,problems)
+        except LoreactorError as exc:
+            problems.append(dict(exc.as_dict(),parent=parent))
+    return files,project
+
+
+def _actions(repo, frame, problems):
+    rows = frame["operations"]
+    ids = set()
+    for op,entry in rows.items():
+        body = entry["content"]
+        if entry["kind"]=="revision":
+            owner, area = body.get("id"), body.get("scope")
+            if (not text(owner) or not text(body.get("target",owner)) or not scopes(area)
+                    or any(a.strip().lower() in ("unknown","?","tbd","待定","待确认","未知") for a in scopes(area))):
+                problems.append(dict(code="UNKNOWN_TARGET_OR_SCOPE",scope="*",ops=[op]))
+                continue
+            ids.add(owner)
+    for owner in sorted(ids):
+        state = effective(frame,owner)
+        for issue in state["disputes"]:
+            problems.append(dict(code="DISPUTE",reason=issue["reason"],id=owner,scope=issue["area"],
+                                 target=issue["target"],ops=issue["heads"]))
+        for gap in state["gaps"]:
+            if gap["code"] in ("UNKNOWN_SCOPE_OR_LINEAGE","UNKNOWN_TARGET"):
+                problems.append(dict(gap,id=owner))
+
+
+def _reference(repo, item, rows):
+    # A new file may be registered only for reference, without adopting any of its claims.
+    data = item.get("new")
+    if not data or item.get("old") or item.get("use"):
+        return False
+    for row in rows.values():
+        body = row["content"]
+        if row["kind"]!="source" or body.get("origin")!="repo" or not text(body.get("purpose")):
+            continue
+        if body.get("path")!=data["path"] or body.get("version")!=data["version"]:
+            continue
+        original = rows.get(body.get("original"),{})
+        if (original.get("kind")=="original" and body["original"] in row["refs"]
+                and data["mode"] in ("100644","100755")
+                and original["content"].get("identity")==sha256(git(repo,"cat-file","blob",data["version"])).hexdigest()):
+            return True
+    return False
+
+
+def _materials(repo, before, entries, frame, watch, problems):
+    from .legacy import compare_entries
+    from .merge_candidates import material_findings
+    require(before is None, "UNSUPPORTED_CHECK_POLICY")
+    prior = []
+    rows = frame["operations"]
+    tracked = {s["path"] for row in rows.values() for s in row["sources"]}
+
+    def keep(entry):
+        return (not watch or entry.path in tracked or
+                any(entry.path==p or entry.path.startswith(p+"/") for p in watch))
+
+    old,new = (list(filter(keep,items)) for items in (prior,entries))
+    report = compare_entries(repo,old,new,frame,before=before,after=frame["version"])
+    for item in material_findings(report,rows):
+        if item["code"]=="UNREVIEWED_MATERIAL":
+            if _reference(repo,item,rows):
+                continue
+            a,b = item["old"],item["new"]
+            path = (b or a)["path"]
+            if item.get("use") is None and not list(unresolved(rows,[dict(
+                    code="SOURCE_CHANGED",path=path,reviewed=a and a["version"],observed=b and b["version"])])):
+                # Identity equality alone must not excuse a type change or a moved file.
+                if not a or not b or (a["path"]==b["path"] and a["version"]!=b["version"]):
+                    continue
+        else:
+            path = item.get("path") or (item.get("new") or item.get("old") or {}).get("path")
+        problems.append(dict(code=item["code"],path=path,key=item["key"],missing=item.get("missing",[]),
+                             fragments=item.get("uncovered",[]),ops=item.get("affected",[]),scope="*"))
+
+
+def _guard(problems, fn, *args):
+    try:
+        return fn(*args,problems)
+    except LoreactorError as exc:
+        problems.append(exc.as_dict())
+    except (ValueError,KeyError,TypeError,IndexError,AttributeError,RecursionError) as exc:
+        problems.append(dict(code="INVALID_TREE_INPUT",reason=type(exc).__name__,section=fn.__name__))
+
+
+def evaluate(repo, entries, parents, *, base=None, watch=()):
+    """The index and committed readers supply exactly the same inputs to this function."""
+    watch = _watch(list(watch))
+    algorithm = git(repo,"rev-parse","--show-object-format").decode("ascii").strip()
+    oid = tree_oid(entries,algorithm)
+    problems = []
+    files,project = _read(repo,entries,parents,problems)
+    rows,locations,faults = decode(files)
+    problems.extend(faults)
+    # Isolated CI profile. Reject anything needing the full checker.
+    require(base is None and watch == ["docs"], "UNSUPPORTED_CHECK_POLICY")
+    for row in rows.values():
+        body = row["content"]
+        require(row["kind"] == "revision" and not row["refs"] and not row["sources"]
+                and set(body) == {"id", "scope", "target", "status", "rules", "supersedes"}
+                and body["status"] == "confirmed" and text(body["id"]) and text(body["scope"])
+                and text(body["target"]) and names(body["rules"]) and body["rules"]
+                and names(body["supersedes"]), "UNSUPPORTED_CHECK_RECORD")
+    checked, before = None, base
+    frame = dict(operations=rows,checked=checked,version=oid,check_rule=INTAKE,gaps=[])
+    _guard(problems,_actions,repo,frame)
+    _guard(problems,_materials,repo,before,entries,frame,watch)
+    for p in problems:
+        if "ops" in p:
+            p["locations"] = [loc for uid in p["ops"] for loc in locations.get(uid,[])]
+    ordered = {canonical(p):p for p in problems}
+    result = dict(rule=RULE,tree=oid,parents=parents,project=project,base=before,watch=watch,
+                  operations=len(rows),problems=[ordered[k] for k in sorted(ordered)],passed=not problems)
+    return result,rows,locations,files
+
+
+def committed(repo,ref,*,base=None,watch=()):
+    commit = pin(ref,repo)
+    entries = _tree(repo,commit)
+    report = evaluate(repo,entries,_parents(repo,commit),base=base,watch=watch)[0]
+    require(report["tree"]==git(repo,"rev-parse",commit+"^{tree}").decode("ascii").strip(),
+            "TREE_MISMATCH")
+    return report
