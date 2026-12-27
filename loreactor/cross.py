@@ -147,10 +147,10 @@ def _matches(record, affected):
                and s not in record.get("except_scopes",[]) for key,s in affected)
 
 
-def _parent(repo, frame, affected, tip):
+def _parent(repo, frame, affected, tip, read_parent):
     from .resolution import verify_notice
     from .retention import _history_gaps
-    parent = snapshot(repo,ref=tip)
+    parent = read_parent(repo,ref=tip)
     require(parent["repository"]==frame["repository"],"PARENT_PROJECT_MISMATCH")
     for gap in parent["gaps"]+_history_gaps(repo,tip):
         yield dict(code="PARENT_GAP",problem=gap)
@@ -192,6 +192,12 @@ def _stop(answer, detail, evidence):
 
 def guarded(frame, identifier, scope="*", *, repo=None, policy=None, impacts=(), state=None, required=False):
     """Keep M2's local decision, then intersect it with mandatory shared checks."""
+    return _guarded(frame,identifier,scope,repo=repo,policy=policy,impacts=impacts,state=state,
+                    required=required,read_parent=snapshot)
+
+
+def _guarded(frame, identifier, scope, *, repo, read_parent, policy=None, impacts=(), state=None, required=False):
+    """A single team render can share its immutable receiver read across scopes."""
     if state is None:
         state = effective(frame,identifier,scope)
     answer = eligibility(frame,identifier,scope,policy=policy,impacts=impacts,state=state)
@@ -213,7 +219,7 @@ def guarded(frame, identifier, scope="*", *, repo=None, policy=None, impacts=(),
         affected = _dependencies(frame,state)
         require(all(_known(owner) and _known(area) for owner,area in affected),"UNKNOWN_DEPENDENCY_SCOPE")
         info["affected"] = sorted([dict(id=i,scope=s) for i,s in affected],key=lambda r:(r["id"],r["scope"]))
-        for block in _parent(repo,frame,affected,tip):
+        for block in _parent(repo,frame,affected,tip,read_parent):
             _stop(answer,block,info)
         data = _input(root,settings)
         required_checks,results = {},[]
