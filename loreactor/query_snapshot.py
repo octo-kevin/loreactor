@@ -1,0 +1,121 @@
+"""Read-only anchor for every query. Never imports or exports the user's journal."""
+from contextlib import closing
+from pathlib import Path
+import os
+import sqlite3
+
+from .check import check, RULE as CHECK
+from .codec import digest, loads
+from .errors import LoreactorError
+from .journal import local_path, validate
+from .restore import files_at, inspect
+from .snapshot import git, pin
+
+RULE = "snapshot/1"
+
+
+def _branch(repo):
+    try:
+        return os.fsdecode(git(repo,"symbolic-ref","--quiet","--short","HEAD")).strip()
+    except LoreactorError:
+        return None
+
+
+def _local(repo, branch):
+    path = local_path(repo,"local","journal.sqlite3")
+    if not path.is_file():
+        return []
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
+        db.execute("BEGIN")
+        rows = db.execute("""SELECT raw FROM operations o LEFT JOIN exports e USING(batch)
+                            WHERE o.batch IS NULL OR e.state IN ('sealed','reserved')
+                            ORDER BY o.op_id""")
+        result = []
+        for raw, in rows:
+            row = loads(raw)
+            validate(row)
+            if row["branch"] == branch:
+                result.append(row)
+        return result
+
+
+def gap(code, row=None, **detail):
+    content = row["content"] if row else {}
+    return {"code":code,"scope":content.get("scope") or "*","target":content.get("id"),
+            **({"op_id":row["op_id"]} if row else {}),**detail}
+
+
+def snapshot(repo=".", *, ref=None, expect=None):
+    """Pin a commit once. Only an implicit ref admits current worktree operations."""
+    root=Path(os.fsdecode(git(repo,"rev-parse","--show-toplevel").rstrip(b"\n"))).resolve()
+    current=ref is None
+    branch=_branch(root) if current else None
+    commit=pin("HEAD" if current else ref,root)
+    repository=digest(sorted(git(root,"rev-list","--max-parents=0",commit).decode().split()))
+    gaps, conflicts, local, files, records = [], {}, [], {}, {}
+    state=None
+    try:
+        files=files_at(commit,root)
+        records=inspect(files)
+        if any(r["kind"] in ("review","coverage.receipt") for r in records.values()):
+            state=check(root,ref=commit)
+    except LoreactorError as exc:
+        if exc.code=="CHECK_FAILED":
+            for problem in exc.details["problems"]:
+                gaps.append({"scope":"*",**problem})
+        else:
+            gaps.append({"scope":"*",**exc.as_dict()})
+    if current:
+        try:
+            pending=_local(root,branch)
+        except (sqlite3.Error,OSError,LoreactorError) as exc:
+            pending=[]
+            gaps.append(gap("LOCAL_UNAVAILABLE",reason=type(exc).__name__))
+        attached={}
+        for row in pending:
+            uid=row["op_id"]
+            if uid in records:
+                if records[uid]!=row:
+                    conflicts[uid]=[records.pop(uid),row]
+                    gaps.append(gap("OP_ID_CONFLICT",row))
+                continue
+            base=row["head"]
+            if base and base not in attached:
+                try:
+                    git(root,"merge-base","--is-ancestor",base,commit)
+                    attached[base]=True
+                except LoreactorError:
+                    attached[base]=False
+            if (base and not attached[base]) or row["content"].get("requires_commit",commit)!=commit:
+                gaps.append(gap("STALE_LOCAL",row,head=base))
+                continue
+            local.append(uid)
+            records[uid]=row
+        if branch!=_branch(root) or commit!=pin("HEAD",root):
+            raise LoreactorError("SNAPSHOT_CHANGED",commit=commit)
+    for op in records.values():
+        for target in op["refs"]:
+            if target not in records:
+                gaps.append(gap("MISSING_REFERENCE",op,missing=target))
+    worktree=str(root) if current else None
+    version=digest([RULE,CHECK,repository,commit,branch,worktree,sorted(local),
+                    [(uid,digest(records[uid])) for uid in sorted(local)],conflicts,gaps])
+    if expect is not None and expect!=version:
+        raise LoreactorError("SNAPSHOT_CHANGED",expected=expect,observed=version,commit=commit)
+    return dict(version=version,repository=repository,commit=commit,branch=branch,worktree=worktree,
+                current=current,rule=RULE,check_rule=CHECK,healthy=not gaps,gaps=gaps,
+                batches=sorted(p for p in files if p.endswith(".json")),operations=records,
+                conflicts=conflicts,local=sorted(local),checked=state,
+                states={k:r["content"].get("status","recorded") for k,r in records.items()})
+
+
+def describe(data):
+    keys=("version","repository","commit","branch","worktree","current","rule","check_rule",
+          "healthy","gaps","batches","local","conflicts","states")
+    info={k:data[k] for k in keys}
+    checked=data["checked"] or {}
+    info.update(binding=checked.get("binding"),review=checked.get("review"),
+                coverage=checked.get("coverage",{}).get("id"),
+                operations=[dict(op=k,kind=r["kind"],branch=r["branch"],head=r["head"],
+                                 local=k in data["local"]) for k,r in sorted(data["operations"].items())])
+    return info

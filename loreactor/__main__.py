@@ -7,6 +7,7 @@ import sqlite3
 import sys
 
 from .codec import loads
+from .query_cli import install as install_queries
 from .errors import LoreactorError
 from .extract import extract
 from .snapshot import Snapshot
@@ -30,6 +31,7 @@ from .render import render
 def main():
     cli = argparse.ArgumentParser(prog="loreactor")
     commands = cli.add_subparsers(required=True)
+    install_queries(commands)
     scan = commands.add_parser("scan", help="list files in a committed snapshot")
     scan.add_argument("--ref", required=True)
     scan.set_defaults(run=lambda args: Snapshot.scan(args.ref).as_dict())
