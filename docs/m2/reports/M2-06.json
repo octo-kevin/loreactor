@@ -1,0 +1,92 @@
+{
+  "task": "M2-06",
+  "spec": "dcc260bddb6bdac60a72f92cb17de4a6f188ec36baab9dff568693582d3e4df3",
+  "inputs": {
+    "M2-04": "0f3e2a496f78ba815f36c605c3cb51f05c2a619e9156ff912a7b5d398c4871f6",
+    "M2-05": "34ff1af5b5f8df3e25924cfb86916c28e5c8f820d830732622b6ec53c7662ae6"
+  },
+  "revision": "3e0508a637079bb307b4af8583cf2aa89a6a8688a9ae033a6f441ad2077f2ff8",
+  "command": "python3 -B -S docs/m2/tdd/M2-06.py",
+  "tdd": {
+    "T01": {
+      "status": "green",
+      "evidence": "test_T01_relocated — 未经核对不判等价，有适用结论时只更新直接定位。"
+    },
+    "T02": {
+      "status": "green",
+      "evidence": "test_T02_deep_evidence — 得到原件到证据六节点路径，证据标为陈旧，历史停止。"
+    },
+    "T03": {
+      "status": "green",
+      "evidence": "test_T03_unrecorded_shared_dependency — 共享配置未知范围列入 possible，不带入独立移动端。"
+    },
+    "T04": {
+      "status": "green",
+      "evidence": "test_T04_diamond — 菱形两条原因同存，循环有限停止，展示下游不重做。"
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "passed",
+      "evidence": "人工预期 work → work → work、test。索引扫描 4、124、125 条，局部扩展 2、2、3 对。增加 120 条不相关资料无影响，新增规则测试恰好使清单增加一项。三轮误报漏报均为零。"
+    }
+  },
+  "verdict": "accepted",
+  "reviewer_type": "tool",
+  "reviewer": "Python unittest + acceptance checks",
+  "handoff": {
+    "result": "沿当前的有向依赖和适用范围追查，显式留下停止原因。",
+    "outputs": {
+      "impact": "query impact <旧ref> [新ref] --scope web 或 loreactor.impact.impact。review 的 path 与 reasons、possible、stops、redraw、relocate 和 gaps 供复查。"
+    },
+    "limits": [
+      "M2-I01 在 3e0508a 重建临时索引仍扫描全部可见对象。局部复查量稳定，M3 和 M4 注意大仓查询延迟。见 M2-06.json。"
+    ]
+  },
+  "red": {
+    "task": "M2-06",
+    "phase": "red",
+    "revision": "60e7880728a91bc90dfc446d03f519c19824773dcd2c6cb6feda5aaff3a92f52",
+    "at": "2026-12-27T13:43:38+08:00",
+    "command": "python3 -B -S docs/m2/tdd/M2-06.py",
+    "test_file": "73101d5d62443caeafee820a13fa0c88dc6cb7c362e0a624040338b82c719eff",
+    "exit": 1,
+    "results": {
+      "T01": [
+        [
+          "test_T01_relocated",
+          "FAIL"
+        ]
+      ],
+      "T02": [
+        [
+          "test_T02_deep_evidence",
+          "FAIL"
+        ]
+      ],
+      "T03": [
+        [
+          "test_T03_unrecorded_shared_dependency",
+          "FAIL"
+        ]
+      ],
+      "T04": [
+        [
+          "test_T04_diamond",
+          "FAIL"
+        ]
+      ]
+    },
+    "observed": "传播模块缺失，等价、穿透、共享、环四项均失败。"
+  },
+  "prepared_at": "2026-12-27T13:42:24+08:00",
+  "tested_at": "2026-12-27T13:44:29+08:00",
+  "test_file": "73101d5d62443caeafee820a13fa0c88dc6cb7c362e0a624040338b82c719eff",
+  "final": "pending_user",
+  "issues": [
+    "M2-I01"
+  ],
+  "evidence_files": [
+    "docs/m2/evidence/M2-06.json"
+  ]
+}

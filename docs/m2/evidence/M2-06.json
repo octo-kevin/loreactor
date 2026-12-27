@@ -1,0 +1,201 @@
+[
+  {
+    "expected": [
+      "work"
+    ],
+    "added": [],
+    "missing": [],
+    "page": {
+      "version": "c0ba097fefc876fa296dd60e97b5e5a2f12e9ced8a3ed7ae5ab27bf732d8e484",
+      "before": "old",
+      "after": "now",
+      "scope": "web",
+      "review": [
+        {
+          "ref": "work",
+          "id": "R04",
+          "kind": "task",
+          "scope": "web",
+          "path": [
+            "old",
+            "work"
+          ],
+          "reasons": [
+            {
+              "via": "old",
+              "relation": "refs",
+              "scope": "web"
+            }
+          ],
+          "state": "review"
+        }
+      ],
+      "relocate": [],
+      "redraw": [],
+      "possible": [],
+      "gaps": [],
+      "visited": 2,
+      "stops": [
+        {
+          "via": "old",
+          "relation": "historical",
+          "scope": "web",
+          "ref": "archive",
+          "reason": "historical"
+        },
+        {
+          "via": "old",
+          "relation": "supersedes",
+          "scope": "web",
+          "ref": "now",
+          "reason": "historical"
+        }
+      ],
+      "equivalent": null,
+      "certain": false,
+      "inspected": 4,
+      "fields": [
+        "rules"
+      ]
+    }
+  },
+  {
+    "expected": [
+      "work"
+    ],
+    "added": [],
+    "missing": [],
+    "page": {
+      "version": "4d472611800c404ca7492755328ab5008cdc8d8cd668d9d55308f77603c46cfb",
+      "before": "old",
+      "after": "now",
+      "scope": "web",
+      "review": [
+        {
+          "ref": "work",
+          "id": "R04",
+          "kind": "task",
+          "scope": "web",
+          "path": [
+            "old",
+            "work"
+          ],
+          "reasons": [
+            {
+              "via": "old",
+              "relation": "refs",
+              "scope": "web"
+            }
+          ],
+          "state": "review"
+        }
+      ],
+      "relocate": [],
+      "redraw": [],
+      "possible": [],
+      "gaps": [],
+      "visited": 2,
+      "stops": [
+        {
+          "via": "old",
+          "relation": "historical",
+          "scope": "web",
+          "ref": "archive",
+          "reason": "historical"
+        },
+        {
+          "via": "old",
+          "relation": "supersedes",
+          "scope": "web",
+          "ref": "now",
+          "reason": "historical"
+        }
+      ],
+      "equivalent": null,
+      "certain": false,
+      "inspected": 124,
+      "fields": [
+        "rules"
+      ]
+    }
+  },
+  {
+    "expected": [
+      "test",
+      "work"
+    ],
+    "added": [],
+    "missing": [],
+    "page": {
+      "version": "f973b40b963eed24a15a14252bcc9733dade744fc1d8835aa0b3c8e69e8e76c6",
+      "before": "old",
+      "after": "now",
+      "scope": "web",
+      "review": [
+        {
+          "ref": "test",
+          "id": "R04",
+          "kind": "test",
+          "scope": "web",
+          "path": [
+            "old",
+            "test"
+          ],
+          "reasons": [
+            {
+              "via": "old",
+              "relation": "refs",
+              "scope": "web"
+            }
+          ],
+          "state": "review"
+        },
+        {
+          "ref": "work",
+          "id": "R04",
+          "kind": "task",
+          "scope": "web",
+          "path": [
+            "old",
+            "work"
+          ],
+          "reasons": [
+            {
+              "via": "old",
+              "relation": "refs",
+              "scope": "web"
+            }
+          ],
+          "state": "review"
+        }
+      ],
+      "relocate": [],
+      "redraw": [],
+      "possible": [],
+      "gaps": [],
+      "visited": 3,
+      "stops": [
+        {
+          "via": "old",
+          "relation": "historical",
+          "scope": "web",
+          "ref": "archive",
+          "reason": "historical"
+        },
+        {
+          "via": "old",
+          "relation": "supersedes",
+          "scope": "web",
+          "ref": "now",
+          "reason": "historical"
+        }
+      ],
+      "equivalent": null,
+      "certain": false,
+      "inspected": 125,
+      "fields": [
+        "rules"
+      ]
+    }
+  }
+]
