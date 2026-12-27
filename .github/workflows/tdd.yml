@@ -1,0 +1,78 @@
+name: Loreactor TDD
+
+"on":
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: TDD / ${{ matrix.suite }}
+    if: github.event_name != 'push' || github.event.deleted == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        suite: [evidence, M1, M2, M3, M4, M5]
+    env:
+      RECEIVED: ${{ github.event_name == 'push' && github.event.after || github.sha }}
+      SUITE: ${{ matrix.suite }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the event commit and its complete history
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: ${{ env.RECEIVED }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify the selected revision
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$RECEIVED"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git --version
+          python3 --version
+          echo "Testing $SUITE at $RECEIVED"
+
+      - name: Run the selected suite
+        run: |
+          set -euo pipefail
+          # Keep audit work within one CPU per job, including child processes.
+          cpu="$(python3 -I -B -S -c 'import os; print(min(os.sched_getaffinity(0)))')"
+          taskset -pc "$cpu" "$$"
+          case "$SUITE" in
+            M[1-5])
+              python3 -B -S tools/tdd.py --milestone "$SUITE"
+              ;;
+            evidence)
+              python3 -B -S -m tools.verification
+              python3 -B -S -m tools.verification --m4 > "$RUNNER_TEMP/m4-receipt.json"
+              python3 -B -S -m unittest tools.test_m1_gate
+              for name in delivery intake impact technical recovery updates
+              do
+                python3 -B -S "docs/m5/checks/$name.py"
+              done
+              python3 -B -S -m tools.probe_tdd
+              python3 -B -S -m tools.probe_tdd --handoff
+              python3 -B -S -m tools.probe_tdd --bootstrap
+              python3 -B -S -m tools.probe_tdd --updates
+              ;;
+            *)
+              echo "Unrecognized suite" >&2
+              exit 1
+              ;;
+          esac
+          test "$(git rev-parse HEAD)" = "$RECEIVED"
+          test -z "$(git status --porcelain)"
+          echo "Passed $SUITE at $RECEIVED" >> "$GITHUB_STEP_SUMMARY"
